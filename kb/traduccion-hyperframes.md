@@ -91,7 +91,7 @@ const pts = Array.from({length: n + 1}, (_, i) => `${(i / n).toFixed(4)},${sprin
 
 | Efecto | Remotion | HyperFrames |
 |---|---|---|
-| Motion blur | `<CameraMotionBlur shutterAngle samples>` | No nativo: blur direccional por velocidad o post en ffmpeg (`tmix`) |
+| Motion blur | `<CameraMotionBlur shutterAngle samples>` | `data-motion-blur="on"` en la raíz (shutter 240° por defecto, tier `capture` opcional); o post en ffmpeg (`tmix`) |
 | Ruido / wiggle | `@remotion/noise` | simplex-noise con semilla en la función de update / `gsap.utils.random` con semilla propia |
 | Paths / morph | `@remotion/paths` (`evolvePath`, `interpolatePath`) | `stroke-dashoffset` con GSAP, MorphSVGPlugin |
 | Split de texto | manual (`.split('')`) o `measureText` | SplitText (cargar fuente antes) |

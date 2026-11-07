@@ -29,3 +29,5 @@ Base de conocimiento para hacer video con acabado de motion designer profesional
 ## Estado
 
 Borrador. Pendiente de integrar en `kb/` del repo y de validar en piezas reales: los presets de spring (frames de asentamiento son aproximados), la tabla de duraciones, y la API de f-curves de Blender según la versión instalada en el servidor (slotted actions en ≥ 4.4, identificador de EEVEE en 5.x).
+
+- `12-metodos-de-referentes.md` — síntesis de 16 videos de referencia: familias de proceso, qué separa el acabado pro del look de IA, método actualizado del estudio y backlog priorizado.

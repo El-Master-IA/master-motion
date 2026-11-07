@@ -189,6 +189,20 @@ export const rangeSelector = (i: number, n: number, progress: number, smooth = 3
 | Shape layer Trim Paths | SVG `stroke-dasharray`/`stroke-dashoffset` (`@remotion/paths` `evolvePath()`) |
 | Repeater | `Array.from({length: n}).map(...)` con transform acumulado |
 
+## 9. Puente MCP: Claude operando After Effects
+
+Cuando un cliente exige un `.aep` editable, Claude puede construirlo dentro de After Effects por MCP. El camino por defecto del estudio sigue siendo Remotion/HyperFrames (render determinista, linter, git).
+
+- **Paquete:** `@kumoproductions/mcp-aftereffects` (MIT, Windows y macOS, AE 2024–2026, Node ≥ 24). Es el que usa el tutorial de Artlist (ficha `referentes/fichas/3AIZ4FT61aw.md`).
+- **Registro:** Claude Code → `claude mcp add aftereffects -- npx -y @kumoproductions/mcp-aftereffects`. Claude Desktop → `mcpServers.aftereffects = { command: "npx", args: ["-y", "@kumoproductions/mcp-aftereffects"] }`.
+- **En AE:** Preferences → Scripting & Expressions → activar "Allow Scripts to Write Files and Access Network". AE abierto con el proyecto, **sin diálogos modales** (bloquean el script). No hace falta plugin ni panel para una sola instancia.
+- **Cómo opera:** scripts por intercambio de archivos; cada operación es un grupo de deshacer atómico (Ctrl+Z borra el build entero: guardar versiones), y renderiza cuadros sueltos para que Claude revise.
+- **Auditar sin tocar:** `env AE_MCP_READONLY=1` → solo lectura (inspeccionar y renderizar cuadros). Útil para revisar `.aep` de terceros o plantillas compradas.
+- **Lo que hace bien:** capas, shapes, texto, keyframes, expresiones (rastros con `valueAtTime`, follows), efectos, cámaras, importar media, render de stills. Tracking y beats se calculan en código fuera de AE y se vuelcan como keyframes.
+- **Límites medidos:** revisa stills, no el movimiento (el easing lo juzga una persona o nuestro linter); efectos pesados pueden colgar AE; 3D con modelos generados es débil (el 3D va por Blender); chats largos encarecen tokens.
+- **Privacidad:** nombres de capas, expresiones y rutas del proyecto viajan al servicio de IA. Con proyectos bajo NDA, usar copia de prueba.
+- **Estado en el estudio (2026-11-07):** documentado, no instalado; el PC tiene Creative Cloud pero no After Effects.
+
 ## Fuentes
 
 - Dan Ebberts (MotionScript) — "Realistic Bounce and Overshoot": https://motionscript.com/articles/bounce-and-overshoot.html (consultado 2026-11-07)
@@ -197,3 +211,5 @@ export const rangeSelector = (i: number, n: number, progress: number, smooth = 3
 - Docs for Adobe — After Effects Expression Reference (no oficial, comunidad): https://ae-expressions.docsforadobe.dev/ (consultado 2026-11-07)
 - Remotion — `interpolate()` y `random()`: https://www.remotion.dev/docs/interpolate , https://www.remotion.dev/docs/random (consultado 2026-11-07)
 - Remotion — `@remotion/paths` (`evolvePath`, `interpolatePath`): https://www.remotion.dev/docs/paths (consultado 2026-11-07)
+- kumoproductions — mcp-aftereffects (README, npm v0.3.2): https://github.com/kumoproductions/mcp-aftereffects (consultado 2026-11-07)
+- Artlist — How I Make Motion Graphics with Claude + After Effects: https://youtu.be/3AIZ4FT61aw (consultado 2026-11-07)

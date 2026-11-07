@@ -100,7 +100,7 @@ import {CameraMotionBlur} from '@remotion/motion-blur';
 - `shutterAngle`: 90° = más nítido (acción, deportes), 180° = natural, 270–360° = onírico/streaky.
 - Envolver **solo** la parte que se mueve rápido, no toda la composición.
 - `<Trail>` crea estelas (efecto estilizado), no es blur físico.
-- En HyperFrames/GSAP no hay motion blur nativo: aproximar con `filter: blur()` direccional ligado a la velocidad (diferencia de posición entre frames) o renderizar a fps alto y promediar frames con ffmpeg (`tmix=frames=4`).
+- En HyperFrames hay motion blur propio desde 2026 (opt-in): `data-motion-blur="on"` en la composición raíz, `data-motion-blur-shutter` (0–720°, 240 por defecto), `data-motion-blur-tier="capture"` para la versión más fiel, y `"off"` en un subárbol que ya trae su blur; correr `hyperframes check` después (ver `referentes/fichas/bQ_8Eu-hWCs.md`). Alternativas: `filter: blur()` direccional por velocidad, o renderizar a 120 fps y mezclar pares de cuadros a 60 fps con ffmpeg (`tmix`).
 
 ## 6. Reglas lintables
 

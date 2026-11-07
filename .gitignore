@@ -4,3 +4,6 @@ studio/out/
 *.log
 __pycache__/
 *.pyc
+
+# Material crudo de referentes (videos, transcripciones, skills de terceros): no se versiona
+referentes/_raw/
