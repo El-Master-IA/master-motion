@@ -15,7 +15,7 @@ const Hook: React.FC = () => {
   const { isVertical } = useScale();
   return (
     <SafeArea>
-      <Caption text="Motion graphics · con Claude" delay={0} />
+      <Caption text="Estudio Motion" delay={0} />
       <div style={{ height: 40 }} />
       <KineticTitle
         text="Tus ideas merecen moverse."
@@ -42,7 +42,7 @@ const Highlights: React.FC = () => {
       <CardStack
         delay={14}
         cards={[
-          { icon: "▶", title: "Videos", body: "Claude los ve y los analiza" },
+          { icon: "▶", title: "Videos", body: "Se ven y se analizan cuadro a cuadro" },
           { icon: "◼", title: "Imágenes", body: "Estilo, color y composición" },
           { icon: "✦", title: "Tu marca", body: "Paleta y tipografía propias" },
         ]}

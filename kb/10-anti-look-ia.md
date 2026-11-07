@@ -1,0 +1,81 @@
+# 10 · Anti-look IA: "tells" y qué hacer en su lugar
+
+> Lista de patrones que delatan motion/diseño generado por IA o por plantilla, cada uno con **alternativa** y **regla verificable por un linter** (`motion-lint`). Los IDs (`AI-xx`) son estables para referenciarlos en el código (`// motion-lint-disable AI-03: razón`).
+
+## 1. Motion
+
+| ID | Tell | Qué hacer en su lugar | Regla lintable |
+|---|---|---|---|
+| AI-01 | Easing lineal en movimientos | Tokens de `01-easing-y-curvas.md` | `interpolate()` sobre `translate*/scale/rotate` sin `easing` → error |
+| AI-02 | Todo entra a la vez | Stagger 2–5 f, jerarquía temporal | ≥ 3 hermanos con el mismo frame de inicio → error |
+| AI-03 | Fades uniformes (solo opacidad, misma duración en todo) | Combinar con `y`/blur/máscara; duraciones distintas por jerarquía | > 60 % de las entradas son solo `opacity` → warning; varianza de duraciones = 0 → warning |
+| AI-04 | Misma duración para todo (p. ej. todo 30 f) | Duración por tamaño/distancia (`02-tiempos.md`) | ≥ 80 % de animaciones con la misma `durationInFrames` → warning |
+| AI-05 | Entradas y salidas simétricas (salida = entrada al revés) | Salida más corta con curva `-in` | salida con curva `-out` o duración ≥ entrada → warning |
+| AI-06 | `ease-in-out` / CSS `ease` en todo | Asimetría `arrive`/`leave` | literal `'ease'`, `'ease-in-out'`, `Easing.inOut(Easing.ease)` → warning |
+| AI-07 | Scale-from-0 "pop" en todo | Pop solo en iconos/badges; texto con máscara | `scale` de 0→1 en > 2 elementos por escena → warning |
+| AI-08 | Cámara muerta (frame 100 % estático) | Push-in 3–8 %, drift, parallax | > 60 f sin transform en raíz/cámara → warning |
+| AI-09 | Sin motion blur en movimientos rápidos | `CameraMotionBlur` 180° | Δpos > 30 px/f sin blur → warning |
+| AI-10 | Bounce/elastic exagerado en UI corporativa | Overshoot ≤ 8–12 % o spring crítico | spring con ζ < 0.35 en texto/UI → warning |
+| AI-11 | Ritmo metronómico (cada evento en cada beat, o cada 1.0 s exacto) | Acentos en beats seleccionados, swing, contraste rápido/lento | intervalos entre eventos con desviación estándar < 2 f → warning |
+| AI-12 | Rotaciones/flotaciones infinitas sin motivo ("todo levita") | Movimiento con intención; drift sutil global | > 3 elementos con loop sinusoidal simultáneo → warning |
+| AI-13 | Typewriter para cualquier texto | Mask reveal por línea/palabra | typewriter en texto que no es terminal/chat → info |
+| AI-14 | Transiciones aleatorias (cada corte distinto) | 2–3 tipos de transición por pieza | > 3 presentaciones distintas → warning |
+| AI-15 | Cross-dissolve como transición universal | Corte en el beat, match cut, push con blur | `fade()` > 30 % de transiciones → warning |
+
+## 2. Diseño visual
+
+| ID | Tell | Qué hacer en su lugar | Regla lintable |
+|---|---|---|---|
+| AI-20 | Gradiente morado→azul/cian ("VibeCode purple", `#7C3AED→#06B6D4`, `#8B5CF6→#3B82F6`) | Paleta derivada de la marca; neutros cálidos + 1 acento | gradiente con hue inicial 255–295° y final 185–235° (OKLCH) → warning |
+| AI-21 | Inter/Roboto/system-ui como display, centrado | Display con carácter, alineación a grilla izquierda | `fontFamily` genérica en texto ≥ 72 px → warning; > 50 % bloques centrados → warning |
+| AI-22 | Glassmorphism por defecto (`backdrop-filter: blur` + borde blanco 10–20 %) | Superficies sólidas con textura, sombras con dirección | `backdropFilter` en > 1 superficie por escena → warning |
+| AI-23 | Glow neón y rejillas sobre fondo negro (look "AI startup") | Fondo con temperatura y grano; glow solo en fuentes de luz motivadas | `box-shadow`/`drop-shadow` de color saturado con blur > 30 px en > 2 elementos → warning |
+| AI-24 | Negro `#000` y blanco `#FFF` puros | `#0E0C0A`, `#F4F1EA`, etc. | hex exactos como fondo → warning |
+| AI-25 | Gradientes lisos sin grano (banding) | Ruido 2–4 % + grano | gradiente > 30 % del cuadro sin capa de ruido → warning |
+| AI-26 | Cards idénticas con icono arriba en grilla de 3 | Composición asimétrica, tamaños jerárquicos, 1 héroe | ≥ 3 cards con mismo tamaño y estructura → info |
+| AI-27 | Esquinas redondeadas iguales en todo (`16px`) y sombras `rgba(0,0,0,0.1)` | Sistema de radios (0/4/24) por jerarquía, sombras con dirección única | un solo `borderRadius` en > 90 % de elementos → info |
+| AI-28 | Emojis o iconos genéricos (Lucide/Heroicons sin tocar) como protagonistas | Iconografía propia, ilustración, foto real | icono de librería > 160 px → info |
+| AI-29 | Borde de color a la izquierda en cards/quotes (3–4 px) | Jerarquía por tipo y espacio | `borderLeft` de color en cards → info |
+| AI-30 | Partículas/bokeh/"orbes" flotando sin función | Foreground occluders reales, textura de cámara | > 20 partículas genéricas sin interacción → info |
+| AI-31 | Mockups 3D de teléfono girando en el vacío | Mano/contexto real, cámara con intención, sombra en superficie | — (revisión humana) |
+| AI-32 | Sin textura física: bordes perfectos, sin grano, sin viñeta, sin aberración | Look pass de `06-color-y-textura.md` | composición final sin `<Grain>`/`<Look>` → info |
+
+## 3. Contenido y narrativa
+
+| ID | Tell | Alternativa |
+|---|---|---|
+| AI-40 | Copy genérico en pantalla ("Unlock your potential", "Revolutionize…") | Copy concreto con números y verbos del producto |
+| AI-41 | Imágenes de stock/IA con manos o texto deformado, piel plástica | Foto real, ilustración propia, o IA revisada a mano (upscale + retoque) |
+| AI-42 | Voz TTS plana sin pausas | Dirigir la voz (pausas, énfasis), respiraciones, ducking de música |
+| AI-43 | Música de librería genérica sin estructura con el video | Editar al tema (intro/build/drop), cortes en downbeats |
+| AI-44 | Final sin hold (corta justo al aparecer el logo) | Hold 1.5–2.5 s + cola de audio |
+
+## 4. Esqueleto del linter
+
+```ts
+// scripts/motion-lint.ts (idea): analizar el AST de las composiciones + muestrear frames renderizados
+type Finding = {id: string; level: 'error' | 'warning' | 'info'; file: string; line: number; msg: string};
+
+// Estático (ts-morph / babel):
+//  - AI-01: CallExpression interpolate(...) cuyo objeto destino alimenta transform y sin propiedad `easing`
+//  - AI-06: StringLiteral 'ease' | 'ease-in-out' en style.transition / animation
+//  - AI-20: colores en linear-gradient → convertir con culori a oklch y comparar hues
+//  - AI-21: fontFamily en estilos con fontSize >= 72
+//  - AI-24: backgroundColor '#000'/'#000000'/'#fff'/'#ffffff'
+// Dinámico (render de baja resolución, 1 frame cada 3):
+//  - AI-02/04/11: registrar inicio/duración de cada animación (instrumentar helpers del kit: arrive(), leave()...)
+//  - AI-08: diff de transform del contenedor raíz entre frames
+//  - AI-09: velocidad de bounding boxes vs presencia de blur
+// Salida: lista Finding[] + resumen; CI falla con cualquier `error`.
+```
+
+> Clave práctica: si todas las animaciones pasan por helpers del kit (`arrive()`, `leave()`, `stagger()`, `springPreset()`), el linter dinámico puede registrar cada animación sin parsear CSS arbitrario.
+
+## Fuentes
+
+- Paralect — "Signs of AI slop in design: 21 patterns": https://www.paralect.com/blog/signs-of-ai-slop-in-design (consultado 2026-11-07)
+- Developers Digest — "AI Design Slop: 16 Patterns That Mark a Site as Vibe-Coded": https://www.developersdigest.tech/blog/ai-design-slop-and-how-to-spot-it (consultado 2026-11-07)
+- Impeccable — catálogo "Slop" (gradientes morados, glass, neón): https://impeccable.style/slop/ (consultado 2026-11-07)
+- prg.sh — "Why Your AI Keeps Building the Same Purple Gradient Website": https://prg.sh/ramblings/Why-Your-AI-Keeps-Building-the-Same-Purple-Gradient-Website (consultado 2026-11-07)
+- Mohit Phogat — "AI Design Slop: Why Every AI-Built Interface Looks the Same": https://mohitphogat.medium.com/ai-design-slop-why-every-ai-built-interface-looks-the-same-and-how-to-fix-it-bf874e0b470c (consultado 2026-11-07)
+- Anthropic — skill `frontend-design` (evitar Inter, gradientes morados, layouts genéricos): https://github.com/anthropics/skills/tree/main/skills/frontend-design (consultado 2026-11-07)

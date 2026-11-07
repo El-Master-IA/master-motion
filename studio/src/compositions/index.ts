@@ -1,4 +1,5 @@
 import { Demo, DEMO_DURATION } from "./Demo";
+import { presetCompositions } from "./Presets";
 
 // Registro de composiciones. Cada entrada se publica en los formatos que indiques
 // con el id "<id>-<formato>" (p. ej. "Demo-vertical").
@@ -10,6 +11,8 @@ export const compositions = [
     durationInFrames: DEMO_DURATION,
     formats: ["landscape", "vertical", "square", "portrait"],
   },
+  // Catálogo de presets (solo 16:9; los presets se adaptan solos con useScale).
+  ...presetCompositions.map((p) => ({ ...p, formats: ["landscape"] as const })),
 ] as const satisfies ReadonlyArray<{
   id: string;
   component: React.FC;

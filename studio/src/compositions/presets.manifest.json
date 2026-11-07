@@ -1,0 +1,22 @@
+[
+  { "id": "MaskTitle", "duration": 75, "still": 40 },
+  { "id": "CharCascade", "duration": 60, "still": 40 },
+  { "id": "WordRotator", "duration": 120, "still": 52 },
+  { "id": "LineDraw", "duration": 60, "still": 22 },
+  { "id": "CountUp", "duration": 75, "still": 60 },
+  { "id": "MarkerHighlight", "duration": 60, "still": 40 },
+  { "id": "LowerThird", "duration": 90, "still": 40 },
+  { "id": "KaraokeCaption", "duration": 90, "still": 34 },
+  { "id": "CameraRig", "duration": 120, "still": 90 },
+  { "id": "Parallax", "duration": 120, "still": 80 },
+  { "id": "DepthCards", "duration": 75, "still": 60 },
+  { "id": "LogoSting", "duration": 105, "still": 70 },
+  { "id": "SplitReveal", "duration": 75, "still": 30 },
+  { "id": "GlitchHit", "duration": 45, "still": 21 },
+  { "id": "BlenderLayer", "duration": 75, "still": 50 },
+  { "id": "LottieLayer", "duration": 60, "still": 45 },
+  { "id": "Whip", "duration": 60, "still": 30 },
+  { "id": "ZoomThrough", "duration": 60, "still": 30 },
+  { "id": "MaskWipe", "duration": 60, "still": 31 },
+  { "id": "Look", "duration": 30, "still": 15 }
+]
