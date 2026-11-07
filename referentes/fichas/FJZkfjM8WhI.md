@@ -90,7 +90,7 @@ Dos pruebas a ciegas: Claude edita un talking head vertical (cortes, captions, B
 | MCP de Higgsfield para Claude | no revisado aquí (tenemos higgsfield conectado en el estudio) |
 | Fuente Anton | revisado (Google Fonts, licencia OFL) |
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 1. **Notas de revisión cuantificadas** (porcentajes de ritmo y tamaño, snap a la voz) → `skills/motion-architect`, paso de revisión: cada nota se traduce a parámetros (`gapFrames × 0.85`, `fontSize × 1.25`, entrada alineada a la sílaba tónica ±2 f según `kb/07` §2) en vez de reescribir la escena.
 2. **Regla de densidad de eventos en talking head**: máximo ~3 s (90 f a 30 fps) sin evento visual (corte, caption de keyword, B-roll, push) → `kb/02-tiempos.md` + regla nueva en `scripts/lint-motion.mjs` (extiende AI-08 para composiciones con talking head). Los primeros 5 s con un evento cada ≤ 1,5 s.
 3. **Cambio de layout cada 2–3 s** en piezas de solo voz → `kb/02-tiempos.md` (ritmo de piezas explicativas), con la salvedad de AI-11: variar el intervalo, no metrónomo.

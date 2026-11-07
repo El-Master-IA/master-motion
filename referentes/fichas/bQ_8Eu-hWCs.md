@@ -83,12 +83,12 @@ Un explainer de 20–45 s dibujado 100 % en SVG/GSAP sobre un **layout fijo** (t
 
 ## Recursos citados
 - Skill «Explainer Card Director» (ai-madame.academy → Skill Manager) — **revisado** en `_raw/fuentes/explainer/explainer-card-director/` (SKILL.md, README, lib/explainer.js, scripts/render.py, sound.py, style.py). No se ejecutó nada.
-- earshot (github.com/Leonxlnx/earshot, MIT, v0.4.1, commit `4ac3d2a` del 2026-11-06) — **revisado** (README y estructura) en `servidor-casa:/srv/data/estudio-motion-refs/_fuentes/repos/earshot`.
+- earshot (github.com/Leonxlnx/earshot, MIT, v0.4.1, commit `4ac3d2a` del 2026-11-06) — **revisado** (README y estructura) en `servidor-casa:/srv/data/master-motion-refs/_fuentes/repos/earshot`.
 - HyperFrames (heygen-com/hyperframes) — **revisado** (repo en servidor-casa, commit `841e90f`).
 - Música gratis y prompts del sitio de AI Madame — no aplica (no descargados).
 - Piper TTS, faster-whisper, librosa, GSAP — herramientas, no aplica.
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 1. **`kb/07-sonido-y-sync.md`, nueva sección «Contención y roles»:** tabla imagen → rol de SFX (pop, land, campana, whoosh corto/largo, riser, hit, tick solo al fijar el valor, snap) con lo que va **sin sonido** (barras, órbitas, conteos, hovers, cortes duros); reglas numéricas (un sonido por gesto, nada pequeño a < 0,25 s de un golpe, ≤ 1 riser, ≤ 2 whoosh largos, whoosh corto ≥ 1,8 s, ~10 gestos/10 s); offsets (golpe −60 ms, pico de whoosh +37 ms); niveles (SFX 3–10 dB sobre la música previa; música −9 LU vs voz; ducking ~5 dB; **bajada de 6–12 dB 0,3–0,5 s antes del hit**); y la lista de delatores baratos. Corrige la fila de la tabla actual «Texto que entra por palabras → ticks» a «nada».
 2. **Integrar earshot al pipeline de sonido (en servidor-casa), por fases.** Ver la evaluación al final. Destino: `scripts/sound/` (script propio `sound-bed.py`, no copia del de AI Madame), entorno `uv` en el servidor, crédito en `third_party/`.
 3. **Linter (`scripts/lint-motion.mjs` + `kb/10-anti-look-ia.md`), reglas de sonido nuevas** sobre un `sfx-cues.json`: whoosh en > 50 % de los cortes → warning; > 1 riser → warning; SFX a < 0,25 s de un hit → info; > 10 gestos en una ventana de 10 s → warning; mismo rol en cada palabra → warning. Para explainers, perfil de AI-08 más estricto: 30 f (1 s) sin movimiento → warning.

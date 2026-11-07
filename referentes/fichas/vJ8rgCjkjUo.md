@@ -54,7 +54,7 @@ Prueba honesta de HyperFrames para poner motion graphics sobre un video de cáma
 - DeepSeek V4 (API) — no aplica.
 - Curso de DaVinci Resolve, enlaces de Amazon — no aplica.
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 1. **`kb/traduccion-hyperframes.md`, actualización de la CLI y del ecosistema (fecha del commit revisado):** comandos vigentes (`init --human-friendly`, `doctor`, `preview`, `lint`, `check`, `snapshot --at`, `transcribe`, `render --quality draft|delivery`, `diff`), instalación de skills (`npx skills add heygen-com/hyperframes`), **motion blur nativo** (`data-motion-blur`, ver ficha bQ_8Eu-hWCs) y la skill `remotion-to-hyperframes` como vía oficial para portar composiciones nuestras con verificación cuadro a cuadro. Marcar la tabla §5 «Motion blur → no nativo» como obsoleta.
 2. **Regla de audio de metraje (`kb/07-sonido-y-sync.md` + `scripts/master.sh`):** el overlay se renderiza sin audio y la pista original se remezcla al final con FFmpeg (`-map 0:v -map 1:a`, copiando o re-codificando sin cambiar ganancia); verificación automática: diferencia de loudness integrado entre fuente y salida ≤ 0,5 LU y sin clipping (true peak ≤ −1 dBTP). En Remotion, `<OffthreadVideo>` con volumen 1 y la misma verificación.
 3. **Guardia de fuentes (`scripts/lint-motion.mjs` + `kb/03-tipografia-cinetica.md` §1):** fuentes siempre locales; en HyperFrames `document.fonts.load()`/`document.fonts.check()` antes de medir y antes de render; en Remotion `loadFont` esperado. Regla nueva: `fontFamily` sin `@font-face` local o sin `loadFont` → error; y en los stills, comparar la métrica de un texto de control contra la fuente esperada para detectar el fallback serif.

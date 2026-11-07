@@ -115,7 +115,7 @@ Cómo conectar Claude Desktop a After Effects por MCP para que construya composi
 | ElevenLabs v4 con audio tags (vía Artlist) | no aplica directo; tenemos ElevenLabs propio |
 | Premiere Pro (XML de AE → Premiere) | no aplica al estudio (sin Premiere en el pipeline) |
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 1. **Documentar el puente Claude ↔ AE** como opción de salida "proyecto .aep editable" para clientes que lo exijan → `kb/08-after-effects.md`, nueva sección "9. Puente MCP con After Effects": requisitos (Node ≥ 24, permiso de scripts, Claude Desktop, sin diálogos modales, carpetas conectadas), arquitectura inferida, límites (undo por build, stills ≠ movimiento, cuelgues con efectos pesados) y la tarea pendiente de identificar el paquete. Remotion/HyperFrames sigue siendo el camino por defecto.
 2. **Preset nuevo `FollowTrail`**: N elementos que leen la posición de un líder con `f(frame - i*delay)` y tamaño/color por `random(seed+i)` → `studio/src/components/presets/FollowTrail.tsx`, base en `kb/08` §0 (`valueAtTime`). Regla para no caer en AI-30: el rastro debe dibujar una trayectoria con sentido (logo, flecha, ruta de producto), no orbes decorativos.
 3. **Tracking por CV en el servidor** → script `scripts/track-points.py` (servidor-casa, GPU): puntos/cajas por cuadro, suavizado (One-Euro o Savitzky-Golay), salida `track.json` con `{frame, x, y, w, h}`. Consumido por un **preset nuevo `TrackedCallout`** (corchetes de bloqueo + `LowerThird` + `CountUp` para precio rodante + badge de rebaja). Entradas en downbeat según `kb/07` §2.

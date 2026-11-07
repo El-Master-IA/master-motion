@@ -55,7 +55,7 @@ Deducción por cuadros, con el grado de certeza indicado.
 ## Recursos citados
 - Ninguno (la descripción solo dice que está hecho en After Effects y lista hashtags).
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 Cómo replicarlo **mejor** con Blender + Remotion:
 
 1. **Script de Blender nuevo para lata/envase cilíndrico** → `skills/blender-product-3d/scripts/can_scene.py` (patrón de `skills/blender-phone-3d/scripts/phone_scene.py`), corre en servidor-casa:

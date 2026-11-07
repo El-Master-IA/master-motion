@@ -1,6 +1,6 @@
 # Third-party notices
 
-Estudio Motion incluye componentes open source. Esta lista existe para cumplir con sus licencias.
+Master Motion incluye componentes open source. Esta lista existe para cumplir con sus licencias.
 
 | Componente | Ruta en este repo | Licencia |
 |---|---|---|

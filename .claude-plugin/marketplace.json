@@ -1,10 +1,10 @@
 {
-  "name": "estudio-motion",
+  "name": "master-motion",
   "owner": { "name": "Alexander Cast" },
-  "metadata": { "description": "Estudio Motion: motion graphics con Remotion, Blender y HyperFrames." },
+  "metadata": { "description": "Master Motion: motion graphics con Remotion, Blender y HyperFrames." },
   "plugins": [
     {
-      "name": "estudio-motion",
+      "name": "master-motion",
       "source": "./",
       "description": "Motion graphics con criterio de motion designer: referencias → storyboard → animación → mp4.",
       "version": "0.0.1"

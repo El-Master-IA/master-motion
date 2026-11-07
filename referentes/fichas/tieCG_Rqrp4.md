@@ -70,7 +70,7 @@ Cómo usar la plantilla *Animation* de Claude Design como "motion designer" para
 - Lista de espera de la comunidad "Inercia" (davidzamora.blog/lista-espera-inercia) — no aplica.
 - Claude Design (plantilla *Animation*) — revisado por cuadros; ver también la ficha `EWsYzp9d1Q8.md` (Open Design como alternativa).
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 1. **Preset nuevo `BarChart`** (escala que se dibuja primero → barras con stagger 3–4 f y `CountUp` sincronizado → hold → resaltado del ganador al final con `MarkerHighlight` o subida de luminancia, nota de fuente/ficticio obligatoria) → `studio/src/components/presets/BarChart.tsx`, reutiliza `CountUp` y `LineDraw`; tiempos de `kb/02-tiempos.md`. Color por barra desde `brand.json`, no glow neón.
 2. **Preset nuevo `NodeFlow`** (diagrama de workflow): estados apagado / pendiente (línea discontinua gris) / activo (acento), cometa con cola afinada recorriendo cada enlace con `LineDraw` + `stroke-dashoffset`, pulso del anillo con `springPop` pequeño al llegar, barrido final y **apagado inverso para bucle sin salto** → `studio/src/components/presets/NodeFlow.tsx`. Acento desde la marca: si queda violeta sobre negro, debe pasar AI-20/AI-23.
 3. **Plantilla de escena "UI que se genera"** en 4 actos (Process → Build → Reveal → Outro) como storyboard reutilizable → `studio/storyboards/ui-generate.md` + escena con `DepthCards` (chips a distintas Z) y `CameraRig` (pull-out final). Assets reales del cliente siempre; nada de imágenes inventadas.

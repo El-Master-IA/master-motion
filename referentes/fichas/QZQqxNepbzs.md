@@ -51,7 +51,7 @@ Cómo dejar Remotion listo con un solo prompt de instalación y luego hacer piez
 - Skills oficiales de Remotion (`npx remotion skills add`) — no revisado en este análisis.
 - Claude desktop (claude.com/download) — herramienta.
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 1. **Plantilla de brief de pieza en la skill `skills/motion-architect` (intake):** composición (id, tamaño, fps, duración) → contenido + verificación web de datos → movimiento por viñetas (cámara, entradas, evolución del objeto, final) → estilo con tokens de marca (hex, fuentes del estudio, nunca Inter por defecto) → datos en archivo aparte → reglas técnicas (kit de `motion.ts`, sin CSS transitions, sin marcas ajenas). Es el antídoto práctico al «brief de adjetivos» (AI-45/46 de las fichas dTWwA2u42tc y vJ8rgCjkjUo).
 2. **Datos fuera de la animación (`kb/00-principios.md` + `studio/src/data/`):** cada composición con datos (timelines, cifras, listas) los lee de un JSON validado con zod; los presets reciben los datos por props. Así un cambio de fecha es una línea y no un re-prompt.
 3. **Preset nuevo `TimelineScroller` (`studio/src/components/presets/`):** regla de años con paneo de cámara (usa `CameraRig`), marcador activo con `springs` del kit, año activo grande con `CharCascade`/`MaskTitle`, lista con el ítem activo resaltado, y un slot para un objeto que evoluciona (morph de contorno con `@remotion/paths`). Variantes horizontal y vertical (la cámara baja en 9:16).

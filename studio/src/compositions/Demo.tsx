@@ -15,7 +15,7 @@ const Hook: React.FC = () => {
   const { isVertical } = useScale();
   return (
     <SafeArea>
-      <Caption text="Estudio Motion" delay={0} />
+      <Caption text="Master Motion" delay={0} />
       <div style={{ height: 40 }} />
       <KineticTitle
         text="Tus ideas merecen moverse."

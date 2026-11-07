@@ -48,7 +48,7 @@ Convierte un motion graphic de referencia en un «prompt maestro»: Claude disec
 - Comunidad privada (lista de espera) — no aplica.
 - Pinterest, descargador de Pinterest, Claude, Google Flow, Google AI Studio, CapCut / FilmCraft — herramientas.
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 1. **Ampliar el «motion spec» del agente `reference-analyst`** (plugin motion-architect; en el repo, `skills/motion-architect`): añadir campos que él obtiene y nosotros no fijamos: ritmo como lista de beats con media y extremos (s), motivos recurrentes, roles de color con hex, tamaños de texto en px y posiciones en % del alto, transición de salida por plano, y «lo que no tomar». Volcarlo en el YAML de `kb/11-referentes.md` §5.
 2. **Plantilla parametrizada (prompt maestro → composición)**: en lugar de prompts para un modelo de vídeo, que el spec genere un **archivo de props** para nuestras composiciones (paleta, tipografía, duración por escena, modo de texto frase clave/subtítulo, modo de audio). Destino: `studio/src/lib/formats.ts` + un `style.json` por referente consumido por los presets. El guion se trocea en escenas con el mismo mapa (gancho → problema → desarrollo → cierre).
 3. **Ritmo medido como objetivo**: en `kb/02-tiempos.md`, usar la media y la dispersión de beats de la referencia como meta, y comprobarlas con AI-11 del linter (desviación estándar mínima) en lugar de copiar los tiempos exactos.

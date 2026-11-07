@@ -1,6 +1,6 @@
-# KB de motion — `estudio-motion` (borrador 2026-11-07)
+# KB de motion — `master-motion` (borrador 2026-11-07)
 
-Base de conocimiento para hacer video con acabado de motion designer profesional (After Effects) usando Remotion 4, HyperFrames/GSAP y Blender, sin "look de IA". Todo en español, con valores, código y reglas verificables. Destino final: carpeta `kb/` del repo `estudio-motion`.
+Base de conocimiento para hacer video con acabado de motion designer profesional (After Effects) usando Remotion 4, HyperFrames/GSAP y Blender, sin "look de IA". Todo en español, con valores, código y reglas verificables. Destino final: carpeta `kb/` del repo `master-motion`.
 
 | Archivo | Qué contiene |
 |---|---|

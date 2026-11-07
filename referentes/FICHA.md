@@ -35,7 +35,7 @@ Lo que sale bien y lo que se nota "hecho con IA".
 ## Recursos citados
 Enlaces, repos y skills, con su estado: revisado · bloqueado (login) · no aplica.
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 Acciones concretas, cada una con el destino (archivo de `kb/`, preset, script o skill).
 Y qué descartamos y por qué.
 ```

@@ -1,4 +1,4 @@
-# Estudio Motion
+# Master Motion
 
 Estudio de motion graphics: Remotion (`studio/`), Blender (`skills/blender-*`), HyperFrames (`examples/hyperframes-vsl/`, `skills/kinetic-type`) y la base de conocimiento en `kb/`.
 

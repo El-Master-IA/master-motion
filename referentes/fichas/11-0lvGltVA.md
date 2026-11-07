@@ -74,7 +74,7 @@ Enseña a convertir un guion en una «película de collage» vertical: imágenes
 - Comunidad Vive de lo Tuyo (de pago) — no aplica.
 - Google Flow (labs.google/fx/es/tools/flow), Claude — herramientas.
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 1. **Preset nuevo `CollageWorld`** (`studio/src/components/presets/CollageWorld.tsx`): mundo CSS 3D con cámara como función del frame `{x, y, z, roll, focus, aperture}`, capas con `z` y blur por círculo de confusión calculado desde la distancia de foco (tope 40 px) en lugar del blur fijo por capa de `Parallax`. Exportar `project(point, cam)`. Escena de muestra `Preset-CollageWorld-portrait` con 4 capas (fondo, figura, primer término, partículas).
 2. **`kb/05-camara-y-profundidad.md`**: añadir (a) fórmula de DOF por distancia focal y rack focus animando `focus`; (b) la regla «para atravesar una capa en z la cámara llega a z + 0,8·perspective»; (c) motion blur barato por diferencia de cámara entre frames → `feGaussianBlur` direccional con tope 30 px (sirve igual en HyperFrames, donde no hay blur nativo); (d) gotcha: `mix-blend-mode` dentro de `preserve-3d` aplana el 3D.
 3. **Transiciones (`kb/04-transiciones.md` + kit de transiciones junto a `maskWipe`)**: `irisFrom(point3D)` (clip‑path circular centrado en un punto proyectado del mundo, curva acelerada) y `occluderWipe` (panel en primer término que cruza la lente con blur proporcional a su velocidad). Regla nueva: «la transición sale de un objeto de la historia (hueco, marco, cajón)» y «el corte cae en el pico de velocidad de la cámara».

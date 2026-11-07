@@ -5,7 +5,7 @@ Cada uno tiene su ficha completa en `fichas/<id>.md` con el proceso paso a paso 
 los resultados, los límites y lo que adopta el estudio. La síntesis entre todos está en `kb/12-metodos-de-referentes.md`.
 
 El material crudo (videos, transcripciones, cuadros, skills de terceros) vive en servidor-casa en
-`/srv/data/estudio-motion-refs/` y en `referentes/_raw/` del PC, fuera de git.
+`/srv/data/master-motion-refs/` y en `referentes/_raw/` del PC, fuera de git.
 
 ## Los 16 videos
 

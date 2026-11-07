@@ -1,4 +1,4 @@
-# Estudio Motion
+# Master Motion
 
 Estudio propio de motion graphics para hacer videos con acabado de After Effects o de un motion designer profesional, sin la cara de "esto lo hizo una IA".
 
@@ -23,7 +23,7 @@ masterplan/  plan, relevos y evidencia de cada ola
 
 ## Dónde corre cada cosa
 
-- **Renders y Blender:** en servidor-casa (`/srv/data/repos/estudio-motion`), con la RTX 4060 Ti.
+- **Renders y Blender:** en servidor-casa (`/srv/data/repos/master-motion`), con la RTX 4060 Ti.
 - **Autoría y revisión:** en el PC, con un clon de este repo.
 
 ## Presets (studio/src/components/presets)

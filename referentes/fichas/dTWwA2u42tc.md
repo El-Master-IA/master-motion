@@ -53,7 +53,7 @@ Explica por qué a casi todos les sale el mismo video «hecho por IA» (texto ce
 - Primer prompt «preparar la carpeta» en el comentario fijado — **bloqueado** (los comentarios no se descargaron).
 - prosperitymomentum.org (diagnóstico de negocio) — no aplica.
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 1. **`kb/10-anti-look-ia.md` §3, entrada nueva «brief sin reglas»** (AI-45): la causa raíz del look IA es pedir una pieza sin reglas, marca, referencias ni revisión. Añadir un **preflight** de cuatro insumos obligatorios antes de animar (reglas del estudio = `kb/`, tokens de marca, 1–3 referencias con su motion spec, plan de revisión) y registrar el «antes» de este video (centrado + orbe brillante + degradé) como ejemplo de AI-20/21/23 juntos.
 2. **Puerta de storyboard en la skill `skills/motion-architect`:** antes de animar, un still por plano con flecha de dirección de cámara y el evento de cada palabra; hoja de contacto para aprobar. Destino técnico: `scripts/stills.mjs` con modo `--storyboard` (un still por escena en su cuadro clave) para que el storyboard salga del propio código y no de una imagen aparte.
 3. **`kb/05-camara-y-profundidad.md`, regla «la cámara avanza hacia lo que va a pasar»:** el movimiento de cámara anticipa la posición del siguiente evento. Lint dinámico nuevo: inversión de dirección de cámara en < 1 s (avanza y retrocede) → warning (es el error que él corrige en el segundo 15).

@@ -58,7 +58,7 @@ Todo deducido de los cuadros.
 - Portafolio kramvisuals.framer.website: **no revisado**.
 - TikTok @kram.visuals: **no revisado**.
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 **Cómo replicarlo con Blender + Remotion**
 - **Blender (en servidor-casa, GPU):**
   - Escena de estudio con un **ciclorama** (plano curvo) gris claro, una luz de área grande arriba-frente (softbox), un relleno de rebote, AgX con poco contraste y sombras de contacto.

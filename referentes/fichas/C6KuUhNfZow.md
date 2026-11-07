@@ -108,7 +108,7 @@ Cómo instalar dos skills de Claude Code que convierten un talking head en un re
 | https://youtu.be/cNsW8R8uHmA (video previo: editar reels desde crudo) | no revisado |
 | Pinterest + descargador web de videos | no aplica (licencia dudosa) |
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 1. **Recorte del sujeto para capas detrás/delante** → script `scripts/segment-subject.py` en servidor-casa (rembg/onnx CUDA o modelo de video matting), salida matte alfa con **el mismo número de cuadros, fps y PTS** que la fuente + **chequeo de sincronía** automático (IoU del matte contra la silueta del cuadro de origen en 5 puntos del clip; si falla, no se renderiza). **Preset nuevo `BehindSubject`** en `studio/src/components/presets/` con pila fondo → gráficos traseros → persona → gráficos delanteros. Documentar en `kb/05-camara-y-profundidad.md` como fuente real de profundidad (alternativa a AI-30).
 2. **Subtítulos en dos niveles** → `kb/03-tipografia-cinetica.md` §2: nivel lectura (`KaraokeCaption`) + nivel palabra clave (`MaskTitle` grande, otra fuente, opcionalmente detrás del sujeto con `BehindSubject`). Regla: máximo 1 palabra clave por frase.
 3. **Intake con entrevista y dos aprobaciones** → `skills/motion-architect`: entrevista corta (resolución, estilo de marca, música, volumen, cámara principal vs recursos) → mapa de palabras clave para aprobar → plan de gráficos en `plan-graficos.md` para aprobar → **prueba de estilo de 5–8 s** antes del render completo.
