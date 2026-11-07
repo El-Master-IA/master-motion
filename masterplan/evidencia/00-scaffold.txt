@@ -1,0 +1,13 @@
+# Ola 0 · scaffold · 2026-11-07T17:05:58-05:00
+
+## tsc
+exit 0
+
+## compositions
+Demo-landscape    30      1920x1080      387 (12.90 sec)
+Demo-vertical     30      1080x1920      387 (12.90 sec)
+Demo-square       30      1080x1080      387 (12.90 sec)
+Demo-portrait     30      1080x1350      387 (12.90 sec)
+
+## still
+-rw-r--r-- 1 alexander alexander 643387 Nov  7 17:03 studio/out/still-demo.png

@@ -1,0 +1,17 @@
+{
+  "nombre": "Estudio Motion",
+  "tipo": "herramienta-interna",
+  "rigor": "medio",
+  "voz": "auto",
+  "fase": 6,
+  "ola": 1,
+  "terminado": "KB con fuentes + 15-20 presets Remotion con still + linter anti-look-IA en 0 + Blender headless en servidor integrado como capa + tag v0.1.0",
+  "decisiones": {
+    "motor_principal": "Remotion 4.0.533",
+    "motor_secundario": "HyperFrames (GSAP)",
+    "after_effects": "conocimiento traducido a código; puente Lottie. ExtendScript es Non-Goal",
+    "blender": "headless en servidor-casa, salida con alfa",
+    "ia_generativa": "Magnific opcional con aprobación; Higgsfield fuera de v1"
+  },
+  "non_goals": ["Puente ExtendScript con After Effects", "UI web propia", "Video generado con IA (Higgsfield)", "Publicar en marketplace", "Migrar el VSL completo a Remotion"]
+}
