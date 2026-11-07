@@ -34,16 +34,18 @@ get() { echo "$stats" | python3 -c "import json,sys; print(json.load(sys.stdin)[
 ffmpeg -loglevel error -y -i "$src" -c:v copy -af "loudnorm=I=-14:TP=-1:LRA=11:measured_I=$(get input_i):measured_TP=$(get input_tp):measured_LRA=$(get input_lra):measured_thresh=$(get input_thresh):offset=$(get target_offset):linear=true" -c:a aac -b:a 256k -ar 48000 -movflags +faststart "$out"
 
 # Reporte.
-read -r w h fps < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0:s=' ' "$out")
+IFS=, read -r w h fps < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$out")
 dur="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$out")"
 ebu="$(ffmpeg -hide_banner -i "$out" -af ebur128=peak=true -f null - 2>&1 | sed -n '/Summary:/,$p')"
 lufs="$(echo "$ebu" | awk '/I:/ {print $2; exit}')"
 peak="$(echo "$ebu" | awk '/Peak:/ {print $2; exit}')"
 echo "entrega: $out"
-echo "  ${w}x${h} · ${fps} fps · ${dur%.*}.${dur#*.} s"
+printf "  %sx%s · %s fps · %.2f s
+" "$w" "$h" "$fps" "$dur"
 echo "  loudness integrado: ${lufs} LUFS (objetivo −14 ±1) · pico real: ${peak} dBTP (máximo −1)"
 echo "  silencios ≥ 0,25 s (para comparar con las entradas de voz del plan):"
-ffmpeg -hide_banner -i "$out" -af silencedetect=n=-32dB:d=0.25 -f null - 2>&1 | grep -o "silence_\(start\|end\): [0-9.]*" | paste - - | sed 's/^/    /' | head -20
+ffmpeg -hide_banner -i "$out" -af silencedetect=n=-32dB:d=0.25 -f null - 2>&1 | grep -o "silence_\(start\|end\): [0-9.]*" | paste - - | sed 's/^/    /' | head -20 || true
+[[ -z "$(ffmpeg -hide_banner -i "$out" -af silencedetect=n=-32dB:d=0.25 -f null - 2>&1 | grep -m1 silence_start || true)" ]] && echo "    (ninguno)"
 
 ok=$(python3 -c "print(1 if abs(float('$lufs') + 14) <= 1 and float('$peak') <= -0.9 else 0)")
 [[ "$ok" == 1 ]] && echo "master: OK" || { echo "master: FUERA DE RANGO"; exit 1; }
