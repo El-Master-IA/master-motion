@@ -1,4 +1,5 @@
 import { Easing, interpolate, random, spring } from "remotion";
+import { auditEvent } from "./audit";
 
 /**
  * Kit de motion del estudio. Valores de kb/01-easing-y-curvas.md y kb/02-tiempos.md.
@@ -39,20 +40,28 @@ export const dampingRatio = (c: SpringConfig) => c.damping / (2 * Math.sqrt(c.st
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 /** Progreso 0→1 de una entrada (curva -out por defecto). */
-export const arrive = (frame: number, start: number, duration: number, curve: CurveName = "arrive") =>
-  interpolate(frame, [start, start + duration], [0, 1], { easing: curves[curve], ...clamp });
+export const arrive = (frame: number, start: number, duration: number, curve: CurveName = "arrive") => {
+  auditEvent(frame, start, { kind: "arrive", duration, curve });
+  return interpolate(frame, [start, start + duration], [0, 1], { easing: curves[curve], ...clamp });
+};
 
 /** Progreso 0→1 de una salida (curva -in). La salida dura 60–75 % de la entrada. */
-export const leave = (frame: number, start: number, duration: number, curve: CurveName = "leave") =>
-  interpolate(frame, [start, start + duration], [0, 1], { easing: curves[curve], ...clamp });
+export const leave = (frame: number, start: number, duration: number, curve: CurveName = "leave") => {
+  auditEvent(frame, start, { kind: "leave", duration, curve });
+  return interpolate(frame, [start, start + duration], [0, 1], { easing: curves[curve], ...clamp });
+};
 
 /** Movimiento genérico con curva elegida. */
-export const tween = (frame: number, start: number, duration: number, curve: CurveName) =>
-  interpolate(frame, [start, start + duration], [0, 1], { easing: curves[curve], ...clamp });
+export const tween = (frame: number, start: number, duration: number, curve: CurveName) => {
+  auditEvent(frame, start, { kind: "tween", duration, curve });
+  return interpolate(frame, [start, start + duration], [0, 1], { easing: curves[curve], ...clamp });
+};
 
 /** Spring con token y retardo. */
-export const springPreset = (frame: number, fps: number, name: SpringName = "smooth", delay = 0) =>
-  spring({ frame: frame - delay, fps, config: springs[name] });
+export const springPreset = (frame: number, fps: number, name: SpringName = "smooth", delay = 0) => {
+  auditEvent(frame, delay, { kind: "spring", curve: name });
+  return spring({ frame: frame - delay, fps, config: springs[name] });
+};
 
 /** Stagger no lineal: los primeros salen rápido, los últimos se espacian (kb/02 §2). */
 export const staggerDelay = (i: number, n: number, totalFrames: number) =>
@@ -132,9 +141,13 @@ export const ease = {
 };
 
 /** @deprecated usar arrive(). Se mantiene para los componentes heredados. */
-export const progress = (frame: number, start: number, duration: number, easing = ease.out) =>
-  interpolate(frame, [start, start + duration], [0, 1], { easing, ...clamp });
+export const progress = (frame: number, start: number, duration: number, easing = ease.out) => {
+  auditEvent(frame, start, { kind: "arrive", duration, curve: "legacy" });
+  return interpolate(frame, [start, start + duration], [0, 1], { easing, ...clamp });
+};
 
 /** @deprecated usar springPreset(). */
-export const springAt = (frame: number, fps: number, delay = 0, config: Partial<SpringConfig> = springs.smooth) =>
-  spring({ frame: frame - delay, fps, config });
+export const springAt = (frame: number, fps: number, delay = 0, config: Partial<SpringConfig> = springs.smooth) => {
+  auditEvent(frame, delay, { kind: "spring", curve: "legacy" });
+  return spring({ frame: frame - delay, fps, config });
+};

@@ -38,14 +38,21 @@ Cada preset tiene una escena de muestra (`Preset-<Id>-landscape`) y saca sus val
 
 ```bash
 cd studio && npm install
-npx tsc --noEmit                      # tipos
-cd .. && node scripts/lint-motion.mjs # anti-look-IA: debe salir 0
-node scripts/test-lint.mjs            # el linter detecta sus 12 reglas
-node scripts/check-kb.mjs             # cada archivo de la KB con fuentes y fecha
-node scripts/stills.mjs               # un still por preset (en servidor-casa)
+cd .. && node scripts/verify.mjs          # checklist de cierre: tipos, linter, pruebas, KB y auditoría dinámica
+node scripts/verify.mjs --fast            # lo mismo sin la auditoría que renderiza
+node scripts/lint-motion.mjs              # linter estático anti-look-IA (incluye F-01, fuentes cargadas)
+node scripts/motion-audit.mjs --comp <Id>-<formato> --genre explainer
+                                          # auditoría dinámica: stagger, duraciones, ritmo, densidad y sonido
+node scripts/stills.mjs                   # un still por preset (en servidor-casa)
+node scripts/stills.mjs --storyboard <Id> # hoja de storyboard desde studio/storyboards/<Id>.json
+node scripts/stills.mjs --comp <Id>-<formato> --at 0.5,2,3.5
+node scripts/stills.mjs --loop <Id>       # el bucle cierra (primer y último cuadro iguales)
+scripts/master.sh out/pieza.mp4 [--audio original.wav]   # −14 LUFS, −1 dBTP y reporte (en servidor-casa)
 cd studio && npx remotion studio
 ```
 
+En las composiciones: `cue(words, "palabra")` (studio/src/lib/cues.ts) para sincronizar con la voz y `sfx(frame, rol, cuadro)` para marcar sonidos.
+
 ## Estado
 
-v0.0.1 scaffold · rama `feat/presets-linter`: KB (13 archivos), 20 presets, linter, Blender headless en el servidor. Falta: demo de 20 s y tag v0.1.0.
+v0.0.1 scaffold · ramas `feat/presets-linter` (presets y linter), `feat/referentes` (16 referentes) y `feat/p1-flujo` (auditoría dinámica, stills, master, skill): KB (13 archivos), 20 presets, linter, Blender headless en el servidor. Falta: demo de 20 s y tag v0.1.0.

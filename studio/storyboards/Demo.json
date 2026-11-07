@@ -1,0 +1,10 @@
+{
+  "comp": "Demo-landscape",
+  "scenes": [
+    { "name": "Gancho", "at": 1.5 },
+    { "name": "Reveal del logo", "at": 3.8 },
+    { "name": "Tarjetas", "at": 6.5 },
+    { "name": "Dato", "at": 9.2 },
+    { "name": "Cierre", "at": 12.2 }
+  ]
+}

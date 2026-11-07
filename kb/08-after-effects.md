@@ -201,7 +201,7 @@ Cuando un cliente exige un `.aep` editable, Claude puede construirlo dentro de A
 - **Lo que hace bien:** capas, shapes, texto, keyframes, expresiones (rastros con `valueAtTime`, follows), efectos, cámaras, importar media, render de stills. Tracking y beats se calculan en código fuera de AE y se vuelcan como keyframes.
 - **Límites medidos:** revisa stills, no el movimiento (el easing lo juzga una persona o nuestro linter); efectos pesados pueden colgar AE; 3D con modelos generados es débil (el 3D va por Blender); chats largos encarecen tokens.
 - **Privacidad:** nombres de capas, expresiones y rutas del proyecto viajan al servicio de IA. Con proyectos bajo NDA, usar copia de prueba.
-- **Estado en el estudio (2026-11-07):** documentado, no instalado; el PC tiene Creative Cloud pero no After Effects.
+- **Estado en el estudio (2026-11-07):** conectado en el PC de Alexander con alcance local del proyecto `estudio-motion` (`claude mcp add aftereffects --scope local -e AE_MCP_EXE=... -- npx -y @kumoproductions/mcp-aftereffects`). AE 2026 v26.5 está en `D:\Archivos de Programas\Adobe After Effects 2026\`, fuera de la ruta estándar, por eso `AE_MCP_EXE`. El permiso de scripts ya estaba activo. Para limitar operaciones existe `AE_MCP_ALLOW_CATEGORIES`.
 
 ## Fuentes
 

@@ -112,6 +112,14 @@ Reglas: sin repetir el mismo archivo de SFX > 3 veces seguidas (variar pitch ±2
 - Transición sin SFX dentro de ± 3 f → info.
 - Mismo SFX > 3 veces consecutivas sin variación → warning.
 
+## 7. Herramientas del estudio para la sincronía (2026-11-07)
+
+- **Transcripción:** Whisper en servidor-casa (speaches, large-v3-turbo). Recortar el silencio final o usar VAD antes de transcribir: Whisper alucina frases en bucle sobre el silencio (fichas `bQ_8Eu-hWCs`, `7O2_OV4tLj4`).
+- **Cues por palabra:** `cue(words, "palabra", n)` de `studio/src/lib/cues.ts` devuelve el cuadro exacto; ninguna composición usa segundos tecleados.
+- **Sonido por roles:** `sfx(frame, rol, cuadro, {keep})` marca cada gesto; `motion-audit` aplica la contención (≤ 1 riser, ≤ 2 whoosh largos, ~10 gestos por 10 s, nada chico pegado a un hit) y escribe `sfx-cues.json`. Tabla de roles y plan con earshot en `kb/12` §5.
+- **Música al final:** se prueban 3 opciones sin tocar la imagen.
+- **Master:** `scripts/master.sh` deja −14 LUFS y −1 dBTP, y reporta silencios para comparar con el plan de voz. El audio de metraje original se remezcla con `--audio` sin tocar su ganancia.
+
 ## Fuentes
 
 - Remotion — `visualizeAudio()`: https://www.remotion.dev/docs/visualize-audio (consultado 2026-11-07)

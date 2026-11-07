@@ -71,6 +71,23 @@ type Finding = {id: string; level: 'error' | 'warning' | 'info'; file: string; l
 
 > Clave práctica: si todas las animaciones pasan por helpers del kit (`arrive()`, `leave()`, `stagger()`, `springPreset()`), el linter dinámico puede registrar cada animación sin parsear CSS arbitrario.
 
+## 5. Tells nuevos de los referentes (2026-11-07)
+
+| ID | Tell | Qué hacer | Cómo se verifica |
+|---|---|---|---|
+| AI-33 | Recortes (frutas, objetos) pegados alrededor del producto con la misma sombra | Objetos en la misma escena de Blender con la misma luz, o foto real con sombra coherente | Revisión humana |
+| AI-45 | Brief sin reglas, marca, referencias ni revisión ("vistoso, moderno, oscuro") | Preflight de 4 insumos y brief en 5 bloques (skill `motion-architect`) | Puerta 1 de la skill |
+| AI-46 | El titular repite lo que dice el subtítulo o la voz | El texto grande lleva el dato o la palabra clave; la voz cuenta el resto | Revisión humana |
+| AI-47 | Datos, cifras o gráficas dentro de un clip generado | Se dibujan en código desde el JSON de datos (`CountUp`, `LineDraw`) | Revisión humana |
+| AI-48 | Texto que asoma antes de su entrada | Máscara u ocultar hasta el inicio | Fotogramas de control; pendiente en `motion-audit` |
+
+## 6. Qué herramienta verifica qué
+
+- `scripts/lint-motion.mjs` (estático): AI-01, AI-02, AI-05, AI-06, AI-07, AI-10, AI-20, AI-21, AI-22, AI-24, CURVE-01, T-01 y **F-01** (fuente no cargada).
+- `scripts/motion-audit.mjs` (dinámico, renderiza sin guardar imágenes): AI-02, AI-04, AI-11, **D-01** (densidad por género) y sonido **S-01** (risers), **S-02** (whoosh largos), **S-03** (gestos por 10 s), **S-04** (sonido tapado por un hit).
+- `scripts/stills.mjs`: fotogramas de control, hoja de storyboard y cierre de bucle.
+- `scripts/verify.mjs`: corre todo lo anterior en orden.
+
 ## Fuentes
 
 - Paralect — "Signs of AI slop in design: 21 patterns": https://www.paralect.com/blog/signs-of-ai-slop-in-design (consultado 2026-11-07)

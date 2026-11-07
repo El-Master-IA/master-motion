@@ -23,3 +23,6 @@ export const Malo: React.FC = () => {
   );
 };
 const Item: React.FC<{ delay: number }> = () => null;
+
+// F-01: fuente que nadie carga.
+export const SinCargar: React.FC = () => <div style={{ fontFamily: "Montserrat Alternates" }}>texto</div>;

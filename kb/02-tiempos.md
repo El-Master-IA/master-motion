@@ -89,6 +89,19 @@ export const byDistance = <T extends {x: number; y: number}>(items: T[], fx: num
 5. Salida ≤ entrada en duración.
 6. Ningún tramo de > 90 f (30 fps) sin cambio de transform en ninguna capa (detectable muestreando frames).
 
+## 7. Densidad de eventos por género (kb/12)
+
+Intervalo máximo sin un evento visual nuevo (corte, entrada, highlight, cambio de layout):
+
+| Género | Máximo sin evento | `motion-audit --genre` |
+|---|---|---|
+| Anuncio | 0,5 s | `anuncio` |
+| Explainer | 1 s | `explainer` |
+| VSL | 1,5–2 s | `vsl` |
+| Talking head | 3 s | `talking` |
+
+El hold final del logo no cuenta. Variar los intervalos: golpes exactos cada N cuadros es AI-11 (lo mide `motion-audit`). La duración de un gráfico la fija su coreografía (entradas + `readingHold` + hold final), no un número redondo.
+
 ## Fuentes
 
 - Material Design 3 — duraciones (short 50–200 ms, medium 250–400 ms, long 450–600 ms, extra-long 700–1000 ms): https://m3.material.io/styles/motion/easing-and-duration/tokens-specs (consultado 2026-11-07)

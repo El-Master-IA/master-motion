@@ -93,6 +93,10 @@ En Remotion: duplicar la capa de highlights (o el frame completo) con `filter: b
 - Composición final sin `<Grain>` ni filtro de ruido → info (salvo `style: flat` declarado).
 - Más de 5 colores saturados (C > 0.1 en OKLCH) distintos en un frame → warning.
 
+## Textura después de comprimir (2026-11-07)
+
+Grano, rejillas de puntos y patrones finos se validan sobre el MP4 final en H.264, no sobre el PNG: la compresión se los come (ficha `tieCG_Rqrp4`). Si no se ve en el MP4, subir contraste o tamaño de la textura, no la opacidad de golpe. El cambio de color de una escena ocurre en un evento de movimiento, nunca solo (ficha `7O2_OV4tLj4`).
+
 ## Fuentes
 
 - MDN — `feTurbulence`: https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feTurbulence (consultado 2026-11-07)
