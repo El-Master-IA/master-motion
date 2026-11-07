@@ -5,6 +5,7 @@ import { brand } from "../brand/brand";
 export const Background: React.FC<{ glow?: string }> = ({ glow = brand.colors.accent }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
+  // motion-lint-disable AI-01: drift ambiental de toda la escena, lineal a propósito (kb/02 §1)
   const x = interpolate(frame, [0, durationInFrames], [30, 70]);
   return (
     <AbsoluteFill style={{ backgroundColor: brand.colors.background }}>

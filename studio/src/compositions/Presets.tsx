@@ -1,0 +1,287 @@
+import { TransitionSeries } from "@remotion/transitions";
+import { AbsoluteFill, staticFile } from "remotion";
+import { brand } from "../brand/brand";
+import {
+  BlenderLayer,
+  CameraRig,
+  CharCascade,
+  CountUp,
+  DepthCards,
+  GlitchHit,
+  KaraokeCaption,
+  LineDraw,
+  LogoSting,
+  Look,
+  LottieLayer,
+  LowerThird,
+  MarkerHighlight,
+  MaskTitle,
+  Parallax,
+  SplitReveal,
+  WordRotator,
+  maskWipe,
+  snapTiming,
+  whip,
+  zoomThrough,
+} from "../components/presets";
+import { useScale } from "../lib/useScale";
+import manifest from "./presets.manifest.json";
+
+/**
+ * Una escena de muestra por preset. Sirven de catálogo visual y de test:
+ * scripts/stills.mjs renderiza el cuadro `still` de cada una.
+ */
+
+const Stage: React.FC<{ children: React.ReactNode; pad?: boolean }> = ({ children, pad = true }) => {
+  const { u } = useScale();
+  return (
+    <AbsoluteFill style={{ background: brand.colors.background }}>
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(70% 60% at 22% 30%, ${brand.colors.accent}1c 0%, transparent 70%)`,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          padding: pad ? `${110 * u}px ${140 * u}px` : 0,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "flex-start",
+        }}
+      >
+        {children}
+      </AbsoluteFill>
+      <Look />
+    </AbsoluteFill>
+  );
+};
+
+const Panel: React.FC<{ title: string; tone: "surface" | "accent" }> = ({ title, tone }) => {
+  const { u } = useScale();
+  const bg = tone === "accent" ? brand.colors.accent : brand.colors.surface;
+  const fg = tone === "accent" ? brand.colors.background : brand.colors.text;
+  return (
+    <AbsoluteFill style={{ background: bg, justifyContent: "flex-end", padding: 140 * u }}>
+      <div style={{ fontFamily: brand.fontDisplay, fontWeight: 800, fontSize: 170 * u, letterSpacing: "-0.05em", color: fg, lineHeight: 0.9 }}>
+        {title}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const TransitionDemo: React.FC<{ kind: "whip" | "zoom" | "wipe" }> = ({ kind }) => {
+  const timing = snapTiming(kind === "wipe" ? 14 : 10);
+  return (
+    <AbsoluteFill>
+      <TransitionSeries>
+        <TransitionSeries.Sequence durationInFrames={35}>
+          <Panel title="Antes" tone="surface" />
+        </TransitionSeries.Sequence>
+        {kind === "whip" ? (
+          <TransitionSeries.Transition presentation={whip({ direction: "left" })} timing={timing} />
+        ) : kind === "zoom" ? (
+          <TransitionSeries.Transition presentation={zoomThrough()} timing={timing} />
+        ) : (
+          <TransitionSeries.Transition presentation={maskWipe()} timing={timing} />
+        )}
+        <TransitionSeries.Sequence durationInFrames={35}>
+          <Panel title="Después" tone="accent" />
+        </TransitionSeries.Sequence>
+      </TransitionSeries>
+      <Look />
+    </AbsoluteFill>
+  );
+};
+
+const PhotoLike: React.FC<{ hue: string; label: string }> = ({ hue, label }) => {
+  const { u } = useScale();
+  return (
+    <AbsoluteFill
+      style={{
+        background: `linear-gradient(160deg, ${hue} 0%, ${brand.colors.background} 85%)`,
+        justifyContent: "flex-end",
+        padding: 120 * u,
+      }}
+    >
+      <div style={{ fontFamily: brand.fontDisplay, fontWeight: 800, fontSize: 120 * u, color: brand.colors.text, letterSpacing: "-0.04em" }}>
+        {label}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const scenes: Record<string, React.FC> = {
+  MaskTitle: () => (
+    <Stage>
+      <MaskTitle lines={["Cada cuadro", "tiene una", "intención."]} highlight={["intención"]} delay={4} />
+    </Stage>
+  ),
+  CharCascade: () => (
+    <Stage>
+      <CharCascade text="Movimiento" delay={4} />
+    </Stage>
+  ),
+  WordRotator: () => (
+    <Stage>
+      <WordRotator prefix="Hacemos" words={["videos.", "marcas.", "ventas."]} every={36} delay={4} />
+    </Stage>
+  ),
+  LineDraw: () => (
+    <Stage>
+      <div style={{ width: "70%" }}>
+        <LineDraw delay={4} />
+      </div>
+    </Stage>
+  ),
+  CountUp: () => (
+    <Stage>
+      <CountUp to={4870} prefix="+" suffix=" leads" label="en los primeros 30 días de campaña" delay={4} />
+    </Stage>
+  ),
+  MarkerHighlight: () => (
+    <Stage>
+      <MarkerHighlight before="El 80 % de la gente ve tus videos" mark="sin sonido" after="en el feed." delay={14} />
+    </Stage>
+  ),
+  LowerThird: () => (
+    <Stage>
+      <div style={{ marginTop: "auto" }}>
+        <LowerThird name="Alexander Cast" role="Fundador · El Master IA" delay={6} exitAt={72} />
+      </div>
+    </Stage>
+  ),
+  KaraokeCaption: () => (
+    <Stage>
+      <KaraokeCaption
+        words={[
+          { text: "Lo", start: 6, end: 12 },
+          { text: "que", start: 12, end: 18 },
+          { text: "no", start: 18, end: 26 },
+          { text: "se", start: 26, end: 31 },
+          { text: "mueve,", start: 31, end: 44 },
+          { text: "no", start: 48, end: 54 },
+          { text: "se", start: 54, end: 59 },
+          { text: "ve.", start: 59, end: 78 },
+        ]}
+      />
+    </Stage>
+  ),
+  CameraRig: () => (
+    <AbsoluteFill style={{ background: brand.colors.background }}>
+      <CameraRig push={0.06}>
+        <PhotoLike hue="#5a2a18" label="Cámara viva" />
+      </CameraRig>
+      <Look />
+    </AbsoluteFill>
+  ),
+  Parallax: () => {
+    const { u } = useScale();
+    return (
+      <AbsoluteFill style={{ background: brand.colors.background }}>
+        <Parallax
+          travel={220}
+          layers={[
+            { depth: 0.2, node: <AbsoluteFill style={{ background: `radial-gradient(60% 70% at 70% 40%, #3b1d12 0%, ${brand.colors.background} 80%)` }} /> },
+            {
+              depth: 0.55,
+              node: (
+                <AbsoluteFill style={{ justifyContent: "center", paddingLeft: 160 * u }}>
+                  <div style={{ fontFamily: brand.fontDisplay, fontWeight: 800, fontSize: 200 * u, color: brand.colors.text, letterSpacing: "-0.05em" }}>
+                    Profundidad
+                  </div>
+                </AbsoluteFill>
+              ),
+            },
+            {
+              depth: 1,
+              blur: 6,
+              node: (
+                <AbsoluteFill>
+                  <div style={{ position: "absolute", right: 120 * u, top: 120 * u, width: 360 * u, height: 360 * u, borderRadius: "50%", background: brand.colors.accent, opacity: 0.85 }} />
+                </AbsoluteFill>
+              ),
+            },
+          ]}
+        />
+        <Look />
+      </AbsoluteFill>
+    );
+  },
+  DepthCards: () => (
+    <Stage pad={false}>
+      <DepthCards
+        delay={4}
+        cards={[
+          { title: "Guion", body: "Hook en 3 s", x: 980, y: 170, w: 640, h: 560 },
+          { title: "Storyboard", body: "Tiempos exactos", x: 380, y: 260, w: 420, h: 300 },
+          { title: "Render", body: "En el servidor", x: 520, y: 620, w: 380, h: 260 },
+        ]}
+      />
+    </Stage>
+  ),
+  LogoSting: () => (
+    <Stage>
+      <LogoSting wordmark="Estudio" tagline="Motion con criterio" delay={6} />
+    </Stage>
+  ),
+  SplitReveal: () => (
+    <AbsoluteFill>
+      <SplitReveal label="Capítulo 02" at={22}>
+        <PhotoLike hue="#123a33" label="La escena" />
+      </SplitReveal>
+      <Look />
+    </AbsoluteFill>
+  ),
+  GlitchHit: () => (
+    <AbsoluteFill>
+      <GlitchHit at={20}>
+        <Panel title="Golpe" tone="surface" />
+      </GlitchHit>
+      <Look />
+    </AbsoluteFill>
+  ),
+  BlenderLayer: () => {
+    const { u } = useScale();
+    return (
+      <Stage>
+        <div style={{ display: "flex", alignItems: "center", gap: 120 * u, width: "100%" }}>
+          <div style={{ fontFamily: brand.fontDisplay, fontWeight: 800, fontSize: 120 * u, color: brand.colors.text, letterSpacing: "-0.04em", lineHeight: 0.95 }}>
+            3D real,
+            <br />
+            <span style={{ color: brand.colors.accent }}>no mockup.</span>
+          </div>
+          <BlenderLayer src={staticFile("blender/telefono.webm")} width={340} delay={4} loopFrames={24} />
+        </div>
+      </Stage>
+    );
+  },
+  LottieLayer: () => {
+    const { u } = useScale();
+    return (
+      <Stage>
+        <div style={{ display: "flex", alignItems: "center", gap: 80 * u }}>
+          <LottieLayer src={staticFile("lottie/trazo.json")} width={360 * u} />
+          <div style={{ fontFamily: brand.fontBody, fontSize: 44 * u, color: brand.colors.muted, maxWidth: 700 * u }}>
+            Animación de After Effects exportada con Bodymovin y reproducida cuadro a cuadro.
+          </div>
+        </div>
+      </Stage>
+    );
+  },
+  Whip: () => <TransitionDemo kind="whip" />,
+  ZoomThrough: () => <TransitionDemo kind="zoom" />,
+  MaskWipe: () => <TransitionDemo kind="wipe" />,
+  Look: () => (
+    <AbsoluteFill>
+      <PhotoLike hue="#6b3a1c" label="Grano, viñeta, temperatura" />
+      <Look grain={0.09} vignette={0.6} />
+    </AbsoluteFill>
+  ),
+};
+
+export const presetCompositions = manifest.map((m) => {
+  const component = scenes[m.id];
+  if (!component) throw new Error(`Falta la escena del preset ${m.id}`);
+  return { id: `Preset-${m.id}`, component, durationInFrames: m.duration };
+});
