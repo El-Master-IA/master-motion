@@ -67,6 +67,15 @@ tomar:
 no_tomar: "su paleta exacta, su logo, sus layouts literales"
 ```
 
+## 6. Referentes en video analizados (2026-11-07)
+
+16 videos con ficha propia en `referentes/fichas/` (proceso, técnica, resultados, límites, qué adoptamos) e índice en
+`referentes/README.md`. Síntesis y backlog en `kb/12-metodos-de-referentes.md`.
+
+Estudios citados en el reel de Koncepto (`referentes/fichas/bXUfCy9kF94.md`) para estudiar: Psyop, Onesize, Autofuss,
+Aixsponza, Nando Costa, Marcus Eckert, Les Télécréateurs, Motionfanclub, JR Canest, Angus Wall (títulos de *Carnivàle*);
+base histórica de títulos: Saul Bass, Kyle Cooper, John Whitney.
+
 ## Fuentes
 
 - Motionographer (curaduría de estudios y piezas): https://motionographer.com/ (consultado 2026-11-07)
