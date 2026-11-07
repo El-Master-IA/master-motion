@@ -39,6 +39,25 @@ walk(target);
 
 const findings = [];
 
+// F-01: familias cargadas en el proyecto (google-fonts, @remotion/fonts o @font-face).
+// Se buscan en todo studio/src, aunque se lintee una sola carpeta.
+const loadedFamilies = new Set();
+const scanFonts = (p) => {
+  const st = statSync(p);
+  if (st.isDirectory()) {
+    for (const f of readdirSync(p)) if (f !== "node_modules") scanFonts(join(p, f));
+    return;
+  }
+  if (!/\.(tsx?|jsx?|css)$/.test(p)) return;
+  const t = readFileSync(p, "utf8");
+  for (const m of t.matchAll(/@remotion\/google-fonts\/([A-Za-z0-9]+)/g)) {
+    loadedFamilies.add(m[1].replace(/([a-z])([A-Z0-9])/g, "$1 $2").toLowerCase());
+  }
+  for (const m of t.matchAll(/(?:family|font-family)\s*[:=]\s*["'`]([^"'`]+)["'`]/g)) loadedFamilies.add(m[1].trim().toLowerCase());
+};
+scanFonts(join(root, "studio", "src"));
+if (resolve(target) !== resolve(join(root, "studio", "src"))) scanFonts(target);
+
 const hue = (hex) => {
   let h = hex.replace("#", "");
   if (h.length === 3) h = [...h].map((c) => c + c).join("");
@@ -146,6 +165,11 @@ for (const file of files) {
       const val = strOf(node.initializer);
       if (name === "fontFamily" && val !== null && GENERIC_FONTS.test(val.trim())) {
         report(node, "AI-21", "warning", `fontFamily "${val}": fuente genérica. Usa las fuentes de la marca.`);
+      } else if (name === "fontFamily" && val !== null && !val.includes("${")) {
+        const first = val.split(",")[0].trim().replace(/^["']|["']$/g, "").toLowerCase();
+        if (first && !loadedFamilies.has(first)) {
+          report(node, "F-01", "error", `fontFamily "${val}" no está cargada (google-fonts, @remotion/fonts o @font-face): el render caería a otra fuente.`);
+        }
       }
       if ((name === "background" || name === "backgroundColor") && val !== null && PURE_BG.test(val.trim())) {
         report(node, "AI-24", "warning", `Fondo ${val} puro: usa un negro/blanco con temperatura (#0E0C0A, #F4F1EA).`);

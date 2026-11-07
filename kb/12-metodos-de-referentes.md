@@ -98,7 +98,7 @@ Plan en servidor-casa, con versión fijada a un commit (está en alfa):
 
 ## 6. Backlog priorizado
 
-**P1 (alto impacto, poco esfuerzo):**
+**P1 (alto impacto, poco esfuerzo)** — hecho el 2026-11-07 en `feat/p1-flujo`, salvo dos reglas que siguen como revisión humana: "texto visible antes de entrar" (AI-48) e "inversión de cámara" (`kb/05`):
 - Linter: fuentes cargadas, texto visible antes de entrar, densidad de eventos, inversión de cámara.
 - `stills.mjs`: `--at` por segundos, modo `--storyboard`, chequeo de bucle (cuadro 0 = último).
 - `cue(palabra, n)` sobre el JSON de Whisper y `sfxCue(rol, frame)`.

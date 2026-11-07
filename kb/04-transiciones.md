@@ -85,6 +85,12 @@ Para blur **direccional** real (solo eje X) usar `<Trail>`/`<CameraMotionBlur>` 
 - Transición sin SFX dentro de ± 2 f → info.
 - Duración de transición > 30 f a 30 fps sin comentario → warning.
 
+## Transiciones de los referentes (2026-11-07)
+
+- **El contenido cambia en el pico:** etiqueta, palabra o color cambian en el cuadro de máxima velocidad u oclusión del objeto (giro de producto, whip), con motion blur. Equivale a un match cut sobre algo que sigue en cuadro (fichas `fCZochdnlHA`, `7O2_OV4tLj4`).
+- **La transición sale de la historia:** iris desde un hueco del plano, un objeto en primer término que tapa la lente, un objeto que lleva al siguiente. El corte cae en el pico del movimiento, nunca con la cámara parada (ficha `11-0lvGltVA`).
+- **Variedad acotada:** 2 o 3 tipos por pieza (AI-14). Repetir la misma transición en cada corte (espejo con blur, flash blanco) es el tell más común de los tutoriales.
+
 ## Fuentes
 
 - Remotion — `TransitionSeries` y presentaciones (`fade`, `slide`, `wipe`, `flip`, `clockWipe`, `iris`): https://www.remotion.dev/docs/transitions/transitionseries (consultado 2026-11-07)

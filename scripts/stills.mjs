@@ -1,26 +1,122 @@
 #!/usr/bin/env node
 /**
- * Renderiza el still de cada preset (cuadro `still` de presets.manifest.json) en studio/out/stills/.
- * Uso: node scripts/stills.mjs [Id1,Id2,...]   — correr en servidor-casa (render pesado).
+ * Stills de control (kb/12 §3, pasos 5 y 7). Un solo bundle para todo; las salidas van a studio/out/stills/.
+ *
+ *   node scripts/stills.mjs                         un still por preset (cuadro `still` de presets.manifest.json)
+ *   node scripts/stills.mjs MaskTitle,CountUp       solo esos presets
+ *   node scripts/stills.mjs --comp <Id> --at 0.5,2,3.5
+ *                                                   stills en esos segundos + hoja de contactos
+ *   node scripts/stills.mjs --storyboard <Id>       un still por escena de studio/storyboards/<Id>.json
+ *                                                   ({"comp": "<Id>-vertical", "scenes": [{"name": "Gancho", "at": 1.2}, ...]})
+ *                                                   + hoja de contactos: es la puerta de storyboard
+ *   node scripts/stills.mjs --loop <Id>             compara el cuadro 0 con el último (SSIM ≥ 0.98): el bucle cierra
+ *
+ * Correr en servidor-casa para lotes grandes. Sale 1 si algo falla.
  */
 import { spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const studio = join(dirname(fileURLToPath(import.meta.url)), "..", "studio");
-const manifest = JSON.parse(readFileSync(join(studio, "src/compositions/presets.manifest.json"), "utf8"));
-const only = process.argv[2]?.split(",");
-mkdirSync(join(studio, "out/stills"), { recursive: true });
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const studio = join(root, "studio");
+const require = createRequire(join(studio, "package.json"));
+const { bundle } = require("@remotion/bundler");
+const { getCompositions, renderStill } = require("@remotion/renderer");
+
+const arg = (name) => {
+  const i = process.argv.indexOf(`--${name}`);
+  return i > 0 ? process.argv[i + 1] : undefined;
+};
+const outDir = join(studio, "out/stills");
+mkdirSync(outDir, { recursive: true });
+
+const serveUrl = await bundle({ entryPoint: join(studio, "src/index.ts"), onProgress: () => {} });
+const comps = await getCompositions(serveUrl, { logLevel: "error" });
+const findComp = (id) => {
+  const c = comps.find((x) => x.id === id) ?? comps.find((x) => x.id.startsWith(`${id}-`));
+  if (!c) throw new Error(`No existe la composición ${id}`);
+  return c;
+};
+const still = async (comp, frame, output) => {
+  const f = Math.min(comp.durationInFrames - 1, Math.max(0, Math.round(frame)));
+  await renderStill({ composition: comp, serveUrl, output, frame: f, logLevel: "error" });
+  return f;
+};
+// Hoja de contactos con ffmpeg: 4 columnas, cuadros a 480 px.
+const sheet = (files, output) => {
+  const n = files.length;
+  const cols = Math.min(4, n);
+  const inputs = files.flatMap((f) => ["-i", f]);
+  const scaled = files.map((_, i) => `[${i}]scale=480:-2[s${i}]`).join(";");
+  // Posición de cada celda: columna × ancho, fila × alto (todas miden lo mismo).
+  const cells = files.map((_, i) => `${i % cols ? Array(i % cols).fill("w0").join("+") : "0"}_${Math.floor(i / cols) ? Array(Math.floor(i / cols)).fill("h0").join("+") : "0"}`).join("|");
+  const filter = n === 1 ? `${scaled};[s0]copy[o]` : `${scaled};${files.map((_, i) => `[s${i}]`).join("")}xstack=inputs=${n}:layout=${cells}:fill=black[o]`;
+  const r = spawnSync("ffmpeg", ["-loglevel", "error", "-y", ...inputs, "-filter_complex", filter, "-map", "[o]", output], { stdio: "inherit" });
+  return r.status === 0;
+};
+
 let failed = 0;
+
+if (arg("loop")) {
+  const comp = findComp(arg("loop"));
+  const a = join(outDir, `${comp.id}-loop-first.png`);
+  const b = join(outDir, `${comp.id}-loop-last.png`);
+  await still(comp, 0, a);
+  await still(comp, comp.durationInFrames - 1, b);
+  const r = spawnSync("ffmpeg", ["-i", a, "-i", b, "-lavfi", "ssim", "-f", "null", "-"], { encoding: "utf8" });
+  const ssim = Number((r.stderr.match(/All:([0-9.]+)/) ?? [])[1]);
+  const ok = ssim >= 0.98;
+  console.log(`${ok ? "ok   " : "FALLA"} bucle ${comp.id}: SSIM primer/último cuadro = ${Number.isFinite(ssim) ? ssim.toFixed(4) : "?"} (mínimo 0.98)`);
+  process.exit(ok ? 0 : 1);
+}
+
+if (arg("comp") || arg("storyboard")) {
+  let comp;
+  let shots;
+  if (arg("storyboard")) {
+    const file = join(studio, "storyboards", `${arg("storyboard")}.json`);
+    if (!existsSync(file)) throw new Error(`Falta ${file}`);
+    const sb = JSON.parse(readFileSync(file, "utf8"));
+    comp = findComp(sb.comp ?? arg("storyboard"));
+    shots = sb.scenes.map((s, i) => ({ name: `${String(i + 1).padStart(2, "0")}-${s.name}`, at: s.at }));
+  } else {
+    comp = findComp(arg("comp"));
+    const at = (arg("at") ?? "").split(",").filter(Boolean).map(Number);
+    if (!at.length) throw new Error("Usa --at 0.5,2,3.5 (segundos)");
+    shots = at.map((t) => ({ name: `t${t}s`, at: t }));
+  }
+  const dir = join(outDir, comp.id);
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  const files = [];
+  for (const s of shots) {
+    const file = join(dir, `${s.name.replace(/[^\w.-]+/g, "_")}.png`);
+    try {
+      const f = await still(comp, s.at * comp.fps, file);
+      files.push(file);
+      console.log(`ok    ${comp.id} · ${s.name} · cuadro ${f}`);
+    } catch (e) {
+      failed++;
+      console.log(`FALLA ${comp.id} · ${s.name}: ${e.message}`);
+    }
+  }
+  if (files.length && sheet(files, join(dir, "hoja.jpg"))) console.log(`hoja de contactos → ${join(dir, "hoja.jpg")}`);
+  process.exit(failed ? 1 : 0);
+}
+
+// Modo por defecto: presets del manifiesto.
+const manifest = JSON.parse(readFileSync(join(studio, "src/compositions/presets.manifest.json"), "utf8"));
+const only = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2].split(",") : null;
 for (const p of manifest.filter((m) => !only || only.includes(m.id))) {
-  const out = `out/stills/${p.id}.png`;
-  const r = spawnSync("npx", ["remotion", "still", "src/index.ts", `Preset-${p.id}-landscape`, out, `--frame=${p.still}`, "--log=error"], {
-    cwd: studio,
-    stdio: "inherit",
-    shell: process.platform === "win32",
-  });
-  if (r.status !== 0) failed++;
-  console.log(`${r.status === 0 ? "ok   " : "FALLA"} ${p.id} → ${out}`);
+  const out = join(outDir, `${p.id}.png`);
+  try {
+    await still(findComp(`Preset-${p.id}-landscape`), p.still, out);
+    console.log(`ok    ${p.id} → studio/out/stills/${p.id}.png`);
+  } catch (e) {
+    failed++;
+    console.log(`FALLA ${p.id}: ${e.message}`);
+  }
 }
 process.exit(failed ? 1 : 0);

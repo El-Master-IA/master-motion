@@ -110,6 +110,13 @@ import {CameraMotionBlur} from '@remotion/motion-blur';
 - `perspective` < 600 o > 4000 → info.
 - Shake con amplitud > 30 px o duración > 15 f → warning.
 
+## Reglas de cámara de los referentes (2026-11-07)
+
+- **Atravesar una capa:** para meterse en algo que está en `z`, la cámara llega a `z + 0,8 × perspective` o más; si se queda corta, el empuje no se nota (Director de Collage, ficha `11-0lvGltVA`).
+- **La cámara avanza hacia lo que va a pasar:** el movimiento anticipa la posición del siguiente evento. Avanzar y retroceder en menos de 1 s es un error de dirección (ficha `dTWwA2u42tc`). Revisión humana por ahora; pendiente como regla de `motion-audit`.
+- **Cámara mínima "breath":** escala global lenta de 100 → 90 % (o 100 → 106 %) en ~3 s con `glide`, sobre toda la escena mientras pasan las acciones cortas. Cumple AI-08 sin mover la cámara a mano (masterclass de AE, ficha `7O2_OV4tLj4`).
+- **DOF en tres capas:** primer plano desenfocado, héroe nítido, fondo desenfocado (anuncio de Apple, ficha `BaWrJajJRjA`).
+
 ## Fuentes
 
 - Remotion — `<CameraMotionBlur>` (shutterAngle 180 por defecto, samples): https://www.remotion.dev/docs/motion-blur/camera-motion-blur (consultado 2026-11-07)
