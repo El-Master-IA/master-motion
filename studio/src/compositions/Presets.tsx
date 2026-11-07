@@ -251,7 +251,7 @@ const scenes: Record<string, React.FC> = {
             <br />
             <span style={{ color: brand.colors.accent }}>no mockup.</span>
           </div>
-          <BlenderLayer src={staticFile("blender/telefono.webm")} width={340} delay={4} loopFrames={24} />
+          <BlenderLayer src={staticFile("blender/telefono.webm")} width={560} delay={4} loopFrames={24} />
         </div>
       </Stage>
     );

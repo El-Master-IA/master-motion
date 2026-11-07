@@ -57,7 +57,8 @@ export const LogoSting: React.FC<Props> = ({ wordmark, tagline, mark, delay = 0 
             style={{
               position: "absolute",
               inset: 0,
-              background: `linear-gradient(100deg, transparent ${sweep * 120 - 30}%, ${brand.colors.text}cc ${sweep * 120 - 15}%, transparent ${sweep * 120}%)`,
+              // La franja viaja de −40 % a 140 %: entra y sale completa del wordmark.
+              background: `linear-gradient(100deg, transparent ${sweep * 180 - 40}%, ${brand.colors.text}cc ${sweep * 180 - 25}%, transparent ${sweep * 180 - 10}%)`,
               mixBlendMode: "overlay",
             }}
           />
