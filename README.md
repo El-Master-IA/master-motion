@@ -26,15 +26,26 @@ masterplan/  plan, relevos y evidencia de cada ola
 - **Renders y Blender:** en servidor-casa (`/srv/data/repos/estudio-motion`), con la RTX 4060 Ti.
 - **Autoría y revisión:** en el PC, con un clon de este repo.
 
+## Presets (studio/src/components/presets)
+
+| Texto | Datos y UI | Cámara y espacio | Capas y transiciones |
+|---|---|---|---|
+| MaskTitle · CharCascade · WordRotator · MarkerHighlight · KaraokeCaption | CountUp · LowerThird · LineDraw · DepthCards | CameraRig · Parallax · SplitReveal | BlenderLayer · LottieLayer · GlitchHit · Look · whip · zoomThrough · maskWipe |
+
+Cada preset tiene una escena de muestra (`Preset-<Id>-landscape`) y saca sus valores de `kb/`. Todos usan el kit de `studio/src/lib/motion.ts` (curvas con nombre, springs, stagger).
+
 ## Comandos
 
 ```bash
 cd studio && npm install
-npx tsc --noEmit
-npx remotion studio
-npx remotion render src/index.ts Demo-landscape out/demo.mp4
+npx tsc --noEmit                      # tipos
+cd .. && node scripts/lint-motion.mjs # anti-look-IA: debe salir 0
+node scripts/test-lint.mjs            # el linter detecta sus 12 reglas
+node scripts/check-kb.mjs             # cada archivo de la KB con fuentes y fecha
+node scripts/stills.mjs               # un still por preset (en servidor-casa)
+cd studio && npx remotion studio
 ```
 
 ## Estado
 
-v0.0.1: scaffold. Lo que sigue (KB, presets, linter anti-look-IA, Blender headless) está en `masterplan/`.
+v0.0.1 scaffold · rama `feat/presets-linter`: KB (13 archivos), 20 presets, linter, Blender headless en el servidor. Falta: demo de 20 s y tag v0.1.0.

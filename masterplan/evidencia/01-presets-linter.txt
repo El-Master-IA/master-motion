@@ -1,0 +1,37 @@
+# Ola 1-2 · presets y linter · 2026-11-07T17:20:34-05:00
+
+## tsc (studio)
+exit 0
+
+## lint-motion
+
+motion-lint: 37 archivos · 0 errores · 0 warnings · 0 info
+exit 0
+
+## test-lint
+test-lint: OK (12 reglas detectadas)
+exit 0
+
+## check-kb
+ok   00-principios.md                 5 fuentes con URL y fecha
+ok   01-easing-y-curvas.md            10 fuentes con URL y fecha
+ok   02-tiempos.md                    6 fuentes con URL y fecha
+ok   03-tipografia-cinetica.md        7 fuentes con URL y fecha
+ok   04-transiciones.md               6 fuentes con URL y fecha
+ok   05-camara-y-profundidad.md       7 fuentes con URL y fecha
+ok   06-color-y-textura.md            7 fuentes con URL y fecha
+ok   07-sonido-y-sync.md              8 fuentes con URL y fecha
+ok   08-after-effects.md              6 fuentes con URL y fecha
+ok   09-blender.md                    8 fuentes con URL y fecha
+ok   10-anti-look-ia.md               6 fuentes con URL y fecha
+ok   11-referentes.md                 14 fuentes con URL y fecha
+ok   traduccion-hyperframes.md        9 fuentes con URL y fecha
+
+check-kb: 13 archivos · 0 con problemas
+exit 0
+
+## stills (servidor-casa)
+node scripts/stills.mjs → 20/20 ok en 2 min 5 s; hojas de contacto en 01-stills-*.jpg
+
+## Blender headless (servidor-casa)
+Blender 5.2.3 LTS, Cycles OptiX 3,12 s/f vs CPU 105 s/f; capa con alfa → studio/public/blender/telefono.webm (alpha_mode=1)
