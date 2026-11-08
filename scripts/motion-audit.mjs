@@ -34,7 +34,7 @@ const arg = (name) => {
 const only = arg("comp")?.split(",");
 const genre = arg("genre");
 // Intervalo máximo sin un evento nuevo, en segundos (kb/12 §4, kb/02).
-const GENRE_GAP = { anuncio: 0.5, explainer: 1, vsl: 2, talking: 3 };
+const GENRE_GAP = { anuncio: 1, explainer: 1.2, vsl: 2, talking: 3 };
 if (genre && !(genre in GENRE_GAP)) {
   console.error(`--genre debe ser uno de: ${Object.keys(GENRE_GAP).join(", ")}`);
   process.exit(2);

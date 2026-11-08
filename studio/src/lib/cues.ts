@@ -49,7 +49,8 @@ export type SfxRole =
   | "hit"
   | "tick"
   | "snap"
-  | "click";
+  | "click"
+  | "glitch";
 
 /**
  * Marca un sonido en el cuadro del gesto visual (`at`, local al componente). No suena por sí solo:

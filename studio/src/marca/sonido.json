@@ -10,11 +10,21 @@
     "hit": "earshot/cut_hit/punch",
     "whoosh.short": "earshot/whoosh_fast/crisp",
     "whoosh.long": "earshot/pro_whoosh_big/swell",
-    "riser": "earshot/pro_riser/air_gate"
+    "riser": "earshot/pro_riser/air_gate",
+    "glitch": "earshot/glitch/mid"
   },
   "niveles_db": {
-    "pop": -12, "land": -10, "click": -14, "tick": -16, "snap": -12, "bell": -12,
-    "hit": -4, "whoosh.short": -10, "whoosh.long": -9, "riser": -8
+    "pop": -12,
+    "land": -10,
+    "click": -14,
+    "tick": -16,
+    "snap": -12,
+    "bell": -12,
+    "hit": -4,
+    "whoosh.short": -10,
+    "whoosh.long": -9,
+    "riser": -8,
+    "glitch": -11
   },
   "musica_db": -16
 }

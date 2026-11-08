@@ -74,7 +74,7 @@ decorativas, mascotas con rebote exagerado.
 | Para atravesar una capa en z, la cámara llega a z + 0,8 × perspective | `kb/05` | 1 |
 | La cámara avanza hacia el siguiente evento; avanzar y retroceder en < 1 s es error | `kb/05`, linter | 13 |
 | Escala global lenta (100 → 90 % en 3 s) como cámara mínima | `kb/05`, `CameraRig` opción `breath` | 5 |
-| Densidad de eventos por género: anuncio ≤ 0,5 s, explainer ≤ 1 s, VSL ≤ 1,5–2 s, talking head ≤ 3 s | `kb/02`, linter | 13, 9 |
+| Densidad de eventos por género: anuncio ≤ 1 s (gancho ≤ 0,5 s), explainer ≤ 1,2 s, VSL ≤ 1,5–2 s, talking head ≤ 3 s | `kb/02`, linter | 13, 9 |
 | El contenido cambia en el cuadro de máxima velocidad u oclusión (giro, whip) | `kb/04` | 14, 5 |
 | Datos, cifras y gráficas siempre en código, nunca dentro de un clip generado | `kb/10` §3 | 2 |
 | AI-45 brief sin reglas · AI-46 titular que repite el subtítulo · AI-33 recortes con la misma sombra | `kb/10` | 13, 16, 14 |

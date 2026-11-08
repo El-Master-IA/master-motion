@@ -1,0 +1,13 @@
+{
+  "comp": "MasterMotion-vertical",
+  "scenes": [
+    { "name": "1 Todos hacen motion con IA", "at": 1.6 },
+    { "name": "2 Y se nota", "at": 3.9 },
+    { "name": "3 16 referentes", "at": 6.1 },
+    { "name": "4 Curvas de autor", "at": 8.1 },
+    { "name": "5 Camara con intencion", "at": 10.2 },
+    { "name": "6 3D real", "at": 12.2 },
+    { "name": "7 Linter", "at": 15.0 },
+    { "name": "8 Logo", "at": 17.5 }
+  ]
+}
