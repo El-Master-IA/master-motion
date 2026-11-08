@@ -67,3 +67,6 @@ SOFTWARE.
 
 Space Grotesk, Inter y JetBrains Mono, de Google Fonts (SIL Open Font License 1.1). Se cargan al renderizar con
 `@remotion/google-fonts`; no están copiadas en el repositorio.
+
+Instrument Serif (itálica), de Instrument, en Google Fonts (SIL Open Font License 1.1): la usa el preset
+`TypeSandwich` para la palabra de acento. Se carga igual, con `@remotion/google-fonts`.
