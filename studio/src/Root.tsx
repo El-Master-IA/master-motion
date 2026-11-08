@@ -2,6 +2,7 @@ import { Composition, Folder, useCurrentFrame } from "remotion";
 import { composiciones } from "./compositions";
 import { setAuditFrame } from "./lib/audit";
 import { FORMATOS, FPS } from "./lib/formatos";
+import { plantillas } from "./plantillas";
 
 /**
  * Registro de Remotion. Cada pieza de `compositions/index.ts` se publica en los formatos que declara,
@@ -17,6 +18,22 @@ const auditada = (Pieza: React.FC): React.FC => {
       return <Pieza />;
     };
     conReloj.set(Pieza, envuelta);
+  }
+  return envuelta;
+};
+
+/** Igual que `auditada`, pero pasa las props (las plantillas de plantillas/ tienen schema). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const conRelojProps = new Map<React.FC<any>, React.FC<Record<string, unknown>>>();
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const auditadaConProps = (Pieza: React.FC<any>): React.FC<Record<string, unknown>> => {
+  let envuelta = conRelojProps.get(Pieza);
+  if (!envuelta) {
+    envuelta = (props) => {
+      setAuditFrame(useCurrentFrame());
+      return <Pieza {...props} />;
+    };
+    conRelojProps.set(Pieza, envuelta);
   }
   return envuelta;
 };
@@ -38,5 +55,23 @@ export const Raiz: React.FC = () => (
         ))}
       </Folder>
     ))}
+    <Folder name="Plantillas">
+      {plantillas.map((p) =>
+        p.formatos.map((f) => (
+          <Composition
+            key={`${p.id}-${f}`}
+            id={`${p.id}-${f}`}
+            component={auditadaConProps(p.componente)}
+            schema={p.schema}
+            defaultProps={p.defaultProps}
+            calculateMetadata={({ props }) => ({ durationInFrames: p.duracion(props) })}
+            durationInFrames={p.duracion(p.defaultProps)}
+            fps={FPS}
+            width={FORMATOS[f].ancho}
+            height={FORMATOS[f].alto}
+          />
+        )),
+      )}
+    </Folder>
   </>
 );
