@@ -62,6 +62,7 @@ def luz_area(nombre, loc, rot, energia, color="#FFFFFF", tam=(2, 2), forma="RECT
     d.size, d.size_y = tam
     o = bpy.data.objects.new(nombre, d)
     o.location, o.rotation_euler = loc, rot
+    o.visible_camera = False  # la luz ilumina, pero no aparece en cuadro
     bpy.context.scene.collection.objects.link(o)
     return o
 
@@ -85,9 +86,9 @@ def camara(loc, mirar, lente=50, foco=None, f_stop=2.8):
     return o
 
 
-def salida(sc, ruta, ancho, alto, transparente=False):
+def salida(sc, ruta, ancho, alto, transparente=False, pct=100):
     sc.render.resolution_x, sc.render.resolution_y = ancho, alto
-    sc.render.resolution_percentage = 100
+    sc.render.resolution_percentage = pct
     sc.render.film_transparent = transparente
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_mode = "RGBA" if transparente else "RGB"

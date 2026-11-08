@@ -17,4 +17,6 @@ export * from "./SplitReveal";
 export * from "./GlitchHit";
 export * from "./BlenderLayer";
 export * from "./LottieLayer";
+export * from "./Terminal";
+export * from "./PlanoInclinado";
 export { whip, zoomThrough, maskWipe, snapTiming } from "../../transitions";

@@ -35,7 +35,7 @@ for o in bpy.context.selected_objects:
         o.parent = raiz
 escala = 1.6 / (maxz - minz)
 raiz.scale = (escala,) * 3
-raiz.location = (-cx * escala, -cy * escala, 0.5 - minz * escala)
+raiz.location = (-cx * escala, -cy * escala, 0.5 - minz * escala - float(a.get("bajar", 0.045)))  # apoyado, sin flotar
 raiz.rotation_euler = (0, 0, math.radians(-14))
 
 # Pedestal y piso.
