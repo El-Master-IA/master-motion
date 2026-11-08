@@ -1,0 +1,4677 @@
+[
+ {
+  "id": "e1_AfqPShw22k4Vo7U30nmNNORso-p-yfCniC0__LKnOoxoaTkNUe69",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShw22k4Vo7U30nmNNORso-p-yfCniC0__LKnOoxoaTkNUe69/",
+  "tecnica": "titular bicolor sobre retícula con objeto recortado",
+  "estilo": "Collage / papel rasgado",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Palabra clave en rojo, bombilla recortada, código de barras y cuadrícula fina",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - Frames"
+ },
+ {
+  "id": "e1_AfqPShyy_sCSg33P5lZ0e5OKS0REpbeGpzaBwKL_M5Bd7SX7RfAy",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyy_sCSg33P5lZ0e5OKS0REpbeGpzaBwKL_M5Bd7SX7RfAy/",
+  "tecnica": "forma vectorial extruida con goteo y estrella de 4 puntas",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rojo sobre negro, estrella blanca; ojo con el glow (kb/10)",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - Life"
+ },
+ {
+  "id": "e1_AfqPShwZlAGytFW_pOK3TN-t11gZgx6t1-slCRgqObxQobPrUVJ1",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwZlAGytFW_pOK3TN-t11gZgx6t1-slCRgqObxQobPrUVJ1/",
+  "tecnica": "producto sobre banda curva que barre, serif cursiva",
+  "estilo": "Producto premium / keynote",
+  "preset": "Parallax",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Banda verde diagonal, texto serif itálica arriba y abajo del vaso",
+  "busquedas": [
+   "motion design"
+  ],
+  "titulo": "More than just coffee. @starbucks"
+ },
+ {
+  "id": "e1_AfqPShwDfoQLyhDmA07s18vTsEY9xeBh40ZuF9BCFDGBrKiPN9iE",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwDfoQLyhDmA07s18vTsEY9xeBh40ZuF9BCFDGBrKiPN9iE/",
+  "tecnica": "contador numérico sobre cuadrícula con objeto en círculo punteado",
+  "estilo": "Data viz animada",
+  "preset": "CountUp",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Cifra tabular ámbar, círculo punteado fino, fondo gris cuadriculado",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "kinetic typography",
+   "motion design inspiration"
+  ],
+  "titulo": "Kinetic Typography & Motion Design Reel"
+ },
+ {
+  "id": "e1_AfqPShwPRBjmoJvsiUd6II5kn7oC4og0DukGkJ6_uR0BbXPxKQaQ",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwPRBjmoJvsiUd6II5kn7oC4og0DukGkJ6_uR0BbXPxKQaQ/",
+  "tecnica": "frases cortas en negro con orbe luminoso que crece",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "WordRotator",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Texto pequeño blanco, orbe rosa que escala por frase, fondo negro",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "2D Motion Graphic Design Animation"
+ },
+ {
+  "id": "e1_AfqPShzgJuTMbIOmvENBxfBfi3KJP3gJ7BCbFFZAoFrWhrPZYb8k",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzgJuTMbIOmvENBxfBfi3KJP3gJ7BCbFFZAoFrWhrPZYb8k/",
+  "tecnica": "titular itálico con HUD y trazo rojo y flare",
+  "estilo": "Analógico: glitch / VHS / datamosh",
+  "preset": "GlitchHit",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul eléctrico itálico, marcos HUD finos, línea naranja serpenteante, flare lateral",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - 2025"
+ },
+ {
+  "id": "e1_AfqPShx4MXGUY6jz440p2lLL1QzeVXy0hK_GTmPhxCFC-euu2DVn",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx4MXGUY6jz440p2lLL1QzeVXy0hK_GTmPhxCFC-euu2DVn/",
+  "tecnica": "formas planas rebotando alrededor de titular",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Plantilla AE de Envato (1.envato.market/n1rqZ6)",
+  "nota": "Paleta crema, amarillo, azul, coral, malva; titular con sombra de color",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Simple Motion Promo l Intro l Opener"
+ },
+ {
+  "id": "5197693311934057680",
+  "pin": "https://www.pinterest.com/pin/5197693311934057680/",
+  "tecnica": "formas planas rebotando alrededor de titular",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "Plantilla AE de Envato (Playtime)",
+  "nota": "Duplicado visual del pin 6",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Playtime"
+ },
+ {
+  "id": "e1_AfqPShwgiiDdG2OxqXrCrrw9wLg6ZAevHXXjI7Y9MOI5_gh7blNiSA",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwgiiDdG2OxqXrCrrw9wLg6ZAevHXXjI7Y9MOI5_gh7blNiSA/",
+  "tecnica": "marco de post IG con foto duotono y billetes con motion blur",
+  "estilo": "Retención creator",
+  "preset": "Parallax",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Persona en duotono rojo, billetes desenfocados cayendo, titular bicolor",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Creative Instagram Motion Graphics Reel for Marketing"
+ },
+ {
+  "id": "e1_AfqPShzTc-VeEvCzww1VXzxl401KFdKndlB6S0ebRYaN9ELDn3c6",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzTc-VeEvCzww1VXzxl401KFdKndlB6S0ebRYaN9ELDn3c6/",
+  "tecnica": "collage surrealista de recortes sobre papel cuadriculado",
+  "estilo": "Collage / papel rasgado",
+  "preset": "Parallax",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Círculo amarillo, cráneo, gato, montaña B/N, mano con palillos",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": ".ANIMATION//MOTION STUDY 01"
+ },
+ {
+  "id": "e1_AfqPShz6dhj2T_6xkioUzkkCZ3d2jcEP4wLcM4C4gsW32jRQKjC5",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz6dhj2T_6xkioUzkkCZ3d2jcEP4wLcM4C4gsW32jRQKjC5/",
+  "tecnica": "personaje 3D de cristal azul en escritorio, luz de borde",
+  "estilo": "3D soft / clay / satisfying",
+  "preset": "BlenderLayer",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Negro total, personaje azul translúcido con rim light, laptop",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion is the new first impression"
+ },
+ {
+  "id": "e1_AfqPShwTzMEQpcjXPAaDOkkqAlG3n0sinGcRIsMBPwWVYrRhkqm4",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwTzMEQpcjXPAaDOkkqAlG3n0sinGcRIsMBPwWVYrRhkqm4/",
+  "tecnica": "titular itálico serif sobre retícula con pieza de ajedrez de cristal",
+  "estilo": "Producto premium / keynote",
+  "preset": "MaskTitle",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Violeta lila, puntos de retícula, reina de cristal, sombra suave",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "2-D Motion Reel"
+ },
+ {
+  "id": "e1_AfqPShypK0JC8xA90AEdPSC5TtJ1qx3ZPOYLS6xGWztQgZIPBZtu",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShypK0JC8xA90AEdPSC5TtJ1qx3ZPOYLS6xGWztQgZIPBZtu/",
+  "tecnica": "titular serif itálico con ojo gigante y cursor",
+  "estilo": "Collage / papel rasgado",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Violeta sobre blanco, ojo entra rodando, cursor señala, eco gris del texto",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShzvAco7HDhpBmtYO7yZRwmw-sYD5_3R4_fYiqJ4FLyI3fLB",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzvAco7HDhpBmtYO7yZRwmw-sYD5_3R4_fYiqJ4FLyI3fLB/",
+  "tecnica": "retrato B/N sobre documento mecanografiado con título",
+  "estilo": "Editorial-documental",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Grises, bombillas en esquinas, título sans fino, textura de carta",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Thomas Edison | motion graphics | Edit"
+ },
+ {
+  "id": "e1_AfqPShwIsnWPp7bibQWhP8cEAIlVERkVD277Ar7OG-xhXQqbw4Cf",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwIsnWPp7bibQWhP8cEAIlVERkVD277Ar7OG-xhXQqbw4Cf/",
+  "tecnica": "volúmenes planos negros con acento rojo y rayo vertical",
+  "estilo": "Isométrico",
+  "preset": "IsoScene",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Bloques negro/gris, un solo rojo, línea de luz vertical (loop Ravie)",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Are We Still Friends - Loop"
+ },
+ {
+  "id": "e1_AfqPShxJeq0RaQBRJ7QvS3fCrCJNSZPvSNxFshoQ7zbDGmQsyA3lBw",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxJeq0RaQBRJ7QvS3fCrCJNSZPvSNxFshoQ7zbDGmQsyA3lBw/",
+  "tecnica": "texto escondido detrás del recorte sobre círculo de color",
+  "estilo": "Collage / papel rasgado",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Círculo amarillo, gris degradado, texto negro grueso ocluido por la persona",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Editing is Storytelling!!!!"
+ },
+ {
+  "id": "e1_AfqPShzKBUISSMxjLAxkIGah4BkNbRBhti1Sr2KHW3Gh7ysmAQHn",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzKBUISSMxjLAxkIGah4BkNbRBhti1Sr2KHW3Gh7ysmAQHn/",
+  "tecnica": "titular grande con recorte tech y íconos 3D flotando",
+  "estilo": "Collage / papel rasgado",
+  "preset": "MaskTitle",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco y gris, cerebro robótico, cubos 3D de ícono en esquinas",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Cinematic AI Motion Graphics | Futuristic After Effects Edit"
+ },
+ {
+  "id": "e1_AfqPShxm38r6Ftk8xX_roP5IN12lYrzHSKzsb3snP6afyv8Rz2Lc",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxm38r6Ftk8xX_roP5IN12lYrzHSKzsb3snP6afyv8Rz2Lc/",
+  "tecnica": "titular grotesca con etiqueta amarilla y recorte en sillón",
+  "estilo": "Collage / papel rasgado",
+  "preset": "CharCascade",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Teal y amarillo, etiqueta \"just\" inclinada, manchas circulares",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "divyansh.fx_"
+ },
+ {
+  "id": "e1_AfqPShxoowEjCM1vUQCZYdyLLqOJRVxKfCWq1l3prFbfbug1XDqP",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxoowEjCM1vUQCZYdyLLqOJRVxKfCWq1l3prFbfbug1XDqP/",
+  "tecnica": "ilustración plana de teléfono con bocadillo sobre retícula",
+  "estilo": "Cel / frame a frame / doodle",
+  "preset": "BoilLine",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Beige, naranja, marrón oscuro, rosa; loop 2D pose a pose",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - Help"
+ },
+ {
+  "id": "e1_AfqPShwI6IVQGIbyCd95S_JEXi-jqCSt59NmVc8B8freZBtOFb7W",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwI6IVQGIbyCd95S_JEXi-jqCSt59NmVc8B8freZBtOFb7W/",
+  "tecnica": "ilustración de personajes plana con sombra teal",
+  "estilo": "2D pictórico con grano",
+  "preset": "Parallax",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Un solo cuadro de ilustración, sin técnica visible trasladable",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - Nature"
+ },
+ {
+  "id": "e1_AfqPShztIpo2CpbQ_-a_Y-n2NpDlMcvn2XK_xtpoQUv_FVfrLLCp2g",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShztIpo2CpbQ_-a_Y-n2NpDlMcvn2XK_xtpoQUv_FVfrLLCp2g/",
+  "tecnica": "dashboard con contador y curva que se dibuja en rejilla",
+  "estilo": "Data viz animada",
+  "preset": "CountUp",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rojo sobre negro, curva blanca fina, contador y barra con íconos",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion graphics animation"
+  ],
+  "titulo": "Motion Graphics branding | After Effects"
+ },
+ {
+  "id": "e1_AfqPShwhB8NQkaFe_AyN75QQH9gwu73irITo5cSXfz4vJMSBpa55gQ",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwhB8NQkaFe_AyN75QQH9gwu73irITo5cSXfz4vJMSBpa55gQ/",
+  "tecnica": "latas con lima en caída apilada, producto 3D",
+  "estilo": "Producto premium / keynote",
+  "preset": "BlenderLayer",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Fondo blanco con telas suaves, latas girando, limas",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "3D Product Animation – Ketone Drink"
+ },
+ {
+  "id": "e1_AfqPShyJZEf4sdNDe7l2atprAnqlcmeollQ_wMOiQteHoxIvIw_G",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyJZEf4sdNDe7l2atprAnqlcmeollQ_wMOiQteHoxIvIw_G/",
+  "tecnica": "creator con UI de componentes y titular amarillo garabateado",
+  "estilo": "Retención creator",
+  "preset": "MarkerHighlight",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Jitter.video (web gratis con presets)",
+  "nota": "Subrayado amarillo ondulado, componentes UI arriba, talking head",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "No motion design experience? No problem! 🎨\n\nJitter.video is a free website packed with tons of pres"
+ },
+ {
+  "id": "e1_AfqPShxWeZjtSfz30UeFw8PZsaJ33a9Hk_86UlKnjFfTIaJabpnT",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxWeZjtSfz30UeFw8PZsaJ33a9Hk_86UlKnjFfTIaJabpnT/",
+  "tecnica": "póster amarillo con auto, grano y polvo",
+  "estilo": "2D pictórico con grano",
+  "preset": "Look",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Foto con textura; sin movimiento visible",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "Dodge: Motion poster"
+ },
+ {
+  "id": "e1_AfqPShw7bihy5F0yvTVmi6a1m24Uo0idP7GSRfRVrmfkUATiDqeeDA",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShw7bihy5F0yvTVmi6a1m24Uo0idP7GSRfRVrmfkUATiDqeeDA/",
+  "tecnica": "titular repetido gigante con foto cronofotográfica Muybridge",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Negro y blanco, grotesca condensada, tres filas RUN, marco con foto",
+  "busquedas": [
+   "motion design",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShyzT0gibo3IEP0DeAZnh-AL6jSnkmniYpZcutHUyNdhejt0Jg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyzT0gibo3IEP0DeAZnh-AL6jSnkmniYpZcutHUyNdhejt0Jg/",
+  "tecnica": "vista explosionada de cámara con aberración cromática",
+  "estilo": "Producto premium / keynote",
+  "preset": "nuevo:DeviceOrbit",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Degradado rojo oscuro a naranja, cámara rotando, borde RGB 2-3 px",
+  "busquedas": [
+   "motion design",
+   "motion design inspiration"
+  ],
+  "titulo": "Sony A7 III Exploded View — Cinematic 3D Motion Design"
+ },
+ {
+  "id": "e1_AfqPShxewFMBS0j4RmbpFwPbrhgKBESj3PrMNYPWx23GyKAtahBEKA",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxewFMBS0j4RmbpFwPbrhgKBESj3PrMNYPWx23GyKAtahBEKA/",
+  "tecnica": "intro de papel arrugado con tipografía recortada",
+  "estilo": "Collage / papel rasgado",
+  "preset": "PaperTear",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Plantilla youmotion.com (Paper Collage Intro)",
+  "nota": "Blanco roto, negro y rojo, letras tipo rescate, rasgaduras",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Moody Crumpled Paper Collage Intro Animation"
+ },
+ {
+  "id": "e1_AfqPShyUgmZ7to2IU0_gYVcDCOUGIUrTF2QRH5BI2siXUvQLygg8Ow",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyUgmZ7to2IU0_gYVcDCOUGIUrTF2QRH5BI2siXUvQLygg8Ow/",
+  "tecnica": "foto vintage con flecha dibujada y etiqueta manuscrita",
+  "estilo": "Editorial-documental",
+  "preset": "LineDraw",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Gris con scanlines, alfombra roja, flecha de trazo fino",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShzx8__U-wpUeRc-FkQfsPVJ1NvJ1Ce1g9sx0k1FvPAptZ4VGg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzx8__U-wpUeRc-FkQfsPVJ1NvJ1Ce1g9sx0k1FvPAptZ4VGg/",
+  "tecnica": "titular gris fantasma con objeto cromado",
+  "estilo": "Producto premium / keynote",
+  "preset": "MaskTitle",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco roto, texto gris degradado, cohete cromo, hojas negras en esquinas",
+  "busquedas": [
+   "motion design",
+   "motion graphics"
+  ],
+  "titulo": "3 things matter"
+ },
+ {
+  "id": "e1_AfqPShxYStW6nE-vOjbEzgYnr2g_Rg8qR4OjpuvWgCzsjTW72yqnTQ",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxYStW6nE-vOjbEzgYnr2g_Rg8qR4OjpuvWgCzsjTW72yqnTQ/",
+  "tecnica": "aro luminoso con degradado azul-rojo y borde de luz",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Negro, anillo azul a blanco con borde rojo; cuidar anti-glow",
+  "busquedas": [
+   "motion design",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShzvp6nl8dfPRoJAhWEopoBLnzTS76UUL0yquJPlX1RgFrVW_A",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzvp6nl8dfPRoJAhWEopoBLnzTS76UUL0yquJPlX1RgFrVW_A/",
+  "tecnica": "texto por palabras con blur de entrada sobre degradado",
+  "estilo": "Producto premium / keynote",
+  "preset": "WordRotator",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Verde lima difuso, grotesca gris oscuro, punto verde acento",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation"
+  ],
+  "titulo": "Introducing Finqube - A Freelancers Dream"
+ },
+ {
+  "id": "e1_AfqPShwMEs7wdHtZZHPFd2dZ56jcsJ30U5IReERWRcyayWHtvFDs",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwMEs7wdHtZZHPFd2dZ56jcsJ30U5IReERWRcyayWHtvFDs/",
+  "tecnica": "titular grueso que se oculta detrás de la lata",
+  "estilo": "Producto premium / keynote",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Tutorial Canva (youtu.be/8GUQHvhcy2k)",
+  "nota": "Verde lima sobre blanco, lata amarilla, mitad de lima",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation"
+  ],
+  "titulo": "How to Create a Product Animation Video Ad in Canva (Step-by-Step Guide!)"
+ },
+ {
+  "id": "e1_AfqPShyQp-VCEpPNz_3SzGGtAaYODzZN8XVML2H3OOg-65kuoQLZag",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyQp-VCEpPNz_3SzGGtAaYODzZN8XVML2H3OOg-65kuoQLZag/",
+  "tecnica": "tarjetas flotantes UI con píldora de acento sobre negro",
+  "estilo": "Producto premium / keynote",
+  "preset": "DepthCards",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Plantilla Jitter Showcase 09 (6tm-magazine)",
+  "nota": "Negro, tarjetas con foto, tipografía Inter y Space Mono, píldora gris",
+  "busquedas": [
+   "motion design"
+  ],
+  "titulo": "Showcase – Infinite Loop Motion Template for Jitter"
+ },
+ {
+  "id": "e1_AfqPShzGLthyYkLuD_gPXa_92BcSKjAdxGYjTaWfKQjUUm24BupY",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzGLthyYkLuD_gPXa_92BcSKjAdxGYjTaWfKQjUUm24BupY/",
+  "tecnica": "collage de edificio B/N con manchas pastel",
+  "estilo": "Collage / papel rasgado",
+  "preset": "Parallax",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Papel arrugado, manchas amarillo, rosa, lila; piezas en 2s",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion Graphic Promo Reel / Short"
+ },
+ {
+  "id": "e1_AfqPShxt2bVNYaAQMx-TWg0B5RvpuGp4ElBIA8wXT7RKvF-XFzDZ",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxt2bVNYaAQMx-TWg0B5RvpuGp4ElBIA8wXT7RKvF-XFzDZ/",
+  "tecnica": "palabra serif con light leak azul-lila inferior",
+  "estilo": "2D pictórico con grano",
+  "preset": "LightLeak",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Negro, serif blanca pequeña, leak en banda inferior azul y lila",
+  "busquedas": [
+   "motion design",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShyBN4StZuYp7k4lUf7UAW49fMtGZ0aWTJY3uOVyM1iK74AKrw",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyBN4StZuYp7k4lUf7UAW49fMtGZ0aWTJY3uOVyM1iK74AKrw/",
+  "tecnica": "rayos radiales con grano y colores saturados",
+  "estilo": "Anime-inspired",
+  "preset": "nuevo:SpeedLines",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "Enter The Visual (loop, \"notai\")",
+  "nota": "Naranja, rojo, azul, amarillo; trazos irregulares y grano fuerte",
+  "busquedas": [
+   "motion design",
+   "motion design animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Hypnotic Light Burst | Stunning Abstract Energy Rays & Color Flow"
+ },
+ {
+  "id": "e1_AfqPShxvL1fYel_8fq8np8ILnFx1tWGJMM_15RMGw6PMv2tppxLp",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxvL1fYel_8fq8np8ILnFx1tWGJMM_15RMGw6PMv2tppxLp/",
+  "tecnica": "tipografía muy condensada que crece en vertical",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "VariableAxisType",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rosa y verde sobre azul, letras que se estiran para llenar el cuadro",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "kinetic typography",
+   "motion design inspiration"
+  ],
+  "titulo": "Animated Type Motion Graphics | Animation Design Inspiration"
+ },
+ {
+  "id": "e1_AfqPShx0Sh_VjhlaPA6Ct5TpMCawk2Zt8DXtWR7lwCNeO4fk0_2w",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx0Sh_VjhlaPA6Ct5TpMCawk2Zt8DXtWR7lwCNeO4fk0_2w/",
+  "tecnica": "círculos concéntricos apilados con degradado rojo",
+  "estilo": "Liquid & morph",
+  "preset": "nuevo:ConcentricRings",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rojo oscuro a rojo sobre negro, serif blanca pequeña, círculos escalan",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion design 2d animation motion graphics"
+ },
+ {
+  "id": "e1_AfqPShyooDpa8ypxVJ9wRbRsFt3aKuftAA0V1D94Zo3ZWmfbydQI6w",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyooDpa8ypxVJ9wRbRsFt3aKuftAA0V1D94Zo3ZWmfbydQI6w/",
+  "tecnica": "producto sobre banda curva que barre, serif cursiva",
+  "estilo": "Producto premium / keynote",
+  "preset": "Parallax",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Duplicado visual del pin 2 (misma plantilla)",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxop3ZGMl5sV9aerts8m48PVC0xie8SyNDY8ow_svBly3mg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxop3ZGMl5sV9aerts8m48PVC0xie8SyNDY8ow_svBly3mg/",
+  "tecnica": "año grande tabular con televisor retro",
+  "estilo": "Editorial-documental",
+  "preset": "CountUp",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Beige gris, cifra grotesca oscura, TV en esquina, texto mínimo",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShwrXpnW86X-blqNLVdoTv0N_VyVzyod_b8UtDb__-pIzyQo5Q",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwrXpnW86X-blqNLVdoTv0N_VyVzyod_b8UtDb__-pIzyQo5Q/",
+  "tecnica": "póster con estatua y cursor, recuadro punteado",
+  "estilo": "Collage / papel rasgado",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul claro, serif azul marino, recuadro punteado, código de barras",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Insta Trend motion graphic reel || Documentry style."
+ },
+ {
+  "id": "e1_AfqPShwERnBCQxTkKsYMZiFY-b9bPPakLIJhQYm8woB1j98iOmwNXg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwERnBCQxTkKsYMZiFY-b9bPPakLIJhQYm8woB1j98iOmwNXg/",
+  "tecnica": "cápsulas azules cayendo con smear sobre título suizo",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Serie \"Designing Motion for Instagram\" (studio.baseline)",
+  "nota": "Azul puro sobre gris claro, Helvética negra, squash y smear",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxKVfnEfuaLdNadeVUpjZy_saK4gO3A8PcYuC-fbhd7EdPTdw",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxKVfnEfuaLdNadeVUpjZy_saK4gO3A8PcYuC-fbhd7EdPTdw/",
+  "tecnica": "tarjetas redondeadas inclinadas revelando letra gigante",
+  "estilo": "Producto premium / keynote",
+  "preset": "DepthCards",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "MOVO / plantillas Jitter de Rico Supply",
+  "nota": "Rojo y blanco sobre gris claro, tarjetas con foto B/N",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "MOVO by Rico® Supply — | Online Motion Graphics Editor |  — Motion"
+ },
+ {
+  "id": "e1_AfqPShweiyjEagBKn0FT9hrMYxor7f_iE8KtZASrjmR14k2rrJk",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShweiyjEagBKn0FT9hrMYxor7f_iE8KtZASrjmR14k2rrJk/",
+  "tecnica": "póster de comida con damero y rombos",
+  "estilo": "Producto premium / keynote",
+  "preset": "UnitGrid",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Cuadro estático, sin movimiento visible",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion graphics animation"
+  ],
+  "titulo": "Motion graphics Crujiente"
+ },
+ {
+  "id": "e1_AfqPShwNqoUD-glaLCcemMgHpQ4HS6_ouYlRXdNADJWPtzr-I2HX",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwNqoUD-glaLCcemMgHpQ4HS6_ouYlRXdNADJWPtzr-I2HX/",
+  "tecnica": "carrusel de tarjetas de cristal con póster central",
+  "estilo": "Producto premium / keynote",
+  "preset": "nuevo:CardCarousel",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Negro, tarjeta central verde translúcida, laterales desenfocadas, ancha mayúsculas",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design inspiration"
+  ],
+  "titulo": "Recap 2025"
+ },
+ {
+  "id": "e1_AfqPShxycvCARnQJ_YnxVXYeeYXnfnNdDrFsPvy0h8_yYBMC4Ovp",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxycvCARnQJ_YnxVXYeeYXnfnNdDrFsPvy0h8_yYBMC4Ovp/",
+  "tecnica": "póster japonés retro con rayos y titular extruido",
+  "estilo": "Risografía e impresión",
+  "preset": "RisoLayer",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Reto @mondayschallenge (comunidad francesa)",
+  "nota": "Naranja, crema, marrón; rayos solares, katakana con extrusión",
+  "busquedas": [
+   "motion design",
+   "motion graphics"
+  ],
+  "titulo": "Japanese Retro Poster"
+ },
+ {
+  "id": "e1_AfqPShxvrQwHxDMVkERQsxCBBxGsQrtA2pIG21K8R-IDeIth2FSOHw",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxvrQwHxDMVkERQsxCBBxGsQrtA2pIG21K8R-IDeIth2FSOHw/",
+  "tecnica": "cápsulas y círculos teal en estudio de formas",
+  "estilo": "Liquid & morph",
+  "preset": "GooeyMerge",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Teal degradado sobre azul claro con cuadrícula, píldoras de altura variable",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Circles in motion 🟣"
+ },
+ {
+  "id": "e1_AfqPShypMLdBfRrDTrFu7CYIJJMEj17rw19JdeRoYfnvrm_rq7to",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShypMLdBfRrDTrFu7CYIJJMEj17rw19JdeRoYfnvrm_rq7to/",
+  "tecnica": "objeto con grano pesado y degradado suave sin contorno",
+  "estilo": "2D pictórico con grano",
+  "preset": "Look",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Verde y rojo, grano grueso, regalo flotando (loop Ravie)",
+  "busquedas": [
+   "motion design",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Rockin Around The Christmas Tree - Loop"
+ },
+ {
+  "id": "e1_AfqPShyeDxFu6EWanTvqAY2NqPduqz6X_0RyUs8sO6COVCqfihqu",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyeDxFu6EWanTvqAY2NqPduqz6X_0RyUs8sO6COVCqfihqu/",
+  "tecnica": "discos de cristal orbitando en anillo",
+  "estilo": "Y2K / cromo",
+  "preset": "BlenderLayer",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "Pack Glass 3D abstract shapes vol2 (wannathis.one)",
+  "nota": "Negro, discos violeta translúcidos, reflejos con gradiente",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "https://wannathis.one/products/glass-3d-abstract-animated-shapes-vol2"
+ },
+ {
+  "id": "e1_AfqPShw2YCRVJW_oi17HzV2yg_C6vz_yT4KSevEJ13rPi6HZoKi0LA",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShw2YCRVJW_oi17HzV2yg_C6vz_yT4KSevEJ13rPi6HZoKi0LA/",
+  "tecnica": "titular con chip de foto inline y cursor",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "CharCascade",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Plantillas AE de velvele.store",
+  "nota": "Negro sobre blanco, Helvética bold, cursor negro, chip redondeado",
+  "busquedas": [
+   "motion design",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion Templates - After Effects"
+ },
+ {
+  "id": "e1_AfqPShxlMJ4Ejp84PcqF-BFuAqH0q7dF5EUISWv6eUnoguq3JZN6",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxlMJ4Ejp84PcqF-BFuAqH0q7dF5EUISWv6eUnoguq3JZN6/",
+  "tecnica": "píldoras concéntricas que se expanden en bucle",
+  "estilo": "Liquid & morph",
+  "preset": "nuevo:ConcentricRings",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Verde #10ff2a en dos tonos, texto vertical diminuto al centro",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - Spotify"
+ },
+ {
+  "id": "e1_AfqPShxpw7LojbfwaMh18pMBaSCwDbQhXGTLhWx8Tz1fI8rlY9HB",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxpw7LojbfwaMh18pMBaSCwDbQhXGTLhWx8Tz1fI8rlY9HB/",
+  "tecnica": "arcos de luz simétricos con esfera mínima",
+  "estilo": "Producto premium / keynote",
+  "preset": "BlenderLayer",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul oscuro con arcos blanco azulados, esfera pequeña centrada",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Space Motion Design"
+ },
+ {
+  "id": "e1_AfqPShwPveY73l1VUwYOKN64IHiQEtGM7f0ZjCMR53LRw8PzHqsO",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwPveY73l1VUwYOKN64IHiQEtGM7f0ZjCMR53LRw8PzHqsO/",
+  "tecnica": "viñeta de ilustración plana con línea de tiempo",
+  "estilo": "Cel / frame a frame / doodle",
+  "preset": "Parallax",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Beige, verdes y naranjas planos, línea vertical 2025-2030",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - Forest"
+ },
+ {
+  "id": "e1_AfqPShxsQ0VnSjrOJjn2z2DmJH4xjugeDcEnBLKwSV6Putmje3Gf",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxsQ0VnSjrOJjn2z2DmJH4xjugeDcEnBLKwSV6Putmje3Gf/",
+  "tecnica": "titular grotesca y cursiva sobre foto movida",
+  "estilo": "2D pictórico con grano",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Foto con blur direccional rojo-lila, texto negro sobre blanco",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShz6FzxoYkInQ8WC3HUpFVqfbdUja9ZnfFS3szEuGppOHI0y",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz6FzxoYkInQ8WC3HUpFVqfbdUja9ZnfFS3szEuGppOHI0y/",
+  "tecnica": "ícono que sustituye una letra del titular",
+  "estilo": "Collage / papel rasgado",
+  "preset": "CharCascade",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Negro con acento rojo, cerebro como \"a\", zigzags en esquinas",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Viral Motion Graphics Reel Edit | Short-Form Video Editing"
+ },
+ {
+  "id": "e1_AfqPShxUps0V3KFrS1aL6NSz8vdIWbDvTA3_ulSxq-5mw4K6Txy6",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxUps0V3KFrS1aL6NSz8vdIWbDvTA3_ulSxq-5mw4K6Txy6/",
+  "tecnica": "sol retro con rayos de degradado",
+  "estilo": "Anime-inspired",
+  "preset": "nuevo:SpeedLines",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rayos amarillo, rosa, violeta; sol negro, horizonte con reflejo",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Electric Feel - Master"
+ },
+ {
+  "id": "e1_AfqPShwX5HbNLQ920cGaCq-tcPoTrt4TFVlozOMywb963rJwKMC-dw",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwX5HbNLQ920cGaCq-tcPoTrt4TFVlozOMywb963rJwKMC-dw/",
+  "tecnica": "collage de stop motion con hojas texturadas",
+  "estilo": "Collage / papel rasgado",
+  "preset": "PaperTear",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Durazno, azul grisáceo, piezas a 8-12 fps, etiquetas manchadas",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShzhS_fe9j_qGoY8vRbH6RJOOP6Es9Xl_YmGmLp01OGu5Uoe",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzhS_fe9j_qGoY8vRbH6RJOOP6Es9Xl_YmGmLp01OGu5Uoe/",
+  "tecnica": "texto vertical rotado sobre degradado rosa",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "VariableAxisType",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Sin técnica trasladable: una palabra sobre degradado",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "kinetic typography",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - "
+ },
+ {
+  "id": "e1_AfqPShwweKFLQ7dnvTwbs1EdLA_t5JluTedzdAvljYf4a-8P_fNT",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwweKFLQ7dnvTwbs1EdLA_t5JluTedzdAvljYf4a-8P_fNT/",
+  "tecnica": "carpetas que escupen objetos en haz de luz",
+  "estilo": "Coded / generativo / ASCII",
+  "preset": "nuevo:ProceduralArray",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Negro, carpetas azul claro, objetos de colores, haz saturado",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion design inspiration"
+  ],
+  "titulo": "That One Folder 2D Motion Design"
+ },
+ {
+  "id": "e1_AfqPShwF1kzyyyTFfWi_cLWbeeQRRDingjh_9QVwqCuJNbt71gX9",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwF1kzyyyTFfWi_cLWbeeQRRDingjh_9QVwqCuJNbt71gX9/",
+  "tecnica": "losetas con relieve que se elevan formando figura",
+  "estilo": "3D soft / clay / satisfying",
+  "preset": "UnitGrid",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Gris lila con estrellas, piezas de colores con flor, elevación por filas",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design inspiration"
+  ],
+  "titulo": "Hold your breath! The loop's crescendo is pure visual symphony!"
+ },
+ {
+  "id": "e1_AfqPShy0gpS8iw1OPFzus1JTGyRSbdV6JJEXrMS5hAC4bP9c0qXO",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy0gpS8iw1OPFzus1JTGyRSbdV6JJEXrMS5hAC4bP9c0qXO/",
+  "tecnica": "órbitas finas con puntos y píldora",
+  "estilo": "Liquid & morph",
+  "preset": "nuevo:ConcentricRings",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rojo sobre negro, anillos finos con puntos que orbitan",
+  "busquedas": [
+   "motion design",
+   "motion design animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Impulse - Loop"
+ },
+ {
+  "id": "e1_AfqPShxF7-DR1iXYXN0OI608XbtBSIJeoCb5qTELTf5xK4WH6zof",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxF7-DR1iXYXN0OI608XbtBSIJeoCb5qTELTf5xK4WH6zof/",
+  "tecnica": "espejo caleidoscópico con rombo y estrella",
+  "estilo": "Liquid & morph",
+  "preset": "nuevo:KaleidoMirror",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Beige, rombo verde a rojo, estrella blanca 4 puntas, simetría",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - Shapes"
+ },
+ {
+  "id": "e1_AfqPShw8-SGZieIZzkwj6RRIAY8QhfoVrLE_3feugZUsGsM5tOLTTA",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShw8-SGZieIZzkwj6RRIAY8QhfoVrLE_3feugZUsGsM5tOLTTA/",
+  "tecnica": "lista de píldoras con selección que se agranda",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:PillListSelect",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Naranja y marrón oscuro, condensada, píldora activa crema",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShzF4KpmporjIhUik8a7rumjw3x7neLHm-csfQ1ob6ktH8e5",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzF4KpmporjIhUik8a7rumjw3x7neLHm-csfQ1ob6ktH8e5/",
+  "tecnica": "cuadrícula de losetas con formas que mutan",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Fondos planos de color, blobs, texto \"shapes\" vertical, 3x3",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - Typography"
+ },
+ {
+  "id": "e1_AfqPShzgYBmUTgawUwQ5mRClUKkdfnsiwKPDcHoecjMJQCMBvfjj",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzgYBmUTgawUwQ5mRClUKkdfnsiwKPDcHoecjMJQCMBvfjj/",
+  "tecnica": "interruptor 3D con cambio de color al encender",
+  "estilo": "3D soft / clay / satisfying",
+  "preset": "BlenderLayer",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Gris, violeta en el borde, rótulos ON/OFF finos",
+  "busquedas": [
+   "motion design",
+   "motion design animation"
+  ],
+  "titulo": "Cinema 4D Animation"
+ },
+ {
+  "id": "e1_AfqPShwd-MYsKJCnNue5_uuzp-a5n0rsBO7g1CM-TckwmU0RFRFd",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwd-MYsKJCnNue5_uuzp-a5n0rsBO7g1CM-TckwmU0RFRFd/",
+  "tecnica": "estela vertical de luz sobre tipografía",
+  "estilo": "Analógico: glitch / VHS / datamosh",
+  "preset": "nuevo:SmearType",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rojo y naranja sobre negro, grano, texto con smear hacia arriba",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "kinetic typography",
+   "motion design inspiration"
+  ],
+  "titulo": "Aesthetic animation"
+ },
+ {
+  "id": "e1_AfqPShwAygCYwa7AF7jpglQjxqYINMHyQWRlJRy4fRnCSwnsD_kz",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwAygCYwa7AF7jpglQjxqYINMHyQWRlJRy4fRnCSwnsD_kz/",
+  "tecnica": "campo de texto con borde degradado y tipeo",
+  "estilo": "Coded / generativo / ASCII",
+  "preset": "Terminal",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul marino, borde violeta a naranja, cursor; cuidar glow",
+  "busquedas": [
+   "motion design"
+  ],
+  "titulo": "The Impact of Real-Time Interfaces in Today’s UX Trends"
+ },
+ {
+  "id": "e1_AfqPShy9YMmO9-swCZ1OAKhphIxD8otASEqxkBRaJI8NB-W2IEu96w",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy9YMmO9-swCZ1OAKhphIxD8otASEqxkBRaJI8NB-W2IEu96w/",
+  "tecnica": "píldoras azules de anchos distintos sobre cuadrícula",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul y lila, cuadrícula gris, cápsulas que cambian de ancho",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion Graphic Animation – Style Exploration"
+ },
+ {
+  "id": "e1_AfqPShw0tYpEsw3NE6R47mO9PfOA4UoPjfGZmHX9U1sO8GA8ghIc",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShw0tYpEsw3NE6R47mO9PfOA4UoPjfGZmHX9U1sO8GA8ghIc/",
+  "tecnica": "semáforo 3D con personaje animado en luz verde",
+  "estilo": "3D soft / clay / satisfying",
+  "preset": "BlenderLayer",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Neón cian y rosa, luz verde con personaje, fondo oscuro",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxa_WBhvC3dyOzO-8Pl1o2xkn1GVAFwqw8zV2rdSCn1_bBH",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxa_WBhvC3dyOzO-8Pl1o2xkn1GVAFwqw8zV2rdSCn1_bBH/",
+  "tecnica": "cilindros radiales con degradado naranja",
+  "estilo": "3D soft / clay / satisfying",
+  "preset": "BlenderLayer",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Naranja a negro, siete cilindros apuntando al centro",
+  "busquedas": [
+   "motion design",
+   "motion design animation",
+   "motion design inspiration"
+  ],
+  "titulo": "3D Motion Design"
+ },
+ {
+  "id": "e1_AfqPShypuC_8CQW63XleG0CJKY5Ztl7UVuhUqStXGe14kWZ20UsZXQ",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShypuC_8CQW63XleG0CJKY5Ztl7UVuhUqStXGe14kWZ20UsZXQ/",
+  "tecnica": "titular que se rompe con reloj y mariposas",
+  "estilo": "Collage / papel rasgado",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Retícula gris, serif negro, reloj realista, mariposas",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion graphics animation"
+  ],
+  "titulo": "Motion Graphics & Editing Showreel"
+ },
+ {
+  "id": "e1_AfqPShzvpRnbVEtBaWW_Kh7zwST6mFZyYyzzWOTLwnF60WrhJvT1",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzvpRnbVEtBaWW_Kh7zwST6mFZyYyzzWOTLwnF60WrhJvT1/",
+  "tecnica": "retratos circulares orbitando sobre pintura, vidrio líquido",
+  "estilo": "Producto premium / keynote",
+  "preset": "nuevo:CardCarousel",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Liquid Cycle (freebie, liquid glass)",
+  "nota": "Marco circular con retratos, serif blanco, fondo pintura oscura",
+  "busquedas": [
+   "motion design"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxocL6fffioHu6FctTCslcI2WlpsAipQHnsYkmwaRTMLpwmWw",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxocL6fffioHu6FctTCslcI2WlpsAipQHnsYkmwaRTMLpwmWw/",
+  "tecnica": "tipografía dibujada a mano con doodles",
+  "estilo": "Cel / frame a frame / doodle",
+  "preset": "BoilLine",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Verde y naranja sobre crema, letras irregulares, garabatos negros",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShwLaFEweIFNGJUw8-Pg4w5GnGdjnQJKGMznmL6ee6rf0dtSqg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwLaFEweIFNGJUw8-Pg4w5GnGdjnQJKGMznmL6ee6rf0dtSqg/",
+  "tecnica": "titular blanco por golpes con tracking cerrado",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "WordRotator",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre negro, grotesca bold, palabra baja bajo la otra",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "kinetic typography",
+   "motion design inspiration"
+  ],
+  "titulo": "Your brand deserves more than basic edits #fyp #motiondesign #motiongraphics"
+ },
+ {
+  "id": "e1_AfqPShz4anZCd3Q_ypZNP4YuBORQ8UoK1TWkhhfjrzfcINDmY3Pm",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz4anZCd3Q_ypZNP4YuBORQ8UoK1TWkhhfjrzfcINDmY3Pm/",
+  "tecnica": "objeto que sale de la pantalla del teléfono",
+  "estilo": "Mixed media que salta de dimensión",
+  "preset": "Parallax",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rosa, botella con mesa coral, teléfono negro, título redondeado",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "Vibrant Juice Motion Graphics | Fresh & Juicy | After Effects motion graphics"
+ },
+ {
+  "id": "e1_AfqPShwiLsZTIYF_vi3BAwwVRijFHxR3X4UErdU-eUxG-pp0Fcx-",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwiLsZTIYF_vi3BAwwVRijFHxR3X4UErdU-eUxG-pp0Fcx-/",
+  "tecnica": "carrusel con tarjeta de vidrio degradado central",
+  "estilo": "Producto premium / keynote",
+  "preset": "nuevo:CardCarousel",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Gris claro, tarjeta naranja-gris difusa, laterales con foto",
+  "busquedas": [
+   "motion design"
+  ],
+  "titulo": "Rise - Motion UI Design"
+ },
+ {
+  "id": "e1_AfqPShwlcIK_thzuMzNhBuZX__4xA4XI3fAjqIgSwp5Wu-c0xtYY1w",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwlcIK_thzuMzNhBuZX__4xA4XI3fAjqIgSwp5Wu-c0xtYY1w/",
+  "tecnica": "subtítulo gris con aberración cromática y dinero",
+  "estilo": "Retención creator",
+  "preset": "WordWindowCaption",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Gris, sombra roja y cian de 2-3 px, billetes en esquina",
+  "busquedas": [
+   "motion design",
+   "motion graphics"
+  ],
+  "titulo": "Alex Hormozi Video Editing Style Breakdown | Viral Retention Strategy #VideoEditing"
+ },
+ {
+  "id": "e1_AfqPShyNCMmiiUQT12zBPG0cXbqSHmFLq_Mnf1dMMQr59C4nv6_U",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyNCMmiiUQT12zBPG0cXbqSHmFLq_Mnf1dMMQr59C4nv6_U/",
+  "tecnica": "letras gigantes con trama halftone y antes/después",
+  "estilo": "Risografía e impresión",
+  "preset": "RisoLayer",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Negro, rojo y blanco, medios tonos, letra tejida azul y verde",
+  "busquedas": [
+   "motion design",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - VFX"
+ },
+ {
+  "id": "e1_AfqPShwqazzTno59vuOcl_1vjnSf4cWSd4R87EH57qXL6FqataB6",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwqazzTno59vuOcl_1vjnSf4cWSd4R87EH57qXL6FqataB6/",
+  "tecnica": "bandas de color con objeto y texto vertical",
+  "estilo": "Producto premium / keynote",
+  "preset": "SplitReveal",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Verde bosque, crema, naranja, rosa; texto vertical pequeño",
+  "busquedas": [
+   "motion design",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - Story"
+ },
+ {
+  "id": "e1_AfqPShxn32J9ALqWnYc1aZvLP2BVs9hn3FXeaYqUDqU_vIB_-grB",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxn32J9ALqWnYc1aZvLP2BVs9hn3FXeaYqUDqU_vIB_-grB/",
+  "tecnica": "diseño simétrico psicodélico con ojo central",
+  "estilo": "Liquid & morph",
+  "preset": "nuevo:KaleidoMirror",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rosa, naranja, malva, vino; ojos y mariposa simétricos",
+  "busquedas": [
+   "motion design",
+   "motion design animation"
+  ],
+  "titulo": "Motion inspiration - Spotlight"
+ },
+ {
+  "id": "e1_AfqPShzokRPP12dXXntgFlQBZ-hl3beZpvPcWBNcOWKHt-EfoZLZcg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzokRPP12dXXntgFlQBZ-hl3beZpvPcWBNcOWKHt-EfoZLZcg/",
+  "tecnica": "título serif rojo sobre escena retro con IA",
+  "estilo": "2D pictórico con grano",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Serif rojo itálico, pintura naranja, tono sepia con grano",
+  "busquedas": [
+   "motion design",
+   "motion graphics"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShyT_AeYQdU1f87KGAEi78tX-zJeGRoj9GSPXBkKmgCIQOKamA",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyT_AeYQdU1f87KGAEi78tX-zJeGRoj9GSPXBkKmgCIQOKamA/",
+  "tecnica": "texto que se difumina hacia abajo tras estatua",
+  "estilo": "Collage / papel rasgado",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Granate, estatua B/N, blur creciente por línea",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design inspiration"
+  ],
+  "titulo": "Branding Secrets no One Tells You."
+ },
+ {
+  "id": "e1_AfqPShyYVTH-eS2hSoqkWb_i1SmPd-K37g78hgc0a-5pRdKMAGBD",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyYVTH-eS2hSoqkWb_i1SmPd-K37g78hgc0a-5pRdKMAGBD/",
+  "tecnica": "tarjetas antes/después con subtítulo amarillo",
+  "estilo": "Retención creator",
+  "preset": "nuevo:BeforeAfterSplit",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco, blobs naranja, dos tarjetas verticales, acento amarillo",
+  "busquedas": [
+   "motion design",
+   "motion graphics"
+  ],
+  "titulo": "Real estate video editing inspiration."
+ },
+ {
+  "id": "e1_AfqPShxl8SWKJccqDqeTDKpYuxCQEYwimaS_Vu76s7XiHRLYisMB",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxl8SWKJccqDqeTDKpYuxCQEYwimaS_Vu76s7XiHRLYisMB/",
+  "tecnica": "letras infladas brillantes con partículas",
+  "estilo": "3D soft / clay / satisfying",
+  "preset": "BlenderLayer",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Verde y rosa translúcidos, cielo azul, corazones y estrellas",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShx6kvLZVM7dmB8BEyMNUH42-2pYK3ngZUKIQjYrjA2Oc5da",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx6kvLZVM7dmB8BEyMNUH42-2pYK3ngZUKIQjYrjA2Oc5da/",
+  "tecnica": "forma de vidrio fluido naranja render IA",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "blender",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Render IA decorativo sin técnica trasladable",
+  "busquedas": [
+   "motion design"
+  ],
+  "titulo": "Abstract AI-Generated Glass Animation | Fluid Organic Motion Design"
+ },
+ {
+  "id": "e1_AfqPShzYOTpGFmr3R3rG9wXiD0jrzwRiFzHFlMFYfVllU9MgQ9_r",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzYOTpGFmr3R3rG9wXiD0jrzwRiFzHFlMFYfVllU9MgQ9_r/",
+  "tecnica": "ojo que reemplaza letra en titular con línea vertical",
+  "estilo": "Collage / papel rasgado",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Papel gris, serif y grotesca negras, línea vertical gris",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Video editing 💖❣️"
+ },
+ {
+  "id": "e1_AfqPShwOcmL0ijmKaBGZuvrPLUXUOVBJVWLEnjkekePGB_D-IugTnw",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwOcmL0ijmKaBGZuvrPLUXUOVBJVWLEnjkekePGB_D-IugTnw/",
+  "tecnica": "trazo grueso azul que se dibuja sobre título suizo",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "LineDraw",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Serie \"Designing Motion for Instagram\" (studio.baseline)",
+  "nota": "Azul puro, trazo S de 90 px, Helvética negra sobre gris",
+  "busquedas": [
+   "motion design"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxB3I5LRPb1bhGZhzJd9fawixZxBHYqdzYNyn3quz1DUlqo",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxB3I5LRPb1bhGZhzJd9fawixZxBHYqdzYNyn3quz1DUlqo/",
+  "tecnica": "lata de refresco con flores y frambuesas",
+  "estilo": "Producto premium / keynote",
+  "preset": "BlenderLayer",
+  "motor": "blender",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Foto de producto, sin movimiento visible",
+  "busquedas": [
+   "motion design"
+  ],
+  "titulo": "Poppi Motion Design"
+ },
+ {
+  "id": "e1_AfqPShx0CJDcB_-hHIZficugQiOF3IrAA9it_XlWYlkjb0Vq_J0z",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx0CJDcB_-hHIZficugQiOF3IrAA9it_XlWYlkjb0Vq_J0z/",
+  "tecnica": "tarjetas antes/después con titular naranja",
+  "estilo": "Retención creator",
+  "preset": "nuevo:BeforeAfterSplit",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Naranja degradado, tarjeta pequeña y grande, subtítulo con serif",
+  "busquedas": [
+   "motion design",
+   "motion graphics"
+  ],
+  "titulo": "Viral talking head motion | Dm if you want upgrade your social media"
+ },
+ {
+  "id": "e1_AfqPShwlqD1kGwIn4-vlXJi8eNjrPxmQ8_hs6kIuhPPG3OLE945e",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwlqD1kGwIn4-vlXJi8eNjrPxmQ8_hs6kIuhPPG3OLE945e/",
+  "tecnica": "filas del titular repetidas con cambio de color",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Crema, naranja a verde pastel por fila, grotesca extendida",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Collage Motion Graphics Animation"
+ },
+ {
+  "id": "e1_AfqPShy0Kf6v3AujDHP5NYTOWOu8sAId1LT0gRLwzytMJbXia_ZQ",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy0Kf6v3AujDHP5NYTOWOu8sAId1LT0gRLwzytMJbXia_ZQ/",
+  "tecnica": "mano hecha de puntos dither sobre cielo",
+  "estilo": "Dither / pixel / 1-bit",
+  "preset": "BayerDither",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Cavalry (cavalry.app)",
+  "nota": "Azul #3a3acc, puntos blancos, líneas de retícula, texto vertical",
+  "busquedas": [
+   "motion design"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxwRfNzWtvmnf52dtTAzn1-2RhKMoYyVMh4HTCOrUzyHuycvA",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxwRfNzWtvmnf52dtTAzn1-2RhKMoYyVMh4HTCOrUzyHuycvA/",
+  "tecnica": "dial radial con meses y stickers",
+  "estilo": "Producto premium / keynote",
+  "preset": "nuevo:RadialDial",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Plantilla RECAP 06 gratis, Jitter (Rico Supply)",
+  "nota": "Negro, escala radial fina, stickers circulares, smiley amarillo",
+  "busquedas": [
+   "motion design"
+  ],
+  "titulo": "Rico Supply® Templates — Jitter"
+ },
+ {
+  "id": "e1_AfqPShzo6hx5ncLTd7qqrN9TWDzVQpTzkT5Onum5EjXClKVQir9B",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzo6hx5ncLTd7qqrN9TWDzVQpTzkT5Onum5EjXClKVQir9B/",
+  "tecnica": "discos iridiscentes flotando sobre caja",
+  "estilo": "Y2K / cromo",
+  "preset": "Parallax",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Negro, CDs rosa-azul-amarillo, caja de borde fino, glow blanco",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation"
+  ],
+  "titulo": "Murder on The Dancefloor - Loop"
+ },
+ {
+  "id": "e1_AfqPShyn4Taq9m3AqZmhPPRaf8XJ_k0lhqyRn35dQiYf2ZrZNYXvfA",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyn4Taq9m3AqZmhPPRaf8XJ_k0lhqyRn35dQiYf2ZrZNYXvfA/",
+  "tecnica": "tipografía mapeada en túnel curvado",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextTunnel",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Durazno sobre negro, letras en cilindro con perspectiva",
+  "busquedas": [
+   "motion design",
+   "kinetic typography"
+  ],
+  "titulo": "Typographic Motion Design Inspiration by Gimmick Studio"
+ },
+ {
+  "id": "e1_AfqPShz-o2BU9WTBuqmzzyzohBfnHPDRFrz0K5TtSByKjEDf5br6",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz-o2BU9WTBuqmzzyzohBfnHPDRFrz0K5TtSByKjEDf5br6/",
+  "tecnica": "mano ilustrada saca letras de máquina de escribir",
+  "estilo": "Cel / frame a frame / doodle",
+  "preset": "CharCascade",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Gris crema, mano rosa, letras negras grandes, líneas finas",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - Lumon"
+ },
+ {
+  "id": "e1_AfqPShwKufz2MnVgAVlOlOm6cw6ppth1WjFKvWb-M7zhSpbwdB-Nvg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwKufz2MnVgAVlOlOm6cw6ppth1WjFKvWb-M7zhSpbwdB-Nvg/",
+  "tecnica": "tarjetas apiladas con texturas sobre fondo oscuro",
+  "estilo": "Collage / papel rasgado",
+  "preset": "DepthCards",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "EarnEdits (earnedits.com): proyectos AE",
+  "nota": "Verde azulado oscuro, naranja quemado, papeles y tickets",
+  "busquedas": [
+   "motion design",
+   "motion graphics"
+  ],
+  "titulo": "Download After Effects Project Files Built for Video Editors"
+ },
+ {
+  "id": "e1_AfqPShySL3KYcFBZ5VH3XKjGO5EGju9JvYiKwqE_7cm0YV6Xse59",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShySL3KYcFBZ5VH3XKjGO5EGju9JvYiKwqE_7cm0YV6Xse59/",
+  "tecnica": "titular serif por palabras sobre foto con degradado",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "WordRotator",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Mezcla de plantillas de motion (Instagram)",
+  "nota": "Blanco, serif negra y gris degradado, tarjeta redondeada con foto",
+  "busquedas": [
+   "motion design",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxHu2OXYq9-hflBeJHEEn-s2w5P_3Qj0Z-Xf5NNRr8HpzbM",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxHu2OXYq9-hflBeJHEEn-s2w5P_3Qj0Z-Xf5NNRr8HpzbM/",
+  "tecnica": "retrato halftone recortado con borde rasgado en AE",
+  "estilo": "Collage / papel rasgado",
+  "preset": "PaperTear",
+  "motor": "ae",
+  "aplicable": true,
+  "recurso": "Captura de pantalla de After Effects (timeline visible)",
+  "nota": "Halftone B/N sobre rojo plano, rotación por golpe sin easing.",
+  "busquedas": [
+   "motion design"
+  ],
+  "titulo": "Motion inspiration - Speed"
+ },
+ {
+  "id": "e1_AfqPShzM9oguUeBSMbLydHg1CagAkFaJ9Zwbv_7S9rr1zg4oZMrSig",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzM9oguUeBSMbLydHg1CagAkFaJ9Zwbv_7S9rr1zg4oZMrSig/",
+  "tecnica": "texto con punto sólido que rebota, loop minimalista",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Verde bosque y menta, un solo punto, spring con overshoot.",
+  "busquedas": [
+   "motion design",
+   "motion graphics",
+   "motion design animation",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxgj4upTIKY7gnBye6IPK9ZMUxQfpaUWNrfhuKje7Xl4hlK",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxgj4upTIKY7gnBye6IPK9ZMUxQfpaUWNrfhuKje7Xl4hlK/",
+  "tecnica": "texto en perspectiva sobre curva con CC Smear",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextOnPath",
+  "motor": "ae",
+  "aplicable": true,
+  "recurso": "CC Smear (AE) con expresión effect('CC Smear')('From')=[0,55]",
+  "nota": "Rojo sobre rosa grisáceo, texto sigue el path, smear 0 a 55.",
+  "busquedas": [
+   "motion design",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - Peel"
+ },
+ {
+  "id": "e1_AfqPShwx-h5QjkWP-TmxMpiemkSbC7zK11y4unziJRHWgNDfjX8l",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwx-h5QjkWP-TmxMpiemkSbC7zK11y4unziJRHWgNDfjX8l/",
+  "tecnica": "texto extruido en perspectiva con rayos radiales y halftone",
+  "estilo": "Anime-inspired",
+  "preset": "nuevo:SpeedLines",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rayos rojo/rosa, extrusión morada con trama, contorno magenta.",
+  "busquedas": [
+   "motion design",
+   "motion graphics"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShy8oUMkdqSEWlt4W-74qk9sdhwXNzwqdVWsCrqlgVn4OoW5",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy8oUMkdqSEWlt4W-74qk9sdhwXNzwqdVWsCrqlgVn4OoW5/",
+  "tecnica": "letra reemplazada por objeto que rebota en logo sting",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "LogoSting",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Naranja plano #ff5a00, grotesca negra pesada, paleta con rebote.",
+  "busquedas": [
+   "motion design"
+  ],
+  "titulo": "MARTY SUPREME – Motion Graphics"
+ },
+ {
+  "id": "e1_AfqPShzz_mcqWAkvM1veTHGNHSPLGvJL107COJHU-l4q-NEazDly",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzz_mcqWAkvM1veTHGNHSPLGvJL107COJHU-l4q-NEazDly/",
+  "tecnica": "texto que enfoca desde blur con aberración cromática",
+  "estilo": "Analógico: glitch / VHS / datamosh",
+  "preset": "nuevo:BlurStack",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Fondo negro, números de calendario desenfocados, RGB split 2–3 px.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "kinetic typography",
+   "motion design inspiration"
+  ],
+  "titulo": "Success is made by action..."
+ },
+ {
+  "id": "e1_AfqPShzydgtk2l_VqUXf5DLKTqB2_gPudTgb4Ix_4BT-s5UYQ8Ro",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzydgtk2l_VqUXf5DLKTqB2_gPudTgb4Ix_4BT-s5UYQ8Ro/",
+  "tecnica": "billetes recortados entran en diagonal sobre titular",
+  "estilo": "Collage / papel rasgado",
+  "preset": "Parallax",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Plantilla AE 'Money Typography Animation' (Pinterest, sin enlace)",
+  "nota": "Fondo gris claro con retícula fina, texto sans peso mixto.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "Money Typography Animation - After Effects Template"
+ },
+ {
+  "id": "e1_AfqPShx9N4XcghWoy2fdxitPx4tsnEtSGQg6vrBE7wFnRQTw58TjPA",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx9N4XcghWoy2fdxitPx4tsnEtSGQg6vrBE7wFnRQTw58TjPA/",
+  "tecnica": "retrato halftone con garabatos de tiza y texto encerrado",
+  "estilo": "Collage / papel rasgado",
+  "preset": "MarkerHighlight",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rojo oscuro, B/N granulado, trazos de tiza blancos, círculo dibujado.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShz2nk2hp-hkicaHoWwpDTfTQJDEVXY_0EoVLDT1ZnbjiUjF",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz2nk2hp-hkicaHoWwpDTfTQJDEVXY_0EoVLDT1ZnbjiUjF/",
+  "tecnica": "recorte B/N con círculo rojo trasero y título condensado",
+  "estilo": "Collage / papel rasgado",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Círculo rojo detrás, título condensado blanco más script rojo.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": "Animated Infographics Reel | Motion Graphics for Marketing"
+ },
+ {
+  "id": "e1_AfqPShx0NtIUxtHtjdlzTI0nZ2IQ8HTD2Yocbe4it9oF2Ijm5e6x",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx0NtIUxtHtjdlzTI0nZ2IQ8HTD2Yocbe4it9oF2Ijm5e6x/",
+  "tecnica": "iconos de contorno en anillo que orbitan",
+  "estilo": "Coded / generativo / ASCII",
+  "preset": "LineDraw",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Trazo blanco fino 2 px sobre violeta; evitar halo neón excesivo.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Dynamic 2D Motion Graphics"
+ },
+ {
+  "id": "e1_AfqPShx_a_67i-CBbNupQjfHeXHtBuqA45J5xVJKnPj-Nbfj3d2aNA",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx_a_67i-CBbNupQjfHeXHtBuqA45J5xVJKnPj-Nbfj3d2aNA/",
+  "tecnica": "carrusel de tarjetas con swipe de dedo",
+  "estilo": "Producto premium / keynote",
+  "preset": "nuevo:CardCarousel",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Tarjetas blancas radio 24 sobre naranja con patrón ondulado, centro mayor.",
+  "busquedas": [
+   "motion graphics",
+   "motion graphics animation"
+  ],
+  "titulo": "Menu Card Motion graphics"
+ },
+ {
+  "id": "e1_AfqPShzYgRWUZ_VzD9SRpI4iqk7GnuysDgM1LMpj09s5Uj94-3Wagw",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzYgRWUZ_VzD9SRpI4iqk7GnuysDgM1LMpj09s5Uj94-3Wagw/",
+  "tecnica": "palabra repetida en mosaico tras recortes de monumentos",
+  "estilo": "Collage / papel rasgado",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Palabra verde menta pálido, recortes con borde crema, torre roja.",
+  "busquedas": [
+   "motion graphics",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Travel Motion Graphics"
+ },
+ {
+  "id": "e1_AfqPShwTJm4pCPacvKA4n6u32eW6nUYPeV8EL9t0figpfV5XOABc",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwTJm4pCPacvKA4n6u32eW6nUYPeV8EL9t0figpfV5XOABc/",
+  "tecnica": "ilustración plana cenital con personaje animal en portátil",
+  "estilo": "Cel / frame a frame / doodle",
+  "preset": "LottieLayer",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Vector plano naranja y verde, vista cenital, objetos entrando a pose.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "Motion inspiration - Office"
+ },
+ {
+  "id": "e1_AfqPShzCBmYzdimRAi48aJnMdK_gbOJbsgtxurdyao417aQi8ILHEg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzCBmYzdimRAi48aJnMdK_gbOJbsgtxurdyao417aQi8ILHEg/",
+  "tecnica": "interruptor de vidrio que morfa entre día y noche",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Píldora translúcida, knob blanco con spring, sol y nubes dentro.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Day/Night Toggle button"
+ },
+ {
+  "id": "e1_AfqPShyJnNx9oKj2YsuHr96vqu3kkk2LxGAJF48WLKFNukM1KrOcUg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyJnNx9oKj2YsuHr96vqu3kkk2LxGAJF48WLKFNukM1KrOcUg/",
+  "tecnica": "carpeta de vidrio 3D con cursor que despliega tarjetas",
+  "estilo": "Producto premium / keynote",
+  "preset": "BlenderLayer",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "Tutorial AE 'Spotify' (principiante a avanzado; curso, sin enlace)",
+  "nota": "Carpeta verde translúcida, cursor 3D, fondo verde oscuro degradado.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion design inspiration"
+  ],
+  "titulo": "after effects creat a spotify"
+ },
+ {
+  "id": "e1_AfqPShxsSDC0bvQidv82dW16QZhomdBCRxyYGkKzqWlxNkHmjECH",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxsSDC0bvQidv82dW16QZhomdBCRxyYGkKzqWlxNkHmjECH/",
+  "tecnica": "widgets 3D flotando sobre grilla en perspectiva",
+  "estilo": "Producto premium / keynote",
+  "preset": "DepthCards",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Tarjetas redondeadas con sombra suave sobre grilla azul, entran escalonadas.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "Widget Animation"
+ },
+ {
+  "id": "e1_AfqPShx3dtFtx81TIR7XCIX5wcIR8m0131AHyVt2BCxMO6sspoNlPg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx3dtFtx81TIR7XCIX5wcIR8m0131AHyVt2BCxMO6sspoNlPg/",
+  "tecnica": "hamburguesas se colocan en tablero 3 en línea con pop",
+  "estilo": "Producto premium / keynote",
+  "preset": "nuevo:CutoutPop",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Amarillo con patrón de cuadros, recortes con spring pop 6–8 f.",
+  "busquedas": [
+   "motion graphics",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion Graphics Yummy"
+ },
+ {
+  "id": "e1_AfqPShyV266T5LLayL6DH1X8xVZ5U6opNRyi4NgZJI7rPBfDL4ChnQ",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyV266T5LLayL6DH1X8xVZ5U6opNRyi4NgZJI7rPBfDL4ChnQ/",
+  "tecnica": "cinta ondulada de gradiente tras texto minimal",
+  "estilo": "Liquid & morph",
+  "preset": "nuevo:GradientFlow",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul profundo, ola luminosa suave, texto blanco semibold pequeño.",
+  "busquedas": [
+   "motion graphics",
+   "motion graphics animation"
+  ],
+  "titulo": "Apple's Liquid Glass Animation"
+ },
+ {
+  "id": "e1_AfqPShwqv3y7JJ7Kdx7CPIkNUoMST52peNPwVeKkHwVgMVSXYVMM",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwqv3y7JJ7Kdx7CPIkNUoMST52peNPwVeKkHwVgMVSXYVMM/",
+  "tecnica": "personaje plano editando texto con caja de selección",
+  "estilo": "Cel / frame a frame / doodle",
+  "preset": "LottieLayer",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Morado plano, caja de texto punteada, cursor, chispas rosas.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - Office"
+ },
+ {
+  "id": "e1_AfqPShxreYkIjGCGm_TSe3I3ppBbhVYdsNxLASDsKjJo-PDVfwdl",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxreYkIjGCGm_TSe3I3ppBbhVYdsNxLASDsKjJo-PDVfwdl/",
+  "tecnica": "recortes de relojes y cerebro que se pixela, texto sans y script",
+  "estilo": "Collage / papel rasgado",
+  "preset": "BayerDither",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Crema, sombras de palma desenfocadas, mezcla sans magenta y script.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": "Editing graphics inspiration day 1  the trending style in Instagram motion graphics"
+ },
+ {
+  "id": "e1_AfqPShxNKv4Ddz5Rl-hzY5dxPx7E1qoFwQn-HY--A8JPHBfv4fUO",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxNKv4Ddz5Rl-hzY5dxPx7E1qoFwQn-HY--A8JPHBfv4fUO/",
+  "tecnica": "manecilla gigante cruza el cuadro con titular serif",
+  "estilo": "Editorial-documental",
+  "preset": "clockWipeSpring",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Fondo blanco, arco azul marino con ticks, manecilla negra, ocre serif.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Time isn’t money 💰"
+ },
+ {
+  "id": "e1_AfqPShwuPH4Q1J4ZLEOUqypsDaRfxCzz1QyZzpovDKUMv2AjNT2I",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwuPH4Q1J4ZLEOUqypsDaRfxCzz1QyZzpovDKUMv2AjNT2I/",
+  "tecnica": "mano maniquí toca botón de vidrio con titular serif dorado",
+  "estilo": "Producto premium / keynote",
+  "preset": "BlenderLayer",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Negro, mano blanca, serif dorado grande, billetes desenfocados al fondo.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": "Minimal graphic / motion design video edit reference"
+ },
+ {
+  "id": "e1_AfqPShwISqZaaixVdDBeoGpyS8ApwRv5A80EHcWM83-nzhZrG-3G",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwISqZaaixVdDBeoGpyS8ApwRv5A80EHcWM83-nzhZrG-3G/",
+  "tecnica": "estrella de 7 puntas pulsa sobre bandas de color planas",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Coral, lima y violeta planos, estrella negra, globo pequeño centrado.",
+  "busquedas": [
+   "motion graphics",
+   "motion graphics animation"
+  ],
+  "titulo": "Motion inspiration - Space"
+ },
+ {
+  "id": "e1_AfqPShzoMS1q2FKPwg1dKTI5h3VgUVWrMd8yT50-I4YKCafvly1U",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzoMS1q2FKPwg1dKTI5h3VgUVWrMd8yT50-I4YKCafvly1U/",
+  "tecnica": "collage engraving con tentáculos sobre papel cuadriculado",
+  "estilo": "Collage / papel rasgado",
+  "preset": "PaperTear",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Banco grabado B/N, tentáculos rojos, papel arrugado, manchas verde pastel.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "I will produce a collage style explainer video"
+ },
+ {
+  "id": "e1_AfqPShwRK_43PLbCr4Ks8dGFhayeQjDYorW77azLk60blMW6fxb8",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwRK_43PLbCr4Ks8dGFhayeQjDYorW77azLk60blMW6fxb8/",
+  "tecnica": "carrusel de tarjetas con swipe de dedo",
+  "estilo": "Producto premium / keynote",
+  "preset": "nuevo:CardCarousel",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Duplicado conceptual de 107: tarjetas marrón sobre durazno con curvas de nivel.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": "Cafe Ad Animation Reference | Cozy Coffee Shop Product Video Inspiration"
+ },
+ {
+  "id": "e1_AfqPShzdSzGPQ9jpO0EZNpKMVimRar6bltQaANaSRYqId18PU3fF",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzdSzGPQ9jpO0EZNpKMVimRar6bltQaANaSRYqId18PU3fF/",
+  "tecnica": "cúpula degradada con flecha de trazo grueso",
+  "estilo": "Liquid & morph",
+  "preset": "nuevo:GradientFlow",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Cúpula violeta a azul, flecha cian gruesa; contener el glow.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": "Cyan Arrow Points Skyward Beneath a Violet Glowing Dome"
+ },
+ {
+  "id": "e1_AfqPShy9pnDqTEJyyKaIz9f8ZSopUUxxoEgYlmXL5y3CrpijUMkw",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy9pnDqTEJyyKaIz9f8ZSopUUxxoEgYlmXL5y3CrpijUMkw/",
+  "tecnica": "capas de papel con círculo rojo y título serif",
+  "estilo": "Collage / papel rasgado",
+  "preset": "PaperTear",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Estilo 'paper cut-out': círculo rojo, B/N recortado, serif, borde rasgado.",
+  "busquedas": [
+   "motion graphics",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "5 Motion Design Trends You Should Master in 2026"
+ },
+ {
+  "id": "e1_AfqPShwRBPJcO9R4_R9lbfsHm1b1I4VrkWxBjbMphDKEjBOYEXKi",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwRBPJcO9R4_R9lbfsHm1b1I4VrkWxBjbMphDKEjBOYEXKi/",
+  "tecnica": "haz de luz cónico con aros orbitales y grano fuerte",
+  "estilo": "2D pictórico con grano",
+  "preset": "Look",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul noche a violeta, grano alto, elipses finas, silueta pequeña.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "Itercept UFO"
+ },
+ {
+  "id": "e1_AfqPShyjodQCz3_iQAvyh239JvX-EOGw5xgS54Cs6A7WM-EnCJ-Tkw",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyjodQCz3_iQAvyh239JvX-EOGw5xgS54Cs6A7WM-EnCJ-Tkw/",
+  "tecnica": "ondas concéntricas de gradiente borroso",
+  "estilo": "Liquid & morph",
+  "preset": "nuevo:GradientFlow",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul, rosa y coral con blur, movimiento lento y ciclo en loop.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShzgx1jthzMtjk9GwqOFgK4l3LvqrqgAPHhfpLFirLcgn9laVg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzgx1jthzMtjk9GwqOFgK4l3LvqrqgAPHhfpLFirLcgn9laVg/",
+  "tecnica": "tarjetas de color que giran con texto rotado y espejo",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:FlipTiles",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Cuatro tarjetas radio 20: morado, naranja, verde, amarillo; giro 3D.",
+  "busquedas": [
+   "motion graphics",
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxqTmusyu8bCUzsY96uOV8mW69B20Hv5Y6R7QV3-taFqHdr",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxqTmusyu8bCUzsY96uOV8mW69B20Hv5Y6R7QV3-taFqHdr/",
+  "tecnica": "ciclos de caminata de personajes redondos en cuadrícula",
+  "estilo": "Cel / frame a frame / doodle",
+  "preset": "LottieLayer",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Loop Parade (loopparade.com), universo de personajes animados",
+  "nota": "Personajes blob de dos piernas, ciclo 12–24 f, paleta variada.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "Walk Cycles"
+ },
+ {
+  "id": "e1_AfqPShwRRCscGwMIkevH-7obzXpWm3BgYekCRcb4R8DVClIFMbHX",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwRRCscGwMIkevH-7obzXpWm3BgYekCRcb4R8DVClIFMbHX/",
+  "tecnica": "foto en cuadro redondeado rosa con titular sans y script",
+  "estilo": "Retención creator",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Gris degradado, manchas negras orgánicas, rosa #ff2d78, mezcla sans/script.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": "Drake Minimal Editing Style #aftereffects  #motiongraphics  #drake  #fyp  #viral"
+ },
+ {
+  "id": "e1_AfqPShx0HaRx1ZXysUkgzUvcSY34OIdtGMztqqAxu5qA4oHwPzr2Sg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx0HaRx1ZXysUkgzUvcSY34OIdtGMztqqAxu5qA4oHwPzr2Sg/",
+  "tecnica": "haz rojo plano sale del ojo sobre billete",
+  "estilo": "Collage / papel rasgado",
+  "preset": "Parallax",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Negro con textura de cuero, haz rojo ancho, billete con borde luminoso.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShytFAf6r8Ol4snn1G7B5ucPnQ6rBgCg6_Nde5rgX5mqX5cj",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShytFAf6r8Ol4snn1G7B5ucPnQ6rBgCg6_Nde5rgX5mqX5cj/",
+  "tecnica": "cápsula de vidrio sobre ola cian con destello",
+  "estilo": "Producto premium / keynote",
+  "preset": "BlenderLayer",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Marino a cian, cápsula translúcida, texto mono pequeño; glow mínimo.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "АНИМАЦИИ, ГРАФИКА ДЛЯ  INSTAGRAM REELS, TIKTOK, YOUTUBE SHORTS. Часть 441"
+ },
+ {
+  "id": "e1_AfqPShw6m6-obIXT2DD38g2wFVrk0X1YeJz8gTwGCUqwVp2eYN0",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShw6m6-obIXT2DD38g2wFVrk0X1YeJz8gTwGCUqwVp2eYN0/",
+  "tecnica": "wordmark con separación RGB cian y rojo",
+  "estilo": "Analógico: glitch / VHS / datamosh",
+  "preset": "GlitchHit",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre #151515, desplazamiento RGB 3–6 px en eventos de 2–6 f.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": "Tik Tok Motion Graphics funny and inspirational videos - Subscribe on Blinque"
+ },
+ {
+  "id": "e1_AfqPShxAZu8Q5fomf8bI3wb7Tzo7RwhHM-R_EpKU2lZdqYb6cO9s9A",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxAZu8Q5fomf8bI3wb7Tzo7RwhHM-R_EpKU2lZdqYb6cO9s9A/",
+  "tecnica": "rostro 3D que se deshace en cubos tras titular enorme",
+  "estilo": "Mixed media que salta de dimensión",
+  "preset": "nuevo:ParticleDisintegrate",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Condensada borgoña gigante, máscara blanca, cubos saliendo, gris radial.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShzP9lgG52mcaJwQoqmwtKauihauxNvHOC4wmGA7rpwLI1K8",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzP9lgG52mcaJwQoqmwtKauihauxNvHOC4wmGA7rpwLI1K8/",
+  "tecnica": "burbujas de chat de vidrio esmerilado que se apilan",
+  "estilo": "3D soft / clay / satisfying",
+  "preset": "DepthCards",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Burbujas blanco y naranja con sombra suave, fondo azul claro neutro.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": "Your message doesn’t have to be perfect."
+ },
+ {
+  "id": "e1_AfqPShxLQ5mdXhz2faKORVYCjVjXlyjk_0gqcnf59_g9FAo5CHqe",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxLQ5mdXhz2faKORVYCjVjXlyjk_0gqcnf59_g9FAo5CHqe/",
+  "tecnica": "retícula 3x3 de formas geométricas que cambian por celda",
+  "estilo": "Coded / generativo / ASCII",
+  "preset": "nuevo:ProceduralArray",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Naranja, azul eléctrico, rosa, crema y negro; cambio cada 8–12 f.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation"
+  ],
+  "titulo": "Shape Animation"
+ },
+ {
+  "id": "e1_AfqPShybCSrlAzyAsKNSHNJWYDAODlxeZbEWbwz45LxzRSZI2Y9z",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShybCSrlAzyAsKNSHNJWYDAODlxeZbEWbwz45LxzRSZI2Y9z/",
+  "tecnica": "tarjetas antes y después con subtítulo de palabra clave",
+  "estilo": "Retención creator",
+  "preset": "nuevo:BeforeAfterSplit",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Tarjetas verticales radio 20 sobre blanco, barra roja bajo palabra itálica.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": "Modern talking head"
+ },
+ {
+  "id": "e1_AfqPShz4DiG-X8cztNRA9aDHIM3fNfGEtAcell5orc5r8Id8X0lx",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz4DiG-X8cztNRA9aDHIM3fNfGEtAcell5orc5r8Id8X0lx/",
+  "tecnica": "cuadrado redondeado que morfa con squash",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Amarillo #f2cb12 plano, squircle rojo, ease in-out con overshoot.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "Morphing Animation"
+ },
+ {
+  "id": "e1_AfqPShxbGdImZvrwf8SM6aNUKWpHrtvZ_FdFf_1mCYnqp10U3if0",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxbGdImZvrwf8SM6aNUKWpHrtvZ_FdFf_1mCYnqp10U3if0/",
+  "tecnica": "palabras en arco que giran como anillo de texto",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:CylinderText",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Amarillo sobre coral, texto curvado a ambos lados, escala por velocidad.",
+  "busquedas": [
+   "motion graphics",
+   "motion graphics animation",
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography"
+ },
+ {
+  "id": "e1_AfqPShwUZyD4m2bCIC7XVuP8W5G_ZfyCbqqbt6zuYM3_52WvaqU5",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwUZyD4m2bCIC7XVuP8W5G_ZfyCbqqbt6zuYM3_52WvaqU5/",
+  "tecnica": "grilla bento de tarjetas verdes con iconos y gráficos",
+  "estilo": "Data viz animada",
+  "preset": "nuevo:BentoGrid",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Verdes monocromo, tarjetas con barras y donuts, entrada escalonada 2–3 f.",
+  "busquedas": [
+   "motion graphics",
+   "motion graphics animation"
+  ],
+  "titulo": "Motion Inspiration - Green"
+ },
+ {
+  "id": "e1_AfqPShzfktpK1KjjVUpNqceqT6d6YhPgPs8t68v3dnF87ll-hU2_",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzfktpK1KjjVUpNqceqT6d6YhPgPs8t68v3dnF87ll-hU2_/",
+  "tecnica": "ilustración plana con grano y personaje de brazos articulados",
+  "estilo": "2D pictórico con grano",
+  "preset": "LottieLayer",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Negro con grano, arcoíris, morado y ocre, extremidades como rigs.",
+  "busquedas": [
+   "motion graphics",
+   "motion graphics animation"
+  ],
+  "titulo": "Motion inspiration - Nature"
+ },
+ {
+  "id": "e1_AfqPShzI5Ucy5TcK-Ct8fbmZHK9ls-gcxvDUJnZDVCpa6F0fJ2KL",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzI5Ucy5TcK-Ct8fbmZHK9ls-gcxvDUJnZDVCpa6F0fJ2KL/",
+  "tecnica": "logo dentro de lente circular con borde luminoso",
+  "estilo": "Producto premium / keynote",
+  "preset": "LogoSting",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Aro crema con refracción, formas azul y naranja salen, texto blanco.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": "Motion inspiration - Shapes"
+ },
+ {
+  "id": "e1_AfqPShyXl1CF-KDOd4vjfyHPjMPAZd1EDjnm_vEvJ2PupX0FQETvGg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyXl1CF-KDOd4vjfyHPjMPAZd1EDjnm_vEvJ2PupX0FQETvGg/",
+  "tecnica": "cloche que se levanta revelando titular",
+  "estilo": "Mixed media que salta de dimensión",
+  "preset": "SplitReveal",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Manos y cloche negro mate, fondo blanco roto, Montserrat bold gris.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": "Impressive Growth"
+ },
+ {
+  "id": "e1_AfqPShwy_ItLQNF8rs4fEfZuyqzSIrWa0nP3izagVj9pg36hL1pEYg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwy_ItLQNF8rs4fEfZuyqzSIrWa0nP3izagVj9pg36hL1pEYg/",
+  "tecnica": "personaje con laptop bajo haz cónico y rótulo SOON",
+  "estilo": "Cel / frame a frame / doodle",
+  "preset": "LottieLayer",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Verde azulado sobre marino, haz cónico, rótulo con pulso; glow contenido.",
+  "busquedas": [
+   "motion graphics",
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "Soon! | boim studio"
+ },
+ {
+  "id": "e1_AfqPShxDHUKabP0oNOU6eClgczU2if75Agf8wo1f7VaQE9rEGAXU",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxDHUKabP0oNOU6eClgczU2if75Agf8wo1f7VaQE9rEGAXU/",
+  "tecnica": "blob metaball con tarjetas rotadas y grano grueso",
+  "estilo": "Liquid & morph",
+  "preset": "GooeyMerge",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Tutorial IG 'Textured Motion Graphics in After Effects' (sin enlace)",
+  "nota": "Degradado rojo a naranja, grano gordo, blob rosa a amarillo.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShy0FOrCVJdMtZ4BRJsJWjAZQLO5Q_cnVJpuQANCogGrArsY",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy0FOrCVJdMtZ4BRJsJWjAZQLO5Q_cnVJpuQANCogGrArsY/",
+  "tecnica": "tarjetas de ponentes con etiqueta vertical de rol",
+  "estilo": "Nativo 9:16",
+  "preset": "LowerThird",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Paneles verde y azul violeta, nombre condensado blanco, etiqueta vertical.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": "Motion design"
+ },
+ {
+  "id": "e1_AfqPShxGUMhPQRpLxJE39wHd6svWcbJ09VdN2Qis5Rv3hpGBSZE6",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxGUMhPQRpLxJE39wHd6svWcbJ09VdN2Qis5Rv3hpGBSZE6/",
+  "tecnica": "esfera de gradiente con anillo y wiggle",
+  "estilo": "Liquid & morph",
+  "preset": "nuevo:GradientFlow",
+  "motor": "ae",
+  "aplicable": true,
+  "recurso": "Expresión wiggle(0.5,280) en 'gradient ball' (breakdown en Instagram)",
+  "nota": "Anillo luminoso rosa y azul sobre negro, captura de timeline de AE.",
+  "busquedas": [
+   "motion graphics"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxZ6O6bnrFl2DxeTfkaS0aW6hbUdAdDPu7ucAk25QMvDqvM",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxZ6O6bnrFl2DxeTfkaS0aW6hbUdAdDPu7ucAk25QMvDqvM/",
+  "tecnica": "tarjeta de teléfono con píldora Before y After",
+  "estilo": "Editorial-documental",
+  "preset": "nuevo:BeforeAfterSplit",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Tarjeta blanca radio 40 sobre azul claro, collage B/N con azul #2f6bff.",
+  "busquedas": [
+   "motion graphics",
+   "motion graphics animation"
+  ],
+  "titulo": "Fractional Ownership Explained | Motion Graphics & Finance Animation"
+ },
+ {
+  "id": "e1_AfqPShzoQc5Evv3B_38QDRy6x18ZAXg_UoYt1qFPeMwz27sd0nFv",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzoQc5Evv3B_38QDRy6x18ZAXg_UoYt1qFPeMwz27sd0nFv/",
+  "tecnica": "titular itálico con chispas de cuatro puntas",
+  "estilo": "Producto premium / keynote",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Negro verdoso, itálica verde #22e07a, cruz verde borrosa; sin halo duro.",
+  "busquedas": [
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "Minimal graphic / motion design video edit"
+ },
+ {
+  "id": "e1_AfqPShxWCwWL5npCmH5O-gjPohBdkwZuM3nX3L2JQ6QuBotE_7NM",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxWCwWL5npCmH5O-gjPohBdkwZuM3nX3L2JQ6QuBotE_7NM/",
+  "tecnica": "carrusel 3D de tarjetas con texto outline gigante y HUD",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "DepthCards",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Prompt/preset 'MOTION' ofrecido por comentario en Instagram (lead magnet)",
+  "nota": "Naranja #f64f1c, outline negro, tarjetas con iconos, metadatos mono.",
+  "busquedas": [
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxjtrFOGg30fL3ZX34WrhKPCasZrLdRe5EK7sn7t35YPntl",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxjtrFOGg30fL3ZX34WrhKPCasZrLdRe5EK7sn7t35YPntl/",
+  "tecnica": "ciclista de frente en loop de pedaleo",
+  "estilo": "Cel / frame a frame / doodle",
+  "preset": "LottieLayer",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Morado plano, ciclista pequeño sobre colina blanca, ciclo de 12 f.",
+  "busquedas": [
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "Cycling Animation Front view"
+ },
+ {
+  "id": "e1_AfqPShw1yYTrcvKjAu_MgAOX_YhjHFw28H4yBZ0mwSJx4iEzHD_9",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShw1yYTrcvKjAu_MgAOX_YhjHFw28H4yBZ0mwSJx4iEzHD_9/",
+  "tecnica": "araña B/N sobre telaraña roja con cinta de título",
+  "estilo": "Collage / papel rasgado",
+  "preset": "PaperTear",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Papel sucio, telaraña roja, cinta roja rasgada con texto blanco.",
+  "busquedas": [
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "Graphic Poster Animation  | Motion Graphic | Motion Design | Motivational Quotes"
+ },
+ {
+  "id": "e1_AfqPShw5GWiTpCJmq7vaCK9U5S0nGLFnMM376elNanJG4u5NLfi1",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShw5GWiTpCJmq7vaCK9U5S0nGLFnMM376elNanJG4u5NLfi1/",
+  "tecnica": "cubo de Rubik 3D con caras pixel que rota",
+  "estilo": "3D soft / clay / satisfying",
+  "preset": "BlenderLayer",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Cubo azul y amarillo, caras 1-bit, fondo verde pálido, marcos de esquina.",
+  "busquedas": [
+   "motion design animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Rotating Rubik's Cube Animation 3D"
+ },
+ {
+  "id": "e1_AfqPShwOohrpuzld7VIicHv3EMIUlak6YB8gbj836IKxhh6wHPiB",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwOohrpuzld7VIicHv3EMIUlak6YB8gbj836IKxhh6wHPiB/",
+  "tecnica": "banda plegada en espiral con esfera iridiscente",
+  "estilo": "3D soft / clay / satisfying",
+  "preset": "BlenderLayer",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Abanico azul a violeta sobre negro, esfera pastel, rotación lenta.",
+  "busquedas": [
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShwJy1ueUmvID4_EKIday4AjN__K6ZG4NjBZZJX6Qx12rHLL",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwJy1ueUmvID4_EKIday4AjN__K6ZG4NjBZZJX6Qx12rHLL/",
+  "tecnica": "cintas onduladas luminosas que salen de un libro",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rosa a amarillo sobre negro, paths ondulantes; glow neón a evitar.",
+  "busquedas": [
+   "motion design animation"
+  ],
+  "titulo": "Motion inspiration - Learn"
+ },
+ {
+  "id": "e1_AfqPShzGArC-MvLI6sy8p8DbbrWEV5I1h-M_a7CWjkPFwjUrY49t",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzGArC-MvLI6sy8p8DbbrWEV5I1h-M_a7CWjkPFwjUrY49t/",
+  "tecnica": "siluetas planas sobre fondo coral con textura",
+  "estilo": "Cel / frame a frame / doodle",
+  "preset": "LottieLayer",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul marino sobre coral #e85470, cortes de rostro, textura suave.",
+  "busquedas": [
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "Motion inspiration - Children"
+ },
+ {
+  "id": "e1_AfqPShzTwYqEiFw-l0w-cseib5AGrnfaU_vL-u7BH_8VbRS5AAtQ",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzTwYqEiFw-l0w-cseib5AGrnfaU_vL-u7BH_8VbRS5AAtQ/",
+  "tecnica": "mano vectorial sostiene teléfono del que salen tarjetas",
+  "estilo": "Producto premium / keynote",
+  "preset": "DepthCards",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Mano cian plana, teléfono con contorno negro grueso, fondo carbón.",
+  "busquedas": [
+   "motion design animation"
+  ],
+  "titulo": "Motion inspiration - Plastic"
+ },
+ {
+  "id": "e1_AfqPShwYpp9Lrpp6GcHA-aKrkWFmhfrI8KcZxL8-D5H7HofKmVYi",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwYpp9Lrpp6GcHA-aKrkWFmhfrI8KcZxL8-D5H7HofKmVYi/",
+  "tecnica": "retícula geométrica bauhaus con rotación por celda",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:ProceduralArray",
+  "motor": "ae",
+  "aplicable": true,
+  "recurso": "Tutorial YouTube 'Animate Geometric Pattern in After Effects - Bauhaus'",
+  "nota": "Medios círculos azul, naranja, amarillo y rosa sobre negro, giros de 90°.",
+  "busquedas": [
+   "motion design animation"
+  ],
+  "titulo": "How to Animate Geometric Pattern in After Effects - Bauhaus Style"
+ },
+ {
+  "id": "e1_AfqPShy8qVUJGdp2ef9Lff5YSzLu5G2_qoKeZaS8eOzb9LBTfsuM",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy8qVUJGdp2ef9Lff5YSzLu5G2_qoKeZaS8eOzb9LBTfsuM/",
+  "tecnica": "titular con líneas alternas outline, sólido y color",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "CharCascade",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Fondo navy, outline gris, amarillo y coral sólidos, alineación escalonada.",
+  "busquedas": [
+   "motion design animation",
+   "kinetic typography"
+  ],
+  "titulo": "2D animation. Motivation quotes"
+ },
+ {
+  "id": "e1_AfqPShz8Cdgw_Z4JmysJbw3cpVQpH_3qvBenUXQSio0O0aMRkyr3",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz8Cdgw_Z4JmysJbw3cpVQpH_3qvBenUXQSio0O0aMRkyr3/",
+  "tecnica": "silueta negra de personaje con borde desplazado",
+  "estilo": "Cel / frame a frame / doodle",
+  "preset": "LottieLayer",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Ilustración sin idea de movimiento trasladable visible en el cuadro.",
+  "busquedas": [
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "editing is an art"
+ },
+ {
+  "id": "e1_AfqPShzKeUTyGcL5p53zHl87cy8BhClATQLxZNavwH--5hhpalQpPQ",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzKeUTyGcL5p53zHl87cy8BhClATQLxZNavwH--5hhpalQpPQ/",
+  "tecnica": "palabra clave en degradado con cursor y arco difuminado",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "WordRotator",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Fondo blanco, magenta a violeta, cursor de mano, arco rosa suave.",
+  "busquedas": [
+   "motion design animation"
+  ],
+  "titulo": "Dynamic Text Animation for SaaS Product Presentation"
+ },
+ {
+  "id": "e1_AfqPShy-389cism7aBru0EwAxXZlSdRkfn1ZBrSjSTdOUtKwuXeU",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy-389cism7aBru0EwAxXZlSdRkfn1ZBrSjSTdOUtKwuXeU/",
+  "tecnica": "squircle negro que morfa entre logos",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "GSAP MorphSVG (madebybeings.com); en kb/13 solo como dependencia",
+  "nota": "Verde lima #b8f562 con grano, squircle negro, ease in-out.",
+  "busquedas": [
+   "motion design animation"
+  ],
+  "titulo": "Morphing Logo Animation using GSAP’s MorphSVG Plugin"
+ },
+ {
+  "id": "e1_AfqPShx6ylZkgEVmUj9Y0Tpc-HhWGz91bpR8dlSsJPzq3zQ6lYJG",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx6ylZkgEVmUj9Y0Tpc-HhWGz91bpR8dlSsJPzq3zQ6lYJG/",
+  "tecnica": "dos semicírculos de gradiente enormes con círculo central",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Verde azulado a rojo sobre naranja, escala por golpe, un círculo pequeño.",
+  "busquedas": [
+   "motion design animation",
+   "motion graphics animation"
+  ],
+  "titulo": "Geometric_Animation"
+ },
+ {
+  "id": "e1_AfqPShxqv5ptaAOW24p8XFjbLOAKlOsrfdMqnZkQeqm4_Czk_AZc",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxqv5ptaAOW24p8XFjbLOAKlOsrfdMqnZkQeqm4_Czk_AZc/",
+  "tecnica": "esfera de gradiente con anillo fino orbitando",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Ravie.co (Austin Bauwens), referente de loops 2D",
+  "nota": "Anillo violeta 2 px, esfera rosa a naranja, fondo azul noche.",
+  "busquedas": [
+   "motion design animation"
+  ],
+  "titulo": "Alive - Loop"
+ },
+ {
+  "id": "e1_AfqPShykGCUAmhOXVMasY6HQ4WZm6TDXI9t4kOtpDgzJNHB_eS_2",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShykGCUAmhOXVMasY6HQ4WZm6TDXI9t4kOtpDgzJNHB_eS_2/",
+  "tecnica": "foto sepia con halftone y texto en papel rasgado encerrado",
+  "estilo": "Collage / papel rasgado",
+  "preset": "PaperTear",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Sepia con trama, recorte crema, círculo dorado a trazo, papel blanco.",
+  "busquedas": [
+   "motion graphics animation"
+  ],
+  "titulo": "Inspiration begins with great ideas"
+ },
+ {
+  "id": "e1_AfqPShw3DEu2itIQDgpiISgzpkkFsf7PwnEMXXj-GzzBAAsxyqkI",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShw3DEu2itIQDgpiISgzpkkFsf7PwnEMXXj-GzzBAAsxyqkI/",
+  "tecnica": "cámara B/N recortada con círculo discontinuo a 12 fps",
+  "estilo": "Collage / papel rasgado",
+  "preset": "PaperTear",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rojo #e5412d con grano y polvo, círculo discontinuo girando, 12 fps.",
+  "busquedas": [
+   "motion graphics animation"
+  ],
+  "titulo": "Motion Graphics | Bird & Old Cameras - 12fps using After Effects"
+ },
+ {
+  "id": "e1_AfqPShzO_A-zmKC85zM0m1OnCaeVbXlncsnpo4ecIldrojfrtnJo",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzO_A-zmKC85zM0m1OnCaeVbXlncsnpo4ecIldrojfrtnJo/",
+  "tecnica": "plato recortado con tipografía condensada y script",
+  "estilo": "Producto premium / keynote",
+  "preset": "nuevo:CutoutPop",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco piedra, condensada naranja #f0510f, script, hojas y chiles.",
+  "busquedas": [
+   "motion graphics animation"
+  ],
+  "titulo": "MOTION FOR ADS"
+ },
+ {
+  "id": "e1_AfqPShwU33pGHBMJozUzZNBGLiBnBrVDPoSUy9Cx2R_g9iZ-tfM7",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwU33pGHBMJozUzZNBGLiBnBrVDPoSUy9Cx2R_g9iZ-tfM7/",
+  "tecnica": "ruleta segmentada con figura caminando y grano grueso",
+  "estilo": "Risografía e impresión",
+  "preset": "RisoLayer",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rojos en tres tonos, grano grueso, figura negra al pie, rueda rosa.",
+  "busquedas": [
+   "motion graphics animation"
+  ],
+  "titulo": "La ruleta del destino "
+ },
+ {
+  "id": "e1_AfqPShzUqeoZLOuj6CNbMj0mQWHjWe_43qh81an3ocrZ9xjIICE0",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzUqeoZLOuj6CNbMj0mQWHjWe_43qh81an3ocrZ9xjIICE0/",
+  "tecnica": "edificio recortado con sol amarillo y pájaros en papel arrugado",
+  "estilo": "Collage / papel rasgado",
+  "preset": "PaperTear",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Edificio B/N con borde amarillo, sol plano, pájaros negros.",
+  "busquedas": [
+   "motion graphics animation"
+  ],
+  "titulo": "RANGPUR MOTION ANIMATION"
+ },
+ {
+  "id": "e1_AfqPShxTWATwiIUjeCT3JiuhzVJMsmcr_XIZORUielluXBwIYUHz",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxTWATwiIUjeCT3JiuhzVJMsmcr_XIZORUielluXBwIYUHz/",
+  "tecnica": "título sticker con nubes y contorno negro grueso",
+  "estilo": "Cel / frame a frame / doodle",
+  "preset": "BoilLine",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Amarillo, rojo, verde, contorno negro 6–8 px, nubes ondulantes.",
+  "busquedas": [
+   "motion graphics animation"
+  ],
+  "titulo": "Gilsss Title Motion Graphics Animation"
+ },
+ {
+  "id": "e1_AfqPShxfQWwYAuFJtJT-yxi1yQn0sVxodiHiJeD8TH_7QAzpaL7Nyw",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxfQWwYAuFJtJT-yxi1yQn0sVxodiHiJeD8TH_7QAzpaL7Nyw/",
+  "tecnica": "lata con motion blur y objetos girando sobre magenta",
+  "estilo": "Producto premium / keynote",
+  "preset": "nuevo:CutoutPop",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Magenta #b3007d, lata inclinada, camarones y sombrillas con blur.",
+  "busquedas": [
+   "motion graphics animation"
+  ],
+  "titulo": "Pringles Commercial Ad Concept  Motion Graphics & 2D Product Animation"
+ },
+ {
+  "id": "e1_AfqPShwm97TBstcjgdhhzRmaIQdbi44PeNYFqyWA5Ub9uTkuSp6G",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwm97TBstcjgdhhzRmaIQdbi44PeNYFqyWA5Ub9uTkuSp6G/",
+  "tecnica": "dos esferas unidas por hilo como péndulo",
+  "estilo": "Coded / generativo / ASCII",
+  "preset": "nuevo:BeamConnector",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Marino con arcos, esfera iridiscente turquesa y lila, hilo de 1 px.",
+  "busquedas": [
+   "motion graphics animation"
+  ],
+  "titulo": "Motion Graphics Animation | SaaS Animation GIF for Website"
+ },
+ {
+  "id": "e1_AfqPShxjajt0eWX4K6CI9bMIe2kzNHE4FP5LQR0r0wsxf9wMRF6z",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxjajt0eWX4K6CI9bMIe2kzNHE4FP5LQR0r0wsxf9wMRF6z/",
+  "tecnica": "ilustración con texto outline detrás de montaña y grano",
+  "estilo": "2D pictórico con grano",
+  "preset": "Parallax",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul violeta con grano, texto contorno blanco, lancha en primer plano.",
+  "busquedas": [
+   "motion graphics animation"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxPYGpujB1d_2aq_xl2-5HOEi0cS0OUvhZPIElrdHFmPd-U",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxPYGpujB1d_2aq_xl2-5HOEi0cS0OUvhZPIElrdHFmPd-U/",
+  "tecnica": "personaje tomate que se parte con squash y stretch",
+  "estilo": "Cel / frame a frame / doodle",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul #2f8cff con formas angulares, tomate rosa, rabillo verde.",
+  "busquedas": [
+   "motion graphics animation"
+  ],
+  "titulo": "Motion inspiration - Tomato"
+ },
+ {
+  "id": "e1_AfqPShw1Cm8WwyCqj8AAKKp29GPre2_YEyUOXG2ovJtOyJanMMfohQ",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShw1Cm8WwyCqj8AAKKp29GPre2_YEyUOXG2ovJtOyJanMMfohQ/",
+  "tecnica": "foto cenital con tarjeta caricatura y caption sobre barra",
+  "estilo": "Retención creator",
+  "preset": "KaraokeCaption",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Papel cuadriculado, billetes, caption blanco sobre barra gris.",
+  "busquedas": [
+   "motion graphics animation"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShztgfI8O5pXWA9Lr6K4icw5U9eTI0XN_Y99vfTLxd6TuAgl",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShztgfI8O5pXWA9Lr6K4icw5U9eTI0XN_Y99vfTLxd6TuAgl/",
+  "tecnica": "escena pintada por capas con reflejo en agua",
+  "estilo": "2D pictórico con grano",
+  "preset": "Parallax",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Fabrik.io, Alex Grigg (director de animación) como referente",
+  "nota": "Ocres y teal, rana sobre roca, libélula con loop.",
+  "busquedas": [
+   "motion graphics animation"
+  ],
+  "titulo": "Alex Grigg⁠ － Animation Director"
+ },
+ {
+  "id": "e1_AfqPShwpTF_zYYUr0i9E8B4zO7zdZyiuTBvmPP_D5ugoWlJK7NY",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwpTF_zYYUr0i9E8B4zO7zdZyiuTBvmPP_D5ugoWlJK7NY/",
+  "tecnica": "círculos segmentados en bandas que se desplazan",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Naranja a beige, verde y turquesa sobre salvia #a8cfc2.",
+  "busquedas": [
+   "motion graphics animation"
+  ],
+  "titulo": "Beautiful Animation"
+ },
+ {
+  "id": "e1_AfqPShzeQDVnk4tSXae0NesbQSxFy1jAEPj2rlRRt_4A9WZYw-mg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzeQDVnk4tSXae0NesbQSxFy1jAEPj2rlRRt_4A9WZYw-mg/",
+  "tecnica": "letras gordas tipo nube con ojos y chispas",
+  "estilo": "Cel / frame a frame / doodle",
+  "preset": "BoilLine",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Adobe Fresco (dibujo cuadro a cuadro)",
+  "nota": "Blanco sobre naranja #ff8200, chispas negras de 4 puntas, contorno hirviendo.",
+  "busquedas": [
+   "motion graphics animation"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxWoQHH6WGbFmvmnBhHd4xDJgonqd4xkS_dpV-8g8JsR8cU",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxWoQHH6WGbFmvmnBhHd4xDJgonqd4xkS_dpV-8g8JsR8cU/",
+  "tecnica": "imagen en círculo oscuro que enfoca desde desenfoque",
+  "estilo": "Producto premium / keynote",
+  "preset": "nuevo:BlurStack",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Gris claro, círculo negro, blur 40 px a nítido en 12 f.",
+  "busquedas": [
+   "motion graphics animation"
+  ],
+  "titulo": "Performance isn’t created, it’s engineered. an edit for porsche"
+ },
+ {
+  "id": "e1_AfqPShxnkepQt5zhQbGTQsHKb9-qcoVN3GRmMiefQzmtdNeq_sJs",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxnkepQt5zhQbGTQsHKb9-qcoVN3GRmMiefQzmtdNeq_sJs/",
+  "tecnica": "palabra repetida en diagonal con relleno y contorno alternos",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Naranja y contorno fino, inclinación −20°, rodaja de naranja encima.",
+  "busquedas": [
+   "motion graphics animation",
+   "motion design inspiration"
+  ],
+  "titulo": "Motion Design - Fanta Laranja"
+ },
+ {
+  "id": "e1_AfqPShzTTx_VKp97rwZ_Hg2ALHBx3C4r--iH1pom5Sh7nb7lv5AI",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzTTx_VKp97rwZ_Hg2ALHBx3C4r--iH1pom5Sh7nb7lv5AI/",
+  "tecnica": "palabra extra-ancha sobre rojo con polvo",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rojo #e30000 con polvo, amarillo naranja, texto pequeño centrado.",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "H E A V Y"
+ },
+ {
+  "id": "e1_AfqPShxDQ9o0_u04wIETzIyxqZFxpL1EIR4A1RUQRGHwyFmHhWWD",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxDQ9o0_u04wIETzIyxqZFxpL1EIR4A1RUQRGHwyFmHhWWD/",
+  "tecnica": "letras gigantes recortadas por el cuadro, romana e itálica",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "VariableAxisType",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "richprjcts.com (Riccardo Agostinelli), referente de tipografía cinética",
+  "nota": "Blanco hueso sobre negro, grotesca suiza, escala por letra.",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Motion Design - Riccardo Agostinelli - Richprjcts"
+ },
+ {
+  "id": "e1_AfqPShzjMr1GQfqsWgY3cPN1OjrcNjo1mevGoBxSvCxDrAYc3uM",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzjMr1GQfqsWgY3cPN1OjrcNjo1mevGoBxSvCxDrAYc3uM/",
+  "tecnica": "letras cortadas en franjas que se desplazan en horizontal",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:SliceDisplace",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Póster 'Energy in Motion' (Hamburgo), principios de animación tipográfica",
+  "nota": "Blanco sobre negro, grotesca bold, franjas offset con corte duro.",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShzPUcDla2eX3Q1CDK9EtNFsbO6H3NoSnPcGn_MWs1Apk7a5",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzPUcDla2eX3Q1CDK9EtNFsbO6H3NoSnPcGn_MWs1Apk7a5/",
+  "tecnica": "texto negro sobre fondo blanco sin movimiento visible",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "WordWindowCaption",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Solo una línea de texto estático, sin información de motion.",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography Explainer Video"
+ },
+ {
+  "id": "e1_AfqPShwEm6--uZdRAX9vIEV3gw4nDAh57XYTD48ocAPlYBu5CBQe1A",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwEm6--uZdRAX9vIEV3gw4nDAh57XYTD48ocAPlYBu5CBQe1A/",
+  "tecnica": "titular condensado con cifra en serif itálica azul",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "CharCascade",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "chandanmalhotra.pages.dev (portafolio de reel cinético)",
+  "nota": "Hueso #ece7df, condensada negra, cifra azul #2a2aff, regla arriba.",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic typography reel: every word cut to the beat"
+ },
+ {
+  "id": "e1_AfqPShylh2iNP2z9UbuOdfkqX6DYNIrYpJls6h86PlArNXwu5KKK",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShylh2iNP2z9UbuOdfkqX6DYNIrYpJls6h86PlArNXwu5KKK/",
+  "tecnica": "paneles con texto repetido ondulando y cortado en bandas",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextWarp",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Plantilla Videohive 'Kinetic Typography' para After Effects",
+  "nota": "Cuatro paneles verde, negro y gris, texto en onda con bandas.",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography / animated type"
+ },
+ {
+  "id": "e1_AfqPShxLQDGQg69OE22nLsR6r3Nl3jHRLB4tEyGzV57jMiQ8d58",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxLQDGQg69OE22nLsR6r3Nl3jHRLB4tEyGzV57jMiQ8d58/",
+  "tecnica": "letras apiladas que se empujan y tiran en dos columnas",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Svmn (svmn.world), GIF de tipografía animada",
+  "nota": "Rosa pálido, rojo y blanco rosado, letras gigantes en columna.",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Push Pull"
+ },
+ {
+  "id": "e1_AfqPShxcTtDJ2_PTn50x-XMQPcIQ4P3h-ojTvVG8c1aALKyyEqxN",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxcTtDJ2_PTn50x-XMQPcIQ4P3h-ojTvVG8c1aALKyyEqxN/",
+  "tecnica": "texto negro mono a lo largo de un tubo con blur de profundidad",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextOnPath",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "Cavalry (app de motion procedural)",
+  "nota": "Naranja #ff5030, cinta lima y rosa, texto mono, blur por distancia.",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "kinetic typography for a music event in cavalry"
+ },
+ {
+  "id": "e1_AfqPShwON_2NbTsIlYIcHddwyhzsg2fbq8qht7YiBfF16Df8epuEqQ",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwON_2NbTsIlYIcHddwyhzsg2fbq8qht7YiBfF16Df8epuEqQ/",
+  "tecnica": "titular sobre planos isométricos con rotación de 90°",
+  "estilo": "Isométrico",
+  "preset": "IsoScene",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Mostaza, ONE blanco rotado, thing negro, TIME gris, ángulo 30°.",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "One Thing at a Time — Isometric Motion Design"
+ },
+ {
+  "id": "e1_AfqPShwTilx26tFtDzFPhgIuE-2Hgh-mlx2btMT03kqoTqaP9_ag",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwTilx26tFtDzFPhgIuE-2Hgh-mlx2btMT03kqoTqaP9_ag/",
+  "tecnica": "palabras con tipografías mezcladas y una rotada 90°",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "WordRotator",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rojo #d92a4f, palabras mostaza y amarillo, bloques desalineados.",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Create stylish kinetic lyric video"
+ },
+ {
+  "id": "e1_AfqPShxgR8TxN6tDLvBtBqtLGHWLzGrADtfnFYi-5vavmAkVXO6S",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxgR8TxN6tDLvBtBqtLGHWLzGrADtfnFYi-5vavmAkVXO6S/",
+  "tecnica": "texto con franjas desplazadas por ruido y barrido horizontal",
+  "estilo": "Analógico: glitch / VHS / datamosh",
+  "preset": "BoilLine",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Founders Grotesk (tipografía) en portafolio de Roberto Warner",
+  "nota": "Blanco sobre negro, grotesca bold, displacement por bandas con semilla.",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography Case Study 02 - Roberto Warner"
+ },
+ {
+  "id": "e1_AfqPShymgpb4yyVSQYnTW__ChFJbGB00LUds7a5CNU4a5RWxrn9K",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShymgpb4yyVSQYnTW__ChFJbGB00LUds7a5CNU4a5RWxrn9K/",
+  "tecnica": "texto con mapa de calor y desenfoque radial",
+  "estilo": "Analógico: glitch / VHS / datamosh",
+  "preset": "nuevo:HeatMapText",
+  "motor": "ae",
+  "aplicable": true,
+  "recurso": "Tutorial YouTube 'HeatMap Effect on Kinetic Text' (After Effects)",
+  "nota": "Halo amarillo, naranja y violeta, texto vertical; usar glow con medida.",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "HeatMap Effect on Kinetic Text in After Effect Tutorial"
+ },
+ {
+  "id": "e1_AfqPShwW9JogLrOPKMbYGXBO-fjqZuXYK6pX2ajYeAGgcx2ird22CA",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwW9JogLrOPKMbYGXBO-fjqZuXYK6pX2ajYeAGgcx2ird22CA/",
+  "tecnica": "palabra grande gris y línea con palabra acento naranja",
+  "estilo": "Retención creator",
+  "preset": "WordWindowCaption",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "rekhamotion.com (portafolio de reel cinético)",
+  "nota": "Negro #0b0b0b, FEW gris grande, 'actually' naranja #f27a1a.",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Everyone Talks AI, Few Build | Kinetic Typography Reel"
+ },
+ {
+  "id": "e1_AfqPShz7bkNXIz6lPyxdnWZ1xvgDCNvkpn8TkDZ_Awd3rZzwykH5",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz7bkNXIz6lPyxdnWZ1xvgDCNvkpn8TkDZ_Awd3rZzwykH5/",
+  "tecnica": "palabra repetida en cinco posiciones con peso y ancho animados",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "VariableAxisType",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre carbón, IN en retícula, letras estiradas.",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic typography experiment @theleze"
+ },
+ {
+  "id": "e1_AfqPShz9rIgAOYtFSrnmIKFGqvXG_JhTIQaccjN4ygP2Vm0loeo9Ng",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz9rIgAOYtFSrnmIKFGqvXG_JhTIQaccjN4ygP2Vm0loeo9Ng/",
+  "tecnica": "palabra repetida cinco veces con quemado y botella central",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "JUICE negro sobre gris claro, copias quemadas, botella al centro.",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography Beverage Ad Inspiration 🍊✨"
+ },
+ {
+  "id": "e1_AfqPShzun-v-C2Yw01SR2zC-1Ax2rZyFXuP4dZxGa_sr_uvzmfGYHw",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzun-v-C2Yw01SR2zC-1Ax2rZyFXuP4dZxGa_sr_uvzmfGYHw/",
+  "tecnica": "columna de palabra repetida a pleno ancho con filas invertidas",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco/negro alternando por fila, scroll vertical continuo, grotesca geométrica extra bold",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Motion - Typographic animation"
+ },
+ {
+  "id": "e1_AfqPShzW2tta_0k0xfRbEKSriXdkhr1hoF21REtVA2-6v82IeDti",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzW2tta_0k0xfRbEKSriXdkhr1hoF21REtVA2-6v82IeDti/",
+  "tecnica": "pila de palabra en contorno con una fila sólida",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Amarillo #FFFF00 y negro, itálica condensada, contorno fino, la fila llena sube por la pila",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShzH3ABV15CaH966p6JFN6K9CtaUup9aYvbHf8snfeNiE2qg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzH3ABV15CaH966p6JFN6K9CtaUup9aYvbHf8snfeNiE2qg/",
+  "tecnica": "copias apiladas con losa de color en diagonal",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Losa verde lima, 5 copias desplazadas en diagonal, la última llena",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShyhEuPxn7PAM4Gp5wsZFUfBvZE9ZPfGmHcXPIllaBQ0UjunFA",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyhEuPxn7PAM4Gp5wsZFUfBvZE9ZPfGmHcXPIllaBQ0UjunFA/",
+  "tecnica": "titular por líneas que caen con máscara de corte",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Mezcla itálica serif y sans bold, palabras caen y se asientan tras línea de máscara",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxkCYjhgRNpEPQvpes8byD37XjS7N82ltpNU1xqKDB_uJrN",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxkCYjhgRNpEPQvpes8byD37XjS7N82ltpNU1xqKDB_uJrN/",
+  "tecnica": "palabra estirada en tres filas apiladas",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Condensada blanca sobre negro, filas casi pegadas, estiramiento en Y",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShzIkIG502QtuazaO_Rm453IpZ12xQyilpTcR040Fo5V0CVp",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzIkIG502QtuazaO_Rm453IpZ12xQyilpTcR040Fo5V0CVp/",
+  "tecnica": "palabra sola con entrada lateral",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Una palabra sobre amarillo sin idea de movimiento trasladable",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography | Tech2morrow"
+ },
+ {
+  "id": "e1_AfqPShwv9cc62IUmUd8t8z7ya_3JQqOWBJp22ZiE1PEynZJ_zC5c",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwv9cc62IUmUd8t8z7ya_3JQqOWBJp22ZiE1PEynZJ_zC5c/",
+  "tecnica": "texto deformado por lente de burbuja oscura",
+  "estilo": "Liquid & morph",
+  "preset": "nuevo:TextWarp",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul eléctrico, letras grises, blob oscuro empuja las letras con overshoot",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShyJA-ifZJ67I8dKbEjL0Wu2PlKqBvXd2Zd3Nha-rM34Mtxa",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyJA-ifZJ67I8dKbEjL0Wu2PlKqBvXd2Zd3Nha-rM34Mtxa/",
+  "tecnica": "letras cayendo con bolas negras que las empujan",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "CharCascade",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Fondo gris cálido, dos puntos negros como impactos, tipografía pequeña",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShy6zwrtKG82zAflwfTr274D3oBOVdEWhXb0qCYJH3nA9Qet",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy6zwrtKG82zAflwfTr274D3oBOVdEWhXb0qCYJH3nA9Qet/",
+  "tecnica": "líneas de texto con cizalla en perspectiva que deslizan",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextWarp",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "@antonin.work (Instagram)",
+  "nota": "Blanco sobre negro DIN, líneas se inclinan y entran escalonadas",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShzJCqHr8asfkhc7bnYYpcL3F48Sntyy3Q-vVQOpAgo6VbzM",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzJCqHr8asfkhc7bnYYpcL3F48Sntyy3Q-vVQOpAgo6VbzM/",
+  "tecnica": "cita serif sobre foto compuesta",
+  "estilo": "Producto premium / keynote",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Foto de stock con cita itálica, sin técnica de movimiento propia",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Pressure Reveals You | Motion Graphics & Visual Storytelling"
+ },
+ {
+  "id": "e1_AfqPShxwsgH4arkYlCCHhBElKbgTvHNWWb4g1HDPrUPzs8eywqI2",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxwsgH4arkYlCCHhBElKbgTvHNWWb4g1HDPrUPzs8eywqI2/",
+  "tecnica": "texto con ondas de desplazamiento sobre póster arrugado",
+  "estilo": "Liquid & morph",
+  "preset": "nuevo:TextWarp",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Behance: Roberto Warner, Kinetic Typography Case Study 01",
+  "nota": "Negro sobre papel arrugado, filas con ripple creciente, textura de pliegues con Look",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography Case Study 01 - Roberto Warner"
+ },
+ {
+  "id": "e1_AfqPShwHFTAhsp-Zcxm5BeIeha3DcMmKN4xyIsVyJOkl_peYQ_n-",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwHFTAhsp-Zcxm5BeIeha3DcMmKN4xyIsVyJOkl_peYQ_n-/",
+  "tecnica": "letras partidas en franjas horizontales con destellos",
+  "estilo": "Analógico: glitch / VHS / datamosh",
+  "preset": "nuevo:SliceDisplace",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco/negro, franjas de 2 px, confeti de trazos en 4 colores en bordes",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShw7gzGFCzodMzywyJRtPqFGglTN1ApmEtT_IbNcCmS_5gtm",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShw7gzGFCzodMzywyJRtPqFGglTN1ApmEtT_IbNcCmS_5gtm/",
+  "tecnica": "letras rotando en anillo radial con grano",
+  "estilo": "Risografía e impresión",
+  "preset": "nuevo:TextOnPath",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Magenta con grano, centro triangular blanco, rotación radial lenta",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShwG9wEkW2HtLjLXxuBNIARk14rvy340nCtNr7z3eGKhVr2JWA",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwG9wEkW2HtLjLXxuBNIARk14rvy340nCtNr7z3eGKhVr2JWA/",
+  "tecnica": "speed lines en perspectiva con tipografía extrudida",
+  "estilo": "Collage / papel rasgado",
+  "preset": "SpeedLines",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Crema y azul eléctrico, líneas radiales al punto de fuga, HUD mono en esquinas",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography"
+ },
+ {
+  "id": "e1_AfqPShzmBQCCD8Q3kLbe0Bnc2lE3rZpI-EbhldcDDcAuH8r_WFal",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzmBQCCD8Q3kLbe0Bnc2lE3rZpI-EbhldcDDcAuH8r_WFal/",
+  "tecnica": "letras sueltas rotadas girando en el plano",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "CharCascade",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre violeta #5B00E0, letras en ángulos distintos, giro lento",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShypVCfS3tJchYA81tyUnijfcDyz8uaVUR9iLXzkqNPNG3CF",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShypVCfS3tJchYA81tyUnijfcDyz8uaVUR9iLXzkqNPNG3CF/",
+  "tecnica": "palabras gigantes girando que cortan el cuadro",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "CameraRig",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre negro, extra bold, rotación 20-30 grados, texto recortado por el borde",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShwC8LhokevAAeTweq6tNACjuegZBw3dIV1kDyAZeE1sWmou",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwC8LhokevAAeTweq6tNACjuegZBw3dIV1kDyAZeE1sWmou/",
+  "tecnica": "letra 3D extruida repetida y apilada",
+  "estilo": "Producto premium / keynote",
+  "preset": "nuevo:ExtrudedType",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Gris arcilla sobre negro, extrusión profunda, luz lateral dura",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShw43G9TKcAY4zj19dsY9xNrBVTPaO5z1mI1g2dXmsGoyf5Y",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShw43G9TKcAY4zj19dsY9xNrBVTPaO5z1mI1g2dXmsGoyf5Y/",
+  "tecnica": "bandas de color desplazadas con garabatos generativos",
+  "estilo": "Coded / generativo / ASCII",
+  "preset": "nuevo:SliceDisplace",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Generador tipográfico STG V.KRIS (UI visible en el pin)",
+  "nota": "Verde, magenta, azul saturados, fondo gris oscuro, bandas deslizan a distinta velocidad",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxMHs-8zCqQWtN6h6sSMW6xzRhe5l2LxHbq3XLJEzDdaKvIjw",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxMHs-8zCqQWtN6h6sSMW6xzRhe5l2LxHbq3XLJEzDdaKvIjw/",
+  "tecnica": "letras dispersas flotando alrededor de un símbolo",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "CharCascade",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rojo #C00000, letras negras muy espaciadas, avión de papel como ancla",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Typography Kinetic Motion Design by roku® studio"
+ },
+ {
+  "id": "e1_AfqPShydr2o_YlfePXv-fiI0IGo6zHymMK4tKECKYLXTZBxolP0a",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShydr2o_YlfePXv-fiI0IGo6zHymMK4tKECKYLXTZBxolP0a/",
+  "tecnica": "barra negra que se abre revelando palabra",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Fondo crema, palabra negra sobre barra, cierre con línea fina, 5 s",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic typography poster animated"
+ },
+ {
+  "id": "e1_AfqPShz2i-txnXKEhWitgmTS86-3Zker1nb1btwOa9p5kPSJxO_tfQ",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz2i-txnXKEhWitgmTS86-3Zker1nb1btwOa9p5kPSJxO_tfQ/",
+  "tecnica": "texto desgastado a 8-12 fps con trama riso",
+  "estilo": "Risografía e impresión",
+  "preset": "RisoLayer",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Magenta con grano, letras stencil, posterizeTime, loop corto",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShyLEVqNi4bI7SCFzUsZPgABj-fJC2MTpplCmGxxPcXu_clm",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyLEVqNi4bI7SCFzUsZPgABj-fJC2MTpplCmGxxPcXu_clm/",
+  "tecnica": "palabra blanca sobre negro",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "PunchIn",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Una palabra sin contexto visible de animación",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShwGYvEaTY7t-oug7lwjOLJTQuKi3pn-x4kxZ_qwkDpDmjzK",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwGYvEaTY7t-oug7lwjOLJTQuKi3pn-x4kxZ_qwkDpDmjzK/",
+  "tecnica": "reel de talking head con rótulos",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "KaraokeCaption",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Video de persona sin motion útil, título itálico dorado",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Educational Reel Edit & Motion Overlays"
+ },
+ {
+  "id": "e1_AfqPShx6ihbFOPBUreSwXoRqyWPrTlPZf61iia5xC-upvjoxPbaA",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx6ihbFOPBUreSwXoRqyWPrTlPZf61iia5xC-upvjoxPbaA/",
+  "tecnica": "copias que caen con sombra sobre póster arrugado",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Gris papel, 5 copias negras en degradé de opacidad, textura de papel",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShyTnqsP_55HHRZAu3v16C7oz4Y5xLZgoOzpKzpLzjLLCN0O",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyTnqsP_55HHRZAu3v16C7oz4Y5xLZgoOzpKzpLzjLLCN0O/",
+  "tecnica": "cuadrícula de bloques de color con letras como celdas",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:LetterGridBlocks",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Primarios planos, círculo amarillo central, letras llenan cada celda, entrada por stagger",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Run By The Sun - Andrew Hudson"
+ },
+ {
+  "id": "e1_AfqPShwRBBNtkbe6oY5mnuIgq4ZuY-ZtbfufnPWdkSXPW7hZphCJug",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwRBBNtkbe6oY5mnuIgq4ZuY-ZtbfufnPWdkSXPW7hZphCJug/",
+  "tecnica": "texto en espiral con copias decrecientes",
+  "estilo": "Coded / generativo / ASCII",
+  "preset": "nuevo:TextOnPath",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco/gris sobre negro, 3 vueltas, rotación continua con desfase por anillo",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShyMcTiNYLY2U0eVgQijKYT2broGnR5wJs1ZkEyjkjS03GDj7Q",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyMcTiNYLY2U0eVgQijKYT2broGnR5wJs1ZkEyjkjS03GDj7Q/",
+  "tecnica": "columnas de texto recortadas con corte horizontal glitch",
+  "estilo": "Analógico: glitch / VHS / datamosh",
+  "preset": "GlitchHit",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Amarillo, naranja, magenta sobre verde oscuro, cortes verticales de 2-6 f",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShy-JpsbFRmhvKl81naCOgoAJwD-6GwgiJepWdSjPq7GPZvz5w",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy-JpsbFRmhvKl81naCOgoAJwD-6GwgiJepWdSjPq7GPZvz5w/",
+  "tecnica": "texto líquido que ondula",
+  "estilo": "Liquid & morph",
+  "preset": "nuevo:TextWarp",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Payhip: pack Liquid Type Branding",
+  "nota": "Blanco sobre negro, letras con vaivén de onda, 3 filas",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Liquid Type Branding: Create Dynamic Kinetic Typography for Your Projects"
+ },
+ {
+  "id": "e1_AfqPShyIiMEdKjeXbnJyLJ3iit6pgiSapxMPEtvaZPUwIe1xVTM8",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyIiMEdKjeXbnJyLJ3iit6pgiSapxMPEtvaZPUwIe1xVTM8/",
+  "tecnica": "tira de 24 títulos con repetición y estirado",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Videohive: Modern Kinetic Typography Animation (24 títulos)",
+  "nota": "Paleta saturada mezclada, rellena columna con la misma palabra, versión vertical",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Modern Kinetic typography animation"
+ },
+ {
+  "id": "e1_AfqPShyzb2-W_PEUPD9aU0l0Sz_oERklfRHU0rlEichg283mEQ3d",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyzb2-W_PEUPD9aU0l0Sz_oERklfRHU0rlEichg283mEQ3d/",
+  "tecnica": "corredor de texto repetido en perspectiva",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextTunnel",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Abduzeedo: Making Kinetic Motion Posters From Home",
+  "nota": "Negro y gris, cuatro paredes con texto, palabra central al fondo",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Making Kinetic Motion Posters From Home"
+ },
+ {
+  "id": "e1_AfqPShyfNkLqsHM_1jECKbyINfMXRTe_QJpaYY2hvKt51X1u3LrO",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyfNkLqsHM_1jECKbyINfMXRTe_QJpaYY2hvKt51X1u3LrO/",
+  "tecnica": "titular apilado por líneas",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre negro, grotesca bold apretada, líneas entran escalonadas",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShzklPoAqH8ydAX2q2BNjMWmq2sihfUfARNKpEd7ixdc3ToaNg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzklPoAqH8ydAX2q2BNjMWmq2sihfUfARNKpEd7ixdc3ToaNg/",
+  "tecnica": "cintas planas 3D plegadas formando letras",
+  "estilo": "Mixed media que salta de dimensión",
+  "preset": "nuevo:ExtrudedType",
+  "motor": "ae",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul y rosa sobre gris oscuro, cintas que se pliegan, curso LABASAD",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography"
+ },
+ {
+  "id": "e1_AfqPShz2KsjafbUVplz1LAyQWAf5eUBV3pvaHFIcstuyscmqZH8B",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz2KsjafbUVplz1LAyQWAf5eUBV3pvaHFIcstuyscmqZH8B/",
+  "tecnica": "titular multilínea sobre color plano",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul con texto celeste condensado, tres líneas alineadas a la izquierda",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxm1tAqbcJf5bju2k2tRqQIqiqnl9f_1iHEtXw1E2pMeW0",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxm1tAqbcJf5bju2k2tRqQIqiqnl9f_1iHEtXw1E2pMeW0/",
+  "tecnica": "líneas de texto en perspectiva con reflejo espejo",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextWarp",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul #1A3BFF, texto blanco y negro, copias espejadas en cizalla 3D",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography"
+ },
+ {
+  "id": "e1_AfqPShz8E3N98BbqEdvv3g5bWRnLB9pNkM6HQ3IK3h3UGv80moGt",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz8E3N98BbqEdvv3g5bWRnLB9pNkM6HQ3IK3h3UGv80moGt/",
+  "tecnica": "alternancia rápida de variantes de color por golpe",
+  "estilo": "Analógico: glitch / VHS / datamosh",
+  "preset": "GlitchHit",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Palabra partida en dos filas, parpadeo blanco/naranja sobre negro",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "four word typography animation"
+ },
+ {
+  "id": "e1_AfqPShzX6npC9GsKicFRO2to_KZjkKMmV4X06OIZxSf1jmUOv0ue",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzX6npC9GsKicFRO2to_KZjkKMmV4X06OIZxSf1jmUOv0ue/",
+  "tecnica": "letra ensanchándose por eje de ancho",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "VariableAxisType",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Gris sobre azul, la A se estira horizontalmente y se repite",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxCv1Dx8SuUuiBsHNZl2Dh0T94JklSutYBRCLiPMIGiaB7X",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxCv1Dx8SuUuiBsHNZl2Dh0T94JklSutYBRCLiPMIGiaB7X/",
+  "tecnica": "espiral de texto repetido que gira",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextOnPath",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco/negro, cinco vueltas, letras se escalan hacia el centro",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "KINETIC TYPOGRAPHY POSTER"
+ },
+ {
+  "id": "e1_AfqPShxNTxObZf2jw-sKsEZEWepJTr4EJFG9ZKqyonpsTJbl6QbB",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxNTxObZf2jw-sKsEZEWepJTr4EJFG9ZKqyonpsTJbl6QbB/",
+  "tecnica": "rueda vertical de palabras con blur por distancia",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "WordRotator",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Gris suave, palabra activa negra, resto con blur y baja opacidad",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Text animation"
+ },
+ {
+  "id": "e1_AfqPShxgY8NyQ_dke95iNb5G93a02Tr6Le_bYjIzoqOfEU3tAUMV",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxgY8NyQ_dke95iNb5G93a02Tr6Le_bYjIzoqOfEU3tAUMV/",
+  "tecnica": "anillos concéntricos de texto en vórtice",
+  "estilo": "Coded / generativo / ASCII",
+  "preset": "nuevo:TextOnPath",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Behance: Kinetic Typography Experiments 02",
+  "nota": "Gris y negro, texto con guiones, 8 anillos, rotación alterna",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShx7tVmfQETinXtkYQ6npNGYKiG2R6_wTSXAuG174R7mtZj8",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx7tVmfQETinXtkYQ6npNGYKiG2R6_wTSXAuG174R7mtZj8/",
+  "tecnica": "anuncio de servicio de kinetic typography",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "WordRotator",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "Fiverr: gig de kinetic typography",
+  "nota": "Anuncio de freelance sin contenido visual útil",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "I will create kinetic typography video Onespace Freelance"
+ },
+ {
+  "id": "e1_AfqPShzDWMegNJsS0Xzibr6IN9peWM68hcIH7kF14qPTw4WkUKsL",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzDWMegNJsS0Xzibr6IN9peWM68hcIH7kF14qPTw4WkUKsL/",
+  "tecnica": "cinta tipográfica 3D girando",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextOnPath",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul, amarillo y blanco, banda con texto en inclinación 3D",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Зачем бизнесу моушн-дизайн: объясняем подробно"
+ },
+ {
+  "id": "e1_AfqPShyLPRfkEuoYpCWTBT__G7QkHkRqpnfMOn7VqRWWssKWIXcM",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyLPRfkEuoYpCWTBT__G7QkHkRqpnfMOn7VqRWWssKWIXcM/",
+  "tecnica": "palabra partida en mitades que se deslizan",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "SplitReveal",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "App Art Text (text.design)",
+  "nota": "Rojo sobre gris oscuro, mitades se cruzan en direcciones opuestas",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Motion typography in Art Text"
+ },
+ {
+  "id": "e1_AfqPShxRaJv5zqm97-5jhe2D_Wi7dNQbkqhY-N6zDqrUkHPXsF62",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxRaJv5zqm97-5jhe2D_Wi7dNQbkqhY-N6zDqrUkHPXsF62/",
+  "tecnica": "palabra gruesa con arañazos de película",
+  "estilo": "Collage / papel rasgado",
+  "preset": "Look",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Salmón #F47B67 sobre negro, rayas blancas finas, entrada con pop",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography"
+ },
+ {
+  "id": "e1_AfqPShy0o4jra9WzIKSbP59XSQJxoKMN0Ue2hcYlVQ-uZ1qgKPPm",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy0o4jra9WzIKSbP59XSQJxoKMN0Ue2hcYlVQ-uZ1qgKPPm/",
+  "tecnica": "letras que se funden en formas orgánicas",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre negro, contorno de letras muta en blob, 4 s",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography Poster Animation"
+ },
+ {
+  "id": "e1_AfqPShxsS_uNTwSIywmqgbt6tDshBdnxCrVYRbhEobyiOUvP67oc",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxsS_uNTwSIywmqgbt6tDshBdnxCrVYRbhEobyiOUvP67oc/",
+  "tecnica": "letras cortadas en columnas con desfase vertical",
+  "estilo": "Analógico: glitch / VHS / datamosh",
+  "preset": "nuevo:SliceDisplace",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rojo sobre púrpura oscuro, cortes verticales con letras desfasadas",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShwpYL4muxie_1zRQ5J7jmZNl5mOm5NyhWrH4xhiQ-If0--j",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwpYL4muxie_1zRQ5J7jmZNl5mOm5NyhWrH4xhiQ-If0--j/",
+  "tecnica": "palabra ensanchada con desenfoque y halo",
+  "estilo": "Liquid & morph",
+  "preset": "VariableAxisType",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul con halo; el glow choca con kb/10, usar sin neón",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShy-V7kAuxfFcquUqJzl8vVID6aHePorHdyCECA-4eFQ7hk7",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy-V7kAuxfFcquUqJzl8vVID6aHePorHdyCECA-4eFQ7hk7/",
+  "tecnica": "cuadros concéntricos de texto en túnel",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextTunnel",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Duotono rosa y azul, texto espejado en cada marco, zoom infinito",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography"
+ },
+ {
+  "id": "e1_AfqPShy8VSNLP3diOS-F26aws65pz-Ymnnjal__vr6-EIK5bG0D2",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy8VSNLP3diOS-F26aws65pz-Ymnnjal__vr6-EIK5bG0D2/",
+  "tecnica": "palabra que rueda como cilindro con corte",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "WordRotator",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre negro, copias asomando arriba y abajo, 2,7 s",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Roll Typography Motion Design Inspiration"
+ },
+ {
+  "id": "e1_AfqPShxkMES0IXmXBHPJfXyeGftms8eI1Me14nAFGjZ1OohNJUUH",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxkMES0IXmXBHPJfXyeGftms8eI1Me14nAFGjZ1OohNJUUH/",
+  "tecnica": "palabra alta con bandas recortadas arriba y abajo",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Behance: Fixture, a kinetic type specimen",
+  "nota": "Azul #2200CC sobre crema, condensada altísima, franjas repetidas",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Fixture: A kinetic type specimen"
+ },
+ {
+  "id": "e1_AfqPShw4B6w8BvkqjOw7dywdaTkrtRgA7WkyaPXzFDsdfF2oka_F",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShw4B6w8BvkqjOw7dywdaTkrtRgA7WkyaPXzFDsdfF2oka_F/",
+  "tecnica": "titular blanco en dos líneas con barra de pie",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre negro, bold apretada, créditos mono abajo",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShyMft2iFhQtKUwuT5jaY-_803zJUMq9IHJybi1pDE6LUvQ3",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyMft2iFhQtKUwuT5jaY-_803zJUMq9IHJybi1pDE6LUvQ3/",
+  "tecnica": "texto con cursor tipeando sobre degradé",
+  "estilo": "Coded / generativo / ASCII",
+  "preset": "ScrambleResolve",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Verde oscuro con halo lima, cursor amarillo, texto aparece letra a letra",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShwsFQnhoVyDvEi6Mz0fQO7e8726LOfy1tguFyShVOtt2gwn",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwsFQnhoVyDvEi6Mz0fQO7e8726LOfy1tguFyShVOtt2gwn/",
+  "tecnica": "anillo de texto torcido con reverso espejado",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextOnPath",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre negro, cinta Möbius, cara posterior invertida",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography"
+ },
+ {
+  "id": "e1_AfqPShyjHcLxVHKL80hmrUAm_bQWLcrsY5HyU3Hki2LPc0wIk_tr8g",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyjHcLxVHKL80hmrUAm_bQWLcrsY5HyU3Hki2LPc0wIk_tr8g/",
+  "tecnica": "línea de texto que se revela desde la base",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rosa pastel con texto burdeos, revelado de abajo a arriba",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxj1kpu9cTvrT5W_1ZXND_WwymlLrx-YPOKsDJpcGSD71uy",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxj1kpu9cTvrT5W_1ZXND_WwymlLrx-YPOKsDJpcGSD71uy/",
+  "tecnica": "filas de palabra con desenfoque direccional",
+  "estilo": "Liquid & morph",
+  "preset": "nuevo:BlurStack",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Celeste pálido con letras negras, desenfoque de movimiento y capas",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShx3m219M51NQTTMlIoc89c6g-dsmtxfnlwIehSl8JGtGQO_",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx3m219M51NQTTMlIoc89c6g-dsmtxfnlwIehSl8JGtGQO_/",
+  "tecnica": "póster con filas repetidas y textura",
+  "estilo": "Collage / papel rasgado",
+  "preset": "Look",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Negro, naranja y blanco, filas SUNDAY repetidas, grano y tira vertical",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Experimental 01 - Kinetic Typography"
+ },
+ {
+  "id": "e1_AfqPShwWfXWJm3Bg6h-QnFQatCYE7PfMkJv1j6EYYyD8PCcGk19S",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwWfXWJm3Bg6h-QnFQatCYE7PfMkJv1j6EYYyD8PCcGk19S/",
+  "tecnica": "anillo de texto con cinta retorcida",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextOnPath",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Behance: King Creative, Kinetic Typography Experiments 2",
+  "nota": "Blanco sobre negro, banda Möbius, texto mono en esquinas",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShyX3rztUIxlEmhcGf2T1qAjpCfpn8M-lpfgyie1NYGKS4C9",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyX3rztUIxlEmhcGf2T1qAjpCfpn8M-lpfgyie1NYGKS4C9/",
+  "tecnica": "palabra con estela cromática vertical",
+  "estilo": "Analógico: glitch / VHS / datamosh",
+  "preset": "nuevo:ChromaTrail",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rojo, naranja y azul sobre negro; evitar el neón, usar dos tintas",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "FLOW — Kinetic Typography Animation | Neon Red & Blue"
+ },
+ {
+  "id": "e1_AfqPShz5fWJmwGz48TE6RD5QG_hjHmHXetuODsvo5QAYHcshOc6iJA",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz5fWJmwGz48TE6RD5QG_hjHmHXetuODsvo5QAYHcshOc6iJA/",
+  "tecnica": "hoja de 16 diapositivas de títulos",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "WordWindowCaption",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "Payhip: pack Best Expressive Kinetic Typography Poster Designs",
+  "nota": "Plantilla genérica, sin idea de movimiento visible",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Best Expressive Kinetic Typography Poster Designs 🔻"
+ },
+ {
+  "id": "e1_AfqPShwQ6sW-dWBPp08Q9077Fiy3AhfOSwffm1Rm42r059L3ofj-dQ",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwQ6sW-dWBPp08Q9077Fiy3AhfOSwffm1Rm42r059L3ofj-dQ/",
+  "tecnica": "dos paredes de texto en perspectiva",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextTunnel",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Gris claro sobre negro, palabra inclinada a ambos lados, texto espaciado arriba y abajo",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "FREEDOM IS FREEDOM"
+ },
+ {
+  "id": "e1_AfqPShx-bMYUghJi34ReIEaN_FFQ6zj0AU2TUpPyFV9GE_0llvub",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx-bMYUghJi34ReIEaN_FFQ6zj0AU2TUpPyFV9GE_0llvub/",
+  "tecnica": "filas con desenfoque progresivo y una nítida",
+  "estilo": "Producto premium / keynote",
+  "preset": "nuevo:BlurStack",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre negro, la fila central nítida, blur crece hacia los bordes",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "stacilicious.design ✦ kinetic typography animation"
+ },
+ {
+  "id": "e1_AfqPShyJzmJhB5C_1487OZxjYV_cI22gNJVbbgM2F5i0NowoHRii",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyJzmJhB5C_1487OZxjYV_cI22gNJVbbgM2F5i0NowoHRii/",
+  "tecnica": "texto plegado en perspectiva de embudo",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextWarp",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Naranja #FF4500, texto negro y blanco, plegado simétrico",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShz9z__fUC6tiNlAHMgb29v0n2oCSEkhHFd-vo19zYCeIsYz",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz9z__fUC6tiNlAHMgb29v0n2oCSEkhHFd-vo19zYCeIsYz/",
+  "tecnica": "cuadro de texto girando hacia el centro",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextOnPath",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Instagram @theleze",
+  "nota": "Borgoña con texto celeste, cuatro lados que se curvan al interior",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic experiments @theleze"
+ },
+ {
+  "id": "e1_AfqPShyDdP5UECAYE98AaIx7qFSHNaoI_TaDu_ZlRpuN953jS2I",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyDdP5UECAYE98AaIx7qFSHNaoI_TaDu_ZlRpuN953jS2I/",
+  "tecnica": "copias de contorno que caen",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul sobre blanco, solo la primera llena, contorno fino hacia abajo",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShz6qp2zedDOjadJOqzSOgKFKICYnGWNgeBazp6LmK-k1xBs9Q",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz6qp2zedDOjadJOqzSOgKFKICYnGWNgeBazp6LmK-k1xBs9Q/",
+  "tecnica": "texto abombado como barril",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextWarp",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Payhip: Geometric Kinetic Typography Ideas",
+  "nota": "Blanco sobre negro, bulge central, filas apretadas",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Geometric Kinetic Typography Ideas to Enhance Your Design Skills"
+ },
+ {
+  "id": "e1_AfqPShzf2uYi-QJJpXt3THMB2dxgS094z5zVcGkeus4WjVWWUmQg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzf2uYi-QJJpXt3THMB2dxgS094z5zVcGkeus4WjVWWUmQg/",
+  "tecnica": "filas de texto rotadas en scroll alterno",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:MarqueeRows",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Negro sobre papel arrugado, filas a -20 grados, velocidad opuesta por fila",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShyILVHq2RGs_j1pfrtDnCxua4BKFE3KapTpMuBOu2wLaOci",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyILVHq2RGs_j1pfrtDnCxua4BKFE3KapTpMuBOu2wLaOci/",
+  "tecnica": "filas de palabra en scroll horizontal",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:MarqueeRows",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre negro, tres filas pegadas, recorte por el borde",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShz92pVnWLX7DayXdFiNEe5S7pk1c1xxu2XQpMVFLnqNpm0a",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz92pVnWLX7DayXdFiNEe5S7pk1c1xxu2XQpMVFLnqNpm0a/",
+  "tecnica": "filas diagonales alternando relleno y contorno",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:MarqueeRows",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre negro, diagonal 25 grados, relleno y contorno por fila",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShxvzAyUx4DXT4KukFhVKw0v4UUlSgXE1a2eA2JfHMOkgqsP",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxvzAyUx4DXT4KukFhVKw0v4UUlSgXE1a2eA2JfHMOkgqsP/",
+  "tecnica": "ola de letras 3D extruidas",
+  "estilo": "Producto premium / keynote",
+  "preset": "nuevo:ExtrudedType",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Gris escala, extrusión profunda, ola que viaja por el campo",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography Wave Poster"
+ },
+ {
+  "id": "e1_AfqPShyWnRz5S2M8hghDy-EdL93HR77YL6fuxE2-S80ZoR_LCY6_hg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyWnRz5S2M8hghDy-EdL93HR77YL6fuxE2-S80ZoR_LCY6_hg/",
+  "tecnica": "bloque de texto en perspectiva como bandera",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextWarp",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre negro, tres líneas distintas de peso, onda sutil",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Campaign identity for Suntory -196 by @kontrapunktcom"
+ },
+ {
+  "id": "e1_AfqPShwWO9Bs2xHBj0viXt2qBoNWiTymz61BGBkx9jH7ZNgSqXE",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwWO9Bs2xHBj0viXt2qBoNWiTymz61BGBkx9jH7ZNgSqXE/",
+  "tecnica": "texto mapeado sobre una esfera",
+  "estilo": "Mixed media que salta de dimensión",
+  "preset": "nuevo:TextOnPath",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre negro, palabra repetida en meridianos, giro de 360 grados",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography Experiments - Rupam Raul"
+ },
+ {
+  "id": "e1_AfqPShykO7EsF4SvP-RCBAjqsS2qS25IG1ZaCAz8faxhmxwU1x7PZw",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShykO7EsF4SvP-RCBAjqsS2qS25IG1ZaCAz8faxhmxwU1x7PZw/",
+  "tecnica": "columnas de letras que se desplazan en vertical",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:MarqueeRows",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rojo y negro, letras expandidas, columnas con velocidad alterna",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShwA3bkvyvWfNgNwi4XTeGfi_WYgENhQ2ei-r6_a6OHg3CmMQg",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwA3bkvyvWfNgNwi4XTeGfi_WYgENhQ2ei-r6_a6OHg3CmMQg/",
+  "tecnica": "texto inclinado con eco de contorno",
+  "estilo": "Collage / papel rasgado",
+  "preset": "nuevo:TextWarp",
+  "motor": "ae",
+  "aplicable": true,
+  "recurso": "Envato: Grunge Typo Intro Logo (plantilla AE)",
+  "nota": "Negro sobre crema, eco en contorno verde lima, perspectiva fuerte",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Grunge Typo Intro Logo"
+ },
+ {
+  "id": "5197694465581565377",
+  "pin": "https://www.pinterest.com/pin/5197694465581565377/",
+  "tecnica": "duplicado visual del pin Grunge Energy",
+  "estilo": "Collage / papel rasgado",
+  "preset": "nuevo:TextWarp",
+  "motor": "ae",
+  "aplicable": false,
+  "recurso": "Envato (mismo)",
+  "nota": "Duplicado del pin anterior",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Cx2 Brainwash"
+ },
+ {
+  "id": "e1_AfqPShwWaJlRk7lxSpyK5i2-5Vz_dsNUXZesnnW0ROS2cjrYMlBL",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwWaJlRk7lxSpyK5i2-5Vz_dsNUXZesnnW0ROS2cjrYMlBL/",
+  "tecnica": "secuencia de palabras en paneles de azul",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "WordWindowCaption",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Fiverr: kinetic typography motion",
+  "nota": "Paneles azul y gris, una palabra por bloque, cortes cada 6-10 f",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic typography motion"
+ },
+ {
+  "id": "e1_AfqPShyt8PmYhFHglB8DsrIu89FQmY6QKsNZSoPGUp8ytFbBDJHC",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyt8PmYhFHglB8DsrIu89FQmY6QKsNZSoPGUp8ytFbBDJHC/",
+  "tecnica": "túnel de texto verde lima",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextTunnel",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "YouTube: How to Make Kinetic Text Animation in a Box in After Effects",
+  "nota": "Verde lima #7CFF00, blanco y negro, cuatro caras con palabra",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "How to Make Kinetic Text Animation in a Box in After Effects"
+ },
+ {
+  "id": "e1_AfqPShzLbWiRyRUidJQNJhlW1Rt1RDESskHye0h-HaCA3fRradNE",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzLbWiRyRUidJQNJhlW1Rt1RDESskHye0h-HaCA3fRradNE/",
+  "tecnica": "texto parpadeante con blur sin keyframes",
+  "estilo": "Analógico: glitch / VHS / datamosh",
+  "preset": "GlitchHit",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Preset o tutorial AE: flickering text sin keyframes ni expresiones",
+  "nota": "Blanco sobre negro, flicker con desenfoque, subrayado amarillo de anotaciones",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "5159952821621148350",
+  "pin": "https://www.pinterest.com/pin/5159952821621148350/",
+  "tecnica": "duplicado visual del pin Flickering Text",
+  "estilo": "Analógico: glitch / VHS / datamosh",
+  "preset": "GlitchHit",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Duplicado del pin anterior",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "El Palo"
+ },
+ {
+  "id": "e1_AfqPShz6kZxd4v5EpRXt3ooUwzM8Hmtq29LMSqoPn4E8kBiZeBZ0",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz6kZxd4v5EpRXt3ooUwzM8Hmtq29LMSqoPn4E8kBiZeBZ0/",
+  "tecnica": "texto compuesto con letras mezcladas por frame",
+  "estilo": "Coded / generativo / ASCII",
+  "preset": "ScrambleResolve",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre negro, letras barajadas, 6 s a ritmo irregular",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography experiments"
+ },
+ {
+  "id": "e1_AfqPShx72YBybGU4zCZcozJSnPprkxZCAcDZeqNWbJrgmPUy4obT",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx72YBybGU4zCZcozJSnPprkxZCAcDZeqNWbJrgmPUy4obT/",
+  "tecnica": "collage de intro grunge con foto y trazos",
+  "estilo": "Collage / papel rasgado",
+  "preset": "PaperTear",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Crema, rojo, foto de torre, flechas de pincel negras, serif editorial",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShwkSZxNbJJfUUZYZTHMXIsNBmHoMAKsSfJRlXo-i8DGgnVb",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwkSZxNbJJfUUZYZTHMXIsNBmHoMAKsSfJRlXo-i8DGgnVb/",
+  "tecnica": "pila con capas de contorno desplazadas",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Videohive: Kinetic Typography (AE)",
+  "nota": "Negro, amarillo y blanco, capas con corte horizontal",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography"
+ },
+ {
+  "id": "e1_AfqPShzEgBVUWphmm0EXj9qLNxzjEOACuaeKUeaYNJFse8Dfzy9g",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzEgBVUWphmm0EXj9qLNxzjEOACuaeKUeaYNJFse8Dfzy9g/",
+  "tecnica": "palabra rebanada con desplazamiento lateral",
+  "estilo": "Analógico: glitch / VHS / datamosh",
+  "preset": "nuevo:SliceDisplace",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Behance: Kinetic Typography v.2 de Sonya Nechkina",
+  "nota": "Blanco sobre negro, tres copias con cortes desfasados",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography v.2 - Sonya Nechkina"
+ },
+ {
+  "id": "e1_AfqPShwiE7W3Pucf2XK1piFz_5I5OpukVteXswRUcr-NG4WamiU3",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwiE7W3Pucf2XK1piFz_5I5OpukVteXswRUcr-NG4WamiU3/",
+  "tecnica": "corredor de palabras en perspectiva",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextTunnel",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Dribbble: Kinetic Type Banner",
+  "nota": "Blanco y negro, cámara varía distancia, palabra central pequeña",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Type Banner"
+ },
+ {
+  "id": "e1_AfqPShzIgfMnqnM02n2dXd-eqkdSCPnCMDh4lOjvYC21haPLzAEeew",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzIgfMnqnM02n2dXd-eqkdSCPnCMDh4lOjvYC21haPLzAEeew/",
+  "tecnica": "frase mínima sobre rojo",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "MaskTitle",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Texto pequeño centrado sin dato de animación",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography Edit | The Creative's Curse"
+ },
+ {
+  "id": "e1_AfqPShz431YZ49MTQKkDvA3ujuLmxKLIc8isBtQsZfNvF0l5nlzf",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz431YZ49MTQKkDvA3ujuLmxKLIc8isBtQsZfNvF0l5nlzf/",
+  "tecnica": "letras geométricas coloreadas que forman bloque",
+  "estilo": "Liquid & morph",
+  "preset": "ShapeMorph",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Rojo, azul, verde y amarillo con silueta negra redondeada",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Typography Kinetic Poster"
+ },
+ {
+  "id": "e1_AfqPShwdPwrzoH564OJ8NRmIo5QCDgz8_egY9oDby1wMop-dHMoi",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwdPwrzoH564OJ8NRmIo5QCDgz8_egY9oDby1wMop-dHMoi/",
+  "tecnica": "líneas de texto con desenfoque y rotación",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:BlurStack",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "Proyecto Cavalry (Instagram)",
+  "nota": "Blanco sobre negro, blur escalonado, crédito mono pequeño",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "kinetic typography for a music event in cavalry"
+ },
+ {
+  "id": "e1_AfqPShy22TcGkalpboMj5_F-1DefDiJZ1Csr9q0r8wNJ-6s_6Q7i",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy22TcGkalpboMj5_F-1DefDiJZ1Csr9q0r8wNJ-6s_6Q7i/",
+  "tecnica": "túnel de palabra con cortes por glitch",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "nuevo:TextTunnel",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco y negro, 12 s, cortes entre vórtice y letras partidas",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Kinetic Typography Animation in After Effects"
+ },
+ {
+  "id": "e1_AfqPShykqB2oKtb98_5JjWDke5znXamOYKlJ6NWpJJfTOt0q4MbKKw",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShykqB2oKtb98_5JjWDke5znXamOYKlJ6NWpJJfTOt0q4MbKKw/",
+  "tecnica": "palabra con peso variable repetida",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "VariableAxisType",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "KINETISM VOL 1: 66 plantillas de texto para AE",
+  "nota": "Crema #E8E4D0 sobre carbón, letra redondeada, 3 filas",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": ""
+ },
+ {
+  "id": "e1_AfqPShzyLWLnYBxRRB7Xy_iZ5CESVl9Y8epGyooh6X-rE_2pU8F8",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShzyLWLnYBxRRB7Xy_iZ5CESVl9Y8epGyooh6X-rE_2pU8F8/",
+  "tecnica": "palabra hecha de barras verticales reactivas",
+  "estilo": "Coded / generativo / ASCII",
+  "preset": "nuevo:SliceDisplace",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Verde sobre negro, franjas finas con altura por audio",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Music Kinetic Type"
+ },
+ {
+  "id": "e1_AfqPShy9-xJ5iYwheABqeFCmNVW5E4WKXibhQ6lfMa1LH5eo6lJ6",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy9-xJ5iYwheABqeFCmNVW5E4WKXibhQ6lfMa1LH5eo6lJ6/",
+  "tecnica": "letras formadas por puntos RGB pixelados",
+  "estilo": "Dither / pixel / 1-bit",
+  "preset": "BayerDither",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Azul con puntos RGB, fondo negro, letra girada 90 grados",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "RODEO KINETIC TYPOGRAPHY"
+ },
+ {
+  "id": "e1_AfqPShyJVm5YDIIRP8GtLxVbRpgLYxVr00N7hkxWq39kLMyw5Tkv",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyJVm5YDIIRP8GtLxVbRpgLYxVr00N7hkxWq39kLMyw5Tkv/",
+  "tecnica": "eco de contorno tipo estela",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "StretchRepeater",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Naranja #FF4A00 con rosa claro, 5 copias de contorno",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Hey you"
+ },
+ {
+  "id": "e1_AfqPShyzKTzQnJh8QDhWYrDXmwHG8ow96E3SYK815BNK-fTsIpeh",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShyzKTzQnJh8QDhWYrDXmwHG8ow96E3SYK815BNK-fTsIpeh/",
+  "tecnica": "palabras giradas 180 grados",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "WordRotator",
+  "motor": "remotion",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Blanco sobre negro, giro por palabra, texto lateral pequeño",
+  "busquedas": [
+   "kinetic typography"
+  ],
+  "titulo": "Upside down"
+ },
+ {
+  "id": "e1_AfqPShz8IA6rLgqxdrpgCzZ3Jze7AtZRMMHrWajND7dRRvJvC8i_",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShz8IA6rLgqxdrpgCzZ3Jze7AtZRMMHrWajND7dRRvJvC8i_/",
+  "tecnica": "objetos 3D flotando alrededor de un dispositivo",
+  "estilo": "3D soft / clay / satisfying",
+  "preset": "BlenderLayer",
+  "motor": "blender",
+  "aplicable": true,
+  "recurso": "",
+  "nota": "Naranja y beige suaves, objetos en suspensión, pantalla con 88 BPM",
+  "busquedas": [
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - Xiaomi"
+ },
+ {
+  "id": "e1_AfqPShy7HXxpcyLSFvaB3qIT5rqJh2FUTQDMzSOu6npt_DsAz8lm",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy7HXxpcyLSFvaB3qIT5rqJh2FUTQDMzSOu6npt_DsAz8lm/",
+  "tecnica": "wordmark minimalista",
+  "estilo": "Producto premium / keynote",
+  "preset": "LogoSting",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Un logotipo estático sin pista de animación",
+  "busquedas": [
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - Sable"
+ },
+ {
+  "id": "e1_AfqPShwulINQMNtJw8eQA_XPhHGE7YHJc27vMVVdJFIBxHxdS_QS",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShwulINQMNtJw8eQA_XPhHGE7YHJc27vMVVdJFIBxHxdS_QS/",
+  "tecnica": "reel con marco que desliza sobre diagonal",
+  "estilo": "Collage / papel rasgado",
+  "preset": "PaperTear",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "",
+  "nota": "Foto religiosa de stock sin idea trasladable",
+  "busquedas": [
+   "motion design inspiration"
+  ],
+  "titulo": "After Effect 3d Reel Editing | Everyone Wants Shortcuts — Here’s Reality"
+ },
+ {
+  "id": "e1_AfqPShx6cYZcOY5Vtt_2F_dR0uI8gJIW73XNDUX7O0gonCmIOPAM",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShx6cYZcOY5Vtt_2F_dR0uI8gJIW73XNDUX7O0gonCmIOPAM/",
+  "tecnica": "blob verde con auriculares 3D",
+  "estilo": "Liquid & morph",
+  "preset": "GooeyMerge",
+  "motor": "mixto",
+  "aplicable": true,
+  "recurso": "Trikstr Studios",
+  "nota": "Verde #1ED760 y blanco, blob se funde con objeto 3D",
+  "busquedas": [
+   "motion design inspiration"
+  ],
+  "titulo": "Motion inspiration - "
+ },
+ {
+  "id": "e1_AfqPShxwpFrAi6jJp7rHJEm0nBvrNxCpeEhvntREd-Y07nC-9tGQ",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxwpFrAi6jJp7rHJEm0nBvrNxCpeEhvntREd-Y07nC-9tGQ/",
+  "tecnica": "infografía de principios de animación",
+  "estilo": "Cinética suiza / brutalista",
+  "preset": "CountUp",
+  "motor": "remotion",
+  "aplicable": false,
+  "recurso": "Toptal: A Guide to Motion Design Principles",
+  "nota": "Ilustración estática, sin movimiento trasladable",
+  "busquedas": [
+   "motion design inspiration"
+  ],
+  "titulo": "A Guide to Motion Design Principles | Toptal®"
+ }
+]
