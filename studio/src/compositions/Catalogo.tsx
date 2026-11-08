@@ -42,7 +42,7 @@ export const CAPITULOS: Capitulo[] = [
     linea: "Lo que sostiene a alguien mirando un reel.",
     clips: [
       { id: "KaraokeCaption", que: "Subtítulo palabra a palabra" },
-      { id: "WordWindowCaption", que: "Ventanas de 1 a 3 palabras", compases: 2 },
+      { id: "WordWindowCaption", que: "Ventanas de 1 a 3 palabras" },
       { id: "PunchIn", que: "Golpe de encuadre por evento" },
       { id: "LowerThird", que: "Nombre y cargo" },
       { id: "SpeedLines", que: "Líneas de velocidad de anime" },

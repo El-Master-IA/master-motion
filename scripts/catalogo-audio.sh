@@ -20,8 +20,8 @@ py="${PY:-/srv/data/ace-step/ACE-Step-1.5/.venv/bin/python}"  # cama.py solo nec
 out=studio/out/catalogo
 mkdir -p "$out" studio/public/musica
 
-# Duración de la pieza en segundos (CATALOGO_DURACION / 30: 67 compases de 2 s). Cambiarla si cambian los capítulos.
-dur="${DUR:-134}"
+# Duración de la pieza en segundos (CATALOGO_DURACION / 30: 66 compases de 2 s). Cambiarla si cambian los capítulos.
+dur="${DUR:-132}"
 # 1) Música a la duración de la pieza, con salida de 2 s.
 ffmpeg -loglevel error -y -i "$musica" -t "$dur" -af "afade=t=out:st=$((dur - 2)):d=2" -ar 48000 -ac 2 "$out/musica.wav"
 ffmpeg -loglevel error -y -i "$out/musica.wav" -b:a 192k studio/public/musica/catalogo.mp3

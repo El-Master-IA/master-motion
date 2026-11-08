@@ -22,11 +22,19 @@ Hecho por **Alexander Cast · El Master IA**. Licencia MIT (`LICENSE`). Crédito
 
 ## Presets (`studio/src/components/presets`)
 
-| Texto | Datos y UI | Cámara y espacio | Capas y transiciones |
-|---|---|---|---|
-| MaskTitle · CharCascade · WordRotator · MarkerHighlight · KaraokeCaption | CountUp · LowerThird · LineDraw · DepthCards | CameraRig · Parallax · SplitReveal | BlenderLayer · LottieLayer · GlitchHit · Look · whip · zoomThrough · maskWipe |
+| Grupo | Presets |
+|---|---|
+| Tipografía | MaskTitle · CharCascade · WordRotator · MarkerHighlight · ScrambleResolve · StretchRepeater · VariableAxisType |
+| Retención y captions | KaraokeCaption · WordWindowCaption · PunchIn · LowerThird · SpeedLines · ImpactFrame |
+| Datos | CountUp · BarRace · UnitGrid · MapTrace · LineDraw |
+| Texturas y estilos | Look · RisoLayer · BayerDither · BoilLine · PaperTear · GlitchHit · LottieLayer |
+| Forma, cámara y 3D | ShapeMorph · GooeyMerge · IsoScene · DepthCards · Parallax · CameraRig · PlanoInclinado · BlenderLayer · Terminal |
+| Transiciones | whip · zoomThrough · maskWipe · SplitReveal · noiseBlocks · clockWipeSpring · LightLeak |
+| Renders de servidor | DeviceOrbit y clay (`blender/estilo/`), datamosh real (`scripts/datamosh.py`) |
 
-Cada preset tiene su escena de muestra (`Preset-<Id>-horizontal`) y saca sus valores de `kb/`.
+Cada preset tiene su escena de muestra (`Preset-<Id>-horizontal`) y saca sus valores de `kb/` (los estilos de
+P1–P3 salen del catálogo `kb/13-estilos.md`). `MasterMotion-Catalogo` es el video que los muestra todos y explica
+la herramienta.
 
 ## Requisitos
 
