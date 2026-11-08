@@ -1,5 +1,6 @@
 import type { Formato } from "../lib/formatos";
 import { EstiloCierre, EstiloEstudio, EstiloTrabajo, ESTILO_DURACION } from "./Estilo";
+import { Catalogo, CATALOGO_DURACION } from "./Catalogo";
 import { MasterMotion, MASTER_MOTION_DURACION } from "./MasterMotion";
 import { presetCompositions } from "./Presets";
 import { AuditMalo, AUDIT_MALO_DURATION } from "./tests/AuditMalo";
@@ -17,6 +18,8 @@ export const composiciones: Pieza[] = [
   { id: "Estilo-Cierre", componente: EstiloCierre, duracion: ESTILO_DURACION, formatos: ["vertical", "horizontal"] },
   // Demo v0.1.0 (storyboards/MasterMotion.md).
   { id: "MasterMotion", componente: MasterMotion, duracion: MASTER_MOTION_DURACION, formatos: ["vertical", "horizontal"] },
+  // Explainer de la herramienta con todos los presets (storyboards/MasterMotion-Catalogo.md).
+  { id: "MasterMotion-Catalogo", componente: Catalogo, duracion: CATALOGO_DURACION, formatos: ["horizontal"] },
   // Catálogo de presets en 16:9 (se adaptan a cualquier formato con useEscala).
   ...presetCompositions.map((p) => ({ id: p.id, componente: p.component, duracion: p.durationInFrames, formatos: ["horizontal"] as const })),
   // Pruebas de las herramientas (no son piezas): scripts/test-audit.mjs.
