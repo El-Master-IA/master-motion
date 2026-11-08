@@ -202,6 +202,9 @@ const Inicio: React.FC<CtxPantalla> = ({ v, L, w, h, u }) => {
   const tonos = [v.acento, v.secundario, "#F2C14E", "#2BB673", "#F08A3C", "#5BC0EB", v.claro, "#9AA5B1"];
   const estalla = tween(f, t.estallido, 8, "snap");
   const n = cols * filas;
+  // Stagger no lineal, pero sin que la cola del stagger junte varios iconos en el mismo cuadro (AI-02).
+  const inis = Array.from({ length: n }, (_, i) => t.iconos + staggerDelay(i, n, t.ventana));
+  for (let i = 1; i < n; i++) inis[i] = Math.max(inis[i], inis[i - 1] + 1);
   return (
     <AbsoluteFill style={{ background: `linear-gradient(165deg, ${v.noche} 0%, ${v.acento}55 100%)` }}>
       {Array.from({ length: n }, (_, i) => {
@@ -209,7 +212,7 @@ const Inicio: React.FC<CtxPantalla> = ({ v, L, w, h, u }) => {
         const r = Math.floor(i / cols);
         const x = gx + c * (lado + gx);
         const y = h * 0.12 + r * (lado + gx * 1.25);
-        const ini = t.iconos + staggerDelay(i, n, t.ventana);
+        const ini = inis[i];
         const q = arrive(f, ini, i % 3 ? 10 : 12, i % 3 ? "arrive" : "arriveSoft");
         const dx = x + lado / 2 - w / 2;
         const dy = y + lado / 2 - h / 2;

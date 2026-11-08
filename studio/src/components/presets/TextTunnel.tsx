@@ -127,7 +127,9 @@ export const TextTunnel: React.FC<Props> = ({
           const z = (((raw % depth) + depth) % depth) - depth + G * 0.2;
           const near = Math.min(1, Math.max(0, -z / (G * 0.8))); // se apaga al rozar la cámara
           const far = 1 - Math.min(1, Math.max(0, -z / depth)) ** 1.6; // niebla hacia el fondo
-          const appear = arrive(frame, delay + staggerDelay(rings - 1 - i, rings, intro - 4), 14, "arriveSoft");
+          // Los anillos cercanos (más grandes en pantalla) tardan más en asentarse que los del fondo.
+          const durAnillo = rings <= 1 ? 14 : 16 - Math.round((4 * i) / (rings - 1));
+          const appear = arrive(frame, delay + staggerDelay(rings - 1 - i, rings, intro - 4), durAnillo, "arriveSoft");
           const fill = accentEvery > 0 && i % accentEvery === 0 ? accent : color;
           return (
             <AbsoluteFill key={i} style={{ transform: `translateZ(${z}px)`, opacity: near * far * appear }}>

@@ -41,6 +41,26 @@ const piezas = (linea: string): Pieza[] =>
             .map((t) => ({ texto: t, acento: false })),
     );
 
+const ritmo = (filas: Pieza[][], delay: number, esperaAcento: number) => {
+  const grotescas = filas.flat().filter((p) => !p.acento).length;
+  const acentos = filas.flat().filter((p) => p.acento).length;
+  // Duración por grotesca: las que llegan después se asientan más lento (16 → 20 f).
+  const durG = (g: number) => (grotescas <= 1 ? 18 : 16 + Math.round((4 * g) / (grotescas - 1)));
+  const ventana = Math.min(16, grotescas * 3);
+  // El acento arranca cuando la última grotesca ya llegó al 70 %.
+  const t0Acento = delay + ventana + Math.round(durG(grotescas - 1) * 0.7) + esperaAcento;
+  return { grotescas, acentos, durG, ventana, t0Acento };
+};
+
+/** Cuadros en que arranca cada pieza del titular (para que una plantilla mida sus huecos sin adivinar). */
+export const tiemposSandwich = (lineas: string[], delay = 0, esperaAcento = 4): number[] => {
+  const r = ritmo(lineas.map(piezas), delay, esperaAcento);
+  return [
+    ...Array.from({ length: r.grotescas }, (_, g) => delay + staggerDelay(g, r.grotescas, r.ventana)),
+    ...Array.from({ length: r.acentos }, (_, a) => r.t0Acento + staggerDelay(a, r.acentos, 6)),
+  ];
+};
+
 /**
  * Titular "sándwich": grotesca en peso alto con una (o dos) palabras de acento en serif itálica.
  * Técnica: la grotesca entra por palabra desde una máscara (sube 105 %, arriveSoft 18 f, stagger
@@ -71,12 +91,7 @@ export const TypeSandwich: React.FC<Props> = ({
   const frame = useCurrentFrame();
   const { u } = useEscala();
   const filas = lineas.map(piezas);
-  const grotescas = filas.flat().filter((p) => !p.acento).length;
-  const acentos = filas.flat().filter((p) => p.acento).length;
-  const durG = 18;
-  const ventana = Math.min(16, grotescas * 3);
-  // El acento arranca cuando la última grotesca ya llegó al 70 %.
-  const t0Acento = delay + ventana + Math.round(durG * 0.7) + esperaAcento;
+  const { grotescas, acentos, durG, ventana, t0Acento } = ritmo(filas, delay, esperaAcento);
 
   let g = -1;
   let a = -1;
@@ -99,7 +114,7 @@ export const TypeSandwich: React.FC<Props> = ({
             if (!p.acento) {
               g += 1;
               const t0 = delay + staggerDelay(g, grotescas, ventana);
-              const e = arrive(frame, t0, durG, "arriveSoft");
+              const e = arrive(frame, t0, durG(g), "arriveSoft");
               const out = exitAt === undefined ? 0 : leave(frame, exitAt + 4 + staggerDelay(g, grotescas, 6), 12);
               return (
                 <span key={pi}>

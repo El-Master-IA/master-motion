@@ -9,7 +9,7 @@ import { useEscala } from "../../lib/escala";
 import { cuadros } from "../../lib/formatos";
 import { arrive, inertialBounce, leave, tween } from "../../lib/motion";
 import { marca } from "../../marca/marca";
-import { definir, esVideo, resolverMedia, zColores, zMedia } from "../base";
+import { definir, esVideo, rellenarHuecos, resolverMedia, zColores, zMedia } from "../base";
 
 /**
  * Plantilla · familia `collage-impacto` (referentes/lote-2026-11-08.md).
@@ -364,20 +364,36 @@ const Texto: React.FC<{ texto: string; p: Pal; delay: number; tope: number; clar
   );
 };
 
-/**
- * Pasos de cámara: empujes cortos (glide, 20 f) cada 26/33 f desde `desde`. Escena viva (AI-08), evento antes de
- * 30 f (densidad de anuncio) y sin metrónomo (AI-11).
- */
-const pasos = (frame: number, desde: number, hasta: number) => {
-  let s = 0;
-  let t = desde;
-  let k = 0;
-  while (t < hasta - 12) {
-    s += tween(frame, t, 20, "glide");
-    t += k % 2 ? 33 : 26;
-    k += 1;
+/** Cuadros (locales a la escena) en que arranca cada token del texto: los mismos que usa `Texto`. */
+const tiemposTexto = (texto: string, p: Pal, delay: number) => {
+  let t = delay;
+  return lineas(texto)
+    .flatMap(tokens)
+    .map((k) => {
+      const at = t;
+      t += pasoDe(k, p);
+      return at;
+    });
+};
+
+/** Inicios seguros de cada escena según su tipo; con ellos `Transito` mide dónde se queda quieta. */
+const eventosBeat = (b: Beat, p: Pal, dur: number): number[] => {
+  const ev = [0, ...(b.golpe ? [2] : [])];
+  switch (b.tipo) {
+    case "impacto":
+      return [...ev, 10, ...tiemposTexto(b.texto, p, 3), ...(b.recorte ? [8] : [])];
+    case "frase":
+      return [...ev, ...tiemposTexto(b.texto, p, 3), ...(b.recorte ? [10] : [])];
+    case "oscuro":
+      return [...ev, ...tiemposTexto(b.texto, p, 4)];
+    case "objeto": {
+      if (p.tarjetaSplit) {
+        const tSplit = Math.max(24, Math.round(dur * 0.36));
+        return [...ev, 3, tSplit, tSplit + 2, tSplit + 9, ...tiemposTexto(b.texto, p, tSplit + 16)];
+      }
+      return [...ev, 5, ...(p.bloque ? [2] : []), ...(p.punteado ? [16] : []), ...tiemposTexto(b.texto, p, p.bloque ? 12 : 8)];
+    }
   }
-  return s;
 };
 
 // ── Media ──
@@ -659,7 +675,14 @@ const BeatOscuro: React.FC<BeatProps> = ({ b, p, dur }) => {
 const BEATS: Record<Beat["tipo"], React.FC<BeatProps>> = { impacto: BeatImpacto, frase: BeatFrase, objeto: BeatObjeto, oscuro: BeatOscuro };
 
 /** Entrada/salida de cada escena según la variante, golpe opcional y pasos de cámara. */
-const Transito: React.FC<{ p: Pal; dur: number; primero: boolean; golpe: boolean; children: React.ReactNode }> = ({ p, dur, primero, golpe, children }) => {
+const Transito: React.FC<{ p: Pal; dur: number; primero: boolean; golpe: boolean; rellenos: number[]; children: React.ReactNode }> = ({
+  p,
+  dur,
+  primero,
+  golpe,
+  rellenos,
+  children,
+}) => {
   const frame = useCurrentFrame();
   const { u, ancho: W } = useEscala();
   const S = p.solape;
@@ -678,7 +701,8 @@ const Transito: React.FC<{ p: Pal; dur: number; primero: boolean; golpe: boolean
     op = Math.min(1, entra / 0.6) * (1 - sale);
   }
   const dip = golpe ? 1 - leave(frame, 2, 4, "leave") : 0;
-  const cam = 1 + pasos(frame, 44, dur) * 0.011;
+  // Pasos de cámara (empujes glide de 20 f que se suman) solo donde la escena pasa de 24 f sin evento (D-01).
+  const cam = 1 + rellenos.reduce((s, t) => s + tween(frame, t, 20, "glide"), 0) * 0.011;
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ transform: `translateX(${tx}px) scale(${cam})`, filter: blur > 0.1 ? `blur(${blur}px)` : undefined, opacity: op }}>{children}</AbsoluteFill>
@@ -815,7 +839,7 @@ export const CollageImpacto: React.FC<Props> = ({ variante, beats, cierre, color
         const Comp = BEATS[b.tipo];
         return (
           <Sequence key={i} from={inicio} durationInFrames={dur + p.solape} name={`beat ${i + 1} · ${b.tipo}`}>
-            <Transito p={p} dur={dur} primero={i === 0} golpe={b.golpe}>
+            <Transito p={p} dur={dur} primero={i === 0} golpe={b.golpe} rellenos={rellenarHuecos(eventosBeat(b, p, dur), dur)}>
               <Comp b={b} p={p} dur={dur} i={i} />
             </Transito>
           </Sequence>

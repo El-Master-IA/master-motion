@@ -5,12 +5,13 @@ import { ChipCaption } from "../../components/presets/ChipCaption";
 import { Pill } from "../../components/presets/Pill";
 import { PunchIn } from "../../components/presets/PunchIn";
 import { ScreenFrame, type ZonaZoom } from "../../components/presets/ScreenFrame";
+import { ventanas } from "../../components/presets/WordWindowCaption";
 import { sfx } from "../../lib/cues";
 import { useEscala } from "../../lib/escala";
 import { cuadros } from "../../lib/formatos";
 import { arrive, type CurveName, leave, springPreset } from "../../lib/motion";
 import { marca } from "../../marca/marca";
-import { definir, zColores, zMedia } from "../base";
+import { definir, microReencuadre, rellenarHuecos, zColores, zMedia } from "../base";
 import { aCuadros, finVoz, inicioDe, MediaPanel, palabrasDe, zPalabras } from "./comun";
 
 /**
@@ -193,6 +194,12 @@ const libres = (total: number, ocupados: [number, number][]) => {
   return out;
 };
 
+/** Avance del carrusel con swing: los pasos no caen a intervalos iguales. */
+const pasosCarrusel = (i: Inserto, dur: number) => {
+  const n = Math.max(1, i.tarjetas.length);
+  return Array.from({ length: n - 1 }, (_, k) => Math.round(dur * (0.12 + (0.66 * (k + 1)) / n + ((k + 1) % 2 ? 0.035 : 0))));
+};
+
 /** Entrada y salida de un inserto: corte casi seco (2–3 f, snap) o desenfoque largo según la variante. */
 const Capa: React.FC<{ dur: number; v: Variante; children: React.ReactNode }> = ({ dur, v, children }) => {
   const f = useCurrentFrame();
@@ -291,9 +298,7 @@ const Captura: React.FC<{ i: Inserto; dur: number; v: Variante; acento: string; 
 const Carrusel: React.FC<{ i: Inserto; dur: number; v: Variante; acento: string; fondo: string; texto: string }> = ({ i, dur, v, acento, fondo, texto }) => {
   const f = useCurrentFrame();
   const { u, alto, zona } = useEscala();
-  const n = Math.max(1, i.tarjetas.length);
-  // Avance con swing: los pasos no caen a intervalos iguales.
-  const pasos = Array.from({ length: n - 1 }, (_, k) => Math.round(dur * (0.12 + (0.66 * (k + 1)) / n + ((k + 1) % 2 ? 0.035 : 0))));
+  const pasos = pasosCarrusel(i, dur);
   pasos.forEach((at) => sfx(f, "tick", at));
   const cab = arrive(f, 5, 14, "arrive");
   return (
@@ -345,6 +350,22 @@ export const TalkingHeadInsertos: React.FC<Props> = (p) => {
   const tapan = ins.filter((x) => !(x.i.tipo === "captura" && v.captura === "pecho")).map((x): [number, number] => [x.desde, x.desde + x.dur]);
   const tramosPill = p.pill ? libres(total, tapan).filter(([a, b]) => b - a >= 45) : [];
 
+  // Inicios seguros de la pieza (cuadros absolutos): golpes del subtítulo, punch-ins con zoom, insertos y pill.
+  // Donde pasan más de 24 f sin ninguno, la cámara hace un micro re-encuadre (ritmo de anuncio, motion-audit D-01).
+  const eventos = [
+    ...ventanas(palabras, v.max, 6).map((g) => g[0].start),
+    ...(v.punchDur > 0 ? p.golpes.map((s) => cuadros(s)) : []),
+    ...ins.flatMap(({ i, desde, dur }) => [
+      desde,
+      desde + dur - v.salida,
+      ...(i.tipo === "captura"
+        ? [...i.zonas.map((z) => desde + cuadros(z.en)), ...(i.paso > 0 ? [desde + 4] : []), ...(v.captura === "panel" ? [desde + 5] : [])]
+        : [...(i.titulo ? [desde + 5] : []), ...pasosCarrusel(i, dur).map((t) => desde + t)]),
+    ]),
+    ...tramosPill.flatMap(([a, b], k) => [a + (k === 0 ? 6 : 3), b - 10]),
+  ];
+  const camara = microReencuadre(f, rellenarHuecos(eventos, total));
+
   const size = v.captionSize;
   const yCaption = (enPanel ? 0.762 : v.captionY) - (size * u * 0.6) / alto;
   const caption = (
@@ -363,30 +384,32 @@ export const TalkingHeadInsertos: React.FC<Props> = (p) => {
   );
 
   return (
-    <AbsoluteFill style={{ backgroundColor: fondo }}>
-      <PunchIn punches={p.golpes.map((s, k) => ({ at: cuadros(s), scale: k % 2 === 0 ? v.punch : 1, dur: v.punchDur }))}>
-        <MediaPanel src={p.media} tipo="persona" fondo={marca.colores.superficie} tinta={texto} etiqueta="presentador · sin media" />
-      </PunchIn>
-      {ins.map(({ i, desde, dur }, k) => (
-        <Sequence key={k} from={desde} durationInFrames={dur} name={`${i.tipo} ${k + 1}`}>
-          {i.tipo === "captura" ? (
-            <Captura i={i} dur={dur} v={v} acento={acento} fondo={fondo} texto={texto} host={p.media} />
-          ) : (
-            <Carrusel i={i} dur={dur} v={v} acento={acento} fondo={fondo} texto={texto} />
-          )}
-        </Sequence>
-      ))}
-      {tramosPill.map(([a, b], k) => (
-        <Sequence key={`pill-${k}`} from={a} durationInFrames={b - a} name="pill fija">
-          <Pill variante="top" texto={p.pill} tono="claro" size={40} delay={k === 0 ? 6 : 3} exitAt={b - a - 10} colorAcento={acento} />
-        </Sequence>
-      ))}
-      {enPanel ? (
-        // Durante la captura en panel el subtítulo se corre a la derecha de la burbuja del presentador.
-        <div style={{ position: "absolute", top: 0, bottom: 0, right: 0, left: 220 * u }}>{caption}</div>
-      ) : (
-        caption
-      )}
+    <AbsoluteFill style={{ backgroundColor: fondo, overflow: "hidden" }}>
+      <AbsoluteFill style={{ transform: camara, transformOrigin: "50% 42%" }}>
+        <PunchIn punches={p.golpes.map((s, k) => ({ at: cuadros(s), scale: k % 2 === 0 ? v.punch : 1, dur: v.punchDur }))}>
+          <MediaPanel src={p.media} tipo="persona" fondo={marca.colores.superficie} tinta={texto} etiqueta="presentador · sin media" />
+        </PunchIn>
+        {ins.map(({ i, desde, dur }, k) => (
+          <Sequence key={k} from={desde} durationInFrames={dur} name={`${i.tipo} ${k + 1}`}>
+            {i.tipo === "captura" ? (
+              <Captura i={i} dur={dur} v={v} acento={acento} fondo={fondo} texto={texto} host={p.media} />
+            ) : (
+              <Carrusel i={i} dur={dur} v={v} acento={acento} fondo={fondo} texto={texto} />
+            )}
+          </Sequence>
+        ))}
+        {tramosPill.map(([a, b], k) => (
+          <Sequence key={`pill-${k}`} from={a} durationInFrames={b - a} name="pill fija">
+            <Pill variante="top" texto={p.pill} tono="claro" size={40} delay={k === 0 ? 6 : 3} exitAt={b - a - 10} colorAcento={acento} />
+          </Sequence>
+        ))}
+        {enPanel ? (
+          // Durante la captura en panel el subtítulo se corre a la derecha de la burbuja del presentador.
+          <div style={{ position: "absolute", top: 0, bottom: 0, right: 0, left: 220 * u }}>{caption}</div>
+        ) : (
+          caption
+        )}
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

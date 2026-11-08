@@ -2,6 +2,7 @@ import { zColor } from "@remotion/zod-types";
 import { staticFile } from "remotion";
 import { z } from "zod";
 import type { Formato } from "../lib/formatos";
+import { tween } from "../lib/motion";
 import { marca } from "../marca/marca";
 
 /**
@@ -49,3 +50,37 @@ export type Plantilla<S extends z.ZodObject> = {
 export type PlantillaRegistrada = Plantilla<any>;
 
 export const definir = <S extends z.ZodObject>(p: Plantilla<S>): PlantillaRegistrada => p;
+
+/**
+ * Cuadros donde meter un evento de relleno para que ningún tramo entre `eventos` (cuadros locales en que de
+ * verdad arranca algo) pase de `max` cuadros sin animación (ritmo de anuncio, motion-audit D-01). Los huecos se
+ * parten en partes iguales con un swing de ±2 f para no caer en metrónomo (AI-11). Pasar solo inicios seguros:
+ * un evento listado que no existe tapa un hueco que sigue ahí.
+ */
+export const rellenarHuecos = (eventos: number[], fin: number, max = 24) => {
+  const ts = [...new Set([0, ...eventos.filter((t) => t >= 0 && t < fin).map(Math.round), Math.round(fin)])].sort((a, b) => a - b);
+  const extra: number[] = [];
+  for (let i = 1; i < ts.length; i++) {
+    const gap = ts[i] - ts[i - 1];
+    if (gap <= max) continue;
+    const k = Math.ceil(gap / max) - 1;
+    for (let j = 1; j <= k; j++) extra.push(Math.round(ts[i - 1] + (gap * j) / (k + 1) + (j % 2 ? 2 : -2)));
+  }
+  return extra;
+};
+
+/**
+ * Micro re-encuadre de cámara en cada cuadro de relleno: escala ±1,2 % y giro ±0,4° con glide (16–24 f).
+ * Alterna el sentido, así en una pieza larga el encuadre oscila en vez de acumular zoom.
+ */
+export const microReencuadre = (frame: number, rellenos: number[]) => {
+  let s = 1;
+  let rz = 0;
+  rellenos.forEach((t, j) => {
+    const k = tween(frame, t, 16 + (j % 3) * 4, "glide");
+    const dir = j % 2 ? -1 : 1;
+    s += dir * 0.012 * k;
+    rz += dir * 0.4 * k;
+  });
+  return `scale(${s.toFixed(5)}) rotate(${rz.toFixed(4)}deg)`;
+};

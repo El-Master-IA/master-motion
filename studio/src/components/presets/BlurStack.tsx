@@ -104,7 +104,10 @@ export const BlurStack: React.FC<Props> = ({
             {ws.map((w, wi) => {
               k += 1;
               const t0 = delay + staggerDelay(k, n, stagger);
-              const p = arrive(frame, t0, dur, "arrive");
+              // Las últimas unidades viajan un poco más y tardan más (los primeros salen rápido, kb/02 §2).
+              const durK = n <= 1 ? dur : Math.max(4, dur - 1 + Math.round((3 * k) / (n - 1)));
+              const distK = distancia * (durK / dur);
+              const p = arrive(frame, t0, durK, "arrive");
               const tOut = exitAt === undefined ? 0 : leave(frame, exitAt + staggerDelay(k, n, Math.round(stagger * 0.5)), durSalida);
               // El blur se va antes que el recorrido: el texto "se enfoca" mientras aún frena.
               const enfoque = Math.pow(1 - p, 1.6) + tOut;
@@ -120,7 +123,7 @@ export const BlurStack: React.FC<Props> = ({
                     style={{
                       display: "inline-block",
                       opacity: op,
-                      transform: `translate(${vx * mov * distancia * u}px, ${vy * mov * distancia * u}px)`,
+                      transform: `translate(${vx * mov * distK * u}px, ${vy * mov * distK * u}px)`,
                       filter: bx + by > 0.05 ? `url(#${base}b${k})` : undefined,
                     }}
                   >

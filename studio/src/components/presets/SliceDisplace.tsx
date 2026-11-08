@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { random, useCurrentFrame } from "remotion";
 import { marca } from "../../marca/marca";
-import { arrive, leave, staggerDelay } from "../../lib/motion";
+import { arrive, durationForDistance, leave, staggerDelay } from "../../lib/motion";
 import { useEscala } from "../../lib/escala";
 
 type Props = {
@@ -93,10 +93,13 @@ export const SliceDisplace: React.FC<Props> = ({
       {Array.from({ length: slices }, (_, k) => {
         const rank = Math.round(Math.abs(k - mid));
         const start = delay + staggerDelay(rank, maxRank + 1, 10);
-        const p = arrive(frame, start, duration, "arrive");
+        const magN = amount * (0.35 + 0.65 * random(`${seed}-${k}`));
+        // Cada franja tarda según lo que tiene que recorrer (durationForDistance, kb/02 §1).
+        const durK = Math.max(6, Math.round((duration * durationForDistance(magN)) / durationForDistance(amount)));
+        const p = arrive(frame, start, durK, "arrive");
         const out = exitAt === undefined ? 0 : leave(frame, exitAt + staggerDelay(maxRank - rank, maxRank + 1, 6), 12, "leave");
         const dir = k % 2 === 0 ? 1 : -1;
-        const mag = amount * u * (0.35 + 0.65 * random(`${seed}-${k}`));
+        const mag = magN * u;
         const off = dir * mag * (1 - p) - dir * mag * 1.4 * out;
         const move = (d: number) => (axis === "x" ? `translateX(${d}px)` : `translateY(${d}px)`);
         const vis = Math.min(1, p * 3) * (1 - out);

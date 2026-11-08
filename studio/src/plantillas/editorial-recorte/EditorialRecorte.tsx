@@ -6,12 +6,12 @@ import { z } from "zod";
 import { BlurStack } from "../../components/presets/BlurStack";
 import { CutoutObject } from "../../components/presets/CutoutObject";
 import { Look } from "../../components/presets/Look";
-import { TypeSandwich } from "../../components/presets/TypeSandwich";
+import { tiemposSandwich, TypeSandwich } from "../../components/presets/TypeSandwich";
 import { useEscala } from "../../lib/escala";
 import { cuadros } from "../../lib/formatos";
-import { arrive, leave, mix, type SpringName, tween } from "../../lib/motion";
+import { arrive, leave, mix, type SpringName, staggerDelay, tween } from "../../lib/motion";
 import { marca } from "../../marca/marca";
-import { definir, esVideo, resolverMedia, zColores, zMedia } from "../base";
+import { definir, esVideo, rellenarHuecos, resolverMedia, zColores, zMedia } from "../base";
 
 /**
  * Plantilla · familia `editorial-recorte` (referentes/lote-2026-11-08.md).
@@ -449,6 +449,49 @@ const Titular: React.FC<{ b: Beat; p: Pal; delay: number; size?: number; escala?
   );
 };
 
+// ── Eventos de cada beat (cuadros locales), los mismos que usan las piezas al animar ──
+/** Inicios de un BlurStack de una línea: primera palabra en `delay`, la última en `delay + stagger`. */
+const tiemposBlur = (texto: string, delay: number, stagger: number) => {
+  const n = palabras(texto);
+  return Array.from({ length: n }, (_, k) => delay + staggerDelay(k, n, stagger));
+};
+
+const tiemposTitular = (b: Beat, p: Pal, delay: number) => {
+  const n = palabras(b.apoyo);
+  const finApoyo = b.apoyo ? delay + p.palabra.cada * Math.max(0, n - 1) + p.palabra.dur : delay;
+  const tTitular = b.apoyo ? Math.max(delay + 6, finApoyo - 5) : delay;
+  return [
+    ...(b.apoyo ? tiemposBlur(b.apoyo, delay, p.palabra.cada * Math.max(0, n - 1)) : []),
+    ...(b.titular ? tiemposSandwich(lineas(b.titular), tTitular) : []),
+  ];
+};
+
+const eventosBeat = (b: Beat, p: Pal, dur: number, i: number): number[] => {
+  const ev = [0];
+  if (b.tipo === "objeto") {
+    const tObj = p.marco ? 12 : 1;
+    ev.push(tObj, ...tiemposTitular(b, p, p.marco ? 26 : 4));
+    if (p.banda === "horizontal" && i % 2 === 1) ev.push(3);
+    if (p.banda === "vertical") ev.push(2);
+    if (p.marco) ev.push(4, 14, 34, 41);
+    if (p.punteado && !p.marco) ev.push(tObj + 8);
+  } else if (b.tipo === "tarjeta") {
+    const ls = lineas(sinAcentos(b.titular));
+    const n = ls.reduce((s, l) => s + palabras(l), 0);
+    if (b.apoyo) ev.push(...tiemposBlur(b.apoyo, 3, 10));
+    ev.push(...tiemposBlur(ls.join(" "), b.apoyo ? 12 : 4, Math.min(48, 7 * Math.max(0, n - 1))));
+  } else if (b.tipo === "lista") {
+    if (b.media) ev.push(6);
+    ev.push(...tiemposTitular(b, p, 3), ...b.items.flatMap((_, k) => [30 + k * 15 - 4, 30 + k * 15, 30 + k * 15 + 8]));
+  } else {
+    const t0 = b.titular ? 16 : 4;
+    const tApoyo = t0 + 22;
+    ev.push(t0, ...(b.media ? [t0 + 10] : []), ...(b.titular ? tiemposTitular({ ...b, apoyo: "" }, p, 3) : []));
+    if (b.apoyo) ev.push(tApoyo + 12, ...tiemposBlur(b.apoyo, tApoyo, 14));
+  }
+  return ev;
+};
+
 // ── Beats ──
 type BeatProps = { b: Beat; p: Pal; dur: number; i: number };
 
@@ -652,7 +695,14 @@ const BeatCifra: React.FC<BeatProps> = ({ b, p, dur, i }) => {
 const BEATS: Record<Beat["tipo"], React.FC<BeatProps>> = { objeto: BeatObjeto, tarjeta: BeatTarjeta, lista: BeatLista, cifra: BeatCifra };
 
 /** Entrada y salida de cada escena según la transición de la variante, más los pasos de cámara. */
-const Transito: React.FC<{ p: Pal; dur: number; primero: boolean; zoom: boolean; children: React.ReactNode }> = ({ p, dur, primero, zoom, children }) => {
+const Transito: React.FC<{ p: Pal; dur: number; primero: boolean; zoom: boolean; rellenos: number[]; children: React.ReactNode }> = ({
+  p,
+  dur,
+  primero,
+  zoom,
+  rellenos,
+  children,
+}) => {
   const frame = useCurrentFrame();
   const { u, alto: H } = useEscala();
   const S = p.solape;
@@ -671,7 +721,8 @@ const Transito: React.FC<{ p: Pal; dur: number; primero: boolean; zoom: boolean;
     op = Math.min(1, entra / 0.6) * (1 - sale);
   }
   const z = zoom ? tween(frame, dur - 10, 10, "snap") : 0;
-  const cam = 1 + pasos(frame, 46, dur) * 0.012;
+  // Pasos de cámara solo donde la escena se queda quieta más de 24 f (empujes glide de 20 f que se suman).
+  const cam = 1 + rellenos.reduce((s, t) => s + tween(frame, t, 20, "glide"), 0) * 0.012;
   return (
     <AbsoluteFill
       style={{
@@ -764,6 +815,7 @@ export const EditorialRecorte: React.FC<Props> = ({ variante, beats, cierre, col
   }, []);
   const finBeats = tramos.length ? tramos[tramos.length - 1].inicio + tramos[tramos.length - 1].dur : 0;
   const ultimoObjeto = beats.map((b) => b.tipo).lastIndexOf("objeto");
+  const zoomFinal = (i: number) => p.marco && i === ultimoObjeto && i === beats.length - 1;
   return (
     <AbsoluteFill style={{ backgroundColor: p.fondo }}>
       {p.rejilla > 0 ? <Rejilla color={p.oscuro ? "#3A3A3A" : p.secundario} opacidad={p.rejilla} /> : null}
@@ -772,7 +824,13 @@ export const EditorialRecorte: React.FC<Props> = ({ variante, beats, cierre, col
         const Comp = BEATS[b.tipo];
         return (
           <Sequence key={i} from={inicio} durationInFrames={dur + p.solape} name={`beat ${i + 1} · ${b.tipo}`}>
-            <Transito p={p} dur={dur} primero={i === 0} zoom={p.marco && i === ultimoObjeto && i === beats.length - 1}>
+            <Transito
+              p={p}
+              dur={dur}
+              primero={i === 0}
+              zoom={zoomFinal(i)}
+              rellenos={rellenarHuecos([...eventosBeat(b, p, dur, i), ...(zoomFinal(i) ? [dur - 10] : [])], dur)}
+            >
               <Comp b={b} p={p} dur={dur} i={i} />
             </Transito>
           </Sequence>

@@ -6,13 +6,14 @@ import { Pill } from "../../components/presets/Pill";
 import { PunchIn } from "../../components/presets/PunchIn";
 import { ScreenFrame } from "../../components/presets/ScreenFrame";
 import { SplitStack } from "../../components/presets/SplitStack";
-import { TypeSandwich } from "../../components/presets/TypeSandwich";
+import { tiemposSandwich, TypeSandwich } from "../../components/presets/TypeSandwich";
+import { ventanas } from "../../components/presets/WordWindowCaption";
 import { sfx } from "../../lib/cues";
 import { useEscala } from "../../lib/escala";
 import { cuadros } from "../../lib/formatos";
 import { arrive, mix, tween } from "../../lib/motion";
 import { marca } from "../../marca/marca";
-import { definir, zColores, zMedia } from "../base";
+import { definir, microReencuadre, rellenarHuecos, zColores, zMedia } from "../base";
 import { aCuadros, finVoz, MediaPanel, palabrasDe, tramosEntre, zPalabras } from "../talking-head-insertos/comun";
 
 /**
@@ -177,6 +178,20 @@ const Detalle: React.FC<{ texto: string; color: string; delay: number }> = ({ te
   );
 };
 
+/** Inicios seguros del panel de arriba en un beat (cuadros locales), los mismos que usa PanelBeat al animar. */
+const eventosBeat = (b: Beat): number[] => {
+  switch (b.tipo) {
+    case "broll":
+      return [0, 6, 14, ...b.palabra.split(" ").filter(Boolean).map((_, k) => 6 + k * 3)];
+    case "ui":
+      return [0, 3, 5, ...b.palabra.split(" ").filter(Boolean).map((_, k) => 3 + k * 3)];
+    case "titular":
+      return [0, ...tiemposSandwich(b.detalle ? [b.palabra, `*${b.detalle}*`] : [b.palabra], 2)];
+    default:
+      return [0, 2, 24, ...b.palabra.split(" ").filter(Boolean).map((_, k) => 18 + k * 3)];
+  }
+};
+
 /** Contenido del panel de arriba para un beat (cuadros locales al beat). */
 const PanelBeat: React.FC<{ b: Beat; dur: number; v: Variante; acento: string; alto: number }> = ({ b, dur, v, acento, alto }) => {
   const f = useCurrentFrame();
@@ -259,6 +274,12 @@ const Etiqueta: React.FC<{ texto: string; color: string; delay: number }> = ({ t
   );
 };
 
+/** Panel del presentador con el micro re-encuadre de relleno (lee el cuadro absoluto: vive fuera de los beats). */
+const ReencuadreAbajo: React.FC<{ rellenos: number[]; children: React.ReactNode }> = ({ rellenos, children }) => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{ transform: microReencuadre(f, rellenos), transformOrigin: "50% 36%" }}>{children}</AbsoluteFill>;
+};
+
 export const SplitStackPlantilla: React.FC<Props> = (p) => {
   const v = VARIANTES[p.variante];
   const { u, alto, zona } = useEscala();
@@ -282,6 +303,17 @@ export const SplitStackPlantilla: React.FC<Props> = (p) => {
   const yCaption = (c.y === "costura" ? yCostura : c.y) - (c.size * u * 0.6) / alto;
   const palabras = aCuadros(p.palabras, c.mayus ? p.palabras.map((w) => w.word) : []);
 
+  // Donde la pieza pasa más de 24 f sin un evento (beats, keyword, subtítulo, CTA), el presentador hace un
+  // micro re-encuadre de cámara (ritmo de anuncio, motion-audit D-01). Cuadros absolutos.
+  const ctaDesde = Math.max(0, total - cuadros(2.8));
+  const eventos = [
+    ...beats.flatMap(({ b, desde }) => eventosBeat(b).map((t) => desde + t)),
+    ...ventanas(palabras, c.max, 6).map((g) => g[0].start),
+    ...(v.etiquetas ? [16, 20] : []),
+    ...(v.cta && p.cta ? [ctaDesde + 4] : []),
+  ];
+  const rellenos = rellenarHuecos(eventos, total);
+
   const arriba = (
     <AbsoluteFill style={{ background: v.panel }}>
       {beats.map(({ b, desde, dur }, i) => (
@@ -294,10 +326,12 @@ export const SplitStackPlantilla: React.FC<Props> = (p) => {
   );
 
   const abajo = (
-    <AbsoluteFill>
-      <PunchIn punches={beats.slice(1).map(({ desde }, k) => ({ at: desde, scale: k % 2 === 0 ? v.push : 1, oy: 0.36 }))}>
-        <MediaPanel src={p.media} tipo="persona" fondo={marca.colores.superficie} tinta={texto} etiqueta="presentador · sin media" />
-      </PunchIn>
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <ReencuadreAbajo rellenos={rellenos}>
+        <PunchIn punches={beats.slice(1).map(({ desde }, k) => ({ at: desde, scale: k % 2 === 0 ? v.push : 1, oy: 0.36 }))}>
+          <MediaPanel src={p.media} tipo="persona" fondo={marca.colores.superficie} tinta={texto} etiqueta="presentador · sin media" />
+        </PunchIn>
+      </ReencuadreAbajo>
       {v.etiquetas && p.etiquetaAbajo ? <Etiqueta texto={p.etiquetaAbajo} color={texto} delay={20} /> : null}
     </AbsoluteFill>
   );
@@ -314,7 +348,6 @@ export const SplitStackPlantilla: React.FC<Props> = (p) => {
       </div>
     ) : undefined;
 
-  const ctaDesde = Math.max(0, total - cuadros(2.8));
   const yCta = alto - zona.abajo - 150 * u;
 
   return (
