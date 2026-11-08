@@ -51,7 +51,9 @@ resumen = []
 for i, audio in enumerate(res.audios, 1):
     destino = salida / f"opcion-{i}.flac"
     shutil.copy(audio["path"], destino)
-    resumen.append({"archivo": destino.name, "tonalidad": audio.get("key"), "semilla": audio.get("params", {}).get("seed")})
+    prm = audio.get("params", {})
+    resumen.append({"archivo": destino.name, "tonalidad": prm.get("keyscale") or prm.get("key_scale"), "bpm": prm.get("bpm"),
+                    "semilla": prm.get("seed"), "id": audio.get("key")})
 (salida / "musica.json").write_text(json.dumps({"descripcion": a.descripcion, "bpm": a.bpm, "duracion": a.duracion,
                                                  "modelo": "ACE-Step 1.5 turbo + " + a.lm, "licencia": "MIT",
                                                  "opciones": resumen}, ensure_ascii=False, indent=1))
