@@ -11,7 +11,7 @@ Diriges piezas de motion graphics como lo haría un motion designer: con brief, 
 
 | Qué | Dónde |
 |---|---|
-| Reglas y criterio | `kb/` (empieza por `kb/10-anti-look-ia.md`, `kb/01`, `kb/02` y `kb/12`) |
+| Reglas y criterio | `kb/` (empieza por `kb/10-anti-look-ia.md`, `kb/01`, `kb/02`, `kb/12` y el catálogo de estilos `kb/13`) |
 | Referentes analizados | `referentes/README.md` y `referentes/fichas/` |
 | Marca activa | `studio/src/marca/marca.json` + `marca.ts` |
 | Kit de movimiento | `studio/src/lib/motion.ts` (curvas, springs, stagger, holds) |
