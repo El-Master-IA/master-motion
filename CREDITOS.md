@@ -70,3 +70,8 @@ Space Grotesk, Inter y JetBrains Mono, de Google Fonts (SIL Open Font License 1.
 
 Instrument Serif (itálica), de Instrument, en Google Fonts (SIL Open Font License 1.1): la usa el preset
 `TypeSandwich` para la palabra de acento. Se carga igual, con `@remotion/google-fonts`.
+
+Anton, de Vernon Adams, en Google Fonts (SIL Open Font License 1.1): la usan las plantillas
+`Plantilla-CollageImpacto`, `Plantilla-AntesDespues` y `Plantilla-ShowcaseDispositivo` para la condensada de impacto.
+Playfair Display, de Claus Eggers Sørensen, en Google Fonts (SIL Open Font License 1.1): serif de las plantillas
+`Plantilla-AntesDespues` y `Plantilla-ShowcaseDispositivo`. Ambas se cargan con `@remotion/google-fonts`.
