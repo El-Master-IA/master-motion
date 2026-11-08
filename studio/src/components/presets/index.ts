@@ -29,4 +29,12 @@ export * from "./BayerDither";
 export * from "./MapTrace";
 export * from "./WordWindowCaption";
 export * from "./PunchIn";
-export { whip, zoomThrough, maskWipe, snapTiming } from "../../transitions";
+// P2 del catálogo de estilos (kb/13 §5).
+export * from "./ShapeMorph";
+export * from "./GooeyMerge";
+export * from "./IsoScene";
+export * from "./BarRace";
+export * from "./UnitGrid";
+export * from "./LightLeak";
+export * from "./PaperTear";
+export { whip, zoomThrough, maskWipe, snapTiming, noiseBlocks, clockWipeSpring } from "../../transitions";

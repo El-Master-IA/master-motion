@@ -112,8 +112,10 @@ Prioridad por cuánto amplía el rango de El Master IA con el stack actual (todo
 
 - **P1 (hecho, 2026-11-07):** `posterizeTime` + `semilla` en `lib/`; ScrambleResolve; StretchRepeater; VariableAxisType; BoilLine;
   RisoLayer; BayerDither; MapTrace (editorial); WordWindowCaption + PunchIn (retención).
-- **P2:** ShapeMorph; GooeyMerge; IsoScene; BarRace/UnitGrid; NoiseBlockTransition; LightLeak/ClockWipe con spring;
-  PaperTear + kit de bordes escaneados.
+- **P2 (hecho, 2026-11-08):** ShapeMorph; GooeyMerge; IsoScene; BarRace/UnitGrid; NoiseBlockTransition (`noiseBlocks`);
+  LightLeak/ClockWipe con spring (`clockWipeSpring`); PaperTear. Notas: ShapeMorph no usa flubber (muestreo con
+  `@remotion/paths`, solo contornos simples de un trazo); LightLeak es propio, sin dependencia nueva; el borde de
+  PaperTear es procedural (`bordeRasgado`): **el kit de bordes escaneados sigue pendiente** hasta tener escaneos propios.
 - **P3 (Blender o material físico):** DeviceOrbit; escenas clay/inflado; datamosh real con ffmpeg; SpeedLines/ImpactFrame.
 
 Cada preset nuevo entra con su still en `stills.mjs`, su entrada en `presets.manifest.json` y `verify` en verde.

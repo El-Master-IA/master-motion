@@ -27,5 +27,14 @@
   { "id": "BayerDither", "duration": 60, "still": 24 },
   { "id": "MapTrace", "duration": 120, "still": 70 },
   { "id": "WordWindowCaption", "duration": 90, "still": 52 },
-  { "id": "PunchIn", "duration": 90, "still": 50 }
+  { "id": "PunchIn", "duration": 90, "still": 50 },
+  { "id": "ShapeMorph", "duration": 105, "still": 50 },
+  { "id": "GooeyMerge", "duration": 90, "still": 72 },
+  { "id": "IsoScene", "duration": 75, "still": 50 },
+  { "id": "BarRace", "duration": 150, "still": 140 },
+  { "id": "UnitGrid", "duration": 90, "still": 70 },
+  { "id": "NoiseBlocks", "duration": 54, "still": 27 },
+  { "id": "ClockWipe", "duration": 46, "still": 20 },
+  { "id": "LightLeak", "duration": 60, "still": 32 },
+  { "id": "PaperTear", "duration": 60, "still": 21 }
 ]

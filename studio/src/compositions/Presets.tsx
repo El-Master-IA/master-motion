@@ -1,5 +1,5 @@
 import { TransitionSeries } from "@remotion/transitions";
-import { AbsoluteFill, staticFile } from "remotion";
+import { AbsoluteFill, staticFile, useVideoConfig } from "remotion";
 import { marca } from "../marca/marca";
 import {
   BlenderLayer,
@@ -28,6 +28,15 @@ import {
   MapTrace,
   WordWindowCaption,
   PunchIn,
+  ShapeMorph,
+  GooeyMerge,
+  IsoScene,
+  BarRace,
+  UnitGrid,
+  LightLeak,
+  PaperTear,
+  noiseBlocks,
+  clockWipeSpring,
   maskWipe,
   snapTiming,
   whip,
@@ -97,6 +106,39 @@ const TransitionDemo: React.FC<{ kind: "whip" | "zoom" | "wipe" }> = ({ kind }) 
         <TransitionSeries.Sequence durationInFrames={35}>
           <Panel title="Después" tone="accent" />
         </TransitionSeries.Sequence>
+      </TransitionSeries>
+      <Look />
+    </AbsoluteFill>
+  );
+};
+
+// Transiciones P2: bloques de ruido, clock wipe con spring y light leak como overlay sobre un corte.
+const P2TransitionDemo: React.FC<{ kind: "noise" | "clock" | "leak" }> = ({ kind }) => {
+  const { width, height } = useVideoConfig();
+  const antes = (
+    <TransitionSeries.Sequence durationInFrames={kind === "leak" ? 30 : 35}>
+      <Panel title="Antes" tone="surface" />
+    </TransitionSeries.Sequence>
+  );
+  const despues = (
+    <TransitionSeries.Sequence durationInFrames={kind === "leak" ? 30 : 35}>
+      <Panel title="Después" tone="accent" />
+    </TransitionSeries.Sequence>
+  );
+  return (
+    <AbsoluteFill>
+      <TransitionSeries>
+        {antes}
+        {kind === "noise" ? (
+          <TransitionSeries.Transition presentation={noiseBlocks({ width, height, cols: 16 })} timing={snapTiming(16)} />
+        ) : kind === "clock" ? (
+          <TransitionSeries.Transition {...clockWipeSpring(width, height, 24)} />
+        ) : (
+          <TransitionSeries.Overlay durationInFrames={20}>
+            <LightLeak duration={20} />
+          </TransitionSeries.Overlay>
+        )}
+        {despues}
       </TransitionSeries>
       <Look />
     </AbsoluteFill>
@@ -401,6 +443,96 @@ const scenes: Record<string, React.FC> = {
       <Look />
     </AbsoluteFill>
   ),
+  // ── P2 del catálogo de estilos (kb/13 §5) ──
+  ShapeMorph: () => {
+    const { u } = useEscala();
+    return (
+      <Stage>
+        <div style={{ display: "flex", alignItems: "center", gap: 120 * u }}>
+          <ShapeMorph
+            delay={2}
+            shapes={[
+              // Círculo → play → flecha de crecimiento: de "un video" a "resultado".
+              "M 50 8 A 42 42 0 1 1 49.9 8 Z",
+              "M 22 10 L 88 50 L 22 90 Z",
+              "M 50 6 L 92 50 L 66 50 L 66 94 L 34 94 L 34 50 L 8 50 Z",
+            ]}
+          />
+          <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 110 * u, color: marca.colores.texto, letterSpacing: "-0.04em", lineHeight: 0.95 }}>
+            Del play
+            <br />
+            al resultado.
+          </div>
+        </div>
+      </Stage>
+    );
+  },
+  GooeyMerge: () => (
+    <Stage>
+      <GooeyMerge
+        gotas={[
+          { from: { x: 260, y: 350 }, to: { x: 590, y: 350 }, r: 130, at: 10, label: "Idea" },
+          { from: { x: 1140, y: 350 }, to: { x: 835, y: 350 }, r: 110, at: 16, label: "Método" },
+          { from: { x: 715, y: 350 }, to: { x: 715, y: 560 }, r: 54, at: 46 },
+        ]}
+      />
+    </Stage>
+  ),
+  IsoScene: () => (
+    <AbsoluteFill style={{ background: marca.colores.fondo }}>
+      <IsoScene
+        delay={4}
+        cajas={[
+          { x: -6, y: -1, w: 3, d: 3, h: 1, label: "guion" },
+          { x: -2, y: -1, w: 3, d: 3, h: 2, label: "board" },
+          { x: 2, y: -1, w: 3, d: 3, h: 3, tono: "acento", label: "render" },
+          { x: -2, y: 3, w: 3, d: 3, h: 1, label: "audio" },
+        ]}
+      />
+      <Look />
+    </AbsoluteFill>
+  ),
+  BarRace: () => (
+    <Stage>
+      <BarRace
+        destacar="Reels"
+        unidad=" k"
+        cortes={[
+          { at: 4, label: "2024", valores: { YouTube: 82, Reels: 40, TikTok: 64, LinkedIn: 22, Blog: 30 } },
+          { at: 56, label: "2025", valores: { YouTube: 86, Reels: 78, TikTok: 75, LinkedIn: 31, Blog: 24 } },
+          { at: 100, label: "2026", valores: { YouTube: 88, Reels: 112, TikTok: 81, LinkedIn: 44, Blog: 19 } },
+        ]}
+      />
+    </Stage>
+  ),
+  UnitGrid: () => (
+    <Stage>
+      <UnitGrid valor={37} delay={4} frase="de cada 100 personas ven el video sin sonido" />
+    </Stage>
+  ),
+  NoiseBlocks: () => <P2TransitionDemo kind="noise" />,
+  ClockWipe: () => <P2TransitionDemo kind="clock" />,
+  LightLeak: () => <P2TransitionDemo kind="leak" />,
+  PaperTear: () => {
+    const { u } = useEscala();
+    return (
+      <AbsoluteFill>
+        <PaperTear
+          at={14}
+          debajo={<PhotoLike hue="#5a2a18" label="Lo que había debajo" />}
+        >
+          <AbsoluteFill style={{ background: "#EDE6D6", padding: 140 * u, justifyContent: "flex-start" }}>
+            <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 170 * u, color: "#1D1D1B", letterSpacing: "-0.05em", lineHeight: 0.9 }}>
+              Arranca
+              <br />
+              la página.
+            </div>
+          </AbsoluteFill>
+        </PaperTear>
+        <Look />
+      </AbsoluteFill>
+    );
+  },
 };
 
 export const presetCompositions = manifest.map((m) => {
