@@ -36,5 +36,10 @@
   { "id": "NoiseBlocks", "duration": 54, "still": 27 },
   { "id": "ClockWipe", "duration": 46, "still": 20 },
   { "id": "LightLeak", "duration": 60, "still": 32 },
-  { "id": "PaperTear", "duration": 60, "still": 21 }
+  { "id": "PaperTear", "duration": 60, "still": 21 },
+  { "id": "SpeedLines", "duration": 45, "still": 20 },
+  { "id": "ImpactFrame", "duration": 60, "still": 24 },
+  { "id": "DeviceOrbit", "duration": 120, "still": 100 },
+  { "id": "ClayRebote", "duration": 120, "still": 23 },
+  { "id": "Datamosh", "duration": 120, "still": 54 }
 ]

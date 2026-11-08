@@ -116,7 +116,11 @@ Prioridad por cuánto amplía el rango de El Master IA con el stack actual (todo
   LightLeak/ClockWipe con spring (`clockWipeSpring`); PaperTear. Notas: ShapeMorph no usa flubber (muestreo con
   `@remotion/paths`, solo contornos simples de un trazo); LightLeak es propio, sin dependencia nueva; el borde de
   PaperTear es procedural (`bordeRasgado`): **el kit de bordes escaneados sigue pendiente** hasta tener escaneos propios.
-- **P3 (Blender o material físico):** DeviceOrbit; escenas clay/inflado; datamosh real con ffmpeg; SpeedLines/ImpactFrame.
+- **P3 (hecho, 2026-11-08):** SpeedLines e ImpactFrame (Remotion); DeviceOrbit (`blender/estilo/device_orbit.py`, grabación
+  real como textura, alfa → `public/blender/device-orbit.webm`); clay con squash & stretch (`blender/estilo/clay_rebote.py`
+  → `public/blender/clay-rebote.mp4`); datamosh real (`scripts/datamosh.py`: borra el cuadro I de B en MPEG-4 Part 2 y
+  deja que sus vectores pinten sobre A → `public/datamosh/demo.mp4`). Pendiente: escenas "inflado" (cloth con presión) y
+  el kit de bordes escaneados de P2.
 
 Cada preset nuevo entra con su still en `stills.mjs`, su entrada en `presets.manifest.json` y `verify` en verde.
 

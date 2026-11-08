@@ -1,5 +1,5 @@
 import { TransitionSeries } from "@remotion/transitions";
-import { AbsoluteFill, staticFile, useVideoConfig } from "remotion";
+import { AbsoluteFill, Freeze, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { marca } from "../marca/marca";
 import {
   BlenderLayer,
@@ -35,6 +35,8 @@ import {
   UnitGrid,
   LightLeak,
   PaperTear,
+  SpeedLines,
+  ImpactFrame,
   noiseBlocks,
   clockWipeSpring,
   maskWipe,
@@ -143,6 +145,12 @@ const P2TransitionDemo: React.FC<{ kind: "noise" | "clock" | "leak" }> = ({ kind
       <Look />
     </AbsoluteFill>
   );
+};
+
+/** Sostiene el último cuadro de un render más corto que la escena (hold, no loop ni negro). */
+const Sostener: React.FC<{ hasta: number; children: React.ReactNode }> = ({ hasta, children }) => {
+  const frame = useCurrentFrame();
+  return frame > hasta ? <Freeze frame={hasta}>{children}</Freeze> : <>{children}</>;
 };
 
 const PhotoLike: React.FC<{ hue: string; label: string }> = ({ hue, label }) => {
@@ -533,7 +541,62 @@ const scenes: Record<string, React.FC> = {
       </AbsoluteFill>
     );
   },
+  // ── P3 del catálogo de estilos (kb/13 §5) ──
+  SpeedLines: () => {
+    const { u } = useEscala();
+    return (
+      <AbsoluteFill style={{ background: marca.colores.fondo }}>
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+          <div style={{ width: 300 * u, height: 300 * u, borderRadius: "50%", background: marca.colores.acento }} />
+        </AbsoluteFill>
+        <SpeedLines at={14} dur={16} hueco={0.2} />
+        <Look />
+      </AbsoluteFill>
+    );
+  },
+  ImpactFrame: () => (
+    <AbsoluteFill>
+      <ImpactFrame at={24} fx={0.3} fy={0.75}>
+        <Panel title="Impacto." tone="surface" />
+      </ImpactFrame>
+      <Look />
+    </AbsoluteFill>
+  ),
+  // Renders de servidor-casa (blender/estilo/*.py y scripts/datamosh.py), compuestos en Remotion.
+  DeviceOrbit: () => {
+    const { u } = useEscala();
+    return (
+      <Stage>
+        <div style={{ display: "flex", alignItems: "center", gap: 60 * u, width: "100%" }}>
+          <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 104 * u, color: marca.colores.texto, letterSpacing: "-0.04em", lineHeight: 0.95 }}>
+            La grabación
+            <br />
+            <span style={{ color: marca.colores.acento }}>es real.</span>
+          </div>
+          <Sostener hasta={104}>
+            <BlenderLayer src={staticFile("blender/device-orbit.webm")} width={760} delay={2} shadow={false} />
+          </Sostener>
+        </div>
+      </Stage>
+    );
+  },
+  ClayRebote: () => (
+    <AbsoluteFill style={{ background: "#E9E1D3" }}>
+      <Sostener hasta={89}>
+        <OffthreadVideo src={staticFile("blender/clay-rebote.mp4")} muted />
+      </Sostener>
+    </AbsoluteFill>
+  ),
+  Datamosh: () => (
+    <AbsoluteFill style={{ background: marca.colores.fondo, justifyContent: "center", alignItems: "center" }}>
+      <OffthreadVideo src={staticFile("datamosh/demo.mp4")} muted style={{ height: "100%" }} />
+      <Look />
+    </AbsoluteFill>
+  ),
 };
+
+/** Escenas sueltas, para reusarlas en piezas (MasterMotion-Catálogo). */
+export const presetScenes = scenes;
 
 export const presetCompositions = manifest.map((m) => {
   const component = scenes[m.id];

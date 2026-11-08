@@ -37,4 +37,7 @@ export * from "./BarRace";
 export * from "./UnitGrid";
 export * from "./LightLeak";
 export * from "./PaperTear";
+// P3 del catálogo de estilos (kb/13 §5).
+export * from "./SpeedLines";
+export * from "./ImpactFrame";
 export { whip, zoomThrough, maskWipe, snapTiming, noiseBlocks, clockWipeSpring } from "../../transitions";
