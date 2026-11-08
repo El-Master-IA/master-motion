@@ -1,7 +1,7 @@
 import { useCurrentFrame } from "remotion";
-import { brand } from "../../brand/brand";
+import { marca } from "../../marca/marca";
 import { arrive, leave } from "../../lib/motion";
-import { useScale } from "../../lib/useScale";
+import { useEscala } from "../../lib/escala";
 
 type Props = { name: string; role: string; delay?: number; exitAt?: number };
 
@@ -12,7 +12,7 @@ type Props = { name: string; role: string; delay?: number; exitAt?: number };
  */
 export const LowerThird: React.FC<Props> = ({ name, role, delay = 0, exitAt }) => {
   const frame = useCurrentFrame();
-  const { u } = useScale();
+  const { u } = useEscala();
   const bar = arrive(frame, delay, 10);
   const nameP = arrive(frame, delay + 5, 16, "arriveSoft");
   const roleP = arrive(frame, delay + 11, 14);
@@ -27,15 +27,15 @@ export const LowerThird: React.FC<Props> = ({ name, role, delay = 0, exitAt }) =
         opacity: 1 - out,
       }}
     >
-      <div style={{ width: 8 * u, background: brand.colors.accent, transform: `scaleY(${bar})`, transformOrigin: "50% 100%" }} />
+      <div style={{ width: 8 * u, background: marca.colores.acento, transform: `scaleY(${bar})`, transformOrigin: "50% 100%" }} />
       <div>
         <div
           style={{
-            fontFamily: brand.fontDisplay,
+            fontFamily: marca.fuenteTitulo,
             fontWeight: 800,
             fontSize: 64 * u,
             letterSpacing: "-0.03em",
-            color: brand.colors.text,
+            color: marca.colores.texto,
             clipPath: `inset(0 ${(1 - nameP) * 100}% 0 0)`,
             transform: `translateX(${(1 - nameP) * -20 * u}px)`,
           }}
@@ -44,10 +44,10 @@ export const LowerThird: React.FC<Props> = ({ name, role, delay = 0, exitAt }) =
         </div>
         <div
           style={{
-            fontFamily: brand.fontBody,
+            fontFamily: marca.fuenteTexto,
             fontWeight: 500,
             fontSize: 30 * u,
-            color: brand.colors.muted,
+            color: marca.colores.suave,
             textTransform: "uppercase",
             letterSpacing: "0.14em",
             marginTop: 6 * u,

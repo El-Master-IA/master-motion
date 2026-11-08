@@ -1,7 +1,7 @@
 import { useCurrentFrame } from "remotion";
-import { brand } from "../../brand/brand";
+import { marca } from "../../marca/marca";
 import { arrive } from "../../lib/motion";
-import { useScale } from "../../lib/useScale";
+import { useEscala } from "../../lib/escala";
 
 export type TimedWord = { text: string; start: number; end: number }; // frames
 
@@ -14,11 +14,11 @@ type Props = { words: TimedWord[]; size?: number };
  */
 export const KaraokeCaption: React.FC<Props> = ({ words, size = 72 }) => {
   const frame = useCurrentFrame();
-  const { u } = useScale();
+  const { u } = useEscala();
   return (
     <div
       style={{
-        fontFamily: brand.fontDisplay,
+        fontFamily: marca.fuenteTitulo,
         fontWeight: 800,
         fontSize: size * u,
         lineHeight: 1.15,
@@ -40,7 +40,7 @@ export const KaraokeCaption: React.FC<Props> = ({ words, size = 72 }) => {
             style={{
               position: "relative",
               display: "inline-block",
-              color: active > 0.5 ? brand.colors.accent : brand.colors.text,
+              color: active > 0.5 ? marca.colores.acento : marca.colores.texto,
               opacity: seen ? 1 : 0.35,
               transform: `translateY(${-active * 4 * u}px) scale(${1 + active * 0.04})`,
             }}
@@ -53,7 +53,7 @@ export const KaraokeCaption: React.FC<Props> = ({ words, size = 72 }) => {
                 right: 0,
                 bottom: -6 * u,
                 height: 6 * u,
-                background: brand.colors.accent,
+                background: marca.colores.acento,
                 transform: `scaleX(${active})`,
                 transformOrigin: "0% 50%",
               }}

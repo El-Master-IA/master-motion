@@ -1,4 +1,5 @@
+// Entrada de Remotion: registra todas las composiciones del estudio (ver Root.tsx).
 import { registerRoot } from "remotion";
-import { RemotionRoot } from "./Root";
+import { Raiz } from "./Root";
 
-registerRoot(RemotionRoot);
+registerRoot(Raiz);

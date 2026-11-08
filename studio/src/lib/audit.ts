@@ -38,6 +38,8 @@ export type AuditEvent = {
   curve?: string;
   role?: string;
   keep?: boolean;
+  sound?: string;
+  gain?: number;
   i: number; // orden de llamada dentro del cuadro
 };
 

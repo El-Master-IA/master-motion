@@ -76,7 +76,7 @@ type Finding = {id: string; level: 'error' | 'warning' | 'info'; file: string; l
 | ID | Tell | Qué hacer | Cómo se verifica |
 |---|---|---|---|
 | AI-33 | Recortes (frutas, objetos) pegados alrededor del producto con la misma sombra | Objetos en la misma escena de Blender con la misma luz, o foto real con sombra coherente | Revisión humana |
-| AI-45 | Brief sin reglas, marca, referencias ni revisión ("vistoso, moderno, oscuro") | Preflight de 4 insumos y brief en 5 bloques (skill `motion-architect`) | Puerta 1 de la skill |
+| AI-45 | Brief sin reglas, marca, referencias ni revisión ("vistoso, moderno, oscuro") | Preflight de 4 insumos y brief en 5 bloques (skill `master-motion`) | Puerta 1 de la skill |
 | AI-46 | El titular repite lo que dice el subtítulo o la voz | El texto grande lleva el dato o la palabra clave; la voz cuenta el resto | Revisión humana |
 | AI-47 | Datos, cifras o gráficas dentro de un clip generado | Se dibujan en código desde el JSON de datos (`CountUp`, `LineDraw`) | Revisión humana |
 | AI-48 | Texto que asoma antes de su entrada | Máscara u ocultar hasta el inicio | Fotogramas de control; pendiente en `motion-audit` |

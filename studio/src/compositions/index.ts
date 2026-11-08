@@ -1,24 +1,16 @@
-import { Demo, DEMO_DURATION } from "./Demo";
+import type { Formato } from "../lib/formatos";
 import { presetCompositions } from "./Presets";
 import { AuditMalo, AUDIT_MALO_DURATION } from "./tests/AuditMalo";
 
-// Registro de composiciones. Cada entrada se publica en los formatos que indiques
-// con el id "<id>-<formato>" (p. ej. "Demo-vertical").
-// Para agregar un video nuevo: crea src/compositions/MiVideo.tsx y añádelo aquí.
-export const compositions = [
-  {
-    id: "Demo",
-    component: Demo,
-    durationInFrames: DEMO_DURATION,
-    formats: ["landscape", "vertical", "square", "portrait"],
-  },
-  // Catálogo de presets (solo 16:9; los presets se adaptan solos con useScale).
-  ...presetCompositions.map((p) => ({ ...p, formats: ["landscape"] as const })),
+type Pieza = { id: string; componente: React.FC; duracion: number; formatos: readonly Formato[] };
+
+/**
+ * Piezas del estudio. Para una pieza nueva: crea `compositions/<Pieza>.tsx`, agrégala aquí con sus
+ * formatos y sigue la skill master-motion (brief → storyboard → build → control → render).
+ */
+export const composiciones: Pieza[] = [
+  // Catálogo de presets en 16:9 (se adaptan a cualquier formato con useEscala).
+  ...presetCompositions.map((p) => ({ id: p.id, componente: p.component, duracion: p.durationInFrames, formatos: ["horizontal"] as const })),
   // Pruebas de las herramientas (no son piezas): scripts/test-audit.mjs.
-  { id: "Test-AuditMalo", component: AuditMalo, durationInFrames: AUDIT_MALO_DURATION, formats: ["landscape"] as const },
-] as const satisfies ReadonlyArray<{
-  id: string;
-  component: React.FC;
-  durationInFrames: number;
-  formats: ReadonlyArray<"landscape" | "vertical" | "square" | "portrait">;
-}>;
+  { id: "Test-AuditMalo", componente: AuditMalo, duracion: AUDIT_MALO_DURATION, formatos: ["horizontal"] },
+];

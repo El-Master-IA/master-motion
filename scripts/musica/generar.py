@@ -1,0 +1,58 @@
+"""Genera opciones de música instrumental con ACE-Step 1.5 (MIT, uso comercial permitido) en servidor-casa.
+
+  /srv/data/ace-step/ACE-Step-1.5/.venv/bin/python scripts/musica/generar.py \
+      --descripcion "minimal electronic, warm analog synths, confident, tight drums" --bpm 112 --duracion 22 \
+      --opciones 3 --salida studio/out/musica/<pieza>
+
+Deja `opcion-1.flac`, `opcion-2.flac`... y `musica.json` con la descripción, BPM, tonalidad y semilla de cada una.
+La música se elige al final, entre las opciones, sin tocar la imagen (kb/07). Antes de una corrida grande conviene
+que ollama libere la GPU (`ollama stop <modelo>`): ACE-Step 2B turbo usa ~5 GB y el LM 1.7B unos 4 GB más.
+"""
+import argparse
+import json
+import shutil
+import sys
+from pathlib import Path
+
+ACE = Path("/srv/data/ace-step/ACE-Step-1.5")
+sys.path.insert(0, str(ACE))
+
+from acestep.handler import AceStepHandler  # noqa: E402
+from acestep.inference import GenerationConfig, GenerationParams, generate_music  # noqa: E402
+from acestep.llm_inference import LLMHandler  # noqa: E402
+
+p = argparse.ArgumentParser()
+p.add_argument("--descripcion", required=True, help="género, ánimo, instrumentos (en inglés rinde mejor, máx. 512)")
+p.add_argument("--bpm", type=int)
+p.add_argument("--duracion", type=float, required=True, help="segundos")
+p.add_argument("--opciones", type=int, default=3)
+p.add_argument("--salida", required=True)
+p.add_argument("--lm", default="acestep-5Hz-lm-1.7B", help="o acestep-5Hz-lm-0.6B si falta VRAM")
+p.add_argument("--semilla", type=int)
+a = p.parse_args()
+
+salida = Path(a.salida)
+salida.mkdir(parents=True, exist_ok=True)
+
+dit = AceStepHandler()
+dit.initialize_service(project_root=str(ACE), config_path="acestep-v15-turbo", device="cuda")
+lm = LLMHandler()
+lm.initialize(checkpoint_dir=str(ACE / "checkpoints"), lm_model_path=a.lm, backend="pt", device="cuda")
+
+params = GenerationParams(caption=a.descripcion, lyrics="[Instrumental]", instrumental=True, bpm=a.bpm, duration=a.duracion)
+if a.semilla is not None:
+    params.seed = a.semilla
+config = GenerationConfig(batch_size=a.opciones, audio_format="flac")
+res = generate_music(dit, lm, params, config, save_dir=str(salida / "_crudo"))
+if not res.success:
+    sys.exit(f"ACE-Step falló: {res.error}")
+
+resumen = []
+for i, audio in enumerate(res.audios, 1):
+    destino = salida / f"opcion-{i}.flac"
+    shutil.copy(audio["path"], destino)
+    resumen.append({"archivo": destino.name, "tonalidad": audio.get("key"), "semilla": audio.get("params", {}).get("seed")})
+(salida / "musica.json").write_text(json.dumps({"descripcion": a.descripcion, "bpm": a.bpm, "duracion": a.duracion,
+                                                 "modelo": "ACE-Step 1.5 turbo + " + a.lm, "licencia": "MIT",
+                                                 "opciones": resumen}, ensure_ascii=False, indent=1))
+print(json.dumps(resumen, ensure_ascii=False))

@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const r = spawnSync(process.execPath, [join(here, "motion-audit.mjs"), "--comp", "Test-AuditMalo-landscape", "--genre", "anuncio"], { encoding: "utf8" });
+const r = spawnSync(process.execPath, [join(here, "motion-audit.mjs"), "--comp", "Test-AuditMalo-horizontal", "--genre", "anuncio"], { encoding: "utf8" });
 const expected = ["AI-02", "AI-04", "AI-11", "D-01", "S-01", "S-02", "S-04"];
 const missing = expected.filter((id) => !r.stdout.includes(` ${id} `));
 if (r.status !== 1) console.log(`La auditoría debía salir con 1 y salió con ${r.status}\n${r.stderr}`);

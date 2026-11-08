@@ -1,6 +1,6 @@
 import { TransitionSeries } from "@remotion/transitions";
 import { AbsoluteFill, staticFile } from "remotion";
-import { brand } from "../brand/brand";
+import { marca } from "../marca/marca";
 import {
   BlenderLayer,
   CameraRig,
@@ -24,7 +24,7 @@ import {
   whip,
   zoomThrough,
 } from "../components/presets";
-import { useScale } from "../lib/useScale";
+import { useEscala } from "../lib/escala";
 import manifest from "./presets.manifest.json";
 
 /**
@@ -33,12 +33,12 @@ import manifest from "./presets.manifest.json";
  */
 
 const Stage: React.FC<{ children: React.ReactNode; pad?: boolean }> = ({ children, pad = true }) => {
-  const { u } = useScale();
+  const { u } = useEscala();
   return (
-    <AbsoluteFill style={{ background: brand.colors.background }}>
+    <AbsoluteFill style={{ background: marca.colores.fondo }}>
       <AbsoluteFill
         style={{
-          background: `radial-gradient(70% 60% at 22% 30%, ${brand.colors.accent}1c 0%, transparent 70%)`,
+          background: `radial-gradient(70% 60% at 22% 30%, ${marca.colores.acento}1c 0%, transparent 70%)`,
         }}
       />
       <AbsoluteFill
@@ -58,12 +58,12 @@ const Stage: React.FC<{ children: React.ReactNode; pad?: boolean }> = ({ childre
 };
 
 const Panel: React.FC<{ title: string; tone: "surface" | "accent" }> = ({ title, tone }) => {
-  const { u } = useScale();
-  const bg = tone === "accent" ? brand.colors.accent : brand.colors.surface;
-  const fg = tone === "accent" ? brand.colors.background : brand.colors.text;
+  const { u } = useEscala();
+  const bg = tone === "accent" ? marca.colores.acento : marca.colores.superficie;
+  const fg = tone === "accent" ? marca.colores.fondo : marca.colores.texto;
   return (
     <AbsoluteFill style={{ background: bg, justifyContent: "flex-end", padding: 140 * u }}>
-      <div style={{ fontFamily: brand.fontDisplay, fontWeight: 800, fontSize: 170 * u, letterSpacing: "-0.05em", color: fg, lineHeight: 0.9 }}>
+      <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 800, fontSize: 170 * u, letterSpacing: "-0.05em", color: fg, lineHeight: 0.9 }}>
         {title}
       </div>
     </AbsoluteFill>
@@ -95,16 +95,16 @@ const TransitionDemo: React.FC<{ kind: "whip" | "zoom" | "wipe" }> = ({ kind }) 
 };
 
 const PhotoLike: React.FC<{ hue: string; label: string }> = ({ hue, label }) => {
-  const { u } = useScale();
+  const { u } = useEscala();
   return (
     <AbsoluteFill
       style={{
-        background: `linear-gradient(160deg, ${hue} 0%, ${brand.colors.background} 85%)`,
+        background: `linear-gradient(160deg, ${hue} 0%, ${marca.colores.fondo} 85%)`,
         justifyContent: "flex-end",
         padding: 120 * u,
       }}
     >
-      <div style={{ fontFamily: brand.fontDisplay, fontWeight: 800, fontSize: 120 * u, color: brand.colors.text, letterSpacing: "-0.04em" }}>
+      <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 800, fontSize: 120 * u, color: marca.colores.texto, letterSpacing: "-0.04em" }}>
         {label}
       </div>
     </AbsoluteFill>
@@ -168,7 +168,7 @@ const scenes: Record<string, React.FC> = {
     </Stage>
   ),
   CameraRig: () => (
-    <AbsoluteFill style={{ background: brand.colors.background }}>
+    <AbsoluteFill style={{ background: marca.colores.fondo }}>
       <CameraRig push={0.06}>
         <PhotoLike hue="#5a2a18" label="Cámara viva" />
       </CameraRig>
@@ -176,18 +176,18 @@ const scenes: Record<string, React.FC> = {
     </AbsoluteFill>
   ),
   Parallax: () => {
-    const { u } = useScale();
+    const { u } = useEscala();
     return (
-      <AbsoluteFill style={{ background: brand.colors.background }}>
+      <AbsoluteFill style={{ background: marca.colores.fondo }}>
         <Parallax
           travel={220}
           layers={[
-            { depth: 0.2, node: <AbsoluteFill style={{ background: `radial-gradient(60% 70% at 70% 40%, #3b1d12 0%, ${brand.colors.background} 80%)` }} /> },
+            { depth: 0.2, node: <AbsoluteFill style={{ background: `radial-gradient(60% 70% at 70% 40%, #3b1d12 0%, ${marca.colores.fondo} 80%)` }} /> },
             {
               depth: 0.55,
               node: (
                 <AbsoluteFill style={{ justifyContent: "center", paddingLeft: 160 * u }}>
-                  <div style={{ fontFamily: brand.fontDisplay, fontWeight: 800, fontSize: 200 * u, color: brand.colors.text, letterSpacing: "-0.05em" }}>
+                  <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 800, fontSize: 200 * u, color: marca.colores.texto, letterSpacing: "-0.05em" }}>
                     Profundidad
                   </div>
                 </AbsoluteFill>
@@ -198,7 +198,7 @@ const scenes: Record<string, React.FC> = {
               blur: 6,
               node: (
                 <AbsoluteFill>
-                  <div style={{ position: "absolute", right: 120 * u, top: 120 * u, width: 360 * u, height: 360 * u, borderRadius: "50%", background: brand.colors.accent, opacity: 0.85 }} />
+                  <div style={{ position: "absolute", right: 120 * u, top: 120 * u, width: 360 * u, height: 360 * u, borderRadius: "50%", background: marca.colores.acento, opacity: 0.85 }} />
                 </AbsoluteFill>
               ),
             },
@@ -242,14 +242,14 @@ const scenes: Record<string, React.FC> = {
     </AbsoluteFill>
   ),
   BlenderLayer: () => {
-    const { u } = useScale();
+    const { u } = useEscala();
     return (
       <Stage>
         <div style={{ display: "flex", alignItems: "center", gap: 120 * u, width: "100%" }}>
-          <div style={{ fontFamily: brand.fontDisplay, fontWeight: 800, fontSize: 120 * u, color: brand.colors.text, letterSpacing: "-0.04em", lineHeight: 0.95 }}>
+          <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 800, fontSize: 120 * u, color: marca.colores.texto, letterSpacing: "-0.04em", lineHeight: 0.95 }}>
             3D real,
             <br />
-            <span style={{ color: brand.colors.accent }}>no mockup.</span>
+            <span style={{ color: marca.colores.acento }}>no mockup.</span>
           </div>
           <BlenderLayer src={staticFile("blender/telefono.webm")} width={560} delay={4} loopFrames={24} />
         </div>
@@ -257,12 +257,12 @@ const scenes: Record<string, React.FC> = {
     );
   },
   LottieLayer: () => {
-    const { u } = useScale();
+    const { u } = useEscala();
     return (
       <Stage>
         <div style={{ display: "flex", alignItems: "center", gap: 80 * u }}>
           <LottieLayer src={staticFile("lottie/trazo.json")} width={360 * u} />
-          <div style={{ fontFamily: brand.fontBody, fontSize: 44 * u, color: brand.colors.muted, maxWidth: 700 * u }}>
+          <div style={{ fontFamily: marca.fuenteTexto, fontSize: 44 * u, color: marca.colores.suave, maxWidth: 700 * u }}>
             Animación de After Effects exportada con Bodymovin y reproducida cuadro a cuadro.
           </div>
         </div>

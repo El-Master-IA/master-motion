@@ -54,7 +54,7 @@ Recorre cuatro vías para generar motion graphics «en código» con agentes (Cl
 - Cursos de Academia Artificial — no aplica.
 
 ## Qué adopta Master Motion
-1. **Storyboard de 5–6 stills antes del render completo** como puerta obligatoria en la skill `skills/motion-architect` (y en `skills/video-director`): render de un fotograma clave por escena con `scripts/stills.mjs`, aprobación, y solo entonces render en servidor-casa. Coincide con los fotogramas de control del Director de Collage.
+1. **Storyboard de 5–6 stills antes del render completo** como puerta obligatoria en la skill `skills/master-motion` (y en `skills/video-director`): render de un fotograma clave por escena con `scripts/stills.mjs`, aprobación, y solo entonces render en servidor-casa. Coincide con los fotogramas de control del Director de Collage.
 2. **Estructura hook → proof → turn → CTA** como esqueleto de guion por defecto para verticales de producto en `skills/video-director` y como mapa de escenas en `kb/02-tiempos.md` (duración objetivo por fase). Para explicativos virales: pregunta → giro → objeto que lo demuestra → dato.
 3. **Regla de contenido «muestra lo que se nombra»**: cada sustantivo clave de la locución tiene un visual concreto (logo, objeto, dato) en su timestamp; prohibido el fondo abstracto como relleno. Añadir a `kb/10-anti-look-ia.md` §3 como AI-45 (revisión humana) y, si hay timestamps de Whisper, un chequeo de cobertura en `scripts/lint-motion.mjs` (palabras clave sin escena asociada → info).
 4. **Extracción de marca desde URL** (colores, fuentes, logo) para alimentar `studio/src/lib/formats.ts`/`style.json` de cada cliente; reutilizable para Kreoon/UGC. Destino: script `scripts/brand-from-url.mjs` (Firecrawl branding o lectura de CSS).

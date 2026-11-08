@@ -1,7 +1,7 @@
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { brand } from "../../brand/brand";
+import { marca } from "../../marca/marca";
 import { springPreset, staggerDelay } from "../../lib/motion";
-import { useScale } from "../../lib/useScale";
+import { useEscala } from "../../lib/escala";
 
 type Props = { text: string; delay?: number; size?: number; color?: string };
 
@@ -9,16 +9,16 @@ type Props = { text: string; delay?: number; size?: number; color?: string };
  * Letra por letra con spring snappy (ζ 0.71: un toque de overshoot, no rebote de juguete).
  * Cada letra cae girando −8° y se asienta. Stagger total ≤ 18 f (kb/02 §2).
  */
-export const CharCascade: React.FC<Props> = ({ text, delay = 0, size = 150, color = brand.colors.text }) => {
+export const CharCascade: React.FC<Props> = ({ text, delay = 0, size = 150, color = marca.colores.texto }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { u } = useScale();
+  const { u } = useEscala();
   const chars = [...text];
   const total = Math.min(18, chars.length * 1.5);
   return (
     <div
       style={{
-        fontFamily: brand.fontDisplay,
+        fontFamily: marca.fuenteTitulo,
         fontWeight: 800,
         fontSize: size * u,
         letterSpacing: "-0.045em",

@@ -1,7 +1,7 @@
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { brand } from "../../brand/brand";
+import { marca } from "../../marca/marca";
 import { arrive, springPreset, tween } from "../../lib/motion";
-import { useScale } from "../../lib/useScale";
+import { useEscala } from "../../lib/escala";
 
 type Props = { wordmark: string; tagline?: string; mark?: React.ReactNode; delay?: number };
 
@@ -14,7 +14,7 @@ type Props = { wordmark: string; tagline?: string; mark?: React.ReactNode; delay
 export const LogoSting: React.FC<Props> = ({ wordmark, tagline, mark, delay = 0 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { u } = useScale();
+  const { u } = useEscala();
   const m = springPreset(frame, fps, "pop", delay);
   const maskR = arrive(frame, delay, 16, "arriveSoft");
   const word = arrive(frame, delay + 6, 20, "arriveSoft");
@@ -33,8 +33,8 @@ export const LogoSting: React.FC<Props> = ({ wordmark, tagline, mark, delay = 0 
       >
         {mark ?? (
           <svg viewBox="0 0 100 100" width={size} height={size}>
-            <rect width="100" height="100" rx="26" fill={brand.colors.accent} />
-            <path d="M24 70 L44 30 L56 54 L64 40 L78 70 Z" fill={brand.colors.background} />
+            <rect width="100" height="100" rx="26" fill={marca.colores.acento} />
+            <path d="M24 70 L44 30 L56 54 L64 40 L78 70 Z" fill={marca.colores.fondo} />
           </svg>
         )}
       </div>
@@ -42,12 +42,12 @@ export const LogoSting: React.FC<Props> = ({ wordmark, tagline, mark, delay = 0 
         <div
           style={{
             position: "relative",
-            fontFamily: brand.fontDisplay,
+            fontFamily: marca.fuenteTitulo,
             fontWeight: 800,
             fontSize: 140 * u,
             letterSpacing: "-0.05em",
             lineHeight: 0.95,
-            color: brand.colors.text,
+            color: marca.colores.texto,
             clipPath: `inset(0 ${(1 - word) * 100}% 0 0)`,
             transform: `translateX(${(1 - word) * -40 * u}px)`,
           }}
@@ -58,7 +58,7 @@ export const LogoSting: React.FC<Props> = ({ wordmark, tagline, mark, delay = 0 
               position: "absolute",
               inset: 0,
               // La franja viaja de −40 % a 140 %: entra y sale completa del wordmark.
-              background: `linear-gradient(100deg, transparent ${sweep * 180 - 40}%, ${brand.colors.text}cc ${sweep * 180 - 25}%, transparent ${sweep * 180 - 10}%)`,
+              background: `linear-gradient(100deg, transparent ${sweep * 180 - 40}%, ${marca.colores.texto}cc ${sweep * 180 - 25}%, transparent ${sweep * 180 - 10}%)`,
               mixBlendMode: "overlay",
             }}
           />
@@ -66,11 +66,11 @@ export const LogoSting: React.FC<Props> = ({ wordmark, tagline, mark, delay = 0 
         {tagline ? (
           <div
             style={{
-              fontFamily: brand.fontBody,
+              fontFamily: marca.fuenteTexto,
               fontSize: 34 * u,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              color: brand.colors.muted,
+              color: marca.colores.suave,
               marginTop: 18 * u,
               opacity: Math.min(1, tag / 0.6),
               transform: `translateY(${(1 - tag) * 14 * u}px)`,

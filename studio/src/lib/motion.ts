@@ -132,22 +132,3 @@ export const enterStyle = (p: number, distance = 24): React.CSSProperties => ({
 });
 
 export const mix = (p: number, a: number, b: number) => a + (b - a) * p;
-
-// ── Compatibilidad con los componentes heredados de motion-architect ──
-export const ease = {
-  out: curves.arrive,
-  inOut: curves.move,
-  in: curves.leave,
-};
-
-/** @deprecated usar arrive(). Se mantiene para los componentes heredados. */
-export const progress = (frame: number, start: number, duration: number, easing = ease.out) => {
-  auditEvent(frame, start, { kind: "arrive", duration, curve: "legacy" });
-  return interpolate(frame, [start, start + duration], [0, 1], { easing, ...clamp });
-};
-
-/** @deprecated usar springPreset(). */
-export const springAt = (frame: number, fps: number, delay = 0, config: Partial<SpringConfig> = springs.smooth) => {
-  auditEvent(frame, delay, { kind: "spring", curve: "legacy" });
-  return spring({ frame: frame - delay, fps, config });
-};

@@ -1,36 +1,39 @@
 import { Composition, Folder, useCurrentFrame } from "remotion";
+import { composiciones } from "./compositions";
 import { setAuditFrame } from "./lib/audit";
-import { compositions } from "./compositions";
-import { FORMATS, FPS } from "./lib/formats";
+import { FORMATOS, FPS } from "./lib/formatos";
 
-// Envoltorio de auditoría: anota el cuadro absoluto antes de que rendericen los hijos.
-const withAudit = (C: React.FC): React.FC => {
-  const Wrapped: React.FC = () => {
-    setAuditFrame(useCurrentFrame());
-    return <C />;
-  };
-  return Wrapped;
+/**
+ * Registro de Remotion. Cada pieza de `compositions/index.ts` se publica en los formatos que declara,
+ * con el id `<Pieza>-<formato>` (por ejemplo `MasterMotion-vertical`).
+ * Cada composición va envuelta en el reloj de auditoría (lib/audit.ts): en render normal no hace nada.
+ */
+const conReloj = new Map<React.FC, React.FC>();
+const auditada = (Pieza: React.FC): React.FC => {
+  let envuelta = conReloj.get(Pieza);
+  if (!envuelta) {
+    envuelta = () => {
+      setAuditFrame(useCurrentFrame());
+      return <Pieza />;
+    };
+    conReloj.set(Pieza, envuelta);
+  }
+  return envuelta;
 };
 
-const wrapped = new Map<React.FC, React.FC>();
-const audited = (C: React.FC) => {
-  if (!wrapped.has(C)) wrapped.set(C, withAudit(C));
-  return wrapped.get(C)!;
-};
-
-export const RemotionRoot: React.FC = () => (
+export const Raiz: React.FC = () => (
   <>
-    {compositions.map((c) => (
+    {composiciones.map((c) => (
       <Folder key={c.id} name={c.id}>
-        {c.formats.map((f) => (
+        {c.formatos.map((f) => (
           <Composition
             key={f}
             id={`${c.id}-${f}`}
-            component={audited(c.component)}
-            durationInFrames={c.durationInFrames}
+            component={auditada(c.componente)}
+            durationInFrames={c.duracion}
             fps={FPS}
-            width={FORMATS[f].width}
-            height={FORMATS[f].height}
+            width={FORMATOS[f].ancho}
+            height={FORMATOS[f].alto}
           />
         ))}
       </Folder>

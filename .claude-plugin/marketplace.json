@@ -1,13 +1,13 @@
 {
   "name": "master-motion",
-  "owner": { "name": "Alexander Cast" },
-  "metadata": { "description": "Master Motion: motion graphics con Remotion, Blender y HyperFrames." },
+  "owner": { "name": "Alexander Cast", "url": "https://github.com/AlexanderKast" },
+  "metadata": { "description": "Master Motion, de El Master IA: motion graphics con criterio de motion designer." },
   "plugins": [
     {
       "name": "master-motion",
       "source": "./",
-      "description": "Motion graphics con criterio de motion designer: referencias → storyboard → animación → mp4.",
-      "version": "0.0.1"
+      "description": "Director de motion graphics: brief → storyboard → animación → mp4, con KB y verificación anti-look-IA.",
+      "version": "0.1.0-dev"
     }
   ]
 }

@@ -112,7 +112,7 @@ const only = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv
 for (const p of manifest.filter((m) => !only || only.includes(m.id))) {
   const out = join(outDir, `${p.id}.png`);
   try {
-    await still(findComp(`Preset-${p.id}-landscape`), p.still, out);
+    await still(findComp(`Preset-${p.id}-horizontal`), p.still, out);
     console.log(`ok    ${p.id} → studio/out/stills/${p.id}.png`);
   } catch (e) {
     failed++;

@@ -1,0 +1,69 @@
+# Créditos e inspiración
+
+Master Motion es un proyecto de **Alexander Cast (El Master IA)**, construido con estructura, código, base de
+conocimiento y método propios. El código del repositorio se publica bajo licencia MIT a su nombre (`LICENSE`).
+Nos apoyamos en el trabajo de otras personas, y lo reconocemos aquí.
+
+## Inspiración
+
+- **Motion Architect**, de Enrique Rocha ([github.com/Hainrixz/motion-architect](https://github.com/Hainrixz/motion-architect), MIT).
+  Fue el punto de partida del concepto: un agente de Claude Code que hace motion graphics con Remotion a partir de
+  referencias y marca. Master Motion se reconstruyó con estructura propia. No conserva código, textos ni recursos
+  de ese repositorio, salvo los efectos de sonido CC0 de terceros listados abajo.
+- **app-video-studio** (Alexander Cast): skills de Blender 3D, tipografía cinética con HyperFrames, voz y subtítulos,
+  y montaje con ffmpeg, que se integraron en `skills/`.
+- **16 referentes en video** analizados en `referentes/` (fichas con autor y enlace). De ellos se tomaron métodos y
+  criterios, nunca piezas, textos ni código.
+- **Educadores y fuentes de la base de conocimiento:** cada archivo de `kb/` lista sus fuentes, con URL y fecha.
+
+## Herramientas que usa (no incluidas en el repositorio)
+
+| Herramienta | Licencia | Nota |
+|---|---|---|
+| [Remotion](https://www.remotion.dev) | Remotion License | Gratis para personas y empresas de hasta 3 personas; las empresas más grandes necesitan una licencia de empresa. Quien use Master Motion debe cumplir esa licencia. |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) (HeyGen) | Apache 2.0 | Segundo motor de render (HTML + GSAP) |
+| [GSAP](https://gsap.com) | Licencia estándar de GSAP | Con HyperFrames |
+| [Blender](https://www.blender.org) | GPL | Se usa como programa; las escenas y renders son propios |
+| [earshot](https://github.com/Leonxlnx/earshot) (Leon Lin) | MIT | Genera en código el banco de SFX de `studio/public/sfx-db` |
+| [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) | MIT | Música generada en servidor-casa; uso comercial permitido |
+| [@kumoproductions/mcp-aftereffects](https://github.com/kumoproductions/mcp-aftereffects) | MIT | Puente opcional con After Effects |
+| Whisper large-v3-turbo vía [speaches](https://github.com/speaches-ai/speaches) | MIT | Transcripción en servidor-casa |
+| [lottie-web](https://github.com/airbnb/lottie-web) | MIT | Dependencia npm |
+
+## Material de terceros incluido
+
+### Efectos de sonido
+
+- `studio/public/sfx/{casino,impact,interface,ui}`: [Kenney](https://kenney.nl), CC0 (dominio público).
+- `studio/public/sfx/keyboard`: *Keyboard Soundpack #1*, de unicae_games ([opengameart.org](https://opengameart.org)), CC0.
+- `studio/public/sfx-db/`: sonidos renderizados con earshot, generados en código, del commit `4ac3d2a`.
+  Licencia MIT, Copyright (c) 2026 Leon Lin:
+
+```
+MIT License
+
+Copyright (c) 2026 Leon Lin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### Fuentes
+
+Space Grotesk, Inter y JetBrains Mono, de Google Fonts (SIL Open Font License 1.1). Se cargan al renderizar con
+`@remotion/google-fonts`; no están copiadas en el repositorio.

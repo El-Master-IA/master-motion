@@ -1,7 +1,7 @@
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { brand } from "../../brand/brand";
+import { marca } from "../../marca/marca";
 import { byDistance, springPreset } from "../../lib/motion";
-import { useScale } from "../../lib/useScale";
+import { useEscala } from "../../lib/escala";
 
 export type DepthCard = { title: string; body: string; x: number; y: number; w: number; h: number; z?: number };
 
@@ -16,7 +16,7 @@ type Props = { cards: DepthCard[]; delay?: number; focus?: { x: number; y: numbe
 export const DepthCards: React.FC<Props> = ({ cards, delay = 0, focus = { x: 700, y: 540 } }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { u } = useScale();
+  const { u } = useEscala();
   const order = byDistance(cards, focus.x, focus.y);
   return (
     <div style={{ position: "absolute", inset: 0, perspective: 1800 * u }}>
@@ -35,8 +35,8 @@ export const DepthCards: React.FC<Props> = ({ cards, delay = 0, focus = { x: 700
               width: c.w * u,
               height: c.h * u,
               borderRadius: (big ? 22 : 12) * u,
-              background: big ? brand.colors.accent : brand.colors.surface,
-              color: big ? brand.colors.background : brand.colors.text,
+              background: big ? marca.colores.acento : marca.colores.superficie,
+              color: big ? marca.colores.fondo : marca.colores.texto,
               padding: 36 * u,
               boxSizing: "border-box",
               display: "flex",
@@ -48,10 +48,10 @@ export const DepthCards: React.FC<Props> = ({ cards, delay = 0, focus = { x: 700
               transformOrigin: "50% 100%",
             }}
           >
-            <div style={{ fontFamily: brand.fontDisplay, fontWeight: 800, fontSize: (big ? 76 : 40) * u, letterSpacing: "-0.03em", lineHeight: 1 }}>
+            <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 800, fontSize: (big ? 76 : 40) * u, letterSpacing: "-0.03em", lineHeight: 1 }}>
               {c.title}
             </div>
-            <div style={{ fontFamily: brand.fontBody, fontSize: (big ? 30 : 22) * u, opacity: 0.75, marginTop: 10 * u }}>{c.body}</div>
+            <div style={{ fontFamily: marca.fuenteTexto, fontSize: (big ? 30 : 22) * u, opacity: 0.75, marginTop: 10 * u }}>{c.body}</div>
           </div>
         );
       })}

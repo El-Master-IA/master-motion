@@ -25,6 +25,7 @@ const steps = [
   ["Linter anti-look-IA", node, [s("lint-motion.mjs")]],
   ["Prueba del linter", node, [s("test-lint.mjs")]],
   ["KB con fuentes", node, [s("check-kb.mjs")]],
+  ["DB de SFX y paleta", node, [s("sfx-db/check.mjs")]],
   ...(fast
     ? []
     : [

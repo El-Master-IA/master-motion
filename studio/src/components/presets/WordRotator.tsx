@@ -1,7 +1,7 @@
 import { useCurrentFrame } from "remotion";
-import { brand } from "../../brand/brand";
+import { marca } from "../../marca/marca";
 import { arrive, leave } from "../../lib/motion";
-import { useScale } from "../../lib/useScale";
+import { useEscala } from "../../lib/escala";
 
 type Props = {
   prefix: string;
@@ -18,15 +18,15 @@ type Props = {
  */
 export const WordRotator: React.FC<Props> = ({ prefix, words, every = 36, delay = 0, size = 110 }) => {
   const frame = useCurrentFrame();
-  const { u } = useScale();
+  const { u } = useEscala();
   return (
     <div
       style={{
-        fontFamily: brand.fontDisplay,
+        fontFamily: marca.fuenteTitulo,
         fontWeight: 700,
         fontSize: size * u,
         letterSpacing: "-0.035em",
-        color: brand.colors.text,
+        color: marca.colores.texto,
         lineHeight: 1.05,
       }}
     >
@@ -43,7 +43,7 @@ export const WordRotator: React.FC<Props> = ({ prefix, words, every = 36, delay 
               key={w}
               style={{
                 gridArea: "1 / 1",
-                color: brand.colors.accent,
+                color: marca.colores.acento,
                 transform: `translateY(${y}%)`,
                 filter: `blur(${(1 - pin) * 6 + pout * 10}px)`,
                 opacity: frame < start - 1 ? 0 : 1,

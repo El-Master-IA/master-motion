@@ -1,5 +1,5 @@
 import { AbsoluteFill, random, useCurrentFrame } from "remotion";
-import { brand } from "../../brand/brand";
+import { marca } from "../../marca/marca";
 
 type Props = { children: React.ReactNode; at: number; frames?: number; seed?: string };
 
@@ -16,7 +16,7 @@ export const GlitchHit: React.FC<Props> = ({ children, at, frames = 4, seed = "g
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ transform: `translateX(${(random(`${seed}-g-${local}`) - 0.5) * 30}px)`, opacity: 0.55, mixBlendMode: "screen" }}>
-        <AbsoluteFill style={{ background: brand.colors.accent, mixBlendMode: "multiply" }} />
+        <AbsoluteFill style={{ background: marca.colores.acento, mixBlendMode: "multiply" }} />
         {children}
       </AbsoluteFill>
       {Array.from({ length: bands }).map((_, i) => {

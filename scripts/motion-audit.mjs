@@ -139,7 +139,7 @@ for (const comp of targets) {
 
   writeFileSync(
     join(studio, `out/audit/${comp.id}.sfx-cues.json`),
-    JSON.stringify(sounds.map((s) => ({ role: s.role, t: +(s.start / fps).toFixed(3), keep: s.keep })), null, 2),
+    JSON.stringify({ comp: comp.id, fps, duracion_s: +(comp.durationInFrames / fps).toFixed(3), cues: sounds.map((s) => ({ role: s.role, t: +(s.start / fps).toFixed(3), keep: s.keep, id: s.sound, gain: s.gain })) }, null, 2),
   );
   console.log(`· ${comp.id}: ${motion.length} animaciones, ${beats.length} golpes, ${sounds.length} sonidos`);
 }

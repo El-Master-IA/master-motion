@@ -1,4 +1,5 @@
 import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { marca } from "../../marca/marca";
 
 type Props = {
   grain?: number; // opacidad del grano, 0.04–0.10
@@ -7,10 +8,10 @@ type Props = {
 };
 
 /**
- * Pase de look final (kb/06): grano animado, viñeta y un tinte cálido en las sombras.
+ * Pase de look final (kb/06): grano animado, viñeta y un tinte de la marca en las sombras.
  * Va como última capa de toda composición: quita el "plano digital" (AI-25, AI-32).
  */
-export const Look: React.FC<Props> = ({ grain = 0.07, vignette = 0.5, warmth = "#2a1408" }) => {
+export const Look: React.FC<Props> = ({ grain = 0.07, vignette = 0.5, warmth = marca.colores.sombraCalida }) => {
   const frame = useCurrentFrame();
   // Semilla distinta cada 2 frames: el grano vive, pero no parpadea como estática.
   const seed = Math.floor(frame / 2) % 97;

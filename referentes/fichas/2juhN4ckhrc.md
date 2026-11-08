@@ -50,7 +50,7 @@ Flujo «imagen base → imagen a vídeo»: Claude escribe el prompt, Nano Banana
 - Modelos: Nano Banana Pro, Seedance 2.5, Gemini Omni Flash (vía Artlist).
 
 ## Qué adopta Master Motion
-1. **Hoja de producto multivista como insumo obligatorio** cuando un producto real entra en una pieza (aunque sea para Blender o para recortes): checklist en `kb/09-blender.md` y en la skill `skills/motion-architect` («fotos de todas las caras antes de generar o modelar; nunca dejar que un modelo invente lados»).
+1. **Hoja de producto multivista como insumo obligatorio** cuando un producto real entra en una pieza (aunque sea para Blender o para recortes): checklist en `kb/09-blender.md` y en la skill `skills/master-motion` («fotos de todas las caras antes de generar o modelar; nunca dejar que un modelo invente lados»).
 2. **Datos reales fuera del modelo de vídeo**: regla en `kb/10-anti-look-ia.md` (sección Contenido): gráficas, precios y números se dibujan en código con `LineDraw` y `CountUp` a partir de la serie real; nunca dentro de un clip generado. Refuerza AI-40/AI-41.
 3. **Coreografías que pide y que ya tenemos en código** (abanico de tarjetas con stagger, número + título de sección, timeline que se dibuja con zoom del vídeo): escenas de muestra con `DepthCards` (abanico), `LowerThird`/`MaskTitle` (rótulo de sección «1 · palabra») y `LineDraw` + `CameraRig` (timeline), como plantillas de «rótulo de capítulo» para YouTube en `examples/`.
 4. **Composición IA + edición**: patrón «placeholder de pantalla» en `DepthCards`/`CameraRig` para incrustar metraje real del creador dentro de un marco animado (su truco del timeline), documentado en `kb/05-camara-y-profundidad.md` como capa de vídeo en el mundo 2.5D.

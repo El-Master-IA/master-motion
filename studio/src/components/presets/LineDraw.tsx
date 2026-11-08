@@ -1,6 +1,6 @@
 import { evolvePath, getLength, getPointAtLength } from "@remotion/paths";
 import { useCurrentFrame } from "remotion";
-import { brand } from "../../brand/brand";
+import { marca } from "../../marca/marca";
 import { arrive } from "../../lib/motion";
 
 type Props = {
@@ -17,7 +17,7 @@ const DEFAULT_PATH = "M 40 300 C 220 80, 380 360, 560 190 S 860 60, 960 140";
  * Trazo que se dibuja (Trim Paths de AE) con una cabeza que lo guía.
  * La cabeza adelanta al trazo 4 f y ambos frenan con arriveSoft.
  */
-export const LineDraw: React.FC<Props> = ({ d = DEFAULT_PATH, delay = 0, duration = 34, color = brand.colors.accent, width = 10 }) => {
+export const LineDraw: React.FC<Props> = ({ d = DEFAULT_PATH, delay = 0, duration = 34, color = marca.colores.acento, width = 10 }) => {
   const frame = useCurrentFrame();
   const p = arrive(frame, delay, duration, "arriveSoft");
   const head = arrive(frame, delay - 4, duration, "arriveSoft");
@@ -35,7 +35,7 @@ export const LineDraw: React.FC<Props> = ({ d = DEFAULT_PATH, delay = 0, duratio
         strokeDasharray={strokeDasharray}
         strokeDashoffset={strokeDashoffset}
       />
-      <circle cx={pt?.x ?? 0} cy={pt?.y ?? 0} r={width * 1.6 * Math.min(1, head * 4)} fill={brand.colors.text} />
+      <circle cx={pt?.x ?? 0} cy={pt?.y ?? 0} r={width * 1.6 * Math.min(1, head * 4)} fill={marca.colores.texto} />
     </svg>
   );
 };

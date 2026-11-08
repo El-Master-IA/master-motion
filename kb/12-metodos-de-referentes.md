@@ -103,7 +103,7 @@ Plan en servidor-casa, con versión fijada a un commit (está en alfa):
 - `stills.mjs`: `--at` por segundos, modo `--storyboard`, chequeo de bucle (cuadro 0 = último).
 - `cue(palabra, n)` sobre el JSON de Whisper y `sfxCue(rol, frame)`.
 - `scripts/master.sh`: −14 LUFS, pico, silencios y fps de la entrega.
-- Skill `motion-architect`: preflight, brief en 5 bloques, tabla de beats, puerta de storyboard, formato de notas.
+- Skill `master-motion`: preflight, brief en 5 bloques, tabla de beats, puerta de storyboard, formato de notas.
 - Correcciones de KB de la tabla del §4.
 
 **P2 (presets nuevos):**

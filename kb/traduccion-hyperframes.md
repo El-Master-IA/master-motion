@@ -1,6 +1,6 @@
 # Traducción Remotion ↔ GSAP / HyperFrames
 
-> Para mover composiciones entre el estudio Remotion (motion-architect) y HyperFrames (VSL, app-video-studio). Diferencia de fondo: **Remotion = el valor es función del frame** (`useCurrentFrame()`); **HyperFrames = el HTML define el tiempo y una timeline GSAP pausada se "busca" (seek)** frame a frame. En ambos el render es determinista: nada de reloj real.
+> Para mover composiciones entre el estudio Remotion de Master Motion y HyperFrames (VSL, app-video-studio). Diferencia de fondo: **Remotion = el valor es función del frame** (`useCurrentFrame()`); **HyperFrames = el HTML define el tiempo y una timeline GSAP pausada se "busca" (seek)** frame a frame. En ambos el render es determinista: nada de reloj real.
 
 ## 1. Conceptos
 

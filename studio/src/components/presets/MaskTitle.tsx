@@ -1,7 +1,7 @@
 import { useCurrentFrame } from "remotion";
-import { brand } from "../../brand/brand";
+import { marca } from "../../marca/marca";
 import { arrive, leave, staggerDelay } from "../../lib/motion";
-import { useScale } from "../../lib/useScale";
+import { useEscala } from "../../lib/escala";
 
 type Props = {
   lines: string[];
@@ -23,15 +23,15 @@ export const MaskTitle: React.FC<Props> = ({
   size = 132,
   highlight = [],
   exitAt,
-  color = brand.colors.text,
+  color = marca.colores.texto,
 }) => {
   const frame = useCurrentFrame();
-  const { u } = useScale();
+  const { u } = useEscala();
   const dur = 20;
   return (
     <div
       style={{
-        fontFamily: brand.fontDisplay,
+        fontFamily: marca.fuenteTitulo,
         fontWeight: 800,
         fontSize: size * u,
         lineHeight: 0.98,
@@ -53,7 +53,7 @@ export const MaskTitle: React.FC<Props> = ({
               }}
             >
               {line.split(" ").map((w, j) => (
-                <span key={j} style={{ color: highlight.includes(w.replace(/[.,!?]/g, "")) ? brand.colors.accent : undefined }}>
+                <span key={j} style={{ color: highlight.includes(w.replace(/[.,!?]/g, "")) ? marca.colores.acento : undefined }}>
                   {w}
                   {j < line.split(" ").length - 1 ? " " : ""}
                 </span>

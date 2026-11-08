@@ -1,5 +1,5 @@
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { brand } from "../../brand/brand";
+import { marca } from "../../marca/marca";
 import { sfx } from "../../lib/cues";
 import { arrive } from "../../lib/motion";
 
@@ -28,7 +28,7 @@ export const AuditMalo: React.FC = () => {
   sfx(frame, "hit", 160, { keep: true });
   sfx(frame, "pop", 163);
   return (
-    <AbsoluteFill style={{ background: brand.colors.background, color: brand.colors.text, fontFamily: brand.fontBody }}>
+    <AbsoluteFill style={{ background: marca.colores.fondo, color: marca.colores.texto, fontFamily: marca.fuenteTexto }}>
       {items.map((p, i) => (
         <div key={i} style={{ opacity: p }}>
           ítem {i}
