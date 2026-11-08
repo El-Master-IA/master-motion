@@ -222,7 +222,7 @@ const scenes: Record<string, React.FC> = {
   ),
   LogoSting: () => (
     <Stage>
-      <LogoSting wordmark="Estudio" tagline="Motion con criterio" delay={6} />
+      <LogoSting wordmark="Master Motion" tagline="Motion con criterio" delay={6} />
     </Stage>
   ),
   SplitReveal: () => (
