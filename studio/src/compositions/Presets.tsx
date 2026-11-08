@@ -19,6 +19,15 @@ import {
   Parallax,
   SplitReveal,
   WordRotator,
+  ScrambleResolve,
+  StretchRepeater,
+  VariableAxisType,
+  BoilLine,
+  RisoLayer,
+  BayerDither,
+  MapTrace,
+  WordWindowCaption,
+  PunchIn,
   maskWipe,
   snapTiming,
   whip,
@@ -276,6 +285,120 @@ const scenes: Record<string, React.FC> = {
     <AbsoluteFill>
       <PhotoLike hue="#6b3a1c" label="Grano, viñeta, temperatura" />
       <Look grain={0.09} vignette={0.6} />
+    </AbsoluteFill>
+  ),
+  // ── P1 del catálogo de estilos (kb/13 §5) ──
+  ScrambleResolve: () => {
+    const { u } = useEscala();
+    return (
+      <Stage>
+        <div style={{ fontFamily: marca.fuenteMono, fontSize: 30 * u, color: marca.colores.suave, marginBottom: 28 * u }}>render · servidor-casa</div>
+        <ScrambleResolve text="CÓDIGO, NO PLANTILLA" delay={4} />
+      </Stage>
+    );
+  },
+  StretchRepeater: () => (
+    <Stage>
+      <StretchRepeater word="Ritmo" delay={4} />
+    </Stage>
+  ),
+  VariableAxisType: () => (
+    <Stage>
+      <VariableAxisType text="Peso" delay={4} pulseAt={48} />
+    </Stage>
+  ),
+  BoilLine: () => {
+    const { u } = useEscala();
+    return (
+      <Stage>
+        <BoilLine amount={3}>
+          <div style={{ position: "relative", display: "inline-block" }}>
+            <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 170 * u, color: marca.colores.texto, letterSpacing: "-0.04em" }}>
+              Hecho a mano
+            </div>
+            <svg width={1080 * u} height={60 * u} viewBox="0 0 1080 60" style={{ display: "block" }}>
+              <path d="M 8 38 C 220 14, 520 52, 760 26 S 1010 30, 1068 18" fill="none" stroke={marca.colores.acento} strokeWidth={9} strokeLinecap="round" />
+            </svg>
+          </div>
+        </BoilLine>
+      </Stage>
+    );
+  },
+  RisoLayer: () => {
+    const { u } = useEscala();
+    return (
+      <AbsoluteFill>
+        <RisoLayer
+          render={(t, i) =>
+            i === 0 ? (
+              <AbsoluteFill>
+                <div style={{ position: "absolute", left: 520 * u, top: 300 * u, width: 520 * u, height: 520 * u, borderRadius: "50%", background: t }} />
+              </AbsoluteFill>
+            ) : (
+              <AbsoluteFill style={{ justifyContent: "flex-end", padding: 140 * u }}>
+                <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 190 * u, letterSpacing: "-0.05em", lineHeight: 0.88, color: t }}>
+                  Tinta
+                  <br />
+                  y registro
+                </div>
+              </AbsoluteFill>
+            )
+          }
+        />
+      </AbsoluteFill>
+    );
+  },
+  BayerDither: () => {
+    const { u } = useEscala();
+    return (
+      <AbsoluteFill>
+        <BayerDither delay={2} duration={34} />
+        <AbsoluteFill style={{ justifyContent: "flex-end", padding: 140 * u }}>
+          <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 150 * u, letterSpacing: "-0.05em", color: marca.colores.texto, lineHeight: 0.9 }}>
+            Un bit,
+            <br />
+            dos tintas.
+          </div>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  },
+  MapTrace: () => (
+    <MapTrace
+      caja={{ oeste: -78.5, este: -72, sur: 2.2, norte: 7.8 }}
+      lugares={[
+        { nombre: "Medellín", lon: -75.57, lat: 6.25, dato: "6,25° N · 75,57° O" },
+        { nombre: "Bogotá", lon: -74.07, lat: 4.71, dato: "4,71° N · 74,07° O" },
+        { nombre: "Cali", lon: -76.53, lat: 3.45, dato: "3,45° N · 76,53° O" },
+      ]}
+      delay={4}
+    />
+  ),
+  WordWindowCaption: () => (
+    <AbsoluteFill>
+      <PunchIn punches={[{ at: 30, scale: 1.14 }, { at: 62, scale: 1 }]}>
+        <PhotoLike hue="#3a2a1a" label="" />
+      </PunchIn>
+      <WordWindowCaption
+        words={[
+          { text: "Nadie", start: 4, end: 12 },
+          { text: "ve", start: 12, end: 18 },
+          { text: "tu", start: 18, end: 24 },
+          { text: "video", start: 24, end: 34 },
+          { text: "si", start: 38, end: 44 },
+          { text: "no", start: 44, end: 50 },
+          { text: "engancha.", start: 50, end: 70 },
+        ]}
+      />
+      <Look />
+    </AbsoluteFill>
+  ),
+  PunchIn: () => (
+    <AbsoluteFill>
+      <PunchIn punches={[{ at: 20, scale: 1.12 }, { at: 44, scale: 1.2, ox: 0.3, oy: 0.7, dur: 4 }, { at: 70, scale: 1 }]}>
+        <PhotoLike hue="#16352c" label="Golpe de encuadre" />
+      </PunchIn>
+      <Look />
     </AbsoluteFill>
   ),
 };

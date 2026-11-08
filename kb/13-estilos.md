@@ -110,7 +110,7 @@ Con evidencia de catálogos de plantillas (detalle y URLs en `referentes/estilos
 
 Prioridad por cuánto amplía el rango de El Master IA con el stack actual (todo Remotion salvo indicación):
 
-- **P1:** `posterizeTime` + `semilla` en `lib/`; ScrambleResolve; StretchRepeater; VariableAxisType; BoilLine;
+- **P1 (hecho, 2026-11-07):** `posterizeTime` + `semilla` en `lib/`; ScrambleResolve; StretchRepeater; VariableAxisType; BoilLine;
   RisoLayer; BayerDither; MapTrace (editorial); WordWindowCaption + PunchIn (retención).
 - **P2:** ShapeMorph; GooeyMerge; IsoScene; BarRace/UnitGrid; NoiseBlockTransition; LightLeak/ClockWipe con spring;
   PaperTear + kit de bordes escaneados.

@@ -19,4 +19,14 @@ export * from "./BlenderLayer";
 export * from "./LottieLayer";
 export * from "./Terminal";
 export * from "./PlanoInclinado";
+// P1 del catálogo de estilos (kb/13 §5).
+export * from "./ScrambleResolve";
+export * from "./StretchRepeater";
+export * from "./VariableAxisType";
+export * from "./BoilLine";
+export * from "./RisoLayer";
+export * from "./BayerDither";
+export * from "./MapTrace";
+export * from "./WordWindowCaption";
+export * from "./PunchIn";
 export { whip, zoomThrough, maskWipe, snapTiming } from "../../transitions";

@@ -132,3 +132,18 @@ export const enterStyle = (p: number, distance = 24): React.CSSProperties => ({
 });
 
 export const mix = (p: number, a: number, b: number) => a + (b - a) * p;
+
+/**
+ * Tiempo posterizado: congela el cuadro en bloques de `n` (animar "en 2s" o "en 3s").
+ * A 30 fps, n=2 da 15 fps (cel), n=3 da 10 fps (riso, collage, stop motion). kb/13 estilos 5, 6, 13.
+ */
+export const posterizeTime = (frame: number, n = 2) => Math.floor(frame / Math.max(1, n)) * Math.max(1, n);
+
+/**
+ * Semilla determinista que cambia cada `cada` cuadros, para texturas vivas (grano, boil, registro).
+ * Con `versiones` recorre un ciclo corto (el line boil clásico usa 2–3 dibujos). kb/13 §2.
+ */
+export const semilla = (frame: number, cada = 2, versiones = 0) => {
+  const i = Math.floor(frame / Math.max(1, cada));
+  return versiones > 0 ? i % versiones : i;
+};

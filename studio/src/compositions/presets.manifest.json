@@ -18,5 +18,14 @@
   { "id": "Whip", "duration": 60, "still": 30 },
   { "id": "ZoomThrough", "duration": 60, "still": 30 },
   { "id": "MaskWipe", "duration": 60, "still": 31 },
-  { "id": "Look", "duration": 30, "still": 15 }
+  { "id": "Look", "duration": 30, "still": 15 },
+  { "id": "ScrambleResolve", "duration": 60, "still": 16 },
+  { "id": "StretchRepeater", "duration": 60, "still": 40 },
+  { "id": "VariableAxisType", "duration": 90, "still": 30 },
+  { "id": "BoilLine", "duration": 60, "still": 30 },
+  { "id": "RisoLayer", "duration": 60, "still": 30 },
+  { "id": "BayerDither", "duration": 60, "still": 24 },
+  { "id": "MapTrace", "duration": 120, "still": 70 },
+  { "id": "WordWindowCaption", "duration": 90, "still": 52 },
+  { "id": "PunchIn", "duration": 90, "still": 50 }
 ]
