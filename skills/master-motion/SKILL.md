@@ -28,7 +28,7 @@ Renders, Blender, Whisper, música y lotes de stills corren en **servidor-casa**
 
 Nada se renderiza en largo antes de una puerta. En cada puerta muestras algo concreto y esperas el sí.
 
-1. **Brief** → 2. **Storyboard** → 3. **Entrega**.
+1. **Brief** → **Estilo** (style card + styleframes) → 2. **Storyboard** → 3. **Entrega**.
 
 ## Flujo
 
@@ -58,6 +58,12 @@ Para videos, despacha el agente `analista-referencias`, uno por video y en paral
 - lo que **no** se toma.
 
 Para imágenes y logos de la persona, cópialos a `studio/public/` y úsalos con `staticFile()`. El material real le gana a lo inventado.
+
+### 2b. Dirección de arte (puerta de estilo)
+Antes del storyboard, una **style card** con la idea visual, la paleta (decidida desde la referencia, no desde la
+interfaz), la tipografía, los materiales reales que se usan y el sistema de layouts. Acompáñala de **2 a 3 styleframes**:
+cuadros finales a resolución completa de los momentos clave. La persona aprueba el look aquí, no en el storyboard.
+Revisa los tells AI-49 a AI-54 de `kb/10`: el linter no los ve. Si una escena es "texto sobre fondo", no está lista.
 
 ### 3. Guion y storyboard (puerta 2)
 Arma una tabla de beats (`references/storyboard.md`) con una fila por beat: voz · texto en pantalla · acción principal · rol de sonido · cambio de estado.

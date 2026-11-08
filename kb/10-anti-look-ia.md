@@ -81,6 +81,21 @@ type Finding = {id: string; level: 'error' | 'warning' | 'info'; file: string; l
 | AI-47 | Datos, cifras o gráficas dentro de un clip generado | Se dibujan en código desde el JSON de datos (`CountUp`, `LineDraw`) | Revisión humana |
 | AI-48 | Texto que asoma antes de su entrada | Máscara u ocultar hasta el inicio | Fotogramas de control; pendiente en `motion-audit` |
 
+## 5b. Tells de dirección de arte (lección de la demo v0.1.0, 2026-11-07)
+
+La primera versión de la demo pasó el linter y la auditoría en 0 y aun así se veía "igual que todo". El linter caza
+errores de **oficio** (curvas, tiempos, fuentes); estos son errores de **dirección de arte** y solo los frena la
+puerta de estilo (style card + styleframes aprobados, skill `master-motion` paso 2b):
+
+| ID | Tell | Qué hacer en su lugar |
+|---|---|---|
+| AI-49 | La pieza es una sucesión de tarjetas de texto sobre un mismo fondo oscuro | Cada escena con una imagen protagonista distinta; el texto acompaña, no es la escena |
+| AI-50 | Todo abstracto: sin foto, material, objeto, textura física ni metraje real | Material real del producto o del proceso (capturas reales, render 3D con luz, papel, objetos) |
+| AI-51 | Se dice lo que el producto hace en vez de mostrarlo funcionando | Prueba visual: el producto trabajando en cuadro, el antes y el después |
+| AI-52 | Una sola composición repetida (titular arriba a la izquierda, mismo tamaño) | Sistema de layouts con contraste de escala y de valor (claro/oscuro) entre escenas |
+| AI-53 | Paleta de "dark mode de herramienta dev" por defecto | Decidir la paleta desde la referencia y la idea, no desde la interfaz |
+| AI-54 | Sin referencia visual: la dirección sale del modelo | Mínimo 2 referencias visuales aprobadas antes de diseñar |
+
 ## 6. Qué herramienta verifica qué
 
 - `scripts/lint-motion.mjs` (estático): AI-01, AI-02, AI-05, AI-06, AI-07, AI-10, AI-20, AI-21, AI-22, AI-24, CURVE-01, T-01 y **F-01** (fuente no cargada).
