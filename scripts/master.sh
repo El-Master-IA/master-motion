@@ -5,7 +5,8 @@
 #
 # 1. Si se pasa --audio, reemplaza la pista del render por el audio original SIN tocar su ganancia
 #    (el overlay se renderiza mudo y el audio de metraje se remezcla al final; ficha vJ8rgCjkjUo).
-# 2. Normaliza a −14 LUFS integrados y −1 dBTP con loudnorm en dos pasadas (redes sociales).
+# 2. Normaliza a −14 LUFS integrados con loudnorm en dos pasadas (redes sociales). Apunta a −1.5 dBTP porque el
+#    AAC sube unas décimas el pico real al codificar; el control de abajo exige −1 dBTP en el archivo final.
 # 3. Reporta: duración, fps, resolución, LUFS, pico real y silencios (para comparar con el plan de voz).
 # Sale 1 si la entrega queda fuera de ±1 LU o con pico por encima de −1 dBTP.
 set -euo pipefail
@@ -28,10 +29,10 @@ if [[ -n "$audio" ]]; then
 fi
 
 # Pasada 1: medir.
-stats="$(ffmpeg -hide_banner -i "$src" -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')"
+stats="$(ffmpeg -hide_banner -i "$src" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')"
 get() { echo "$stats" | python3 -c "import json,sys; print(json.load(sys.stdin)['$1'])"; }
 # Pasada 2: aplicar con los valores medidos (lineal cuando se puede).
-ffmpeg -loglevel error -y -i "$src" -c:v copy -af "loudnorm=I=-14:TP=-1:LRA=11:measured_I=$(get input_i):measured_TP=$(get input_tp):measured_LRA=$(get input_lra):measured_thresh=$(get input_thresh):offset=$(get target_offset):linear=true" -c:a aac -b:a 256k -ar 48000 -movflags +faststart "$out"
+ffmpeg -loglevel error -y -i "$src" -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(get input_i):measured_TP=$(get input_tp):measured_LRA=$(get input_lra):measured_thresh=$(get input_thresh):offset=$(get target_offset):linear=true" -c:a aac -b:a 256k -ar 48000 -movflags +faststart "$out"
 
 # Reporte.
 IFS=, read -r w h fps < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$out")

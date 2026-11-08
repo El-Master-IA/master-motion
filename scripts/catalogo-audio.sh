@@ -26,11 +26,15 @@ dur="${DUR:-132}"
 ffmpeg -loglevel error -y -i "$musica" -t "$dur" -af "afade=t=out:st=$((dur - 2)):d=2" -ar 48000 -ac 2 "$out/musica.wav"
 ffmpeg -loglevel error -y -i "$out/musica.wav" -b:a 192k studio/public/musica/catalogo.mp3
 
-# 2) Cues de SFX de la pieza (la auditoría los escribe en studio/out/audit/).
-node scripts/motion-audit.mjs --comp "$comp" --genre explainer
+# 2) Cues de SFX de la pieza (la auditoría los escribe en studio/out/audit/). Sus warnings se muestran pero no
+#    frenan el sonido: D-01 marca los clips de Blender y datamosh (2 compases de video sin eventos en código) aunque
+#    se muevan todo el tiempo. El control que bloquea es `node scripts/verify.mjs`.
+node scripts/motion-audit.mjs --comp "$comp" --genre explainer || echo "aviso: la auditoría marcó warnings (arriba); sigo con el sonido"
+test -s "studio/out/audit/$comp.sfx-cues.json"
 
-# 3) Cama: SFX en el cuadro de cada gesto + música con ducking.
-"$py" scripts/sfx-db/cama.py "studio/out/audit/$comp.sfx-cues.json" -o "$out/cama.wav" --musica "$out/musica.wav"
+# 3) Cama: SFX en el cuadro de cada gesto + música con ducking. La pieza no tiene voz, así que la música va a
+#    −4 dBFS de pico (no a −16, el nivel de cama bajo voz): así el master no tiene que subir 16 dB y reventar picos.
+"$py" scripts/sfx-db/cama.py "studio/out/audit/$comp.sfx-cues.json" -o "$out/cama.wav" --musica "$out/musica.wav" --musica-db -4
 
 # 4) Render mudo si no vino uno.
 if [[ -z "$video" ]]; then

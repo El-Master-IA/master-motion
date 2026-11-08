@@ -1,7 +1,7 @@
 """Arma la pista de sonido (cama) de una pieza a partir de sus cues (servidor-casa, venv de earshot).
 
   python scripts/sfx-db/cama.py studio/out/audit/<comp>.sfx-cues.json -o studio/out/<pieza>.cama.wav \
-      [--musica pista.wav] [--paleta studio/src/marca/sonido.json]
+      [--musica pista.wav [--musica-db -4]] [--paleta studio/src/marca/sonido.json]
 
 Reglas (kb/12 §5, kb/07): el pico de cada sonido cae en el cuadro del gesto; cada rol tiene su nivel; la música
 baja ~5 dB de base bajo los efectos y entre 6 y 12 dB antes de cada hit; todo se mezcla a 48 kHz estéreo con margen,
@@ -22,6 +22,7 @@ p = argparse.ArgumentParser()
 p.add_argument("cues")
 p.add_argument("-o", "--salida", required=True)
 p.add_argument("--musica")
+p.add_argument("--musica-db", type=float, help="pico de la música en dBFS; por defecto musica_db de la paleta (−16, cama bajo voz). Sin voz, la música manda: −4.")
 p.add_argument("--paleta", default=str(raiz / "studio/src/marca/sonido.json"))
 a = p.parse_args()
 
@@ -63,7 +64,7 @@ for c in datos["cues"]:
 
 if a.musica:
     m = cargar(Path(a.musica))[:largo]
-    m = m / (np.max(np.abs(m)) or 1) * 10 ** (paleta.get("musica_db", -16) / 20)
+    m = m / (np.max(np.abs(m)) or 1) * 10 ** ((a.musica_db if a.musica_db is not None else paleta.get("musica_db", -16)) / 20)
     env = np.ones(len(m))
     for c in datos["cues"]:  # baja antes del golpe y vuelve después
         if c["role"] == "hit":
