@@ -40,4 +40,23 @@ export * from "./PaperTear";
 // P3 del catálogo de estilos (kb/13 §5).
 export * from "./SpeedLines";
 export * from "./ImpactFrame";
+// Lote 2026-11-08 (referentes/lote-2026-11-08.md): 27 videos + 290 pins de Pinterest.
+export * from "./TextOnPath";
+export * from "./TextWarp";
+export * from "./TextTunnel";
+export * from "./SliceDisplace";
+export * from "./MarqueeRows";
+export * from "./ChipCaption";
+export * from "./Pill";
+export * from "./BlurStack";
+export * from "./TypeSandwich";
+export * from "./Cursor";
+export * from "./ScreenFrame";
+export * from "./BentoGrid";
+export * from "./CardMorph";
+export * from "./CardCarousel";
+export * from "./CutoutObject";
+export * from "./BeforeAfter";
+export * from "./SplitStack";
+export * from "./GradientFlow";
 export { whip, zoomThrough, maskWipe, snapTiming, noiseBlocks, clockWipeSpring } from "../../transitions";

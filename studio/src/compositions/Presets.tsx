@@ -45,6 +45,7 @@ import {
   zoomThrough,
 } from "../components/presets";
 import { useEscala } from "../lib/escala";
+import { escenasLote } from "./lote";
 import manifest from "./presets.manifest.json";
 
 /**
@@ -599,7 +600,7 @@ const scenes: Record<string, React.FC> = {
 export const presetScenes = scenes;
 
 export const presetCompositions = manifest.map((m) => {
-  const component = scenes[m.id];
+  const component = scenes[m.id] ?? escenasLote[m.id];
   if (!component) throw new Error(`Falta la escena del preset ${m.id}`);
   return { id: `Preset-${m.id}`, component, durationInFrames: m.duration };
 });

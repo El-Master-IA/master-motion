@@ -121,6 +121,14 @@ Prioridad por cuánto amplía el rango de El Master IA con el stack actual (todo
   → `public/blender/clay-rebote.mp4`); datamosh real (`scripts/datamosh.py`: borra el cuadro I de B en MPEG-4 Part 2 y
   deja que sus vectores pinten sobre A → `public/datamosh/demo.mp4`). Pendiente: escenas "inflado" (cloth con presión) y
   el kit de bordes escaneados de P2.
+- **Lote de referencias (hecho, 2026-11-08):** 18 presets medidos en 27 videos y 290 pins de Pinterest
+  (`referentes/lote-2026-11-08.md`, `referentes/pinterest/catalogo.md`): TextOnPath, TextWarp, TextTunnel,
+  SliceDisplace, MarqueeRows, ChipCaption, Pill, BlurStack, TypeSandwich, Cursor, ScreenFrame, BentoGrid, CardMorph,
+  CardCarousel, CutoutObject, BeforeAfter, SplitStack, GradientFlow.
+- **P4 (candidatos del lote, por frecuencia):** ConcentricRings (3 pins), ProceduralArray (3), CutoutPop (3),
+  ExtrudedType (3, Blender), KaleidoMirror (2), CutoutCollage (2 videos), ZoomOutTremor (parámetros de CapCut en
+  `referentes/recursos.md`), StepBoard, DeviceScreenSwap, SmearType (CC Smear), RadialDial, FlipTiles,
+  ParticleDisintegrate, CylinderText, BeamConnector, HeatMapText, LetterGridBlocks, ChromaTrail (1 cada uno).
 
 Cada preset nuevo entra con su still en `stills.mjs`, su entrada en `presets.manifest.json` y `verify` en verde.
 
