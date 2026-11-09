@@ -13,6 +13,48 @@
     "acentoClaro": "#FFFFFF",
     "sombraCalida": "#0A0A0D"
   },
-  "fuentes": { "titulo": "Archivo", "texto": "Archivo" },
-  "logo": "ecn/logo-negativo.png"
+  "fuentes": {
+    "titulo": "Archivo",
+    "texto": "Archivo"
+  },
+  "logo": "ecn/logo-negativo.png",
+  "voces": {
+    "eleven-f1": {
+      "proveedor": "elevenlabs",
+      "id": "kkVq6PNERLu5ZPsq0Xqv",
+      "nombre": "ECN Noticias Colombia F1",
+      "genero": "femenina"
+    },
+    "eleven-f2": {
+      "proveedor": "elevenlabs",
+      "id": "E2ED06eoNMeyj1ahcZB1",
+      "nombre": "ECN Noticias Colombia F2",
+      "genero": "femenina"
+    },
+    "eleven-f3": {
+      "proveedor": "elevenlabs",
+      "id": "2hkg13SPZHzQhNPlxgg2",
+      "nombre": "ECN Noticias Colombia F3",
+      "genero": "femenina"
+    },
+    "eleven-m1": {
+      "proveedor": "elevenlabs",
+      "id": "jHjwtOH2c69035T4bhv6",
+      "nombre": "ECN Noticias Colombia M1",
+      "genero": "masculina"
+    },
+    "eleven-m2": {
+      "proveedor": "elevenlabs",
+      "id": "MXja6uUVGG4CRRRPNq4Z",
+      "nombre": "ECN Noticias Colombia M2",
+      "genero": "masculina"
+    },
+    "eleven-m3": {
+      "proveedor": "elevenlabs",
+      "id": "7UuwfdXqWOVqWGuwUXS6",
+      "nombre": "ECN Noticias Colombia M3",
+      "genero": "masculina"
+    }
+  },
+  "respaldo_voz": "kokoro-dora"
 }

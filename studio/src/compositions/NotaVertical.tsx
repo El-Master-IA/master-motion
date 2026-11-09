@@ -1,15 +1,21 @@
-import { AbsoluteFill, Img, Sequence, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { BarRace } from "../components/presets/BarRace";
+import { CameraRig } from "../components/presets/CameraRig";
 import { CountUp } from "../components/presets/CountUp";
+import { CutoutObject } from "../components/presets/CutoutObject";
 import { KaraokeCaption, type TimedWord } from "../components/presets/KaraokeCaption";
 import { Look } from "../components/presets/Look";
 import { MaskTitle } from "../components/presets/MaskTitle";
-import { sfx } from "../lib/cues";
+import { Parallax } from "../components/presets/Parallax";
+import { SplitReveal } from "../components/presets/SplitReveal";
+import { cue, sfx, type Word } from "../lib/cues";
 import { useEscala } from "../lib/escala";
 import { arrive, tween } from "../lib/motion";
 import { marca } from "../marca/marca";
 import { definir, microReencuadre, rellenarHuecos } from "../plantillas/base";
 import ejemplo from "../data/nota-vertical.ejemplo.json";
-import { type Escena, type PropsNota, type Storyboard, zPropsNota } from "./nota-vertical/esquema";
+import { type Escena, type PropsNota, type Storyboard, type zMedio, zPropsNota } from "./nota-vertical/esquema";
+import type { z } from "zod";
 
 /**
  * Video noticioso vertical (agents/audiovisual-noticias.md). Todo lo que se ve sale del storyboard y de la marca del
@@ -18,6 +24,27 @@ import { type Escena, type PropsNota, type Storyboard, zPropsNota } from "./nota
  */
 
 const ANCHO_LETRA = 0.58; // ancho medio de una letra en em, para que ninguna línea se salga del lienzo.
+
+type Medio = z.infer<typeof zMedio>;
+
+/** Última barrera: una imagen real sin crédito o sin fuente no se pinta, aunque llegue hasta aquí. */
+const medioValido = (m: Medio | undefined): m is Medio => Boolean(m && (m.origen !== "real" || (m.credito.trim() && m.fuente.trim())));
+const srcDe = (m: Medio) => staticFile(`medios/${m.archivo}`);
+const quitarSignos = (r: string[]) => r.map((x) => x.replace(/[.,!?]/g, ""));
+
+const textoCredito = (m: Medio) => (m.origen === "real" ? `Foto: ${m.credito} · ${m.fuente}` : `Ilustración generada con IA · ${m.credito}`);
+
+/** El crédito va siempre en pantalla, sobre una placa para que se lea encima de cualquier imagen. */
+const Credito: React.FC<{ medios: Medio[]; reserva: number }> = ({ medios, reserva }) => {
+  const { u, zona } = useEscala();
+  const lineas = [...new Set(medios.filter(medioValido).map(textoCredito))];
+  if (!lineas.length) return null;
+  return (
+    <div style={{ position: "absolute", left: zona.lados, bottom: zona.abajo + (reserva ? 8 * u : -30 * u), maxWidth: 936 * u }}>
+      <span style={{ background: marca.colores.fondo, color: marca.colores.suave, fontFamily: marca.fuenteTexto, fontWeight: 500, fontSize: 30 * u, padding: `${4 * u}px ${10 * u}px` }}>{lineas.join(" · ")}</span>
+    </div>
+  );
+};
 
 const sfxDe = (frame: number, e: Escena, at: number) => {
   if (e.sfx !== "ninguno") sfx(frame, e.sfx, at, { keep: true });
@@ -57,7 +84,7 @@ const EscenaTitular: React.FC<{ e: Extract<Escena, { tipo: "titular" }> }> = ({ 
   sfxDe(frame, e, 4);
   return (
     <Camara dur={e.duracion_f} eventos={[0, 3, 24]}>
-      <AbsoluteFill style={{ justifyContent: "flex-end", padding: `${zona.arriba}px ${zona.lados}px ${zona.abajo + 40 * u}px` }}>
+      <AbsoluteFill style={{ justifyContent: "center", padding: `${zona.arriba + 90 * u}px ${zona.lados}px ${zona.abajo}px` }}>
         <div
           style={{
             alignSelf: "flex-start",
@@ -76,7 +103,7 @@ const EscenaTitular: React.FC<{ e: Extract<Escena, { tipo: "titular" }> }> = ({ 
         >
           {e.antetitulo}
         </div>
-        <MaskTitle lines={e.lineas} highlight={e.resaltar.map((r) => r.replace(/[.,!?]/g, ""))} size={size} delay={3} />
+        <MaskTitle lines={e.lineas} highlight={quitarSignos(e.resaltar)} size={size} delay={3} />
         <div style={{ marginTop: 44 * u }}>
           <Filete delay={24} ancho={360} />
         </div>
@@ -126,7 +153,10 @@ const EscenaCifra: React.FC<{ e: Extract<Escena, { tipo: "cifra" }> }> = ({ e })
           position: "absolute",
           left: zona.lados,
           right: zona.lados,
-          ...(arriba ? { top: altoLosa + 150 * u } : { bottom: altoLosa + 120 * u }),
+          ...(arriba ? { top: altoLosa, bottom: zona.abajo } : { top: zona.arriba + 110 * u, bottom: altoLosa }),
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
         }}
       >
         {e.previo ? (
@@ -285,6 +315,134 @@ const EscenaCierre: React.FC<{ e: Extract<Escena, { tipo: "cierre" }>; logo: str
   );
 };
 
+const tamanoLineas = (lineas: string[], max = 124) => Math.max(84, Math.min(max, Math.floor(936 / (Math.max(...lineas.map((l) => l.length)) * ANCHO_LETRA))));
+
+type ConMedios = { medios: Map<string, Medio>; reserva: number };
+
+const EscenaFoto: React.FC<{ e: Extract<Escena, { tipo: "foto" }> } & ConMedios> = ({ e, medios, reserva }) => {
+  const frame = useCurrentFrame();
+  const { u, zona } = useEscala();
+  const m = medios.get(e.medio);
+  sfxDe(frame, e, 10);
+  if (!medioValido(m)) return null;
+  const pos = `${Math.round(m.encuadre_x * 100)}% 50%`;
+  return (
+    <Camara dur={e.duracion_f} eventos={[0, 6, 10, 22]}>
+      <SplitReveal at={6} label={e.antetitulo}>
+        <Parallax
+          travel={e.movimiento === "parallax" ? 170 : 30}
+          push={e.movimiento === "parallax" ? 0.07 : 0.14}
+          layers={[
+            { depth: 0.7, node: <Img src={srcDe(m)} style={{ position: "absolute", left: "-12%", width: "124%", height: "100%", objectFit: "cover", objectPosition: pos }} /> },
+            { depth: 0, node: <AbsoluteFill style={{ background: `linear-gradient(180deg, ${marca.colores.fondo}00 30%, ${marca.colores.fondo}e6 66%, ${marca.colores.fondo} 100%)` }} /> },
+          ]}
+        />
+        <AbsoluteFill style={{ justifyContent: "flex-end", padding: `0 ${zona.lados}px ${zona.abajo + (reserva ? reserva : 70) * u}px` }}>
+          <MaskTitle lines={e.lineas} highlight={quitarSignos(e.resaltar)} size={tamanoLineas(e.lineas)} delay={22} />
+        </AbsoluteFill>
+      </SplitReveal>
+      <Credito medios={[m]} reserva={reserva} />
+    </Camara>
+  );
+};
+
+const EscenaRecorte: React.FC<{ e: Extract<Escena, { tipo: "recorte" }> } & ConMedios> = ({ e, medios, reserva }) => {
+  const frame = useCurrentFrame();
+  const { u, zona, alto } = useEscala();
+  const m = medios.get(e.medio);
+  const losa = arrive(frame, 0, 16, "arriveSoft");
+  sfxDe(frame, e, 10);
+  if (!medioValido(m)) return null;
+  return (
+    <Camara dur={e.duracion_f} eventos={[0, 6, 14]}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: alto * 0.58, background: marca.colores.acento, transform: `scaleY(${losa})`, transformOrigin: "50% 0%" }} />
+      <CameraRig push={0.04} drift={4} seed={e.medio}>
+        <CutoutObject src={srcDe(m)} ancho={e.lineas.length > 2 ? 640 : 780} x={0.5} y={e.lineas.length > 2 ? 0.37 : 0.41} at={6} out={null} sticker borde={7} colorBorde={marca.colores.texto} rotacion={-3} seed={e.medio} />
+      </CameraRig>
+      <AbsoluteFill style={{ justifyContent: "flex-end", padding: `0 ${zona.lados}px ${zona.abajo + (reserva ? reserva : 70) * u}px` }}>
+        <MaskTitle lines={e.lineas} highlight={quitarSignos(e.resaltar)} size={tamanoLineas(e.lineas, 112)} delay={14} />
+      </AbsoluteFill>
+      <Credito medios={[m]} reserva={reserva} />
+    </Camara>
+  );
+};
+
+// Las piezas viven entre el logo (arriba) y el titular (abajo): del 30 % al 58 % del alto.
+const POSICIONES_COLLAGE = [
+  { x: 0.3, y: 0.38, ancho: 430, rotacion: -7 },
+  { x: 0.7, y: 0.34, ancho: 380, rotacion: 6 },
+  { x: 0.62, y: 0.52, ancho: 420, rotacion: -3 },
+  { x: 0.3, y: 0.55, ancho: 340, rotacion: 8 },
+];
+// Golpes desiguales a propósito: el collage cae con ritmo, no con metrónomo (AI-11).
+const ENTRADAS_COLLAGE = [3, 13, 21, 37];
+
+const EscenaCollage: React.FC<{ e: Extract<Escena, { tipo: "collage" }> } & ConMedios> = ({ e, medios, reserva }) => {
+  const frame = useCurrentFrame();
+  const { u, zona } = useEscala();
+  const piezas = e.piezas.map((id) => medios.get(id)).filter(medioValido);
+  const fin = ENTRADAS_COLLAGE[piezas.length - 1] + 8;
+  piezas.forEach((_, i) => i < 3 && sfx(frame, "snap", ENTRADAS_COLLAGE[i]));
+  sfxDe(frame, e, fin);
+  return (
+    <Camara dur={e.duracion_f} eventos={[0, ...ENTRADAS_COLLAGE.slice(0, piezas.length), fin]}>
+      {piezas.map((m, i) => (
+        <CutoutObject key={m.id} src={srcDe(m)} at={ENTRADAS_COLLAGE[i]} out={null} sticker borde={6} colorBorde={marca.colores.texto} resorte="snappy" seed={m.id} {...POSICIONES_COLLAGE[i]} />
+      ))}
+      <AbsoluteFill style={{ justifyContent: "flex-end", padding: `0 ${zona.lados}px ${zona.abajo + (reserva ? reserva : 70) * u}px` }}>
+        <MaskTitle lines={e.lineas} highlight={quitarSignos(e.resaltar)} size={tamanoLineas(e.lineas, 112)} delay={fin} />
+      </AbsoluteFill>
+      <Credito medios={piezas} reserva={reserva} />
+    </Camara>
+  );
+};
+
+const EscenaGrafico: React.FC<{ e: Extract<Escena, { tipo: "grafico" }> }> = ({ e }) => {
+  const frame = useCurrentFrame();
+  const { u, zona } = useEscala();
+  sfxDe(frame, e, 40);
+  return (
+    <Camara dur={e.duracion_f} eventos={[0, 2, 14]}>
+      <AbsoluteFill style={{ justifyContent: "center", padding: `${zona.arriba + 90 * u}px ${zona.lados}px ${zona.abajo}px` }}>
+        <MaskTitle lines={e.titulo} size={96} delay={2} />
+        <div style={{ marginTop: 20 * u }}>
+          <BarRace ancho={936} alto={640} sinEje escalaTexto={1.45} destacar={e.destacar} cortes={[{ at: 14, label: "", valores: Object.fromEntries(e.series.map((x) => [x.nombre, x.valor])) }]} />
+        </div>
+      </AbsoluteFill>
+    </Camara>
+  );
+};
+
+/** Subtítulos por páginas cortas, sobre una placa para que se lean encima de cualquier escena. */
+const Subtitulos: React.FC<{ palabras: Word[] }> = ({ palabras }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { u, zona } = useEscala();
+  const paginas: Word[][] = [];
+  // Páginas parejas de hasta 5 palabras: nunca una palabra sola al final.
+  const porPagina = Math.ceil(palabras.length / Math.ceil(palabras.length / 5));
+  for (let i = 0; i < palabras.length; i += porPagina) paginas.push(palabras.slice(i, i + porPagina));
+  const t = frame / fps;
+  const actual = paginas.find((p) => t < p[p.length - 1].end + 0.05) ?? paginas[paginas.length - 1];
+  const words: TimedWord[] = actual.map((w) => ({ text: w.word, start: Math.round(w.start * fps), end: Math.round(w.end * fps) }));
+  return (
+    <div style={{ position: "absolute", left: zona.lados - 20 * u, right: zona.lados - 20 * u, bottom: zona.abajo + 58 * u, background: marca.colores.fondo, padding: `${14 * u}px ${20 * u}px` }}>
+      <KaraokeCaption words={words} size={58} />
+    </div>
+  );
+};
+
+/** Logo real del medio, intacto, sobre una placa del fondo: su rojo no se pierde sobre la losa roja. */
+const LogoFijo: React.FC<{ logo: string }> = ({ logo }) => {
+  const { u, zona } = useEscala();
+  if (!logo) return null;
+  return (
+    <div style={{ position: "absolute", left: zona.lados - 14 * u, top: zona.arriba, background: marca.colores.fondo, padding: `${10 * u}px ${14 * u}px`, lineHeight: 0 }}>
+      <Img src={logo} style={{ width: 270 * u, height: "auto" }} />
+    </div>
+  );
+};
+
 /** Barrido en el color de la marca: cubre el lienzo justo en el cuadro del corte. */
 const Barrido: React.FC<{ dur: number }> = ({ dur }) => {
   const frame = useCurrentFrame();
@@ -300,6 +458,13 @@ const Progreso: React.FC<{ total: number }> = ({ total }) => {
   return <div style={{ position: "absolute", top: zona.arriba - 48 * u, left: zona.lados, width: (ancho - 2 * zona.lados) * p, height: 6 * u, background: marca.colores.texto, opacity: 0.55 }} />;
 };
 
+/** Golpe de sonido en la palabra que el guion marca, con el cuadro exacto de la voz (lib/cues). */
+const Enfasis: React.FC<{ palabras: Word[]; palabra: string; fps: number }> = ({ palabras, palabra, fps }) => {
+  const frame = useCurrentFrame();
+  sfx(frame, "tick", cue(palabras, palabra.split(/\s+/)[0], 1, fps));
+  return null;
+};
+
 const DUR_BARRIDO = 12;
 
 const inicios = (s: Storyboard) => {
@@ -311,7 +476,10 @@ const inicios = (s: Storyboard) => {
   });
 };
 
-export const NotaVertical: React.FC<PropsNota> = ({ storyboard, logo, sitio }) => {
+export const NotaVertical: React.FC<PropsNota> = ({ storyboard, logo, sitio, locucion }) => {
+  const { fps } = useVideoConfig();
+  const medios = new Map(storyboard.medios.map((m) => [m.id, m]));
+  const vozDe = (i: number) => locucion.find((l) => l.escena === i);
   const desde = inicios(storyboard);
   const ultima = storyboard.escenas.length - 1;
   return (
@@ -322,11 +490,18 @@ export const NotaVertical: React.FC<PropsNota> = ({ storyboard, logo, sitio }) =
           {e.tipo === "cifra" ? <EscenaCifra e={e} /> : null}
           {e.tipo === "comparacion" ? <EscenaComparacion e={e} /> : null}
           {e.tipo === "frase" ? <EscenaFrase e={e} /> : null}
+          {e.tipo === "foto" ? <EscenaFoto e={e} medios={medios} reserva={vozDe(i) ? 270 : 0} /> : null}
+          {e.tipo === "recorte" ? <EscenaRecorte e={e} medios={medios} reserva={vozDe(i) ? 270 : 0} /> : null}
+          {e.tipo === "collage" ? <EscenaCollage e={e} medios={medios} reserva={vozDe(i) ? 270 : 0} /> : null}
+          {e.tipo === "grafico" ? <EscenaGrafico e={e} /> : null}
           {e.tipo === "cierre" ? <EscenaCierre e={e} logo={logo} sitio={sitio} /> : null}
+          {vozDe(i) ? <Subtitulos palabras={vozDe(i)!.palabras} /> : null}
+          {vozDe(i)?.enfasis ? <Enfasis palabras={vozDe(i)!.palabras} palabra={vozDe(i)!.enfasis} fps={fps} /> : null}
         </Sequence>
       ))}
       <Sequence durationInFrames={desde[ultima]}>
         <Progreso total={desde[ultima]} />
+        <LogoFijo logo={logo} />
       </Sequence>
       {storyboard.escenas.map((e, i) =>
         i > 0 && e.transicion === "barrido" ? (
@@ -345,7 +520,7 @@ export const notaVertical = definir({
   fuente: "agents/audiovisual-noticias.md",
   schema: zPropsNota,
   componente: NotaVertical,
-  defaultProps: { storyboard: ejemplo as unknown as Storyboard, logo: "", sitio: "ecomnoticias.com" },
+  defaultProps: { storyboard: ejemplo as unknown as Storyboard, logo: "", sitio: "ecomnoticias.com", locucion: [] },
   duracion: (p: PropsNota) => p.storyboard.escenas.reduce((n, e) => n + e.duracion_f, 0),
   formatos: ["vertical"],
 });

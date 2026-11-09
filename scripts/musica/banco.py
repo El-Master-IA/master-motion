@@ -17,6 +17,8 @@ p = argparse.ArgumentParser()
 p.add_argument("carpeta")
 p.add_argument("id")
 p.add_argument("--raiz", default="/srv/data/news-factory/video")
+p.add_argument("--energia", required=True, choices=["baja", "media", "alta"])
+p.add_argument("--mood", required=True, help="sobrio, tenso, optimista...")
 a = p.parse_args()
 
 origen = Path(a.carpeta)
@@ -46,6 +48,8 @@ y, sr = sf.read(origen / elegida["archivo"], always_2d=True)
 sf.write(destino / "pista.flac", y[int(elegida["primer_beat_s"] * sr):], sr)
 (destino / "musica.json").write_text(json.dumps({
     "archivo": "pista.flac",
+    "energia": a.energia,
+    "mood": a.mood,
     "descripcion": meta["descripcion"],
     "bpm": objetivo,
     "modelo": meta["modelo"],

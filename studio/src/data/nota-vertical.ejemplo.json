@@ -3,13 +3,19 @@
   "id": "prueba",
   "medio": "ecn",
   "genero": "anuncio",
+  "formato": "datos-tipografico",
+  "alternativas": [],
   "fuente": {
     "url": "https://ecomnoticias.com/mercado-libre-cae-124-en-wall-street-tras-su-balance-del-tercer-trimestre-ingresos-record-pero-una-ganancia-menor-a-la-esperada/",
     "titulo": "Mercado Libre cae 12,4% en Wall Street tras su balance del tercer trimestre: ingresos récord, pero una ganancia menor a la esperada",
     "extracto": "La acción de la mayor empresa de comercio electrónico de la región cerró cerca de US$ 1.530, su nivel más bajo desde abril de 2024.",
     "cuerpo": "Las acciones de Mercado Libre cayeron 12,4% el jueves 5 de noviembre de 2026 en Wall Street, después de que la compañía presentara sus resultados del tercer trimestre. El papel quedó apenas por encima de US$ 1.530, su menor valor desde abril de 2024, según Infobae. La empresa reportó ingresos récord de más de US$ 10.750 millones, un alza de 45% interanual según Finviz. Sin embargo, su ganancia neta fue de US$ 448 millones, frente a los US$ 473 millones que proyectaban los analistas de Wall Street. Infobae atribuye la diferencia a una decisión deliberada: Mercado Libre cedió margen operativo para ganar escala frente a Amazon y a las plataformas asiáticas."
   },
+  "medios": [],
+  "voz": null,
   "musica": "noticia-sobria-100",
+  "paleta_sfx": "seca",
+  "variante": "datos-tipografico|sin-voz|noticia-sobria-100|seca|mask-countup",
   "escenas": [
     {
       "tipo": "titular",

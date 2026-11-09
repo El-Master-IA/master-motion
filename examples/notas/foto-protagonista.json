@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "id": "foto-protagonista",
+  "medio": "ecn",
+  "genero": "anuncio",
+  "formato": "foto-protagonista",
+  "alternativas": [
+    {
+      "formato": "collage",
+      "motivo": "La nota nombra varios productos y mercados."
+    }
+  ],
+  "fuente": {
+    "url": "https://ecomnoticias.com/martin-pescador-la-marca-de-moda-de-cartagena-apuesta-por-el-ecommerce-propio-en-ee-uu-y-por-panama-como-centro-de-distribucion/",
+    "titulo": "Martín Pescador, la marca de moda de Cartagena, apuesta por el ecommerce propio en EE. UU. y por Panamá como centro de distribución",
+    "extracto": "La firma cartagenera, que nació del sombrero artesanal, prepara una nueva etapa de expansión: consolidar Panamá y fortalecer la venta directa en línea.",
+    "cuerpo": "Su punto de partida fue el sombrero artesanal; hoy ofrece ropa, calzado y accesorios. La apertura más reciente, en Andino, hace parte de los movimientos para cerrar 2026 con 30 % más ventas. Recibe los pedidos en una plataforma propia y gestiona los envíos dentro del país; según Vásquez, pueden llegar en dos días. La firma ha exportado a cerca de 20 países y una parte importante de sus compradores recurrentes viene de EE. UU. Vásquez explica que los grandes almacenes dan vitrina, pero con plazos de pago que a veces llegan a 180 días y afectan el flujo de caja. El ecommerce propio, dice, ofrece una relación más directa con el consumidor y mayor control sobre la comercialización y los márgenes. Vásquez ve al país como posible centro de distribución para Centroamérica, el Caribe, Miami, México y República Dominicana."
+  },
+  "medios": [
+    {
+      "origen": "ia",
+      "credito": "EcomNoticias",
+      "fuente": "Banco de imágenes de ECN",
+      "recortado": false,
+      "encuadre_x": 0.26,
+      "sin_personas_reales": true,
+      "sin_logos_ajenos": true,
+      "no_presenta_el_hecho": true,
+      "id": "tienda",
+      "archivo": "muestras/tienda.jpg",
+      "descripcion": "Perchero con ropa y cajas de cartón en una bodega iluminada de rojo",
+      "representa": "escena-ilustrativa"
+    }
+  ],
+  "voz": {
+    "voz": "kokoro-dora",
+    "estilo": "sobrio",
+    "guion": [
+      {
+        "escena": 0,
+        "texto": "Martín Pescador, la marca de moda de Cartagena, apuesta por el ecommerce propio en Estados Unidos.",
+        "cita": "Martín Pescador, la marca de moda de Cartagena, apuesta por el ecommerce propio",
+        "enfasis": "propio"
+      },
+      {
+        "escena": 1,
+        "texto": "Los grandes almacenes dan vitrina, pero con plazos de pago que a veces llegan a 180 días.",
+        "cita": "los grandes almacenes dan vitrina, pero con plazos de pago que a veces llegan a 180 días",
+        "enfasis": ""
+      },
+      {
+        "escena": 2,
+        "texto": "El ecommerce propio, dice, ofrece mayor control sobre la comercialización y los márgenes.",
+        "cita": "mayor control sobre la comercialización y los márgenes",
+        "enfasis": ""
+      },
+      {
+        "escena": 3,
+        "texto": "La meta es cerrar 2026 con 30 % más ventas.",
+        "cita": "cerrar 2026 con 30 % más ventas",
+        "enfasis": ""
+      }
+    ]
+  },
+  "musica": "noticia-sobria-100",
+  "paleta_sfx": "suave",
+  "variante": "foto-protagonista|kokoro-dora|noticia-sobria-100|suave|parallax-split",
+  "escenas": [
+    {
+      "tipo": "foto",
+      "duracion_f": 90,
+      "transicion": "corte",
+      "sfx": "hit",
+      "cita": "Martín Pescador, la marca de moda de Cartagena, apuesta por el ecommerce propio en EE. UU.",
+      "medio": "tienda",
+      "antetitulo": "Moda · Cartagena",
+      "lineas": [
+        "Vender directo",
+        "en EE. UU."
+      ],
+      "resaltar": [
+        "directo"
+      ],
+      "movimiento": "parallax"
+    },
+    {
+      "tipo": "cifra",
+      "duracion_f": 114,
+      "transicion": "barrido",
+      "sfx": "land",
+      "cita": "plazos de pago que a veces llegan a 180 días",
+      "lado": "arriba",
+      "etiqueta": "Pagos que a veces llegan a",
+      "valor": 180,
+      "unidad": "días"
+    },
+    {
+      "tipo": "frase",
+      "duracion_f": 120,
+      "transicion": "corte",
+      "sfx": "ninguno",
+      "cita": "mayor control sobre la comercialización y los márgenes",
+      "texto": "Mayor control sobre la comercialización y los márgenes",
+      "atribucion": "Según su fundador"
+    },
+    {
+      "tipo": "cifra",
+      "duracion_f": 126,
+      "transicion": "barrido",
+      "sfx": "land",
+      "cita": "cerrar 2026 con 30 % más ventas",
+      "lado": "abajo",
+      "etiqueta": "Meta para cerrar 2026",
+      "valor": 30,
+      "sufijo": "%",
+      "unidad": "más ventas"
+    },
+    {
+      "tipo": "cierre",
+      "duracion_f": 90,
+      "transicion": "barrido",
+      "sfx": "hit",
+      "cita": "Martín Pescador, la marca de moda de Cartagena",
+      "llamado": "La nota completa en"
+    }
+  ]
+}
