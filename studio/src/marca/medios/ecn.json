@@ -1,0 +1,18 @@
+{
+  "id": "ecn",
+  "nombre": "EcomNoticias",
+  "sitio": "ecomnoticias.com",
+  "colores": {
+    "fondo": "#0A0A0D",
+    "superficie": "#14161C",
+    "linea": "#2A2C33",
+    "texto": "#FFFFFF",
+    "suave": "#B4B7BE",
+    "acento": "#D0202A",
+    "acentoProfundo": "#D0202A",
+    "acentoClaro": "#FFFFFF",
+    "sombraCalida": "#0A0A0D"
+  },
+  "fuentes": { "titulo": "Archivo", "texto": "Archivo" },
+  "logo": "ecn/logo-negativo.png"
+}

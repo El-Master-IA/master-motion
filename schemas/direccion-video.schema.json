@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "medio": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "nota": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "titulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "extracto": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "cuerpo": {
+          "default": "",
+          "type": "string",
+          "maxLength": 40000
+        }
+      },
+      "required": [
+        "url",
+        "titulo",
+        "extracto"
+      ]
+    },
+    "objetivo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "gancho": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "tono": {
+      "type": "string",
+      "enum": [
+        "urgente",
+        "analitico",
+        "sobrio",
+        "cercano"
+      ]
+    },
+    "duracion_s": {
+      "type": "number",
+      "minimum": 15,
+      "maximum": 45
+    },
+    "referencias": {
+      "default": [],
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      }
+    }
+  },
+  "required": [
+    "version",
+    "medio",
+    "nota",
+    "objetivo",
+    "gancho",
+    "tono",
+    "duracion_s"
+  ],
+  "additionalProperties": false
+}
