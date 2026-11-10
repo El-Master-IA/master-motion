@@ -77,6 +77,7 @@ for (const file of files) {
   const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const rel = relative(root, file).replaceAll("\\", "/");
   const isKit = rel.endsWith("lib/motion.ts");
+  const enLib = rel.includes("/src/lib/");
 
   const disabled = (line, id) => {
     const here = lines[line] ?? "";
@@ -110,6 +111,8 @@ for (const file of files) {
         const opts = args[3];
         const hasEasing = opts && ts.isObjectLiteralExpression(opts) && opts.properties.some((p) => propName(p) === "easing");
         if (!hasEasing) report(node, "AI-01", "error", "interpolate() sobre el frame sin easing: es lineal. Usa arrive()/tween() o un token de curves.");
+        // KIT-01: con easing pero fuera del kit, la auditoría dinámica no ve ese movimiento.
+        else if (!enLib) report(node, "KIT-01", "warning", "interpolate() directo sobre el frame: la auditoría no lo ve. Usa tween()/arrive() de lib/motion o track() de lib/timeline.");
       }
 
       // Curvas fuera de la tabla de tokens.

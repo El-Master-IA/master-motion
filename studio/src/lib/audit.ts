@@ -32,10 +32,11 @@ export const setAuditFrame = (absoluteFrame: number) => {
 };
 
 export type AuditEvent = {
-  kind: "arrive" | "leave" | "tween" | "spring" | "sfx";
+  kind: "arrive" | "leave" | "tween" | "spring" | "sfx" | "blur";
   start: number; // cuadro absoluto
   duration?: number;
   curve?: string;
+  dist?: number; // px que recorre el movimiento (lo llenan timeline.ts y la regla B-01 lo lee)
   role?: string;
   keep?: boolean;
   sound?: string;
@@ -70,4 +71,18 @@ export const auditEvent = (frame: number, start: number, e: Omit<AuditEvent, "st
 export const AuditPausa: React.FC<{ activa: boolean }> = ({ activa }) => {
   if (auditOn()) g.__motionAuditMute = activa;
   return null;
+};
+
+/**
+ * Ejecuta `f` sin registrar eventos. Sirve para muestrear una animación en otro cuadro
+ * (medir su velocidad, pedir el valor con retraso) sin que cuente como un evento nuevo.
+ */
+export const sinAuditar = <T,>(f: () => T): T => {
+  const antes = g.__motionAuditMute;
+  g.__motionAuditMute = true;
+  try {
+    return f();
+  } finally {
+    g.__motionAuditMute = antes;
+  }
 };

@@ -70,7 +70,8 @@ for (const comp of targets) {
     logLevel: "error",
   });
   const fps = comp.fps;
-  const motion = events.filter((e) => e.kind !== "sfx");
+  const motion = events.filter((e) => e.kind !== "sfx" && e.kind !== "blur");
+  const conBlur = events.some((e) => e.kind === "blur");
   const entries = motion.filter((e) => e.kind === "arrive" || e.kind === "spring");
   const sounds = events.filter((e) => e.kind === "sfx").sort((a, b) => a.start - b.start);
 
@@ -82,6 +83,15 @@ for (const comp of targets) {
   }
   for (const [k, n] of groups) {
     if (n >= 3) add(comp.id, "AI-02", "warning", `${n} entradas arrancan juntas en el cuadro ${k.split("|")[0]} con la misma duración: escalona 2–5 f.`);
+  }
+
+  // B-01: movimiento rápido sin motion blur (kb/05). Con curva suave el pico ronda 1,8 veces la media.
+  if (!conBlur) {
+    const rapidos = motion.filter((e) => e.dist && e.duration && (e.dist / e.duration) * 1.8 > 30);
+    if (rapidos.length) {
+      const peor = rapidos.sort((a, b) => b.dist / b.duration - a.dist / a.duration)[0];
+      add(comp.id, "B-01", "warning", `${rapidos.length} movimiento(s) superan 30 px por cuadro sin motion blur (el peor: ${Math.round(peor.dist)} px en ${peor.duration} f desde el cuadro ${peor.start}). Envuelve lo que se mueve en <BlurCamara>.`);
+    }
   }
 
   // AI-04: duraciones uniformes.

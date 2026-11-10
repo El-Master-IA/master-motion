@@ -4,6 +4,7 @@ import { Catalogo, CATALOGO_DURACION } from "./Catalogo";
 import { MasterMotion, MASTER_MOTION_DURACION } from "./MasterMotion";
 import { presetCompositions } from "./Presets";
 import { AuditMalo, AUDIT_MALO_DURATION } from "./tests/AuditMalo";
+import { MotorMundo, MOTOR_MUNDO_DURACION } from "./tests/MotorMundo";
 
 type Pieza = { id: string; componente: React.FC; duracion: number; formatos: readonly Formato[] };
 
@@ -22,6 +23,8 @@ export const composiciones: Pieza[] = [
   { id: "MasterMotion-Catalogo", componente: Catalogo, duracion: CATALOGO_DURACION, formatos: ["horizontal"] },
   // Catálogo de presets en 16:9 (se adaptan a cualquier formato con useEscala).
   ...presetCompositions.map((p) => ({ id: p.id, componente: p.component, duracion: p.durationInFrames, formatos: ["horizontal"] as const })),
+  // Escena de prueba del motor de explainers (lib/timeline, rig, mundo, anclas, trayecto, blur).
+  { id: "Motor-Mundo", componente: MotorMundo, duracion: MOTOR_MUNDO_DURACION, formatos: ["horizontal"] },
   // Pruebas de las herramientas (no son piezas): scripts/test-audit.mjs.
   { id: "Test-AuditMalo", componente: AuditMalo, duracion: AUDIT_MALO_DURATION, formatos: ["horizontal"] },
 ];

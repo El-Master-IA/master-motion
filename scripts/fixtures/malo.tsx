@@ -10,6 +10,7 @@ export const Malo: React.FC = () => {
   const s = spring({ frame, fps: 30, config: { damping: 4, stiffness: 200 } }); // AI-10
   const out = leave(frame, 40, 10, "arrive"); // AI-05
   const slow = arrive(frame, 0, 60); // T-01
+  const fuera = interpolate(frame, [0, 20], [0, 1], { easing: Easing.bezier(0.16, 1, 0.3, 1) }); // KIT-01
   return (
     <div style={{ background: "#000", fontFamily: "Inter", transition: "ease-in-out" }}>
       <div style={{ background: "linear-gradient(90deg, #7C3AED, #06B6D4)", transform: "scale(0)" }} />
@@ -18,7 +19,7 @@ export const Malo: React.FC = () => {
       <Item delay={10} />
       <Item delay={10} />
       <Item delay={10} />
-      {x + c(0) + e(0) + s + out + slow}
+      {x + c(0) + e(0) + s + out + slow + fuera}
     </div>
   );
 };
