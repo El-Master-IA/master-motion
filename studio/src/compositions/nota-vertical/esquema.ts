@@ -288,10 +288,26 @@ export const valorCifra = (s: string) => {
   return Number(sinMiles.replace(",", "."));
 };
 
-/** Todas las lecturas posibles de las cifras de un texto: «2,185» puede ser 2,185 o, en formato inglés, 2185. */
+/** Palabras de escala que multiplican la cifra que va antes («2 millones», «1,5 mil millones»). */
+const ESCALAS: [RegExp, number][] = [
+  [/^mil millones$/, 1e9],
+  [/^(millones|millón|millon)$/, 1e6],
+  [/^mil$/, 1e3],
+];
+
+/**
+ * Todas las lecturas posibles de las cifras de un texto: «2,185» puede ser 2,185 o, en formato inglés, 2185; «2 millones»
+ * es también 2000000 y «mil» suelto, 1000. Es la misma cifra escrita de otra forma, no una cifra nueva (AUD-026).
+ */
 const lecturasCifras = (s: string) => {
   const salida = cifrasDe(s);
   for (const c of s.match(/\d{1,3}(,\d{3})+/g) ?? []) salida.push(Number(c.replace(/,/g, "")));
+  for (const m of s.matchAll(/(\d[\d.,]*)\s*(mil millones|millones|millón|millon|mil)(?!\p{L})/gu)) {
+    const escala = ESCALAS.find(([p]) => p.test(m[2]!))![1];
+    for (const base of [valorCifra(m[1]!), Number(m[1]!.replace(/,/g, ""))]) if (Number.isFinite(base)) salida.push(Math.round(base * escala * 100) / 100);
+  }
+  // Sin cifra delante: «un millón», «mil millones», «mil».
+  for (const m of s.matchAll(/(?<![\p{L}\d.,]|\d\s)(un millón|un millon|mil millones|mil)(?!\p{L})/gu)) salida.push(m[1]!.startsWith("un") ? 1e6 : m[1] === "mil millones" ? 1e9 : 1e3);
   return salida;
 };
 

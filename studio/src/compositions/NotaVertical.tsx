@@ -25,6 +25,12 @@ import type { z } from "zod";
 
 const ANCHO_LETRA = 0.58; // ancho medio de una letra en em, para que ninguna línea se salga del lienzo.
 
+/**
+ * Equilibrio vertical: el bloque principal se centra en la zona segura (entre la interfaz de Reels de arriba y la de
+ * abajo) y el filete o el rótulo se anclan al borde inferior de esa zona. Así ninguna escena deja media pantalla negra.
+ */
+const PIE_FILETE = 46; // distancia del filete al borde inferior de la zona segura, en u
+
 type Medio = z.infer<typeof zMedio>;
 
 /** Última barrera: una imagen real sin crédito o sin fuente no se pinta, aunque llegue hasta aquí. */
@@ -80,11 +86,11 @@ const EscenaTitular: React.FC<{ e: Extract<Escena, { tipo: "titular" }> }> = ({ 
   const { u, zona } = useEscala();
   const antes = arrive(frame, 0, 9);
   const largo = Math.max(...e.lineas.map((l) => l.length));
-  const size = Math.max(96, Math.min(156, Math.floor(936 / (largo * ANCHO_LETRA))));
+  const size = Math.max(104, Math.min(172, Math.floor(936 / (largo * ANCHO_LETRA))));
   sfxDe(frame, e, 4);
   return (
     <Camara dur={e.duracion_f} eventos={[0, 3, 24]}>
-      <AbsoluteFill style={{ justifyContent: "center", padding: `${zona.arriba + 90 * u}px ${zona.lados}px ${zona.abajo}px` }}>
+      <AbsoluteFill style={{ justifyContent: "center", padding: `${zona.arriba + 90 * u}px ${zona.lados}px ${zona.abajo + 90 * u}px` }}>
         <div
           style={{
             alignSelf: "flex-start",
@@ -104,10 +110,10 @@ const EscenaTitular: React.FC<{ e: Extract<Escena, { tipo: "titular" }> }> = ({ 
           {e.antetitulo}
         </div>
         <MaskTitle lines={e.lineas} highlight={quitarSignos(e.resaltar)} size={size} delay={3} />
-        <div style={{ marginTop: 44 * u }}>
-          <Filete delay={24} ancho={360} />
-        </div>
       </AbsoluteFill>
+      <div style={{ position: "absolute", left: zona.lados, bottom: zona.abajo + PIE_FILETE * u }}>
+        <Filete delay={24} ancho={936} />
+      </div>
     </Camara>
   );
 };
@@ -153,10 +159,10 @@ const EscenaCifra: React.FC<{ e: Extract<Escena, { tipo: "cifra" }> }> = ({ e })
           position: "absolute",
           left: zona.lados,
           right: zona.lados,
-          ...(arriba ? { top: altoLosa, bottom: zona.abajo } : { top: zona.arriba + 110 * u, bottom: altoLosa }),
+          ...(arriba ? { top: altoLosa + 40 * u, bottom: zona.abajo + 40 * u } : { top: zona.arriba + 110 * u, bottom: altoLosa + 40 * u }),
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
+          justifyContent: "space-evenly",
         }}
       >
         {e.previo ? (
@@ -164,7 +170,7 @@ const EscenaCifra: React.FC<{ e: Extract<Escena, { tipo: "cifra" }> }> = ({ e })
             style={{
               fontFamily: marca.fuenteTexto,
               fontWeight: 500,
-              fontSize: 58 * u,
+              fontSize: 64 * u,
               color: marca.colores.suave,
               marginBottom: 24 * u,
               opacity: Math.min(1, previo * 2),
@@ -179,7 +185,7 @@ const EscenaCifra: React.FC<{ e: Extract<Escena, { tipo: "cifra" }> }> = ({ e })
         </div>
         {/* Fuera del CountUp: dentro se encogería junto con la cifra y quedaría ilegible. */}
         {e.unidad ? (
-          <div style={{ fontFamily: marca.fuenteTexto, fontWeight: 500, fontSize: 64 * u, color: marca.colores.suave, marginTop: 28 * u, opacity: Math.min(1, unidad * 2), transform: `translateY(${(1 - unidad) * 16 * u}px)` }}>
+          <div style={{ fontFamily: marca.fuenteTexto, fontWeight: 500, fontSize: 72 * u, color: marca.colores.suave, marginTop: 28 * u, opacity: Math.min(1, unidad * 2), transform: `translateY(${(1 - unidad) * 16 * u}px)` }}>
             {e.unidad}
           </div>
         ) : null}
@@ -194,29 +200,31 @@ const FilaBarra: React.FC<{ etiqueta: string; rotulo: string; ancho: number; col
   const texto = arrive(frame, delay, 12);
   const barra = arrive(frame, delay + 2, dur, "arriveSoft");
   return (
-    <div style={{ marginTop: 64 * u }}>
+    <div>
       <div style={{ opacity: Math.min(1, texto * 2), transform: `translateY(${(1 - texto) * 18 * u}px)` }}>
-        <div style={{ fontFamily: marca.fuenteTexto, fontWeight: 500, fontSize: 44 * u, color: marca.colores.suave }}>{etiqueta}</div>
-        <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 800, fontSize: 92 * u, letterSpacing: "-0.03em", color: marca.colores.texto, lineHeight: 1.08 }}>{rotulo}</div>
+        <div style={{ fontFamily: marca.fuenteTexto, fontWeight: 500, fontSize: 52 * u, color: marca.colores.suave }}>{etiqueta}</div>
+        <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 800, fontSize: 104 * u, letterSpacing: "-0.03em", color: marca.colores.texto, lineHeight: 1.08 }}>{rotulo}</div>
       </div>
-      <div style={{ marginTop: 14 * u, height: 44 * u, width: ancho * barra * u, background: color }} />
+      <div style={{ marginTop: 18 * u, height: 64 * u, width: ancho * barra * u, background: color }} />
     </div>
   );
 };
 
 const EscenaComparacion: React.FC<{ e: Extract<Escena, { tipo: "comparacion" }> }> = ({ e }) => {
   const frame = useCurrentFrame();
-  const { zona } = useEscala();
+  const { u, zona } = useEscala();
   const max = Math.max(e.referencia.valor, e.dato.valor);
   // Barras a escala desde cero: la diferencia se ve del tamaño que tiene.
   const ancho = (v: number) => (936 * v) / max;
   sfxDe(frame, e, 44);
   return (
     <Camara dur={e.duracion_f} eventos={[0, 2, 22, 24, 40, 42]}>
-      <AbsoluteFill style={{ justifyContent: "center", padding: `${zona.arriba}px ${zona.lados}px ${zona.abajo}px` }}>
-        <MaskTitle lines={e.titulo} size={104} delay={2} />
-        <FilaBarra etiqueta={e.referencia.etiqueta} rotulo={e.referencia.rotulo} ancho={ancho(e.referencia.valor)} color={marca.colores.suave} delay={22} dur={24} />
-        <FilaBarra etiqueta={e.dato.etiqueta} rotulo={e.dato.rotulo} ancho={ancho(e.dato.valor)} color={marca.colores.acento} delay={40} dur={28} />
+      <AbsoluteFill style={{ padding: `${zona.arriba + 150 * u}px ${zona.lados}px ${zona.abajo + 40 * u}px` }}>
+        <MaskTitle lines={e.titulo} size={tamanoLineas(e.titulo, 112)} delay={2} />
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-evenly" }}>
+          <FilaBarra etiqueta={e.referencia.etiqueta} rotulo={e.referencia.rotulo} ancho={ancho(e.referencia.valor)} color={marca.colores.suave} delay={22} dur={24} />
+          <FilaBarra etiqueta={e.dato.etiqueta} rotulo={e.dato.rotulo} ancho={ancho(e.dato.valor)} color={marca.colores.acento} delay={40} dur={28} />
+        </div>
       </AbsoluteFill>
     </Camara>
   );
@@ -246,15 +254,17 @@ const EscenaFrase: React.FC<{ e: Extract<Escena, { tipo: "frase" }> }> = ({ e })
   sfxDe(frame, e, 8);
   return (
     <Camara dur={e.duracion_f} eventos={[0, ...palabras.map((p) => p.start), finDicho, finDicho + 2]}>
-      <AbsoluteFill style={{ justifyContent: "flex-start", padding: `${zona.arriba + 300 * u}px ${zona.lados}px ${zona.abajo}px` }}>
+      <AbsoluteFill style={{ justifyContent: "center", padding: `${zona.arriba + 90 * u}px ${zona.lados}px ${zona.abajo + 160 * u}px` }}>
         <div style={{ marginBottom: 48 * u }}>
           <Filete delay={1} ancho={200} />
         </div>
-        <KaraokeCaption words={palabras} size={104} />
+        <KaraokeCaption words={palabras} size={Math.max(72, Math.min(116, Math.floor(936 / (Math.max(...e.texto.split(/\s+/).map((p) => p.length)) * ANCHO_LETRA))))} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{ justifyContent: "flex-end", padding: `0 ${zona.lados}px ${zona.abajo + PIE_FILETE * u}px` }}>
         {e.atribucion ? (
           <div
             style={{
-              marginTop: 56 * u,
+              marginBottom: 24 * u,
               fontFamily: marca.fuenteTexto,
               fontWeight: 500,
               fontSize: 46 * u,
@@ -266,6 +276,7 @@ const EscenaFrase: React.FC<{ e: Extract<Escena, { tipo: "frase" }> }> = ({ e })
             {e.atribucion}
           </div>
         ) : null}
+        <Filete delay={finDicho} ancho={936} />
       </AbsoluteFill>
     </Camara>
   );
@@ -403,8 +414,8 @@ const EscenaGrafico: React.FC<{ e: Extract<Escena, { tipo: "grafico" }> }> = ({ 
   sfxDe(frame, e, 40);
   return (
     <Camara dur={e.duracion_f} eventos={[0, 2, 14]}>
-      <AbsoluteFill style={{ justifyContent: "center", padding: `${zona.arriba + 90 * u}px ${zona.lados}px ${zona.abajo}px` }}>
-        <MaskTitle lines={e.titulo} size={96} delay={2} />
+      <AbsoluteFill style={{ justifyContent: "center", padding: `${zona.arriba + 90 * u}px ${zona.lados}px ${zona.abajo + 40 * u}px` }}>
+        <MaskTitle lines={e.titulo} size={104} delay={2} />
         <div style={{ marginTop: 20 * u }}>
           <BarRace ancho={936} alto={640} sinEje escalaTexto={1.45} destacar={e.destacar} cortes={[{ at: 14, label: "", valores: Object.fromEntries(e.series.map((x) => [x.nombre, x.valor])) }]} />
         </div>
