@@ -29,6 +29,7 @@ Nos apoyamos en el trabajo de otras personas, y lo reconocemos aquí.
 | [@kumoproductions/mcp-aftereffects](https://github.com/kumoproductions/mcp-aftereffects) | MIT | Puente opcional con After Effects |
 | Whisper large-v3-turbo vía [speaches](https://github.com/speaches-ai/speaches) | MIT | Transcripción en servidor-casa |
 | [lottie-web](https://github.com/airbnb/lottie-web) | MIT | Dependencia npm |
+| [Caveat](https://fonts.google.com/specimen/Caveat) (Impallari Type) | OFL 1.1 | Letra manuscrita de las pieles marcador y tiza del kit de anotación (vía `@remotion/google-fonts`) |
 | [NumPy](https://numpy.org) y [SciPy](https://scipy.org) | BSD-3-Clause | Flujo óptico de `scripts/critica/` (Lucas-Kanade propio); ya estaban instalados en servidor-casa |
 | [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) (Tongyi-MAI) | Apache 2.0 | Genera las imágenes de `scripts/assets/generar.py` en servidor-casa |
 | [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) (Black Forest Labs) | Apache 2.0 | Generación con imagen de referencia |
