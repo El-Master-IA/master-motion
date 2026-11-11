@@ -1,0 +1,1031 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "medio": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "genero": {
+      "type": "string",
+      "enum": [
+        "anuncio",
+        "explainer"
+      ]
+    },
+    "formato": {
+      "type": "string",
+      "enum": [
+        "datos-tipografico",
+        "foto-protagonista",
+        "recorte",
+        "collage",
+        "grafico-animado"
+      ]
+    },
+    "alternativas": {
+      "default": [],
+      "maxItems": 2,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "formato": {
+            "type": "string",
+            "enum": [
+              "datos-tipografico",
+              "foto-protagonista",
+              "recorte",
+              "collage",
+              "grafico-animado"
+            ]
+          },
+          "motivo": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "formato",
+          "motivo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fuente": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "titulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "extracto": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "cuerpo": {
+          "default": "",
+          "type": "string",
+          "maxLength": 40000
+        }
+      },
+      "required": [
+        "url",
+        "titulo",
+        "extracto"
+      ]
+    },
+    "medios": {
+      "default": [],
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "origen": {
+                "type": "string",
+                "const": "real"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+              },
+              "archivo": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+\\/[a-z0-9-]+\\.(jpg|jpeg|png|webp)$"
+              },
+              "credito": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "fuente": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "descripcion": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "recortado": {
+                "default": false,
+                "type": "boolean"
+              },
+              "encuadre_x": {
+                "default": 0.5,
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "origen",
+              "id",
+              "archivo",
+              "credito",
+              "fuente",
+              "descripcion"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "origen": {
+                "type": "string",
+                "const": "ia"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+              },
+              "archivo": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+\\/[a-z0-9-]+\\.(jpg|jpeg|png|webp)$"
+              },
+              "credito": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "fuente": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "descripcion": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "recortado": {
+                "default": false,
+                "type": "boolean"
+              },
+              "encuadre_x": {
+                "default": 0.5,
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "representa": {
+                "type": "string",
+                "enum": [
+                  "concepto",
+                  "objeto",
+                  "lugar-generico",
+                  "escena-ilustrativa"
+                ]
+              },
+              "sin_personas_reales": {
+                "type": "boolean",
+                "const": true
+              },
+              "sin_logos_ajenos": {
+                "type": "boolean",
+                "const": true
+              },
+              "no_presenta_el_hecho": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "origen",
+              "id",
+              "archivo",
+              "credito",
+              "fuente",
+              "descripcion",
+              "representa",
+              "sin_personas_reales",
+              "sin_logos_ajenos",
+              "no_presenta_el_hecho"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "voz": {
+      "default": null,
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "voz": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "estilo": {
+              "type": "string",
+              "enum": [
+                "sobrio",
+                "urgente",
+                "cercano"
+              ]
+            },
+            "guion": {
+              "minItems": 1,
+              "maxItems": 10,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "escena": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "texto": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "cita": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "enfasis": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 24
+                  }
+                },
+                "required": [
+                  "escena",
+                  "texto",
+                  "cita"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "voz",
+            "estilo",
+            "guion"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "paleta_sfx": {
+      "type": "string",
+      "enum": [
+        "seca",
+        "cinetica",
+        "suave"
+      ]
+    },
+    "variante": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "musica": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "escenas": {
+      "minItems": 3,
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "const": "titular"
+              },
+              "duracion_f": {
+                "type": "integer",
+                "minimum": 24,
+                "maximum": 180
+              },
+              "transicion": {
+                "type": "string",
+                "enum": [
+                  "corte",
+                  "barrido"
+                ]
+              },
+              "sfx": {
+                "type": "string",
+                "enum": [
+                  "hit",
+                  "land",
+                  "pop",
+                  "snap",
+                  "ninguno"
+                ]
+              },
+              "cita": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "antetitulo": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 28
+              },
+              "lineas": {
+                "minItems": 1,
+                "maxItems": 4,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 18
+                }
+              },
+              "resaltar": {
+                "default": [],
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              }
+            },
+            "required": [
+              "tipo",
+              "duracion_f",
+              "transicion",
+              "sfx",
+              "cita",
+              "antetitulo",
+              "lineas"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "const": "cifra"
+              },
+              "duracion_f": {
+                "type": "integer",
+                "minimum": 24,
+                "maximum": 180
+              },
+              "transicion": {
+                "type": "string",
+                "enum": [
+                  "corte",
+                  "barrido"
+                ]
+              },
+              "sfx": {
+                "type": "string",
+                "enum": [
+                  "hit",
+                  "land",
+                  "pop",
+                  "snap",
+                  "ninguno"
+                ]
+              },
+              "cita": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "lado": {
+                "type": "string",
+                "enum": [
+                  "arriba",
+                  "abajo"
+                ]
+              },
+              "etiqueta": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 70
+              },
+              "previo": {
+                "default": "",
+                "type": "string",
+                "maxLength": 28
+              },
+              "valor": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "decimales": {
+                "default": 0,
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "prefijo": {
+                "default": "",
+                "type": "string",
+                "maxLength": 6
+              },
+              "sufijo": {
+                "default": "",
+                "type": "string",
+                "maxLength": 4
+              },
+              "unidad": {
+                "default": "",
+                "type": "string",
+                "maxLength": 28
+              }
+            },
+            "required": [
+              "tipo",
+              "duracion_f",
+              "transicion",
+              "sfx",
+              "cita",
+              "lado",
+              "etiqueta",
+              "valor"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "const": "comparacion"
+              },
+              "duracion_f": {
+                "type": "integer",
+                "minimum": 24,
+                "maximum": 180
+              },
+              "transicion": {
+                "type": "string",
+                "enum": [
+                  "corte",
+                  "barrido"
+                ]
+              },
+              "sfx": {
+                "type": "string",
+                "enum": [
+                  "hit",
+                  "land",
+                  "pop",
+                  "snap",
+                  "ninguno"
+                ]
+              },
+              "cita": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "titulo": {
+                "minItems": 1,
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 18
+                }
+              },
+              "referencia": {
+                "type": "object",
+                "properties": {
+                  "etiqueta": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24
+                  },
+                  "valor": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "rotulo": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24
+                  }
+                },
+                "required": [
+                  "etiqueta",
+                  "valor",
+                  "rotulo"
+                ],
+                "additionalProperties": false
+              },
+              "dato": {
+                "type": "object",
+                "properties": {
+                  "etiqueta": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24
+                  },
+                  "valor": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "rotulo": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24
+                  }
+                },
+                "required": [
+                  "etiqueta",
+                  "valor",
+                  "rotulo"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "tipo",
+              "duracion_f",
+              "transicion",
+              "sfx",
+              "cita",
+              "titulo",
+              "referencia",
+              "dato"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "const": "frase"
+              },
+              "duracion_f": {
+                "type": "integer",
+                "minimum": 24,
+                "maximum": 180
+              },
+              "transicion": {
+                "type": "string",
+                "enum": [
+                  "corte",
+                  "barrido"
+                ]
+              },
+              "sfx": {
+                "type": "string",
+                "enum": [
+                  "hit",
+                  "land",
+                  "pop",
+                  "snap",
+                  "ninguno"
+                ]
+              },
+              "cita": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "texto": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 110
+              },
+              "atribucion": {
+                "default": "",
+                "type": "string",
+                "maxLength": 40
+              }
+            },
+            "required": [
+              "tipo",
+              "duracion_f",
+              "transicion",
+              "sfx",
+              "cita",
+              "texto"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "const": "foto"
+              },
+              "duracion_f": {
+                "type": "integer",
+                "minimum": 24,
+                "maximum": 180
+              },
+              "transicion": {
+                "type": "string",
+                "enum": [
+                  "corte",
+                  "barrido"
+                ]
+              },
+              "sfx": {
+                "type": "string",
+                "enum": [
+                  "hit",
+                  "land",
+                  "pop",
+                  "snap",
+                  "ninguno"
+                ]
+              },
+              "cita": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "medio": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+              },
+              "antetitulo": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 28
+              },
+              "lineas": {
+                "minItems": 1,
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 18
+                }
+              },
+              "resaltar": {
+                "default": [],
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              },
+              "movimiento": {
+                "type": "string",
+                "enum": [
+                  "parallax",
+                  "empuje"
+                ]
+              }
+            },
+            "required": [
+              "tipo",
+              "duracion_f",
+              "transicion",
+              "sfx",
+              "cita",
+              "medio",
+              "antetitulo",
+              "lineas",
+              "movimiento"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "const": "recorte"
+              },
+              "duracion_f": {
+                "type": "integer",
+                "minimum": 24,
+                "maximum": 180
+              },
+              "transicion": {
+                "type": "string",
+                "enum": [
+                  "corte",
+                  "barrido"
+                ]
+              },
+              "sfx": {
+                "type": "string",
+                "enum": [
+                  "hit",
+                  "land",
+                  "pop",
+                  "snap",
+                  "ninguno"
+                ]
+              },
+              "cita": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "medio": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+              },
+              "lineas": {
+                "minItems": 1,
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 18
+                }
+              },
+              "resaltar": {
+                "default": [],
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              }
+            },
+            "required": [
+              "tipo",
+              "duracion_f",
+              "transicion",
+              "sfx",
+              "cita",
+              "medio",
+              "lineas"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "const": "collage"
+              },
+              "duracion_f": {
+                "type": "integer",
+                "minimum": 24,
+                "maximum": 180
+              },
+              "transicion": {
+                "type": "string",
+                "enum": [
+                  "corte",
+                  "barrido"
+                ]
+              },
+              "sfx": {
+                "type": "string",
+                "enum": [
+                  "hit",
+                  "land",
+                  "pop",
+                  "snap",
+                  "ninguno"
+                ]
+              },
+              "cita": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "piezas": {
+                "minItems": 2,
+                "maxItems": 4,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                }
+              },
+              "lineas": {
+                "minItems": 1,
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 18
+                }
+              },
+              "resaltar": {
+                "default": [],
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              }
+            },
+            "required": [
+              "tipo",
+              "duracion_f",
+              "transicion",
+              "sfx",
+              "cita",
+              "piezas",
+              "lineas"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "const": "grafico"
+              },
+              "duracion_f": {
+                "type": "integer",
+                "minimum": 24,
+                "maximum": 180
+              },
+              "transicion": {
+                "type": "string",
+                "enum": [
+                  "corte",
+                  "barrido"
+                ]
+              },
+              "sfx": {
+                "type": "string",
+                "enum": [
+                  "hit",
+                  "land",
+                  "pop",
+                  "snap",
+                  "ninguno"
+                ]
+              },
+              "cita": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "titulo": {
+                "minItems": 1,
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 18
+                }
+              },
+              "series": {
+                "minItems": 2,
+                "maxItems": 6,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "nombre": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 14
+                    },
+                    "valor": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "nombre",
+                    "valor"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "destacar": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 14
+              }
+            },
+            "required": [
+              "tipo",
+              "duracion_f",
+              "transicion",
+              "sfx",
+              "cita",
+              "titulo",
+              "series",
+              "destacar"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "const": "cierre"
+              },
+              "duracion_f": {
+                "type": "integer",
+                "minimum": 24,
+                "maximum": 180
+              },
+              "transicion": {
+                "type": "string",
+                "enum": [
+                  "corte",
+                  "barrido"
+                ]
+              },
+              "sfx": {
+                "type": "string",
+                "enum": [
+                  "hit",
+                  "land",
+                  "pop",
+                  "snap",
+                  "ninguno"
+                ]
+              },
+              "cita": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "llamado": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              }
+            },
+            "required": [
+              "tipo",
+              "duracion_f",
+              "transicion",
+              "sfx",
+              "cita",
+              "llamado"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "medio",
+    "genero",
+    "formato",
+    "fuente",
+    "paleta_sfx",
+    "variante",
+    "musica",
+    "escenas"
+  ],
+  "additionalProperties": false
+}

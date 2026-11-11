@@ -1,3 +1,4 @@
+import { notaVertical } from "../compositions/NotaVertical";
 import { antesDespues } from "./antes-despues/AntesDespues";
 import type { PlantillaRegistrada } from "./base";
 import { collageImpacto } from "./collage-impacto/CollageImpacto";
@@ -27,4 +28,6 @@ export const plantillas: PlantillaRegistrada[] = [
   talkingHeadInsertos,
   splitStack,
   tutorialPasos,
+  // Video noticioso vertical (agents/audiovisual-noticias.md): su storyboard lo renderiza scripts/render-brief.mjs.
+  notaVertical,
 ];

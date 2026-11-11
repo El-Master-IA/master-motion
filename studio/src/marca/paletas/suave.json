@@ -1,0 +1,18 @@
+{
+  "nombre": "Paleta suave: toques de madera y campana, bajo la voz (para piezas con narrador o tono cercano)",
+  "roles": {
+    "pop": "earshot/drip/bloop",
+    "land": "earshot/knock/desk",
+    "click": "earshot/tap/table",
+    "tick": "earshot/tap/glass",
+    "snap": "earshot/toggle/micro",
+    "bell": "earshot/pro_notify/ding_2296",
+    "hit": "earshot/pro_sub_drop/soft",
+    "whoosh.short": "earshot/swipe/glide",
+    "whoosh.long": "earshot/whoosh_big/cape",
+    "riser": "earshot/pro_whoosh_big/windy",
+    "glitch": "earshot/glitch/mid"
+  },
+  "niveles_db": { "pop": -14, "land": -12, "click": -16, "tick": -18, "snap": -14, "bell": -14, "hit": -8, "whoosh.short": -13, "whoosh.long": -12, "riser": -11, "glitch": -14 },
+  "musica_db": -16
+}

@@ -15,8 +15,10 @@
  * Uso: node scripts/motion-audit.mjs [--comp Id1,Id2] [--genre anuncio|explainer|vsl|talking]
  *      Sin --comp audita todas menos las de prueba (Test-*). Sale 1 si hay warnings o errores.
  *      Correr en servidor-casa para piezas largas.
+ *      --props archivo.json  audita con esas props · --serve-url dir  reusa un bundle · --dir carpeta de sfx-cues
+ *      --concurrencia N  páginas de Chrome (4 por defecto)
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,8 +42,9 @@ if (genre && !(genre in GENRE_GAP)) {
   process.exit(2);
 }
 
-const inputProps = { __motionAudit: true };
-const serveUrl = await bundle({ entryPoint: join(studio, "src/index.ts"), onProgress: () => {} });
+const inputProps = { ...(arg("props") ? JSON.parse(readFileSync(arg("props"), "utf8")) : {}), __motionAudit: true };
+const serveUrl = arg("serve-url") ?? (await bundle({ entryPoint: join(studio, "src/index.ts"), onProgress: () => {} }));
+const auditDir = arg("dir") ?? join(studio, "out/audit");
 const all = await getCompositions(serveUrl, { inputProps, logLevel: "error" });
 const targets = all.filter((c) => (only ? only.includes(c.id) : !c.id.startsWith("Test-")));
 if (targets.length === 0) {
@@ -51,7 +54,7 @@ if (targets.length === 0) {
 
 const findings = [];
 const add = (comp, id, level, msg) => findings.push({ comp, id, level, msg });
-mkdirSync(join(studio, "out/audit"), { recursive: true });
+mkdirSync(auditDir, { recursive: true });
 
 for (const comp of targets) {
   const events = [];
@@ -66,7 +69,7 @@ for (const comp of targets) {
     onBrowserLog: (log) => {
       if (log.text.startsWith("MOTION_AUDIT ")) events.push(JSON.parse(log.text.slice(13)));
     },
-    concurrency: 4,
+    concurrency: Number(arg("concurrencia") ?? 4),
     logLevel: "error",
   });
   const fps = comp.fps;
@@ -138,7 +141,7 @@ for (const comp of targets) {
   }
 
   writeFileSync(
-    join(studio, `out/audit/${comp.id}.sfx-cues.json`),
+    join(auditDir, `${comp.id}.sfx-cues.json`),
     JSON.stringify({ comp: comp.id, fps, duracion_s: +(comp.durationInFrames / fps).toFixed(3), cues: sounds.map((s) => ({ role: s.role, t: +(s.start / fps).toFixed(3), keep: s.keep, id: s.sound, gain: s.gain })) }, null, 2),
   );
   console.log(`· ${comp.id}: ${motion.length} animaciones, ${beats.length} golpes, ${sounds.length} sonidos`);
