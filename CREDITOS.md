@@ -30,6 +30,7 @@ Nos apoyamos en el trabajo de otras personas, y lo reconocemos aquí.
 | Whisper large-v3-turbo vía [speaches](https://github.com/speaches-ai/speaches) | MIT | Transcripción en servidor-casa |
 | [lottie-web](https://github.com/airbnb/lottie-web) | MIT | Dependencia npm |
 | [NumPy](https://numpy.org) y [SciPy](https://scipy.org) | BSD-3-Clause | Flujo óptico de `scripts/critica/` (Lucas-Kanade propio); ya estaban instalados en servidor-casa |
+| [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) 5.3 con datos `spa` y `eng` | Apache-2.0 | Cuenta las palabras en pantalla para el hold de lectura (L-01) en `scripts/critica/`; instalado en servidor-casa el 2026-11-10 |
 
 ## Material de terceros incluido
 

@@ -31,9 +31,10 @@ Dependencias: ffmpeg, NumPy y SciPy (ya están en servidor-casa). Opcionales, NO
 pendientes del OK de Alexander antes de instalarlas (anotar en CREDITOS.md si se aprueban):
   - opencv-python-headless (Apache-2.0): activa Farnebäck con --flujo farneback; probado en el PC con
     OpenCV 5.0, da los mismos hallazgos que el motor propio en prueba-sintetica.py.
-  - tesseract-ocr + tesseract-ocr-spa (Apache-2.0): con `tesseract` en el PATH, L-01 cuenta las palabras
-    de cada llegada y pasa a warning. Esa ruta está escrita pero SIN PROBAR (no hay tesseract en ninguna
-    máquina). Sin él, L-01 es info y las palabras las cuenta el crítico en estados/.
+Con `tesseract` en el PATH (tesseract-ocr + tesseract-ocr-spa, Apache-2.0; instalado en servidor-casa el
+2026-11-10 con el OK de Alexander) L-01 cuenta las palabras nuevas de cada llegada, por zona, y pasa a
+warning. Sin él, L-01 es info y las palabras las cuenta el crítico en estados/. El OCR falla con texto
+muy pequeño o a medio revelar: el crítico confirma en el still.
 
 Límites conocidos: no ve movimiento dentro de un color plano, bajo una cámara que no para lo que llega no
 abre un movimiento propio, los giros y escalas en el sitio salen sin rumbo, y un flash o un glitch puede
@@ -61,7 +62,7 @@ RAPIDO = 30.0         # px/f a 1080 (kb/10 AI-09)
 CONGELADO_S = 2.0     # kb/10 AI-08: 60 f a 30 fps
 HOLD_FINAL_S = 1.5    # kb/10 AI-44
 MAX_TIRAS = 24
-MAX_ESTADOS = 36
+MAX_ESTADOS = 60
 
 
 def umbrales_genero():
@@ -323,14 +324,25 @@ def contactos(mp4, destino, dur, vertical):
     return {"archivo": "contactos.jpg", "paso_s": paso, "columnas": cols, "celdas": celdas, "tiempo_en_celda": con_tiempo}
 
 
-def ocr_palabras(jpg):
-    """Palabras en un cuadro, si hay `tesseract` en el PATH (Apache-2.0). Sin él devuelve None."""
+def ocr_cajas(jpg):
+    """Palabras del cuadro con su posición relativa (x, y en 0–1), con `tesseract` (Apache-2.0). None si no hay."""
     if not shutil.which("tesseract"):
         return None
-    r = subprocess.run(["tesseract", jpg, "stdout", "-l", "spa+eng", "--psm", "11"], capture_output=True, check=False)
+    r = subprocess.run(["tesseract", jpg, "stdout", "-l", "spa+eng", "--psm", "11", "tsv"], capture_output=True, check=False)
     if r.returncode != 0:
         return None
-    return len(re.findall(r"\b[^\W\d_]{2,}\b|\b\d[\d.,%]*\b", r.stdout.decode("utf-8", "replace")))
+    ancho = alto = None
+    out = []
+    for linea in r.stdout.decode("utf-8", "replace").splitlines()[1:]:
+        c = linea.split("\t")
+        if len(c) < 12:
+            continue
+        if c[0] == "1":
+            ancho, alto = float(c[8]), float(c[9])
+        texto = c[11].strip()
+        if c[0] == "5" and ancho and float(c[10]) >= 50 and re.fullmatch(r"[^\W\d_]{2,}[.,:;!?]?|\d[\d.,%]*", texto):
+            out.append((texto.lower().strip(".,:;!?"), (float(c[6]) + float(c[8]) / 2) / ancho, (float(c[7]) + float(c[9]) / 2) / alto))
+    return out
 
 
 def metricas(m):
@@ -568,23 +580,34 @@ def main():
 
     # L-01: cuánto dura en pantalla lo que llega a cada zona
     hay_ocr = bool(shutil.which("tesseract"))
-    con_still = sorted((L for L in lect if not L["hasta_el_final"] and L["permanencia_s"] < 4), key=lambda L: L["permanencia_s"])[:MAX_ESTADOS]
-    orden_still = {id(L): k for k, L in enumerate(sorted(con_still, key=lambda L: L["a"]), 1)}
+    candidatas = sorted((L for L in lect if not L["hasta_el_final"]), key=lambda L: L["permanencia_s"])[:MAX_ESTADOS]
+    vigentes = {}                                     # (palabra, zona) -> hasta qué segundo sigue en pantalla
     cortas = 0
-    for L in con_still:                               # de la que menos dura a la que más
-        k = orden_still[id(L)]
+    for k, L in enumerate(sorted(candidatas, key=lambda L: L["a"]), 1):
         jpg = os.path.join(salida, "estados", f"estado_{k:02d}.jpg")
         lado = "540:-2" if vertical else "-2:540"
         ff(["-ss", f"{L['t_s'] + 2 / fps:.3f}", "-i", mp4, "-an", "-vf", f"scale={lado}", "-frames:v", "1", jpg])
         L["still"] = f"estados/estado_{k:02d}.jpg"
-        L["palabras"] = ocr_palabras(jpg) if hay_ocr else None
+        cajas = ocr_cajas(jpg) if hay_ocr else None
+        if cajas is None:
+            L["palabras"] = None
+        else:
+            # Solo cuentan las palabras que caen en las zonas de esta llegada y que no venían de una anterior.
+            zonas = {tuple(z) for z in L["zonas"]}
+            nuevas = []
+            for texto, x, y in cajas:
+                z = (min(fl["filas"] - 1, int(y * fl["filas"])), min(fl["cols"] - 1, int(x * fl["cols"])))
+                if z in zonas and vigentes.get((texto, z), -1) < L["t_s"]:
+                    nuevas.append(texto)
+                    vigentes[(texto, z)] = L["t_s"] + L["permanencia_s"]
+            L["palabras"], L["texto"] = len(nuevas), " ".join(nuevas)
         L["hold_minimo_s"] = round(reading_hold_s(L["palabras"] or 1), 2)
         if L["permanencia_s"] < L["hold_minimo_s"] - 1 / fps:
-            if L["palabras"]:
+            if (L["palabras"] or 0) >= 2:             # una palabra suelta suele ser un resto del OCR
                 anotar("L-01", "warning", L["t_s"], L["t_s"] + L["permanencia_s"],
-                       f"{L['palabras']} palabras en pantalla {L['permanencia_s']} s desde {L['t_s']} s: el hold de lectura es {L['hold_minimo_s']} s.",
-                       still=L["still"])
-            elif cortas < 6:
+                       f"{L['palabras']} palabras («{L['texto'][:60]}») en pantalla {L['permanencia_s']} s desde {L['t_s']} s: "
+                       f"el hold de lectura es {L['hold_minimo_s']} s.", still=L["still"])
+            elif L["palabras"] is None and cortas < 6:
                 cortas += 1
                 anotar("L-01", "info", L["t_s"], L["t_s"] + L["permanencia_s"],
                        f"Lo que llega en {L['t_s']} s cambia a los {L['permanencia_s']} s: si es texto, no alcanza ni el mínimo de 1 s. "
