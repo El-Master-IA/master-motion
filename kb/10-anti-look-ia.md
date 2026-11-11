@@ -101,7 +101,39 @@ puerta de estilo (style card + styleframes aprobados, skill `master-motion` paso
 - `scripts/lint-motion.mjs` (estático): AI-01, AI-02, AI-05, AI-06, AI-07, AI-10, AI-20, AI-21, AI-22, AI-24, CURVE-01, T-01 y **F-01** (fuente no cargada).
 - `scripts/motion-audit.mjs` (dinámico, renderiza sin guardar imágenes): AI-02, AI-04, AI-11, **D-01** (densidad por género) y sonido **S-01** (risers), **S-02** (whoosh largos), **S-03** (gestos por 10 s), **S-04** (sonido tapado por un hit).
 - `scripts/stills.mjs`: fotogramas de control, hoja de storyboard y cierre de bucle.
-- `scripts/verify.mjs`: corre todo lo anterior en orden.
+- `scripts/critica/medir-pieza.sh` (sobre el **render**, con flujo óptico por zonas): mide lo que se ve moverse, no lo que el código dice. Marca **AI-01** (velocidad constante de punta a punta), **V-01** (frenada en seco con el elemento a la vista), **AI-02** (tres o más grupos separados arrancan en el mismo cuadro), **D-01** (hueco sin eventos nuevos sobre el umbral del género, el mismo de `motion-audit`), **AI-08** (cuadro congelado, sin deriva, más de 2 s), **AI-09** (más de 30 px/f: confirmar el blur en la tira), **L-01** (contenido que llega y se va antes del hold de lectura, `readingHold`) y **AI-44** (hold final de menos de 1,5 s).
+- `agents/critico-motion.md` (mira el render medido): historia, mirada, oficio (los 12 principios de `kb/00`), acabado y **AI-49 a AI-54**, que ninguna herramienta de código puede ver. Devuelve puntajes, los 5 peores momentos y veredicto.
+- `scripts/verify.mjs`: corre el linter, las pruebas y la auditoría en orden; con `--render <mp4>` suma la medición del render.
+
+### 6.1 El bucle: construir → medir → criticar → corregir
+
+Las cuatro herramientas miran cosas distintas y ninguna reemplaza a otra. La demo v0.1.0 pasó las dos primeras en 0 y se veía igual que todo (§5b): por eso el cierre de una pieza es el veredicto del crítico, no el verde del linter.
+
+| Paso | Herramienta | Qué mira | Qué no puede ver |
+|---|---|---|---|
+| Construir | `lint-motion.mjs` | El código: curvas, fuentes, colores, staggers escritos | Si el resultado se mueve bien |
+| Construir | `motion-audit.mjs` | Los eventos que emiten los helpers del kit: cuándo arranca cada animación y cada sonido | Lo que no pasa por el kit (CSS a mano, video, 3D) y cómo se ve |
+| Medir | `critica/medir-pieza.sh` | Los píxeles del render: velocidad real por zona, cuadro a cuadro | Si la historia se entiende; qué es texto y qué no |
+| Criticar | agente `critico-motion` | Hoja de contactos, tiras y medición: rúbrica de 5 criterios | Nada que no esté en una imagen o un número (no lee el código antes de puntuar) |
+| Corregir | quien construye | Los 5 peores momentos, cada uno con tiempo, causa y corrección | — |
+
+```
+ssh servidor-casa 'cd /srv/data/repos/master-motion/studio && npx remotion render src/index.ts <Pieza>-<formato> out/<pieza>.mp4'
+scripts/critica/medir-pieza.sh studio/out/<pieza>.mp4 --genre <género> --host servidor-casa
+# agente critico-motion sobre studio/out/critica/<pieza>/  →  critica.json
+# corregir los peores momentos, volver a renderizar y repetir hasta "pasa"
+```
+
+Reglas del bucle:
+
+1. **Quien construye no critica.** El crítico es un agente aparte, sin el storyboard ni el código delante al puntuar historia y mirada.
+2. **Umbral por defecto:** promedio ≥ 4,0 y ningún criterio por debajo de 3. Se puede cambiar por pieza, antes de criticar, no después.
+3. **La medición es una estimación.** El flujo óptico no distingue un fundido de una aparición en seco, no ve dentro de un color plano y se confunde donde dos objetos se cruzan. Cada hallazgo trae su tira (`tiras/hallazgo_NN.jpg`): si la tira lo contradice, gana la tira.
+4. **Contra un referente:** `medir-pieza.sh <render> --referente <carpeta del referente>` agrega `comparacion` (ritmo, formas de movimiento, eventos por 10 s) y `lado-a-lado.jpg` con los mismos momentos de las dos piezas; el crítico en modo `comparar` dice qué tiene el cuadro del referente que el nuestro no.
+5. **Lectura:** sin OCR instalado el script no sabe cuántas palabras hay; deja un cuadro de cada llegada de contenido en `estados/` y el crítico las cuenta contra `max(1, 0,4 + palabras / 3,5)` s (`02-tiempos.md` §3).
+6. **Tres vueltas sin pasar** es señal de que el problema es de guion o de dirección de arte, no de curvas: se vuelve a la puerta de estilo, no se sigue puliendo.
+
+El medidor tiene su propia prueba con un clip sintético de errores conocidos: `python3 scripts/critica/prueba-sintetica.py` (lineal, tres arranques a la vez, cuadro congelado, final sin hold).
 
 ## Fuentes
 
