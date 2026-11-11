@@ -46,9 +46,9 @@ export const Trazo: React.FC<TrazoProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const idMascara = `trazo-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
-  const { cfg, color: tinta } = usePiel(piel, color);
+  const { cfg, color: tinta, mudo } = usePiel(piel, color);
   const duracion = dur ?? durTrazo(d);
-  if (sonido) sfx(frame, sonido, inicio);
+  if (sonido && !mudo) sfx(frame, sonido, inicio);
   const pasadas = Array.from({ length: cfg.pasadas }, (_, i) =>
     arrive(frame, inicio + i * 2, duracion, curva),
   );

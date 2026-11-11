@@ -37,6 +37,16 @@ Cada preset tiene su escena de muestra (`Preset-<Id>-horizontal`) y saca sus val
 P1–P3 salen del catálogo `kb/13-estilos.md`). `MasterMotion-Catalogo` es el video que los muestra todos y explica
 la herramienta.
 
+## Motor y kit de anotación (explainers)
+
+| Dónde | Qué da |
+|---|---|
+| `studio/src/lib/` | `timeline` (keyframes con curva por tramo) · `rig` (`<Capa>` con padre, pivote y sombra) · `mundo` (`<Mundo>`, `<Plano>`, cámara 2.5D) · `anclas` · `trayecto` · `blur` (`<BlurCamara>` con muestras según la velocidad) · `luz` (una sola dirección de sombras) · `svg-rig` (SVG por capas que se dibuja y se mueve por partes) |
+| `studio/src/components/anotacion` | Trazo · Circulo · Recuadro · Flecha · Subrayado · Tachado · Rotulo · Callout · Nodo · Conector · AnilloPunteado · Llave · DatoCallout · PasoTracker · Lupa, en tres pieles (`marcador`, `vector`, `tiza`) |
+
+Cada pieza del kit tiene su demo en las tres pieles (`Preset-<Pieza>-horizontal`, por ejemplo `Preset-Lupa-horizontal`).
+Las hojas completas son `Kit-Anotacion` y `Kit-Explicar`; las escenas de prueba del motor, `Motor-Mundo` y `Motor-SvgRig`.
+
 ## Requisitos
 
 - [Claude Code](https://claude.com/claude-code), Node 22 o más nuevo, ffmpeg y Python 3.11 o más nuevo.

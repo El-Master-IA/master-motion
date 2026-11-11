@@ -70,24 +70,28 @@ export const PIELES: Record<Piel, PielCfg> = {
   },
 };
 
-type Ctx = { piel: Piel; color: string; fondo: string };
+type Ctx = { piel: Piel; color: string; fondo: string; mudo: boolean };
 const AnotacionCtx = createContext<Ctx>({
   piel: "marcador",
   color: marca.colores.texto,
   fondo: marca.colores.fondo,
+  mudo: false,
 });
 
 /**
  * Fija la piel y la tinta de las anotaciones que contiene. `fondo` es el color del soporte (papel,
  * pizarra, fondo de la marca): lo usan las piezas que necesitan tapar o contrastar (lupa, insignias).
+ * `mudo` apaga los cues de sonido de todo lo que contiene: para copias y hojas de comparación, donde
+ * el mismo gesto aparece varias veces y solo una debe sonar.
  */
 export const Anotaciones: React.FC<{
   piel: Piel;
   color?: string;
   fondo?: string;
+  mudo?: boolean;
   children: React.ReactNode;
-}> = ({ piel, color = marca.colores.texto, fondo = marca.colores.fondo, children }) => (
-  <AnotacionCtx.Provider value={{ piel, color, fondo }}>
+}> = ({ piel, color = marca.colores.texto, fondo = marca.colores.fondo, mudo = false, children }) => (
+  <AnotacionCtx.Provider value={{ piel, color, fondo, mudo }}>
     {children}
   </AnotacionCtx.Provider>
 );
@@ -96,5 +100,5 @@ export const Anotaciones: React.FC<{
 export const usePiel = (piel?: Piel, color?: string) => {
   const ctx = useContext(AnotacionCtx);
   const nombre = piel ?? ctx.piel;
-  return { nombre, cfg: PIELES[nombre], color: color ?? ctx.color, fondo: ctx.fondo };
+  return { nombre, cfg: PIELES[nombre], color: color ?? ctx.color, fondo: ctx.fondo, mudo: ctx.mudo };
 };

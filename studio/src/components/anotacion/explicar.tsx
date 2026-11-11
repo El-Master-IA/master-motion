@@ -86,8 +86,8 @@ export const AnilloPunteado: React.FC<AnilloProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const id = `anillo-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
-  const { cfg, color: tinta } = usePiel(piel, color);
-  if (sonido) sfx(frame, sonido, inicio);
+  const { cfg, color: tinta, mudo } = usePiel(piel, color);
+  if (sonido && !mudo) sfx(frame, sonido, inicio);
   const p = tween(frame, inicio, dur, curva);
   const g = giro ? tween(frame, inicio, durGiro, "glide") * giro : 0;
   if (p <= 0) return null;
@@ -270,7 +270,7 @@ export const DatoCallout: React.FC<DatoProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { nombre, cfg, color: tinta } = usePiel(piel, color);
+  const { nombre, cfg, color: tinta, mudo } = usePiel(piel, color);
   const alDerecho = en.x >= ancla.x;
   const llegada: Punto = { x: en.x + (alDerecho ? -16 : 16), y: en.y };
   const d = curvaEntre(ancla, llegada, alDerecho ? curvatura : -curvatura);
@@ -284,7 +284,7 @@ export const DatoCallout: React.FC<DatoProps> = ({
     fps,
     0.04,
   );
-  if (sonido) sfx(frame, sonido, inicio);
+  if (sonido && !mudo) sfx(frame, sonido, inicio);
   const vector = nombre === "vector";
   return (
     <>
@@ -411,7 +411,7 @@ export const PasoTracker: React.FC<PasoTrackerProps> = ({
   sonido = "tick",
 }) => {
   const frame = useCurrentFrame();
-  const { nombre, cfg, color: tinta, fondo } = usePiel(piel, color);
+  const { nombre, cfg, color: tinta, fondo, mudo } = usePiel(piel, color);
   const vector = nombre === "vector";
   const modo = hechos ?? (vector ? "atenuado" : "tachado");
   const rB = tam * 0.74; // radio de la insignia
@@ -432,7 +432,7 @@ export const PasoTracker: React.FC<PasoTrackerProps> = ({
         const pAct = tAct === undefined ? 0 : arrive(frame, tAct, 10);
         const pHecho =
           tHecho === undefined ? 0 : arrive(frame, tHecho, 12, "arriveGentle");
-        if (vector && sonido && tAct !== undefined) sfx(frame, sonido, tAct);
+        if (vector && sonido && !mudo && tAct !== undefined) sfx(frame, sonido, tAct);
         const xTexto = cx + rB + tam * 0.5;
         const ancho = anchos?.[i] ?? anchoTexto(texto, tam, cfg);
         const opTexto =
@@ -608,14 +608,14 @@ export const Lupa: React.FC<LupaProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { nombre, cfg, color: tinta, fondo: soporte } = usePiel(piel, color);
+  const { nombre, cfg, color: tinta, fondo: soporte, mudo } = usePiel(piel, color);
   const vector = nombre === "vector";
   const { alto, aumento, m, d } = geoLupa(zona, en, tam, forma, curvatura);
   const tGuia = inicio + (marcar ? 9 : 0);
   const tInset = tGuia + durTrazo(d) - 3;
   const pop = springPreset(frame, fps, "snappy", tInset);
   const pInset = arrive(frame, tInset, 6, "arriveGentle");
-  if (sonido) sfx(frame, sonido, tInset);
+  if (sonido && !mudo) sfx(frame, sonido, tInset);
   const radio = forma === "circulo" ? "50%" : vector ? marca.radios.medio : 10;
   return (
     <>

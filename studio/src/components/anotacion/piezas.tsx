@@ -338,12 +338,12 @@ export const Callout: React.FC<CalloutProps> = ({
   sonido = "pop",
 }) => {
   const frame = useCurrentFrame();
-  const { cfg, color: tinta } = usePiel(piel, color);
+  const { cfg, color: tinta, mudo } = usePiel(piel, color);
   const alDerecho = en.x >= ancla.x;
   const llegada: Punto = { x: en.x + (alDerecho ? -14 : 14), y: en.y };
   const d = curvaEntre(ancla, llegada, alDerecho ? curvatura : -curvatura);
   const pPunto = arrive(frame, inicio, 8, "overshoot");
-  if (sonido) sfx(frame, sonido, inicio);
+  if (sonido && !mudo) sfx(frame, sonido, inicio);
   return (
     <>
       {pPunto > 0 ? (
