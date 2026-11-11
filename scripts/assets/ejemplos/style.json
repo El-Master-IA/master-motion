@@ -1,0 +1,14 @@
+{
+  "pieza": "prueba-f3",
+  "prompt_estilo": "Hand-painted gouache illustration made of cut paper shapes, bold simple flat forms, visible dry-brush texture and paper grain, matte, soft diffuse light from the top left, slightly imperfect hand-cut edges, no outlines, no gradients, no gloss, editorial explainer style",
+  "paleta": [
+    { "nombre": "charcoal black", "hex": "#1B1D19" },
+    { "nombre": "lime green", "hex": "#A3E635" },
+    { "nombre": "warm cream", "hex": "#E9E2CF" },
+    { "nombre": "burnt orange", "hex": "#D9622B" }
+  ],
+  "fondo_recorte": "mid gray",
+  "negativo": "photo, 3d render, glossy, neon, purple, blue gradient, drop shadow, frame, border",
+  "modelo": "auto",
+  "referencia": null
+}

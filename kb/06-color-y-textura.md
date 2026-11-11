@@ -97,6 +97,20 @@ En Remotion: duplicar la capa de highlights (o el frame completo) con `filter: b
 
 Grano, rejillas de puntos y patrones finos se validan sobre el MP4 final en H.264, no sobre el PNG: la compresión se los come (ficha `tieCG_Rqrp4`). Si no se ve en el MP4, subir contraste o tamaño de la textura, no la opacidad de golpe. El cambio de color de una escena ocurre en un evento de movimiento, nunca solo (ficha `7O2_OV4tLj4`).
 
+## Un solo estilo entre los assets generados de una pieza (2026-11-10)
+
+Medido en la prueba de `scripts/assets/` (tres objetos con Z-Image Turbo en servidor-casa, `studio/public/assets/prueba-f3/`):
+
+1. **Una style card, un `style.json`.** El párrafo de estilo (técnica, material, luz, lo que no lleva) va idéntico en todos los assets; por asset solo cambia la descripción del objeto. Cambiar una palabra del estilo a mitad de pieza obliga a regenerar todo.
+2. **Un solo modelo y los mismos ajustes** (pasos, cfg, tamaño) para todo el juego. Mezclar modelos se nota más que mezclar semillas: la referencia de imagen con otro modelo dio un objeto más oscuro y granulado que sus hermanos.
+3. **El negativo tiene que estar activo.** Con cfg 1 (el ajuste de fábrica de los modelos turbo) el negativo se ignora: salieron cifras en la esfera de un reloj y una semilla se fue a fotorrealista. Con cfg 2 no pasó ninguna de las dos cosas; con cfg 3 aparecen marcos y sobresaturación.
+4. **Paleta por nombre en el prompt y por hex después.** El modelo entiende "lime green", no `#A3E635`: el lima salió pastel. El hex se impone al final: `vectorizar.py --paleta` en SVG, o corrección de color sobre el PNG.
+5. **La luz se declara una vez** ("soft diffuse light from the top left") y coincide con el ángulo de `sombra` de `CutoutObject`. Dos objetos con el brillo en lados opuestos delatan el collage (kb/10).
+6. **Semilla fija por asset, guardada en `manifest.json`.** Corregir un objeto es cambiar su descripción o su semilla, nunca el estilo.
+7. **Se juzga en hoja de contactos** (`hoja.py`), todos juntos sobre el mismo papel, no uno por uno. Lo que más se sale del grupo se regenera con otra semilla. Señales a mirar: cuánta pincelada tiene cada uno, si alguno trae un color fuera de paleta, si el contorno es igual de limpio.
+8. **Nunca texto ni cifras dentro de la imagen** (kb/12). Ojo con objetos que los llevan por naturaleza (relojes, teclados, billetes, pantallas, etiquetas): se revisa cada uno a ojo.
+9. **Lo que unifica al final es lo compartido en Remotion:** el mismo papel de `public/texturas/`, el mismo borde de recorte, la misma sombra y el grano encima de todo (§2).
+
 ## Fuentes
 
 - MDN — `feTurbulence`: https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feTurbulence (consultado 2026-11-07)
@@ -106,3 +120,7 @@ Grano, rejillas de puntos y patrones finos se validan sobre el MP4 final en H.26
 - FFmpeg Filters — `noise`, `lut3d`, `tmix`: https://ffmpeg.org/ffmpeg-filters.html (consultado 2026-11-07)
 - Remotion — `interpolateColors()`: https://www.remotion.dev/docs/interpolate-colors (consultado 2026-11-07)
 - Evil Martians — "OKLCH in CSS: why we moved from RGB and HSL": https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl (consultado 2026-11-07)
+- Tongyi-MAI — Z-Image-Turbo, ficha del modelo (8 pasos, sin CFG de fábrica): https://huggingface.co/Tongyi-MAI/Z-Image-Turbo (consultado 2026-11-10)
+- Black Forest Labs — FLUX.2 [klein] 4B, ficha del modelo (Apache 2.0, edición con referencias): https://huggingface.co/black-forest-labs/FLUX.2-klein-4B (consultado 2026-11-10)
+- ZhengPeng7 — BiRefNet (MIT), segmentación para quitar fondo: https://github.com/ZhengPeng7/BiRefNet (consultado 2026-11-10)
+- BRIA AI — RMBG-2.0, ficha del modelo (CC BY-NC 4.0, no comercial): https://huggingface.co/briaai/RMBG-2.0 (consultado 2026-11-10)

@@ -120,7 +120,9 @@ Prioridad por cuánto amplía el rango de El Master IA con el stack actual (todo
   real como textura, alfa → `public/blender/device-orbit.webm`); clay con squash & stretch (`blender/estilo/clay_rebote.py`
   → `public/blender/clay-rebote.mp4`); datamosh real (`scripts/datamosh.py`: borra el cuadro I de B en MPEG-4 Part 2 y
   deja que sus vectores pinten sobre A → `public/datamosh/demo.mp4`). Pendiente: escenas "inflado" (cloth con presión) y
-  el kit de bordes escaneados de P2.
+  el kit de bordes escaneados de P2
+  (2026-11-10: hay una base procedural en `studio/public/texturas/`, papeles y bordes de escáner hechos con
+  `scripts/assets/texturas.py`; los escaneos propios siguen pendientes).
 - **Lote de referencias (hecho, 2026-11-08):** 18 presets medidos en 27 videos y 290 pins de Pinterest
   (`referentes/lote-2026-11-08.md`, `referentes/pinterest/catalogo.md`): TextOnPath, TextWarp, TextTunnel,
   SliceDisplace, MarqueeRows, ChipCaption, Pill, BlurStack, TypeSandwich, Cursor, ScreenFrame, BentoGrid, CardMorph,

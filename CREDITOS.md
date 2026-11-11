@@ -30,6 +30,10 @@ Nos apoyamos en el trabajo de otras personas, y lo reconocemos aquí.
 | Whisper large-v3-turbo vía [speaches](https://github.com/speaches-ai/speaches) | MIT | Transcripción en servidor-casa |
 | [lottie-web](https://github.com/airbnb/lottie-web) | MIT | Dependencia npm |
 | [NumPy](https://numpy.org) y [SciPy](https://scipy.org) | BSD-3-Clause | Flujo óptico de `scripts/critica/` (Lucas-Kanade propio); ya estaban instalados en servidor-casa |
+| [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) (Tongyi-MAI) | Apache 2.0 | Genera las imágenes de `scripts/assets/generar.py` en servidor-casa |
+| [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) (Black Forest Labs) | Apache 2.0 | Generación con imagen de referencia |
+| [BiRefNet](https://github.com/ZhengPeng7/BiRefNet) (Peng Zheng y otros) | MIT | Quita el fondo en `scripts/assets/recortar.py` |
+| [ComfyUI](https://github.com/comfyanonymous/ComfyUI) | GPL-3.0 | Se usa como programa por su API; no hay código suyo en el repo |
 
 ## Material de terceros incluido
 
