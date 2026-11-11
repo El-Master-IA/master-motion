@@ -6,6 +6,10 @@
  *   node scripts/stills.mjs MaskTitle,CountUp       solo esos presets
  *   node scripts/stills.mjs --comp <Id> --at 0.5,2,3.5
  *                                                   stills en esos segundos + hoja de contactos
+ *   node scripts/stills.mjs --comp <Id> --cada 0.5  un still cada 0,5 s de toda la composición
+ *     … --props '{"variante":"papel-tinta"}'        input props (plantillas con schema); también ruta a un .json
+ *     … --out antes                                 nombre de la carpeta de salida (por defecto, el id): sirve para
+ *                                                   guardar un «antes» y un «después» sin que se pisen
  *   node scripts/stills.mjs --storyboard <Id>       un still por escena de studio/storyboards/<Id>.json
  *                                                   ({"comp": "<Id>-vertical", "scenes": [{"name": "Gancho", "at": 1.2}, ...]})
  *                                                   + hoja de contactos: es la puerta de storyboard
@@ -32,8 +36,11 @@ const arg = (name) => {
 const outDir = join(studio, "out/stills");
 mkdirSync(outDir, { recursive: true });
 
+const propsArg = arg("props");
+const inputProps = propsArg ? JSON.parse(existsSync(propsArg) ? readFileSync(propsArg, "utf8") : propsArg) : {};
+
 const serveUrl = await bundle({ entryPoint: join(studio, "src/index.ts"), onProgress: () => {} });
-const comps = await getCompositions(serveUrl, { logLevel: "error" });
+const comps = await getCompositions(serveUrl, { logLevel: "error", inputProps });
 const findComp = (id) => {
   const c = comps.find((x) => x.id === id) ?? comps.find((x) => x.id.startsWith(`${id}-`));
   if (!c) throw new Error(`No existe la composición ${id}`);
@@ -41,7 +48,8 @@ const findComp = (id) => {
 };
 const still = async (comp, frame, output) => {
   const f = Math.min(comp.durationInFrames - 1, Math.max(0, Math.round(frame)));
-  await renderStill({ composition: comp, serveUrl, output, frame: f, logLevel: "error" });
+  // Con --props la composición ya trae las props resueltas (defaultProps + inputProps) desde getCompositions.
+  await renderStill({ composition: comp, serveUrl, output, frame: f, logLevel: "error", inputProps: propsArg ? comp.props : undefined });
   return f;
 };
 // Hoja de contactos con ffmpeg: 4 columnas, cuadros a 480 px.
@@ -83,11 +91,13 @@ if (arg("comp") || arg("storyboard")) {
     shots = sb.scenes.map((s, i) => ({ name: `${String(i + 1).padStart(2, "0")}-${s.name}`, at: s.at }));
   } else {
     comp = findComp(arg("comp"));
-    const at = (arg("at") ?? "").split(",").filter(Boolean).map(Number);
-    if (!at.length) throw new Error("Usa --at 0.5,2,3.5 (segundos)");
+    const cada = Number(arg("cada") ?? 0);
+    const total = comp.durationInFrames / comp.fps;
+    const at = cada > 0 ? Array.from({ length: Math.ceil(total / cada) }, (_, i) => Number((i * cada).toFixed(3))) : (arg("at") ?? "").split(",").filter(Boolean).map(Number);
+    if (!at.length) throw new Error("Usa --at 0.5,2,3.5 (segundos) o --cada 0.5");
     shots = at.map((t) => ({ name: `t${t}s`, at: t }));
   }
-  const dir = join(outDir, comp.id);
+  const dir = join(outDir, arg("out") ?? comp.id);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const files = [];
