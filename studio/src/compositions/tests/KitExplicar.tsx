@@ -130,7 +130,7 @@ const Objeto: React.FC<{ fondo: string; detalle: string; acento: string }> = ({
 
 const Columna: React.FC<{ i: number }> = ({ i }) => {
   const col = COLUMNAS[i];
-  const t = 8 + i * 12; // cada columna arranca un poco después
+  const t = 8 + [0, 9, 23][i]; // cada columna arranca después, a intervalos desiguales (sin ritmo de metrónomo)
   const llaveDe: Punto = { x: 388, y: 216 };
   const llaveA: Punto = { x: 388, y: 404 };
   const tLlave = t + 30;
@@ -176,7 +176,7 @@ const Columna: React.FC<{ i: number }> = ({ i }) => {
         <PasoTracker
           en={{ x: 86, y: 232 }}
           pasos={PASOS}
-          cambios={[t + 22, t + 84, t + 150]}
+          cambios={[t + 22, t + 79, t + 147]}
           tam={34}
           inicio={t + 8}
           semilla={`pasos-${i}`}
@@ -210,7 +210,7 @@ const Columna: React.FC<{ i: number }> = ({ i }) => {
           unidad="%"
           rotulo={"lo ve\nhasta el final"}
           tam={92}
-          inicio={t + 92}
+          inicio={t + 96}
           semilla={`dato-${i}`}
         />
 
@@ -219,7 +219,7 @@ const Columna: React.FC<{ i: number }> = ({ i }) => {
           zona={DETALLE}
           en={lupaEn}
           tam={250}
-          inicio={t + 150}
+          inicio={t + 157}
           semilla={`lupa-${i}`}
           curvatura={-0.16}
         >
