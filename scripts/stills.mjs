@@ -27,7 +27,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const studio = join(root, "studio");
 const require = createRequire(join(studio, "package.json"));
 const { bundle } = require("@remotion/bundler");
-const { getCompositions, renderStill } = require("@remotion/renderer");
+const { getCompositions, renderStill, selectComposition } = require("@remotion/renderer");
 
 const arg = (name) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -40,7 +40,7 @@ const propsArg = arg("props");
 const inputProps = propsArg ? JSON.parse(existsSync(propsArg) ? readFileSync(propsArg, "utf8") : propsArg) : {};
 
 const serveUrl = await bundle({ entryPoint: join(studio, "src/index.ts"), onProgress: () => {} });
-const comps = await getCompositions(serveUrl, { logLevel: "error", inputProps });
+const comps = await getCompositions(serveUrl, { logLevel: "error" });
 const findComp = (id) => {
   const c = comps.find((x) => x.id === id) ?? comps.find((x) => x.id.startsWith(`${id}-`));
   if (!c) throw new Error(`No existe la composición ${id}`);
@@ -48,8 +48,7 @@ const findComp = (id) => {
 };
 const still = async (comp, frame, output) => {
   const f = Math.min(comp.durationInFrames - 1, Math.max(0, Math.round(frame)));
-  // Con --props la composición ya trae las props resueltas (defaultProps + inputProps) desde getCompositions.
-  await renderStill({ composition: comp, serveUrl, output, frame: f, logLevel: "error", inputProps: propsArg ? comp.props : undefined });
+  await renderStill({ composition: comp, serveUrl, output, frame: f, logLevel: "error", inputProps });
   return f;
 };
 // Hoja de contactos con ffmpeg: 4 columnas, cuadros a 480 px.
@@ -91,6 +90,8 @@ if (arg("comp") || arg("storyboard")) {
     shots = sb.scenes.map((s, i) => ({ name: `${String(i + 1).padStart(2, "0")}-${s.name}`, at: s.at }));
   } else {
     comp = findComp(arg("comp"));
+    // Las props valen solo para esta composición (cada plantilla tiene su schema): se resuelve aparte, con su duración.
+    if (propsArg) comp = await selectComposition({ serveUrl, id: comp.id, inputProps, logLevel: "error" });
     const cada = Number(arg("cada") ?? 0);
     const total = comp.durationInFrames / comp.fps;
     const at = cada > 0 ? Array.from({ length: Math.ceil(total / cada) }, (_, i) => Number((i * cada).toFixed(3))) : (arg("at") ?? "").split(",").filter(Boolean).map(Number);

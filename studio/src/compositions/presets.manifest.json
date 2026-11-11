@@ -59,5 +59,18 @@
   { "id": "CutoutObject", "duration": 90, "still": 48 },
   { "id": "BeforeAfter", "duration": 170, "still": 52 },
   { "id": "SplitStack", "duration": 75, "still": 45 },
-  { "id": "GradientFlow", "duration": 150, "still": 90 }
+  { "id": "GradientFlow", "duration": 150, "still": 90 },
+  { "id": "Trazo", "duration": 75, "still": 52 },
+  { "id": "Circulo", "duration": 75, "still": 56 },
+  { "id": "Recuadro", "duration": 75, "still": 58 },
+  { "id": "Flecha", "duration": 90, "still": 72 },
+  { "id": "Subrayado", "duration": 90, "still": 72 },
+  { "id": "Tachado", "duration": 90, "still": 76 },
+  { "id": "Callout", "duration": 90, "still": 72 },
+  { "id": "Nodo", "duration": 120, "still": 104 },
+  { "id": "AnilloPunteado", "duration": 110, "still": 84 },
+  { "id": "Llave", "duration": 100, "still": 82 },
+  { "id": "DatoCallout", "duration": 120, "still": 104 },
+  { "id": "PasoTracker", "duration": 150, "still": 134 },
+  { "id": "Lupa", "duration": 110, "still": 96 }
 ]

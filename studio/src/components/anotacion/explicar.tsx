@@ -675,6 +675,12 @@ export const Lupa: React.FC<LupaProps> = ({
               inset: 0,
               borderRadius: radio,
               overflow: "hidden",
+              // A mano, el recorte queda un pelo por dentro del borde: el trazo lo tapa aunque no cierre exacto.
+              clipPath: vector
+                ? undefined
+                : forma === "circulo"
+                  ? "circle(48.4% at 50% 50%)"
+                  : "inset(4px round 10px)",
               background: fondo ?? soporte,
               boxShadow: vector
                 ? `0 26px 50px -18px ${marca.colores.sombraCalida}`
@@ -719,6 +725,7 @@ export const Lupa: React.FC<LupaProps> = ({
           color={color}
           semilla={`${semilla}-b`}
           sonido={false}
+          grosor={cfg.grosor * 1.2}
         />
       ) : (
         <Recuadro
@@ -731,6 +738,7 @@ export const Lupa: React.FC<LupaProps> = ({
           color={color}
           semilla={`${semilla}-b`}
           sonido={false}
+          grosor={cfg.grosor * 1.2}
         />
       )}
     </>

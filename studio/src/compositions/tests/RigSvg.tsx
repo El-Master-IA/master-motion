@@ -38,7 +38,8 @@ const PAPEL = "#EFE9DC";
 const LAPIZ = "#2A2722";
 const TINTA = "#C4311C";
 const ANCHO_RELOJ = 520;
-const MANECILLAS = "capa-04-ee7c0b";
+const MANECILLAS = "manecillas";
+const CARA = "#F7FBDE"; // color de la capa de la cara, para tapar lo que dejan las manecillas al girar
 const EJE: [number, number] = [316, 528]; // centro de las manecillas, en el viewBox
 const CAMPANA: Punto = { x: 548, y: 150 }; // lomo de la campana derecha, en el viewBox
 
@@ -53,9 +54,17 @@ const T = {
   abre: 150,
 };
 
-/** Las campanas y el martillo salen de las capas oscuras a una parte propia, con pivote en su base. */
+/**
+ * El vectorizador separa por color. Aquí se arman las piezas con sentido: las manecillas con sus
+ * sombras pintadas (que estaban en la capa verde) y las campanas con el martillo (repartidos en las
+ * dos capas oscuras), cada una con su pivote.
+ */
 const prepararReloj = (rig: SvgRig) =>
   reagrupar(rig, {
+    [MANECILLAS]: {
+      paths: ["capa-03-beda95-p02", "capa-03-beda95-p03", "capa-04-ee7c0b-p01"],
+      pivote: EJE,
+    },
     campanas: {
       paths: [
         "capa-01-3b423c-p02",
@@ -129,7 +138,7 @@ const Reloj: React.FC<{ rig: SvgRig; sombra?: boolean }> = ({ rig, sombra = true
         colorTrazo={LAPIZ}
         grosor={3.5}
         partes={{
-          [MANECILLAS]: { rot: rotManecillas(frame), pivote: EJE },
+          [MANECILLAS]: { rot: rotManecillas(frame), tapa: CARA },
           campanas: { rot: rotCampanas(frame) },
         }}
       />

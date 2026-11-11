@@ -1,5 +1,5 @@
 import { evolvePath, getLength } from "@remotion/paths";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { cancelRender, continueRender, delayRender } from "remotion";
 import type { Xf } from "./anclas";
 import { Capa } from "./rig";
@@ -23,6 +23,10 @@ import { Capa } from "./rig";
  *       partes={{ "capa-04-ee7c0b": { rot: giro } }}   // cada parte, con su pivote
  *     />
  *   </Capa>
+ *
+ * Dos cosas que el vectorizador no resuelve y aquí sí: las capas salen por color, no por pieza
+ * (`reagrupar()` saca paths sueltos a una parte propia), y la capa de abajo no siempre está entera
+ * bajo la de arriba (la `tapa` de una parte pinta lo que queda al descubierto cuando se mueve).
  *
  * Las coordenadas de las partes (pivotes, puntos para anclar) son las del viewBox del SVG.
  * `xfRaiz()` y `xfParte()` dan las mismas transformaciones como `Xf`, para pedir con `enMundo()`
@@ -234,7 +238,16 @@ export const xfRaiz = (rig: SvgRig, ancho: number): Xf => {
 /** La `Xf` de una parte con su pivote puesto (el del archivo, salvo que la `xf` traiga otro). */
 export const xfParte = (rig: SvgRig, id: string, xf: Xf = {}): Xf => ({ ...xf, pivote: xf.pivote ?? rig.porId[id]?.pivote ?? [0, 0] });
 
-type ParteAnimada = Xf & { opacidad?: number; sombra?: number };
+type ParteAnimada = Xf & {
+  opacidad?: number;
+  sombra?: number;
+  /**
+   * Color que queda debajo cuando la parte se mueve. El vectorizador no siempre deja la capa de
+   * abajo entera: el contorno de la cara de un reloj rodea las manecillas, y al girarlas se ve su
+   * silueta en el color del fondo. Con `tapa` se pinta esa silueta, quieta y en este color, bajo la parte.
+   */
+  tapa?: string;
+};
 
 type ObjetoProps = {
   rig: SvgRig;
@@ -267,11 +280,21 @@ export const SvgObjeto: React.FC<ObjetoProps> = ({ rig, ancho, partes = {}, traz
     <Capa {...xfRaiz(rig, ancho)}>
       {rig.partes.map((parte) => {
         const i = ids.indexOf(parte.id);
-        const { opacidad, sombra, ...xf } = partes[parte.id] ?? {};
+        const { opacidad, sombra, tapa, ...xf } = partes[parte.id] ?? {};
+        const relleno1 = i < 0 ? 1 : avRelleno[i];
         return (
-          <Capa key={parte.id} {...xfParte(rig, parte.id, xf)} opacidad={opacidad} sombra={sombra}>
-            <ParteDibujo parte={parte} trazo={i < 0 ? 1 : avTrazo[i]} relleno={i < 0 ? 1 : avRelleno[i]} grosor={grosor} colorTrazo={colorTrazo} />
-          </Capa>
+          <Fragment key={parte.id}>
+            {tapa && relleno1 > 0 ? (
+              <svg width={1} height={1} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+                {parte.paths.map((p) => (
+                  <path key={p.id} d={p.d} fill={tapa} stroke={tapa} strokeWidth={2} strokeLinejoin="round" opacity={relleno1} />
+                ))}
+              </svg>
+            ) : null}
+            <Capa {...xfParte(rig, parte.id, xf)} opacidad={opacidad} sombra={sombra}>
+              <ParteDibujo parte={parte} trazo={i < 0 ? 1 : avTrazo[i]} relleno={relleno1} grosor={grosor} colorTrazo={colorTrazo} />
+            </Capa>
+          </Fragment>
         );
       })}
     </Capa>
