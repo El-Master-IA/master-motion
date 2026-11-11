@@ -1,5 +1,5 @@
 import { CameraMotionBlur, Trail } from "@remotion/motion-blur";
-import { useCurrentFrame } from "remotion";
+import { AbsoluteFill, Freeze, useCurrentFrame } from "remotion";
 import { auditEvent, auditOn } from "./audit";
 
 /**
@@ -7,25 +7,27 @@ import { auditEvent, auditOn } from "./audit";
  *
  * Con velocidad `v` (px por cuadro en pantalla) y obturador `o`, lo que se mueve se barre
  * `v · o / 360` px. Las muestras reparten ese barrido en copias; si entre dos copias quedan más de
- * ~3 px, un borde duro se ve como una escalera de bandas en vez de un difuminado. Por eso:
+ * ~2 px, un borde duro (y sobre todo el texto) se ve como una escalera de bandas en vez de un
+ * difuminado. Por eso:
  *
- *   muestras = ⌈ v · (o / 360) / paso ⌉      (paso = 3 px por defecto, tope `max`)
+ *   muestras = ⌈ v · (o / 360) / paso ⌉      (paso = 2 px por defecto, tope `max`)
  *
  * A 180° (obturador de cine), medido en 1920 × 1080:
  *
  *   velocidad (px/cuadro)   barrido (px)   muestras
- *   hasta 6                 3              1 (no hace falta blur)
- *   24                      12             4
- *   48                      24             8
- *   72                      36             12
- *   96                      48             16
- *   144                     72             24
- *   192 o más               96             32 (tope; más rápido que esto ya es un whip: usa la transición)
+ *   hasta 4                 2              1 (no hace falta blur)
+ *   16                      8              4
+ *   32                      16             8
+ *   48                      24             12
+ *   64                      32             16
+ *   96                      48             24
+ *   160 o más               80             40 (tope; más rápido que esto ya es un whip: usa la transición)
  *
- * Con 8 muestras fijas, todo lo que pase de ~48 px/cuadro deja bandas. Bordes muy contrastados
- * (blanco sobre negro) agradecen `paso={2}`.
+ * Con 8 muestras fijas, todo lo que pase de ~32 px/cuadro deja bandas (un viaje de cámara normal
+ * llega a 60–100 en el pico). Formas grandes y blandas aguantan `paso={3}`; texto fino sobre fondo
+ * de mucho contraste, `paso={1.5}`.
  */
-export const muestrasPara = (velocidad: number, obturador = 180, paso = 3, max = 32) =>
+export const muestrasPara = (velocidad: number, obturador = 180, paso = 2, max = 40) =>
   Math.max(1, Math.min(max, Math.ceil((Math.abs(velocidad) * (obturador / 360)) / Math.max(0.5, paso))));
 
 type BlurProps = {
@@ -36,14 +38,23 @@ type BlurProps = {
   /**
    * Velocidad en pantalla de lo más rápido que hay dentro, en px por cuadro (la de la cámara con
    * `velocidadCamara()` de mundo.tsx, la de un objeto con `velocidad()` de timeline.ts). Con ella las
-   * muestras se ajustan cuadro a cuadro: pocas cuando casi nada se mueve (render barato) y las
+   * muestras se ajustan cuadro a cuadro: una sola cuando casi nada se mueve (render barato) y las
    * necesarias en el pico (sin bandas).
    */
   velocidad?: number;
   paso?: number; // px máximos entre dos muestras
   maxMuestras?: number;
+  /**
+   * Color opaco del fondo de la escena. Con él las muestras se promedian de forma exacta (ver
+   * abajo) y se puede subir a 40 sin que cambie el color. Sin él (escena con transparencia, blur
+   * sobre un video) se usa el promedio aditivo, que pierde precisión: no pasa de 12 muestras.
+   */
+  fondo?: string;
   activo?: boolean;
 };
+
+/** Con el promedio aditivo, más de 12 muestras agrisan los tonos oscuros (cada copia pesa 1/n y se redondea a 8 bits). */
+const MAX_ADITIVO = 12;
 
 /**
  * Motion blur de obturador (el interruptor de motion blur de After Effects). Renderiza sus hijos
@@ -56,6 +67,13 @@ type BlurProps = {
  * `useCurrentFrame()`). Si los valores se calculan afuera y se pasan por props, todas las muestras
  * reciben el mismo instante y no hay barrido. La `velocidad`, en cambio, se calcula afuera.
  *
+ * Dos formas de promediar:
+ * - Con `fondo` (recomendado): cada muestra es una capa opaca y la capa k se apila con opacidad
+ *   1/k (1, 1/2, 1/3…). El resultado es el promedio exacto, lo quieto queda idéntico al original y
+ *   el número de muestras no altera el color. El intervalo va centrado en el cuadro.
+ * - Sin `fondo`: `CameraMotionBlur` de Remotion (suma copias con peso 1/n). Respeta la
+ *   transparencia, pero con muchas muestras los oscuros se agrisan; por eso se limita a 12.
+ *
  * En la auditoría no se aplica (no hay píxeles) y deja constancia de que la pieza tiene blur, para
  * la regla B-01.
  */
@@ -64,19 +82,33 @@ export const BlurCamara: React.FC<BlurProps> = ({
   obturador = 180,
   muestras = 8,
   velocidad,
-  paso = 3,
-  maxMuestras = 32,
+  paso = 2,
+  maxMuestras = 40,
+  fondo,
   activo = true,
 }) => {
   const frame = useCurrentFrame();
   if (activo) auditEvent(frame, 0, { kind: "blur" });
   if (!activo || auditOn()) return <>{children}</>;
-  const n = velocidad === undefined ? muestras : muestrasPara(velocidad, obturador, paso, maxMuestras);
-  // Siempre el mismo árbol (aunque sea con 1 muestra): así React no desmonta la escena al cambiar el número.
+  const tope = fondo ? maxMuestras : Math.min(maxMuestras, MAX_ADITIVO);
+  const n = Math.max(1, Math.round(velocidad === undefined ? Math.min(muestras, tope) : muestrasPara(velocidad, obturador, paso, tope)));
+  if (!fondo) {
+    return (
+      <CameraMotionBlur shutterAngle={obturador} samples={n}>
+        {children}
+      </CameraMotionBlur>
+    );
+  }
+  const abierto = obturador / 360; // fracción del cuadro con el obturador abierto
   return (
-    <CameraMotionBlur shutterAngle={obturador} samples={Math.max(1, Math.round(n))}>
-      {children}
-    </CameraMotionBlur>
+    <AbsoluteFill style={{ isolation: "isolate" }}>
+      {Array.from({ length: n }, (_, k) => (
+        // Siempre el mismo árbol para la muestra k: al cambiar el número de muestras React no desmonta las demás.
+        <AbsoluteFill key={k} style={{ background: fondo, opacity: 1 / (k + 1) }}>
+          <Freeze frame={frame + abierto * ((k + 0.5) / n - 0.5)}>{children}</Freeze>
+        </AbsoluteFill>
+      ))}
+    </AbsoluteFill>
   );
 };
 

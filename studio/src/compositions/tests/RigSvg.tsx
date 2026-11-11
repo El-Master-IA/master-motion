@@ -229,7 +229,7 @@ export const RigSvg: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: PAPEL }}>
       <Look grain={0.05} vignette={0.22} warmth="#3A2A16" sombras={0.18} luces={-0.2} negro={0.03} luz={{ angulo: 52, largo: 40, opacidad: 0.34, color: "#3B2E1E" }}>
-        <BlurCamara velocidad={Math.max(vCamara, vManecillas)}>{rig ? <Escena rig={rig} /> : null}</BlurCamara>
+        <BlurCamara velocidad={Math.max(vCamara, vManecillas)} fondo={PAPEL}>{rig ? <Escena rig={rig} /> : null}</BlurCamara>
       </Look>
     </AbsoluteFill>
   );

@@ -415,7 +415,8 @@ export const MotorMundo: React.FC = () => {
   const camara = (f: number) => camaraEn(f, pantalla);
   // Lo más rápido que hay en pantalla en este cuadro: el primer plano (z = −420), que pasa por
   // delante más rápido que el principal, o la ficha cuando sale lanzada. Con ese dato el blur
-  // pone las muestras justas: 1 cuando todo está quieto y hasta ~20 en el pico del viaje.
+  // pone las muestras justas: 1 cuando todo está quieto y unas 25 en el pico del viaje. `fondo`
+  // activa el promedio exacto: sin él, tantas muestras agrisarían los verdes oscuros de la marca.
   const vCamara = velocidadCamara(camara, frame, pantalla, -420);
   const vFicha = sinAuditar(() => {
     const a = ficha(frame - 0.5);
@@ -424,7 +425,7 @@ export const MotorMundo: React.FC = () => {
   });
   return (
     <AbsoluteFill style={{ background: c.fondo }}>
-      <BlurCamara velocidad={Math.max(vCamara, vFicha)}>
+      <BlurCamara velocidad={Math.max(vCamara, vFicha)} fondo={c.fondo}>
         <Escena />
       </BlurCamara>
       <Look />
