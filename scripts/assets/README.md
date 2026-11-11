@@ -60,8 +60,9 @@ Lista de assets (archivo aparte o clave `assets` del mismo JSON):
 [{ "id": "lupa", "tipo": "objeto", "descripcion": "A magnifying glass with a round lens…", "tamano": [1024, 1024] }]
 ```
 
-`tipo`: `objeto` (aislado sobre fondo liso, para recortar), `fondo` (cuadro completo) o `textura` (superficie
-plana). `semilla` es opcional: si falta, sale del nombre de la pieza y del `id`, así que el mismo asset da
+`tipo`: `objeto` (aislado sobre fondo liso, para recortar), `fondo` (cuadro completo sin sujeto), `textura`
+(superficie plana) o `boceto` (viñeta de storyboard con la composición completa; ver
+`skills/master-motion/references/storyboard.md`). `semilla` es opcional: si falta, sale del nombre de la pieza y del `id`, así que el mismo asset da
 siempre la misma imagen.
 
 ## Salida

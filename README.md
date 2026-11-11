@@ -14,11 +14,11 @@ Hecho por **Alexander Cast · El Master IA**. Licencia MIT (`LICENSE`). Crédito
 | `kb/` | 14 archivos de criterio de motion: curvas de After Effects pasadas a código, tiempos, tipografía cinética, transiciones, cámara y profundidad, color y textura, sonido, Blender, anti-look-IA y métodos de 16 referentes |
 | `referentes/` | 16 videos analizados: proceso, técnica, resultados y qué adopta el estudio |
 | `studio/` | Estudio Remotion 4 con la marca, el kit de movimiento (`lib/motion.ts`), sincronía con voz y sonido (`lib/cues.ts`) y los presets |
-| `skills/master-motion` | El director: preflight, brief en 5 bloques, storyboard con tabla de beats, tres puertas de aprobación y notas de revisión en números |
+| `skills/master-motion` | El director: la historia antes que el código. Brief, guion narrativo, voz primero, storyboard dibujado, animática, animación, crítico del render y entrega, con puertas de aprobación y notas de revisión en números |
 | `agents/analista-referencias` | Mide un video de referencia: ritmo, paleta, tipografía, cámara, transiciones, sonido, qué tomar y qué no |
 | `agents/critico-motion` | Critica el render propio ya medido: rúbrica de 5 criterios, los 5 peores momentos con tiempo y causa, y veredicto pasa/no pasa |
 | `skills/blender-*`, `kinetic-type`, `video-*`, `tutorial-*`, `app-*` | 3D con Blender, tipografía cinética con HyperFrames, voz y subtítulos, montaje, capturas de apps |
-| `scripts/` | `verify` (checklist de cierre), `lint-motion`, `motion-audit`, `stills`, `master.sh`, `sfx-db`, `referentes/`, `critica/` (mide el render con flujo óptico) |
+| `scripts/` | `verify` (checklist de cierre), `lint-motion`, `motion-audit`, `storyboard` (hoja de bocetos), `stills`, `master.sh`, `sfx-db`, `voz/` (voz temporal y transcripción por palabras), `assets/` (imágenes con IA), `referentes/`, `critica/` (mide el render con flujo óptico) |
 | `studio/public/sfx-db` | Base de datos de SFX con índice consultable: banco de earshot (en código, MIT) y efectos CC0 |
 
 ## Presets (`studio/src/components/presets`)
@@ -55,6 +55,27 @@ cd studio && npx remotion studio
 
 En Claude Code, dentro de la carpeta: `/master-motion un anuncio vertical de 20 s para ...`
 
+## Cómo se hace una pieza
+
+La skill `master-motion` pone la historia antes que el código. Un explainer pasa por diez pasos y cada uno deja
+un archivo; nada se programa hasta aprobar el storyboard y nada se anima con curvas hasta aprobar la animática.
+
+| Paso | Qué deja |
+|---|---|
+| 1. Brief · puerta 1 | `studio/storyboards/<Pieza>.md` |
+| 2. Guion narrativo · puerta 1b | `<Pieza>.guion.md`: problema → tensión → revelación → cierre, una metáfora visual y el objeto que persiste |
+| 3. Voz primero | `studio/src/data/<pieza>.voz.json`: palabras con tiempos para `cue()` |
+| 4. Estilo y assets · puerta de estilo | Style card, styleframes y `studio/public/assets/<pieza>/` |
+| 5. Storyboard dibujado · puerta 2 | Un boceto por beat y `studio/out/storyboard/<Pieza>/hoja.jpg` |
+| 6. Animática · puerta 2b | `<Pieza>.tsx` con poses fijas, cámara en cortes y la voz; se elige la música |
+| 7. Animación | El mismo archivo, con curvas, anotaciones y cámara que viaja |
+| 8. Acabado y sonido | Blur, look, SFX, cama y render |
+| 9. Crítico | `medir-pieza.sh` + agente `critico-motion`, en bucle hasta pasar el umbral |
+| 10. Entrega · puerta 3 | Master a −14 LUFS |
+
+Tipografía cinética, anuncios cortos, intros y logos se saltan el guion narrativo y la animática. El detalle está
+en `skills/master-motion/SKILL.md` y sus `references/` (`guion.md`, `storyboard.md`, `animatica.md`).
+
 ## Comandos
 
 ```bash
@@ -64,10 +85,15 @@ node scripts/lint-motion.mjs               # linter estático anti-look-IA (incl
 node scripts/motion-audit.mjs --comp <Pieza>-<formato> --genre anuncio
                                            # auditoría dinámica: stagger, duraciones, ritmo, densidad y sonido
 node scripts/stills.mjs                    # un still por preset
-node scripts/stills.mjs --storyboard <Pieza>   # hoja de storyboard para aprobar
+node scripts/storyboard.mjs <Pieza>        # hoja de storyboard dibujado (bocetos + texto de cada beat) para aprobar
+node scripts/stills.mjs --storyboard <Pieza>   # un still por beat de la composición ya armada
 node scripts/stills.mjs --comp <Pieza>-<formato> --at 0.5,2,3.5
 node scripts/stills.mjs --loop <Pieza>     # el bucle cierra
 node scripts/sfx-db/buscar.mjs whoosh      # buscar sonidos por rol, categoría o palabra
+scripts/voz/temporal.sh guion.txt --pieza <pieza> --host servidor-casa      # voz temporal para la animática
+scripts/voz/transcribir.sh voz.wav --pieza <pieza> --host servidor-casa     # palabras con tiempos para cue()
+node scripts/voz/probar-cue.mjs studio/src/data/<pieza>.voz.json palabra    # cue() encuentra la palabra
+scripts/critica/medir-pieza.sh studio/out/pieza.mp4 --genre explainer --host servidor-casa   # mide el render
 scripts/master.sh out/pieza.mp4 [--audio original.wav]   # −14 LUFS, −1 dBTP y reporte
 ```
 
@@ -82,7 +108,7 @@ studio/        Remotion: marca, kit, presets, composiciones, sfx-db
 skills/        master-motion (director) y skills de 3D, tipografía, voz y montaje
 agents/        analista-referencias, critico-motion
 commands/      /master-motion y /mm-render
-scripts/       verificación, auditoría, stills, master, sfx-db, referentes, critica
+scripts/       verificación, auditoría, storyboard, stills, master, sfx-db, voz, assets, referentes, critica
 blender/       guía del pipeline 3D
 examples/      proyectos de referencia
 masterplan/    plan, relevos y evidencia del proyecto
