@@ -3,7 +3,9 @@ import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig } from "remotion";
 import { marca } from "../../marca/marca";
 import { arrive, leave, mix, springPreset, type SpringName, wiggle } from "../../lib/motion";
 import { useEscala } from "../../lib/escala";
+import { aEspacioLocal, sombrasDeLuz, useLuz } from "../../lib/luz";
 
+/** Sombra propia del objeto. Lo que no se indique sale de la luz de la escena (`<Luz>` de lib/luz.tsx). */
 type Sombra = {
   /** Dirección de la luz: hacia dónde cae la sombra, en grados (0 = derecha, 90 = abajo). */
   angulo?: number;
@@ -93,7 +95,15 @@ export const CutoutObject: React.FC<Props> = ({
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const { u, ancho: W, alto: H } = useEscala();
-  const { angulo = 38, largo = 46, opacidad = 0.3, color = marca.colores.sombraCalida } = sombra;
+  // La luz es la de la escena (la misma que usan las `<Capa sombra>` del rig); `sombra` la ajusta para este objeto.
+  const escena = useLuz();
+  const luz = {
+    angulo: sombra.angulo ?? escena.angulo,
+    largo: sombra.largo ?? escena.largo,
+    opacidad: sombra.opacidad ?? escena.opacidad,
+    color: sombra.color ?? escena.color,
+  };
+  const { color } = luz;
 
   const salida = out === null ? null : (out ?? durationInFrames - 12);
   const p = springPreset(frame, fps, resorte, at);
@@ -113,16 +123,9 @@ export const CutoutObject: React.FC<Props> = ({
   const opacidad1 = aparece * (1 - q);
 
   const w = ancho * u;
-  const rad = (angulo * Math.PI) / 180;
-  const largoPx = (largo + altura * 70) * u;
-  const sx = Math.cos(rad) * largoPx;
-  const sy = Math.sin(rad) * largoPx;
-  const blurLarga = (10 + altura * 26) * u;
-
   // La sombra se calcula en el espacio del cuadro y se lleva al espacio girado del objeto.
-  const r = (-rot * Math.PI) / 180;
-  const ox = (Math.cos(r) * sx - Math.sin(r) * sy) / escala;
-  const oy = (Math.sin(r) * sx + Math.cos(r) * sy) / escala;
+  const s = sombrasDeLuz(luz, altura, u);
+  const [ox, oy] = aEspacioLocal(s.larga.dx, s.larga.dy, rot, escala);
   const b = borde * u;
   const id = `cut${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
 
@@ -158,9 +161,9 @@ export const CutoutObject: React.FC<Props> = ({
         <svg width={0} height={0} style={{ position: "absolute" }}>
           <defs>
             {/* Sombra larga proyectada en el papel: más larga, clara y difusa cuanto más alto está el objeto. */}
-            {sombraFiltro(`${id}l`, ox, oy, blurLarga / 2, opacidad * (1 - altura * 0.45))}
+            {sombraFiltro(`${id}l`, ox, oy, s.larga.desenfoque, s.larga.opacidad)}
             {/* Sombra de contacto: corta y densa; desaparece cuando el objeto sube. */}
-            {sombraFiltro(`${id}c`, ox * 0.1, oy * 0.1 + 3 * u, (2 + altura * 8) * u, opacidad * 1.8 * Math.max(0, 1 - altura * 1.6))}
+            {sombraFiltro(`${id}c`, ox * 0.1, oy * 0.1 + 3 * u, s.contacto.desenfoque, s.contacto.opacidad)}
             <filter id={`${id}s`} x="-20%" y="-20%" width="140%" height="140%">
               <feMorphology in="SourceAlpha" operator="dilate" radius={b} result="borde" />
               <feFlood floodColor={colorBorde} />

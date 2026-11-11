@@ -1,8 +1,8 @@
 import { loadFont as cargarSerif } from "@remotion/google-fonts/InstrumentSerif";
-import { evolvePath } from "@remotion/paths";
 import { useId } from "react";
 import { AbsoluteFill, Img, OffthreadVideo, Sequence, useCurrentFrame } from "remotion";
 import { z } from "zod";
+import { AnilloPunteado, Trazo } from "../../components/anotacion";
 import { BlurStack } from "../../components/presets/BlurStack";
 import { CutoutObject } from "../../components/presets/CutoutObject";
 import { Look } from "../../components/presets/Look";
@@ -335,50 +335,38 @@ const Recorte: React.FC<{ media: string; p: Pal; at: number; out: number; x: num
   );
 };
 
-/** Círculo punteado que se dibuja (máscara con trazo) y gira lento mientras dura la escena. */
+/** Círculo punteado que se dibuja y gira lento mientras dura la escena: el `AnilloPunteado` del kit de anotación. */
 const Punteado: React.FC<{ x: number; y: number; r: number; at: number; dur: number; color: string }> = ({ x, y, r, at, dur, color }) => {
-  const frame = useCurrentFrame();
   const { u, ancho: W, alto: H } = useEscala();
-  const id = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const dibuja = tween(frame, at, 24, "move");
-  const gira = tween(frame, at, Math.max(30, dur), "glide");
-  const rr = r * u;
-  const largo = 2 * Math.PI * rr;
   return (
-    <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-      <defs>
-        <mask id={id}>
-          <circle cx={x * W} cy={y * H} r={rr} fill="none" stroke="#FFFFFF" strokeWidth={10 * u} strokeDasharray={largo} strokeDashoffset={largo * (1 - dibuja)} transform={`rotate(-90 ${x * W} ${y * H})`} />
-        </mask>
-      </defs>
-      <g mask={`url(#${id})`}>
-        <circle
-          cx={x * W}
-          cy={y * H}
-          r={rr}
-          fill="none"
-          stroke={color}
-          strokeWidth={3 * u}
-          strokeDasharray={`${14 * u} ${11 * u}`}
-          transform={`rotate(${gira * 40} ${x * W} ${y * H})`}
-        />
-      </g>
-    </svg>
+    <AbsoluteFill>
+      <AnilloPunteado
+        piel="vector"
+        color={color}
+        en={{ x: x * W, y: y * H }}
+        r={r * u}
+        patron={[14 * u, 11 * u]}
+        grosor={3 * u}
+        desde={-90}
+        inicio={at}
+        dur={24}
+        curva="move"
+        giro={40}
+        durGiro={Math.max(30, dur)}
+      />
+    </AbsoluteFill>
   );
 };
 
-/** Curva guía fina que cruza el cuadro y se dibuja (noche-amarilla). */
+/** Curva guía fina que cruza el cuadro y se dibuja (noche-amarilla): un `Trazo` del kit en piel vector. */
 const Curva: React.FC<{ i: number; color: string }> = ({ i, color }) => {
-  const frame = useCurrentFrame();
   const { u, ancho: W, alto: H } = useEscala();
   const a = 0.18 + 0.12 * (i % 3);
   const d = `M ${-0.1 * W} ${a * H} C ${0.35 * W} ${(a + 0.5) * H}, ${0.6 * W} ${(a - 0.1) * H}, ${1.1 * W} ${(a + 0.55) * H}`;
-  const p = tween(frame, 2, 26, "glide");
-  const { strokeDasharray, strokeDashoffset } = evolvePath(p, d);
   return (
-    <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-      <path d={d} fill="none" stroke={color} strokeOpacity={0.4} strokeWidth={2 * u} strokeDasharray={strokeDasharray} strokeDashoffset={strokeDashoffset} />
-    </svg>
+    <AbsoluteFill>
+      <Trazo piel="vector" d={d} color={color} grosor={2 * u} opacidad={0.4} inicio={2} dur={26} curva="glide" />
+    </AbsoluteFill>
   );
 };
 
@@ -506,10 +494,8 @@ const BeatObjeto: React.FC<BeatProps> = ({ b, p, dur, i }) => {
   const bandaH = p.banda === "horizontal" && i % 2 === 1 ? arrive(frame, 3, 20, "arriveSoft") : 0;
   const bandaV = p.banda === "vertical" ? arrive(frame, 2, 12, "arrive") : 0;
   const marcoIn = p.marco ? arrive(frame, 4, 20, "arriveSoft") : 0;
-  const arco = p.marco ? tween(frame, 0, 10, "snap") : 0;
   const arcoFuera = p.marco ? leave(frame, 14, 8, "leaveSoft") : 0;
   const arcoD = `M ${-0.1 * W} ${0.82 * H} Q ${0.5 * W} ${0.35 * H} ${1.1 * W} ${0.44 * H}`;
-  const arcoPath = evolvePath(arco, arcoD);
   return (
     <AbsoluteFill>
       {p.curvas ? <Curva i={i} color={p.texto} /> : null}
@@ -531,9 +517,10 @@ const BeatObjeto: React.FC<BeatProps> = ({ b, p, dur, i }) => {
       ) : null}
       {p.marco ? (
         <>
-          <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: 1 - arcoFuera }}>
-            <path d={arcoD} fill="none" stroke={p.secundario} strokeOpacity={0.28} strokeWidth={70 * u} strokeLinecap="round" strokeDasharray={arcoPath.strokeDasharray} strokeDashoffset={arcoPath.strokeDashoffset} />
-          </svg>
+          {/* Barrido de arco: un `Trazo` del kit, ancho y tenue. */}
+          <AbsoluteFill style={{ opacity: 1 - arcoFuera }}>
+            <Trazo piel="vector" d={arcoD} color={p.secundario} grosor={70 * u} opacidad={0.28} inicio={0} dur={10} curva="snap" />
+          </AbsoluteFill>
           <div
             style={{
               position: "absolute",

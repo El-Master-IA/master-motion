@@ -4,3 +4,4 @@ export * from "./pieles";
 export * from "./mano";
 export * from "./Trazo";
 export * from "./piezas";
+export * from "./explicar";

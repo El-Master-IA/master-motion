@@ -3,6 +3,7 @@ import { loadFont as cargarSerif } from "@remotion/google-fonts/InstrumentSerif"
 import { useId } from "react";
 import { AbsoluteFill, Img, OffthreadVideo, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
+import { AnilloPunteado } from "../../components/anotacion";
 import { CutoutObject } from "../../components/presets/CutoutObject";
 import { Look } from "../../components/presets/Look";
 import { useEscala } from "../../lib/escala";
@@ -473,23 +474,13 @@ const Recorte: React.FC<{ media: string; p: Pal; at: number; out: number; x: num
   );
 };
 
-/** Círculo punteado que se dibuja alrededor del objeto (papel-tinta). */
+/** Círculo punteado que se dibuja alrededor del objeto (papel-tinta): el `AnilloPunteado` del kit de anotación. */
 const Punteado: React.FC<{ x: number; y: number; r: number; at: number; color: string }> = ({ x, y, r, at, color }) => {
-  const frame = useCurrentFrame();
   const { u, ancho: W, alto: H } = useEscala();
-  const id = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const dibuja = tween(frame, at, 21, "move");
-  const rr = r * u;
-  const largo = 2 * Math.PI * rr;
   return (
-    <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-      <defs>
-        <mask id={id}>
-          <circle cx={x * W} cy={y * H} r={rr} fill="none" stroke="#FFFFFF" strokeWidth={10 * u} strokeDasharray={largo} strokeDashoffset={largo * (1 - dibuja)} />
-        </mask>
-      </defs>
-      <circle cx={x * W} cy={y * H} r={rr} fill="none" stroke={color} strokeWidth={3 * u} strokeDasharray={`${10 * u} ${9 * u}`} mask={`url(#${id})`} />
-    </svg>
+    <AbsoluteFill>
+      <AnilloPunteado piel="vector" color={color} en={{ x: x * W, y: y * H }} r={r * u} patron={[10 * u, 9 * u]} grosor={3 * u} inicio={at} dur={21} curva="move" />
+    </AbsoluteFill>
   );
 };
 

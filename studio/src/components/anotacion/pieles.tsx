@@ -25,6 +25,7 @@ export type PielCfg = {
   fuente: string;
   pesoFuente: number;
   escalaFuente: number; // la manuscrita necesita más cuerpo para leerse igual
+  relleno: number | null; // opacidad del lavado de tinta que rellena cajas; null = superficie de la marca
 };
 
 export const PIELES: Record<Piel, PielCfg> = {
@@ -39,6 +40,7 @@ export const PIELES: Record<Piel, PielCfg> = {
     fuente: caveat.fontFamily,
     pesoFuente: 700,
     escalaFuente: 1.3,
+    relleno: 0.12, // pasada de resaltador: se lee sobre papel claro sin tapar la textura
   },
   vector: {
     temblor: 0,
@@ -51,6 +53,7 @@ export const PIELES: Record<Piel, PielCfg> = {
     fuente: marca.fuenteTexto,
     pesoFuente: 600,
     escalaFuente: 1,
+    relleno: null,
   },
   tiza: {
     temblor: 1.9,
@@ -63,21 +66,28 @@ export const PIELES: Record<Piel, PielCfg> = {
     fuente: caveat.fontFamily,
     pesoFuente: 600,
     escalaFuente: 1.3,
+    relleno: 0.1, // tiza frotada sobre la pizarra
   },
 };
 
-type Ctx = { piel: Piel; color: string };
+type Ctx = { piel: Piel; color: string; fondo: string };
 const AnotacionCtx = createContext<Ctx>({
   piel: "marcador",
   color: marca.colores.texto,
+  fondo: marca.colores.fondo,
 });
 
+/**
+ * Fija la piel y la tinta de las anotaciones que contiene. `fondo` es el color del soporte (papel,
+ * pizarra, fondo de la marca): lo usan las piezas que necesitan tapar o contrastar (lupa, insignias).
+ */
 export const Anotaciones: React.FC<{
   piel: Piel;
   color?: string;
+  fondo?: string;
   children: React.ReactNode;
-}> = ({ piel, color = marca.colores.texto, children }) => (
-  <AnotacionCtx.Provider value={{ piel, color }}>
+}> = ({ piel, color = marca.colores.texto, fondo = marca.colores.fondo, children }) => (
+  <AnotacionCtx.Provider value={{ piel, color, fondo }}>
     {children}
   </AnotacionCtx.Provider>
 );
@@ -86,5 +96,5 @@ export const Anotaciones: React.FC<{
 export const usePiel = (piel?: Piel, color?: string) => {
   const ctx = useContext(AnotacionCtx);
   const nombre = piel ?? ctx.piel;
-  return { nombre, cfg: PIELES[nombre], color: color ?? ctx.color };
+  return { nombre, cfg: PIELES[nombre], color: color ?? ctx.color, fondo: ctx.fondo };
 };

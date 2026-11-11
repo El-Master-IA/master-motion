@@ -1,7 +1,7 @@
 import { useCurrentFrame } from "remotion";
 import { bordeHacia, type Punto } from "../../lib/anclas";
 import { sfx, type SfxRole } from "../../lib/cues";
-import { arrive, enterStyle } from "../../lib/motion";
+import { arrive, enterStyle, type CurveName } from "../../lib/motion";
 import { curvaEntre, enTrayecto } from "../../lib/trayecto";
 import { marca } from "../../marca/marca";
 import { durTrazo, suavizar } from "./mano";
@@ -30,7 +30,10 @@ type CirculoProps = Comun & {
   rx: number;
   ry?: number;
   desde?: number;
+  sentido?: 1 | -1; // -1 (por defecto) gira contra el reloj, como un diestro; 1, con el reloj
   grosor?: number;
+  dur?: number;
+  curva?: CurveName;
 };
 
 /** Rodea algo. A mano no cierra exacto: arranca arriba a la derecha, da la vuelta y se pasa un poco. */
@@ -45,13 +48,16 @@ export const Circulo: React.FC<CirculoProps> = ({
   semilla = "circulo",
   sonido = "tick",
   grosor,
+  sentido = -1,
+  dur,
+  curva,
 }) => {
   const { cfg } = usePiel(piel, color);
   const vuelta = 1 + cfg.sobrepaso;
   const n = 56;
   const pts: Punto[] = Array.from({ length: n + 1 }, (_, i) => {
     const t = i / n;
-    const a = rad(desde) - t * vuelta * 2 * Math.PI;
+    const a = rad(desde) + sentido * t * vuelta * 2 * Math.PI;
     // La mano abre el trazo: el final queda un poco por fuera del arranque.
     const k = 1 + (cfg.sobrepaso > 0 ? 0.07 * (t - 0.5) : 0);
     return { x: en.x + Math.cos(a) * rx * k, y: en.y + Math.sin(a) * ry * k };
@@ -66,6 +72,8 @@ export const Circulo: React.FC<CirculoProps> = ({
       sonido={sonido}
       anclar={false}
       grosor={grosor}
+      dur={dur}
+      curva={curva}
     />
   );
 };
@@ -389,6 +397,48 @@ const dCaja = (c: Caja, r: number) => {
   return `M ${x0 + r} ${y0} L ${x1 - r} ${y0} Q ${x1} ${y0} ${x1} ${y0 + r} L ${x1} ${y1 - r} Q ${x1} ${y1} ${x1 - r} ${y1} L ${x0 + r} ${y1} Q ${x0} ${y1} ${x0} ${y1 - r} L ${x0} ${y0 + r} Q ${x0} ${y0} ${x0 + r} ${y0} L ${x0 + r + 10} ${y0}`;
 };
 
+/** Contorno de una caja (centro + tamaño) con esquinas de radio `r`, como lo cierra una mano. */
+export const dRecuadro = (c: Caja, r = 10) => dCaja(c, r);
+
+type RecuadroProps = Comun &
+  Caja & { radio?: number; grosor?: number; dur?: number; curva?: CurveName };
+
+/** Enmarca una zona con un rectángulo: la versión recta del círculo de resalte. */
+export const Recuadro: React.FC<RecuadroProps> = ({
+  x,
+  y,
+  ancho,
+  alto,
+  radio,
+  inicio = 0,
+  piel,
+  color,
+  semilla = "recuadro",
+  sonido = "tick",
+  grosor,
+  dur,
+  curva,
+}) => {
+  const { nombre } = usePiel(piel, color);
+  return (
+    <Trazo
+      d={dCaja(
+        { x, y, ancho, alto },
+        radio ?? (nombre === "vector" ? marca.radios.medio : 10),
+      )}
+      inicio={inicio}
+      piel={piel}
+      color={color}
+      semilla={semilla}
+      sonido={sonido}
+      anclar={false}
+      grosor={grosor}
+      dur={dur}
+      curva={curva}
+    />
+  );
+};
+
 /** Caja de diagrama: se dibuja el borde, se asienta el relleno y entra el texto. */
 export const Nodo: React.FC<NodoProps> = ({
   x,
@@ -397,7 +447,7 @@ export const Nodo: React.FC<NodoProps> = ({
   alto,
   texto,
   tam = 30,
-  relleno = marca.colores.superficie,
+  relleno,
   inicio = 0,
   piel,
   color,
@@ -405,8 +455,13 @@ export const Nodo: React.FC<NodoProps> = ({
   sonido = "tick",
 }) => {
   const frame = useCurrentFrame();
-  const { nombre } = usePiel(piel, color);
+  const { nombre, cfg, color: tinta } = usePiel(piel, color);
   const r = nombre === "vector" ? marca.radios.medio : 10;
+  // Sin `relleno`, cada piel pone el suyo: la superficie de la marca en vector y un lavado de la
+  // propia tinta en marcador y tiza (un bloque oscuro de marca sobre papel claro no pertenece a la hoja).
+  const lavado = relleno === undefined && cfg.relleno !== null;
+  const fondoCaja = relleno ?? (lavado ? tinta : marca.colores.superficie);
+  const opFondo = lavado ? (cfg.relleno ?? 1) : 1;
   const d = dCaja({ x, y, ancho, alto }, r);
   const dur = durTrazo(d);
   const pFondo = arrive(
@@ -426,8 +481,8 @@ export const Nodo: React.FC<NodoProps> = ({
             width: ancho,
             height: alto,
             borderRadius: r,
-            background: relleno,
-            opacity: pFondo,
+            background: fondoCaja,
+            opacity: pFondo * opFondo,
           }}
         />
       ) : null}

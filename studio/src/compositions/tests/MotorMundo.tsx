@@ -5,7 +5,7 @@ import { enMundo, type Punto, type Xf } from "../../lib/anclas";
 import { sinAuditar } from "../../lib/audit";
 import { BlurCamara } from "../../lib/blur";
 import { arrive } from "../../lib/motion";
-import { Mundo, Plano, encuadrar } from "../../lib/mundo";
+import { Mundo, Plano, encuadrar, velocidadCamara } from "../../lib/mundo";
 import { Capa } from "../../lib/rig";
 import {
   conRetraso,
@@ -194,13 +194,10 @@ const Trazo: React.FC<{
   );
 };
 
-/** Todo lo animado vive dentro del blur: así cada muestra del obturador calcula su propio instante. */
-const Escena: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
-  const pantalla = { ancho: width, alto: height };
+type Pantalla = { ancho: number; alto: number };
 
-  // ── Cámara: se define por lo que se quiere ver en cada momento. ──
+/** Cámara de la escena (cuadro → cámara): se define por lo que se quiere ver en cada momento. */
+const camaraEn = (frame: number, pantalla: Pantalla) => {
   const verA = encuadrar(
     { x: A.x, y: A.y + 60, ancho: 900, alto: 760 },
     pantalla,
@@ -218,7 +215,7 @@ const Escena: React.FC = () => {
     pantalla,
     0.04,
   );
-  const camara = trackObj(frame, [
+  return trackObj(frame, [
     { t: 0, ...verA },
     { t: T.viajeAB - 4, ...verA, curva: "hold" },
     { t: T.llegaB + 4, ...verB, curva: "move" },
@@ -227,6 +224,13 @@ const Escena: React.FC = () => {
     { t: T.abre, ...verC, curva: "hold" },
     { t: T.fin, ...verTodo, curva: "arriveSoft" },
   ]);
+};
+
+/** Todo lo animado vive dentro del blur: así cada muestra del obturador calcula su propio instante. */
+const Escena: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const camara = camaraEn(frame, { ancho: width, alto: height });
 
   // ── Escena: todas las transformaciones se calculan una vez por cuadro. ──
   const brazo = brazoXf(frame);
@@ -404,11 +408,26 @@ const Escena: React.FC = () => {
   );
 };
 
-export const MotorMundo: React.FC = () => (
-  <AbsoluteFill style={{ background: c.fondo }}>
-    <BlurCamara muestras={8}>
-      <Escena />
-    </BlurCamara>
-    <Look />
-  </AbsoluteFill>
-);
+export const MotorMundo: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const pantalla = { ancho: width, alto: height };
+  const camara = (f: number) => camaraEn(f, pantalla);
+  // Lo más rápido que hay en pantalla en este cuadro: el primer plano (z = −420), que pasa por
+  // delante más rápido que el principal, o la ficha cuando sale lanzada. Con ese dato el blur
+  // pone las muestras justas: 1 cuando todo está quieto y hasta ~20 en el pico del viaje.
+  const vCamara = velocidadCamara(camara, frame, pantalla, -420);
+  const vFicha = sinAuditar(() => {
+    const a = ficha(frame - 0.5);
+    const b = ficha(frame + 0.5);
+    return Math.hypot(b.x - a.x, b.y - a.y) * (camara(frame).zoom ?? 1);
+  });
+  return (
+    <AbsoluteFill style={{ background: c.fondo }}>
+      <BlurCamara velocidad={Math.max(vCamara, vFicha)}>
+        <Escena />
+      </BlurCamara>
+      <Look />
+    </AbsoluteFill>
+  );
+};
