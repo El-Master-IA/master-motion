@@ -29,6 +29,7 @@ Nos apoyamos en el trabajo de otras personas, y lo reconocemos aquí.
 | [@kumoproductions/mcp-aftereffects](https://github.com/kumoproductions/mcp-aftereffects) | MIT | Puente opcional con After Effects |
 | Whisper large-v3-turbo vía [speaches](https://github.com/speaches-ai/speaches) | MIT | Transcripción en servidor-casa |
 | [lottie-web](https://github.com/airbnb/lottie-web) | MIT | Dependencia npm |
+| [NumPy](https://numpy.org) y [SciPy](https://scipy.org) | BSD-3-Clause | Flujo óptico de `scripts/critica/` (Lucas-Kanade propio); ya estaban instalados en servidor-casa |
 
 ## Material de terceros incluido
 

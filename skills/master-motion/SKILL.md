@@ -87,6 +87,7 @@ Arma una tabla de beats (`references/storyboard.md`) con una fila por beat: voz 
    - cámara viva en cada escena.
 3. Arregla los 3 peores puntos y vuelve a sacar fotogramas. Si es un bucle, usa `--loop`.
 4. La persona ve el preview completo (`cd studio && npm run studio`). Los stills no juzgan el movimiento.
+5. Con el render: `scripts/critica/medir-pieza.sh studio/out/<pieza>.mp4 --genre <género> --host servidor-casa` y luego el agente `critico-motion` sobre `studio/out/critica/<pieza>/`. Corrige sus peores momentos y repite hasta que el veredicto sea "pasa" (`kb/10` §6.1). Quien construyó la pieza no la critica.
 
 ### 6. Sonido, render y entrega (puerta 3)
 - La música va al final: 3 opciones sin tocar la imagen. Puede venir de la persona o de ACE-Step en el servidor (`kb/07` §8).

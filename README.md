@@ -16,8 +16,9 @@ Hecho por **Alexander Cast · El Master IA**. Licencia MIT (`LICENSE`). Crédito
 | `studio/` | Estudio Remotion 4 con la marca, el kit de movimiento (`lib/motion.ts`), sincronía con voz y sonido (`lib/cues.ts`) y los presets |
 | `skills/master-motion` | El director: preflight, brief en 5 bloques, storyboard con tabla de beats, tres puertas de aprobación y notas de revisión en números |
 | `agents/analista-referencias` | Mide un video de referencia: ritmo, paleta, tipografía, cámara, transiciones, sonido, qué tomar y qué no |
+| `agents/critico-motion` | Critica el render propio ya medido: rúbrica de 5 criterios, los 5 peores momentos con tiempo y causa, y veredicto pasa/no pasa |
 | `skills/blender-*`, `kinetic-type`, `video-*`, `tutorial-*`, `app-*` | 3D con Blender, tipografía cinética con HyperFrames, voz y subtítulos, montaje, capturas de apps |
-| `scripts/` | `verify` (checklist de cierre), `lint-motion`, `motion-audit`, `stills`, `master.sh`, `sfx-db`, `referentes/` |
+| `scripts/` | `verify` (checklist de cierre), `lint-motion`, `motion-audit`, `stills`, `master.sh`, `sfx-db`, `referentes/`, `critica/` (mide el render con flujo óptico) |
 | `studio/public/sfx-db` | Base de datos de SFX con índice consultable: banco de earshot (en código, MIT) y efectos CC0 |
 
 ## Presets (`studio/src/components/presets`)
@@ -79,9 +80,9 @@ kb/            criterio de motion (cada archivo con sus fuentes)
 referentes/    16 referentes analizados
 studio/        Remotion: marca, kit, presets, composiciones, sfx-db
 skills/        master-motion (director) y skills de 3D, tipografía, voz y montaje
-agents/        analista-referencias
+agents/        analista-referencias, critico-motion
 commands/      /master-motion y /mm-render
-scripts/       verificación, auditoría, stills, master, sfx-db, referentes
+scripts/       verificación, auditoría, stills, master, sfx-db, referentes, critica
 blender/       guía del pipeline 3D
 examples/      proyectos de referencia
 masterplan/    plan, relevos y evidencia del proyecto
