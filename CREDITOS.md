@@ -35,6 +35,7 @@ Nos apoyamos en el trabajo de otras personas, y lo reconocemos aquí.
 | [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) (Black Forest Labs) | Apache 2.0 | Generación con imagen de referencia |
 | [BiRefNet](https://github.com/ZhengPeng7/BiRefNet) (Peng Zheng y otros) | MIT | Quita el fondo en `scripts/assets/recortar.py` |
 | [ComfyUI](https://github.com/comfyanonymous/ComfyUI) | GPL-3.0 | Se usa como programa por su API; no hay código suyo en el repo |
+| [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) 5.3 con datos `spa` y `eng` | Apache-2.0 | Cuenta las palabras en pantalla para el hold de lectura (L-01) en `scripts/critica/`; instalado en servidor-casa el 2026-11-10 |
 
 ## Material de terceros incluido
 

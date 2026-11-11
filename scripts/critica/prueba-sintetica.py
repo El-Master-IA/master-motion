@@ -3,10 +3,11 @@
 
     python3 scripts/critica/prueba-sintetica.py [--flujo lk|farneback]
 
-Genera 9 s a 540×960 con: un bloque que cruza a velocidad constante (AI-01), el mismo recorrido con
+Genera 12 s a 540×960 con: un bloque que cruza a velocidad constante (AI-01), el mismo recorrido con
 ease-out (no debe marcarse), tres bloques separados que arrancan en el mismo cuadro con rumbos distintos
-(AI-02), 3 s de cuadro congelado (D-01 y AI-08) y un final sin hold (AI-44). Sale 1 si el medidor no
-encuentra exactamente eso.
+(AI-02), 3 s de cuadro congelado (D-01 y AI-08), un bloque que va rápido y frena de un cuadro al siguiente
+(V-01), todo el contenido desapareciendo en un cuadro (V-02) y un final sin hold (AI-44). Sale 1 si el
+medidor no encuentra exactamente eso.
 """
 import json
 import os
@@ -16,7 +17,7 @@ import tempfile
 
 import numpy as np
 
-W, H, FPS, DUR = 540, 960, 30, 9.0
+W, H, FPS, DUR = 540, 960, 30, 12.0
 rng = np.random.default_rng(7)
 TEX = (rng.random((90, 150)) > 0.5).astype(np.uint8) * 200 + 40   # bloque con textura tipo texto
 
@@ -36,14 +37,18 @@ def pos(t, t0, t1, a, b, curva=lambda x: x):
 def cuadro(i):
     t = i / FPS
     img = np.full((H, W), 24, np.float32)
+    frenazo = pos(t, 8.5, 8.5 + 8 / FPS, 360, 200) if t < 8.5 + 8 / FPS else pos(t, 8.5 + 8 / FPS, 9.1, 200, 185)
     bloques = [
         (pos(t, 0.5, 1.5, 20, 360), 80),                                  # lineal
-        (pos(t, 2.5, 3.3, 20, 360, ease_out), 250),                       # ease-out
+        (frenazo if t >= 8.5 else pos(t, 2.5, 3.3, 20, 360, ease_out), 250),   # ease-out; luego frena en un cuadro
         (pos(t, 4.0, 4.6, 20, 200, ease_out), 430),                       # tres a la vez, rumbos distintos
         (pos(t, 4.0, 4.6, 370, 190, ease_out), 640),
         (190, pos(t, 4.0, 4.6, 860, 780, ease_out)),
-        (pos(t, 8.2, 8.9, 20, 300, ease_out), 80) if t > 8.2 else None,   # termina moviéndose: sin hold final
     ]
+    if t >= 10.0:                                                         # todo desaparece en un cuadro
+        bloques = []
+    if t > 11.2:                                                          # termina moviéndose: sin hold final
+        bloques = [(pos(t, 11.2, 11.9, 20, 300, ease_out), 80)]
     for b in bloques:
         if b is None:
             continue
@@ -88,7 +93,11 @@ def main():
         "AI-02 en los tres arranques (4,0 s)": hay("AI-02", 3.9, 4.1),
         "D-01 en el hueco de 3 s": hay("D-01", 4.0, 5.0),
         "AI-08 cuadro congelado": hay("AI-08", 4.0, 5.0),
-        "AI-44 sin hold final": hay("AI-44", 7.5, 9.0, "info"),
+        "AI-44 sin hold final": hay("AI-44", 10.5, 12.0, "info"),
+        "V-01 en el frenazo (8,77 s)": hay("V-01", 8.6, 8.9, "info"),
+        "sin V-01 en los ease-out": sum(1 for x in h if x["id"] == "V-01") == 1,
+        "V-02 en la salida en seco (10,0 s)": hay("V-02", 9.9, 10.1),
+        "una sola V-02": sum(1 for x in h if x["id"] == "V-02") == 1,
         "el ease-out se clasifica ease-out": any(m["forma"] == "ease-out" and 2.4 <= m["t_ini_s"] <= 2.6 for m in med["movimientos"]),
     }
     for nombre, ok in pruebas.items():
