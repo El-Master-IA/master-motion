@@ -17,7 +17,9 @@ de salida (por defecto studio/out/critica/<pieza>/):
 
 Qué detecta (ids de kb/10 §6; todo es estimación por flujo óptico: si la tira lo contradice, gana la tira):
   AI-01  movimiento lineal: velocidad constante de punta a punta
-  V-01   frenada en seco: el movimiento termina a más del 70 % de su velocidad máxima (info)
+  V-01   frenada en seco: termina a más del 70 % de su velocidad máxima, o cae a menos del 35 % de un
+         cuadro al siguiente yendo rápido (info)
+  V-02   salida en seco: el contenido de media pantalla o más desaparece en un solo cuadro, sin salida
   AI-02  tres o más grupos separados arrancan en el mismo cuadro
   D-01   hueco sin ningún evento nuevo por encima del umbral del género
   AI-08  cuadro congelado (sin deriva) más de 2 s
@@ -439,6 +441,33 @@ def main():
     def anotar(id_, nivel, t0, t1, msg, **extra):
         hall.append({"id": id_, "nivel": nivel, "t_s": round(t0, 2), "t_fin_s": round(t1, 2), "msg": msg, **extra})
 
+    nz = fl["filas"] * fl["cols"]
+    fund_zonas = fl["fund"].sum(axis=(1, 2))
+
+    # V-02: salida en seco. Tinta = píxeles que se despegan del fondo de su zona; si la mitad o más de las
+    # zonas con contenido se vacían de un cuadro al siguiente, la escena no tuvo salida.
+    tinta = np.zeros(fl["v"].shape, np.float32)
+    for f in range(fl["filas"]):
+        for c in range(fl["cols"]):
+            z = zona_mini(fl, f, c)
+            serie = fl["mini"][:, z[0], z[1]].astype(np.int16)
+            tinta[:, f, c] = (np.abs(serie - np.median(serie, axis=(1, 2), keepdims=True)) > 24).mean(axis=(1, 2))
+    salidas, ultimo = [], -10
+    for t in range(1, F):
+        con = tinta[t - 1] >= 0.02
+        vaciadas = con & (tinta[t] <= 0.4 * tinta[t - 1])
+        se_fue = tinta[t].sum() <= 0.5 * tinta[t - 1].sum()        # desaparece, no solo cambia de zona
+        barrido = (fl["v"][t - 1] >= UMBRAL_V).sum() >= 0.5 * nz     # un whip o una cortina sí es una salida
+        if se_fue and not barrido and con.sum() >= 2 and vaciadas.sum() >= max(2, 0.5 * con.sum()) and t - ultimo > 3:
+            vacios = 0
+            while t + vacios < F and tinta[t + vacios].max() < 0.02:
+                vacios += 1
+            salidas.append({"t_s": round(t / fps, 3), "zonas": int(vaciadas.sum()), "de": int(con.sum()), "cuadros_vacios": vacios})
+            anotar("V-02", "warning", t / fps, (t + max(vacios, 1)) / fps,
+                   f"Salida en seco en {t / fps:.2f} s: {int(vaciadas.sum())} de {int(con.sum())} zonas con contenido se vacían en un cuadro"
+                   + (f" y quedan {vacios} cuadros vacíos" if vacios else "") + ". Dale salida escalonada o una transición.")
+            ultimo = t
+
     # AI-01 / V-01 / AI-09
     def sale_o_lo_tapan(m):
         """El movimiento termina porque el elemento desaparece o porque una transición global lo pisa."""
@@ -446,7 +475,7 @@ def main():
         se_va = fl["fund"][m["b"]:m["b"] + 4][:, zi[0], zi[1]].any()
         return bool(se_va) or any(g["global"] and g["a"] <= m["b"] + 3 and g["b"] >= m["b"] for g in movs if g is not m)
 
-    rapidos = []
+    rapidos, frenazos = [], []
     for m in movs:
         donde = f"{m['t_ini_s']:.2f}–{m['t_fin_s']:.2f} s"
         if m["forma"] == "lineal" and m["pico_px_f"] >= 6 and m["recorrido_px"] >= 60:
@@ -459,8 +488,25 @@ def main():
             anotar("V-01", "info", m["t_ini_s"], m["t_fin_s"],
                    f"Frenada en seco en {m['t_fin_s']:.2f} s: termina al {round(m['fin_rel'] * 100)} % de su velocidad máxima "
                    "y el elemento sigue a la vista. Le falta frenar.", movimiento=m["id"])
-        if not m["global"] and sum(1 for x in m["curva"] if x > RAPIDO) >= 3:
+        else:
+            # Frenazo a mitad de curva: iba rápido y en un cuadro queda a menos del 35 % (un ease-out fuerte
+            # del kit baja a ~42 % por cuadro), y se queda lento. No cuenta si ahí cambia la escena.
+            cv_, ini = m["curva"], m["curva_desde_f"]
+            zi_m = tuple(np.array(m["zonas"]).T)
+            for k in range(len(cv_) - 2):
+                f0 = ini + k
+                if (cv_[k] >= max(20.0, 0.6 * m["pico_px_f"]) and cv_[k + 1] <= 0.35 * cv_[k] and cv_[k + 2] <= 0.5 * cv_[k]
+                        and fl["fund"][f0:f0 + 3][:, zi_m[0], zi_m[1]].any(axis=0).mean() < 0.5 and not any(x in cortes_f for x in (f0, f0 + 1, f0 + 2))):
+                    frenazos.append((cv_[k], f0, cv_[k + 1], m["id"]))
+                    break
+        cambia_escena = fund_zonas[max(0, m["a"] - 1):m["b"] + 2].max() >= 0.33 * nz
+        if not m["global"] and not cambia_escena and sum(1 for x in m["curva"] if x > RAPIDO) >= 3:
             rapidos.append(m)
+    # Solo los 5 más fuertes: una máscara que termina de revelar o un contador también dan frenazo.
+    for antes, f0, despues, mid in sorted(frenazos, reverse=True)[:5]:
+        anotar("V-01", "info", f0 / fps, (f0 + 2) / fps,
+               f"Frenazo en {(f0 + 1) / fps:.2f} s: pasa de {antes} a {despues} px/f en un cuadro. Si es un objeto a la vista "
+               "(no una máscara que termina de revelar), alarga la frenada o asiéntalo con un spring.", movimiento=mid)
     for m in sorted(rapidos, key=lambda m: -m["pico_px_f"])[:5]:
         anotar("AI-09", "info", m["t_ini_s"], m["t_fin_s"],
                f"Pico de {m['pico_px_f']} px/f en {m['t_ini_s']:.2f}–{m['t_fin_s']:.2f} s (3 cuadros o más sobre {RAPIDO:.0f} px/f): "
@@ -475,7 +521,11 @@ def main():
             simult.append({"t_s": g[0]["t_ini_s"], "grupos": len(g), "movimientos": [m["id"] for m in g],
                            "zonas": sum(len(m["zonas"]) for m in g), "un_solo_vector": una_camara})
             t1 = min(g[0]["t_ini_s"] + 0.6, max(m["t_fin_s"] for m in g))
-            if una_camara:
+            if fund_zonas[max(0, g[0]["a"] - 2):g[0]["a"] + 3].max() >= 0.5 * nz:
+                anotar("AI-02", "info", g[0]["t_ini_s"], t1,
+                       f"{len(g)} grupos arrancan en {g[0]['t_ini_s']:.2f} s junto a un flash o un cambio de escena: "
+                       "suele ser un solo efecto de golpe. Confirma en la tira.")
+            elif una_camara:
                 anotar("AI-02", "info", g[0]["t_ini_s"], t1,
                        f"{len(g)} grupos separados arrancan en {g[0]['t_ini_s']:.2f} s con el mismo vector: es un movimiento "
                        "de cámara o una transición, o son entradas sin escalonar. Confirma en la tira.")
@@ -559,7 +609,7 @@ def main():
         "duracion_mediana_f30": round(float(np.median([m["frames"] for m in nucleos])) * 30 / fps, 1) if nucleos else 0,
         "pico_mediano_px_f": round(float(np.median([m["pico_px_f"] for m in nucleos])), 1) if nucleos else 0,
         "quieto_pct": round(100 * float((~activo).mean())), "hueco_max_s": max((x["hueco_s"] for x in huecos if not x["es_hold_final"]), default=0),
-        "hold_final_s": round(hold_final, 2), "arranques_simultaneos": len(simult), "warnings": warnings, "info": len(hall) - warnings,
+        "hold_final_s": round(hold_final, 2), "arranques_simultaneos": len(simult), "salidas_en_seco": len(salidas), "frenazos": len(frenazos), "warnings": warnings, "info": len(hall) - warnings,
     }
     med = {
         "id": pieza, "archivo": os.path.abspath(mp4), "fps": round(fps, 3), "duracion_s": round(dur, 3), "ancho": w, "alto": h,
@@ -572,7 +622,7 @@ def main():
         "ocr": "tesseract" if hay_ocr else None,
         "resumen": resumen, "hallazgos": hall,
         "movimientos": [{k: v for k, v in m.items() if k not in ("a", "b")} for m in movs],
-        "arranques_simultaneos": simult, "huecos": huecos, "lectura": [{k: v for k, v in L.items() if k != "a"} for L in lect],
+        "arranques_simultaneos": simult, "salidas_en_seco": salidas, "huecos": huecos, "lectura": [{k: v for k, v in L.items() if k != "a"} for L in lect],
         "contactos": contactos(mp4, os.path.join(salida, "contactos.jpg"), dur, vertical),
         "cortes_s": cs,
         "ritmo": {"cortes": len(cs), "cortes_10s": round(len(cs) / dur * 10, 1), "plano_medio_s": round(sum(planos) / len(planos), 2),

@@ -39,7 +39,7 @@ Anclas: **1** falla en casi toda la pieza · **2** falla en varias escenas · **
 |---|---|---|
 | **historia** | ¿Se entiende sin audio? Problema → tensión → revelación → cierre; cada escena empuja la anterior | Tus 3 líneas del paso 1 contra el brief. Si solo puedes describir "tarjetas con frases", es ≤ 2 |
 | **mirada** | Un foco por momento; el ojo sabe a dónde ir y no salta de esquina a esquina entre escenas | `arranques_simultaneos`, `zonas_activas_por_frame`, dónde queda el foco antes y después de cada cambio en las tiras |
-| **oficio** | Los 12 principios de `kb/00-principios.md` §1 y las reglas de §2: slow in/out, overlap, anticipación, arcos, timing por peso, holds que respiran | `movimientos[].forma` y `curva`, AI-01, V-01, AI-02, D-01, AI-08, L-01, `resumen.duracion_mediana_f30`; cada principio que falla va con su segundo |
+| **oficio** | Los 12 principios de `kb/00-principios.md` §1 y las reglas de §2: slow in/out, overlap, anticipación, arcos, timing por peso, holds que respiran | `movimientos[].forma` y `curva`, AI-01, V-01, V-02 (`salidas_en_seco`), AI-02, D-01, AI-08, L-01, `resumen.duracion_mediana_f30`; cada principio que falla va con su segundo |
 | **acabado** | Motion blur en lo rápido, textura y grano, luz y sombras con una sola dirección, sonido en cada acento, hold final | AI-09 confirmado en tira, `audio.golpes_s` contra los inicios de movimiento (± 2 cuadros), AI-44, lo que se ve en las tiras |
 | **direccion_arte** | Tells AI-49 a AI-54 de `kb/10-anti-look-ia.md` §5b, uno por uno | Cuenta en `contactos.jpg`: escenas que son texto sobre el mismo fondo (AI-49), escenas sin material real (AI-50), si el producto se ve funcionando (AI-51), layouts distintos (AI-52), paleta (AI-53). AI-54 solo se puede afirmar si te pasaron las referencias aprobadas |
 
@@ -51,7 +51,7 @@ Anclas: **1** falla en casi toda la pieza · **2** falla en varias escenas · **
 Los 5 que más bajan la pieza, ordenados del peor al menos grave. Cada uno con:
 - `t_s` y `t_fin_s` (del hallazgo o medidos por ti en la hoja de contactos),
 - `que_se_ve`: descripción literal de la tira, sin adjetivos,
-- `causa_probable`: el id (AI-xx, D-01, V-01, L-01 o el principio de kb/00) y el mecanismo,
+- `causa_probable`: el id (AI-xx, D-01, V-01, V-02, L-01 o el principio de kb/00) y el mecanismo,
 - `correccion`: algo que el constructor pueda hacer con el kit: helper o preset con nombre (`studio/src/lib/motion.ts`,
   `studio/src/components/presets/index.ts`), cuadros de stagger, curva, duración. Puedes leer esos archivos para nombrarlos bien.
 - `evidencia`: la tira, el still o el campo de `medicion.json` que lo sustenta.
