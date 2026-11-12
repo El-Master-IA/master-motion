@@ -16,7 +16,7 @@ log="studio/out/audit-lotes.log"
 mkdir -p studio/out
 : >"$log"
 
-mapfile -t ids < <(cd studio && npx remotion compositions src/index.ts -q 2>/dev/null </dev/null | tr ' ' '\n' | grep -v '^$' | grep -v '^Test-AuditMalo')
+mapfile -t ids < <(cd studio && npx remotion compositions src/index.ts -q 2>/dev/null | tr ' ' '\n' | grep -v '^$' | grep -v '^Test-AuditMalo')
 total=${#ids[@]}
 [ "$total" -gt 0 ] || { echo "no pude listar las composiciones" >&2; exit 2; }
 echo "$total composiciones en lotes de $tam"
