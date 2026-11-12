@@ -289,6 +289,11 @@ const Escena: React.FC = () => {
   const { width, height } = useVideoConfig();
   const camara = camaraEn(frame, { ancho: width, alto: height });
   const n = nota(frame);
+  const vNota = sinAuditar(() => {
+    const a = nota(frame - 0.5);
+    const b = nota(frame + 0.5);
+    return Math.hypot(b.x - a.x, b.y - a.y);
+  });
   const casillaPapel = enMundo([POSE.papel], CASILLA);
   const casillaHecha = enMundo([POSE.hecha], CASILLA);
   const sale = arrive(frame, T.responde, 22, "arriveSoft");
@@ -476,7 +481,7 @@ const Escena: React.FC = () => {
         </Anotaciones>
 
         {/* El objeto que persiste. */}
-        <Capa {...n} centrar sombra={0.25}>
+        <Capa {...n} centrar sombra={0.25} desenfoque={Math.min(5, Math.max(0, vNota - 14) * 0.09)}>
           <Nota frame={frame} />
         </Capa>
         <Anotaciones piel="tiza" color={LIMA} fondo={PIZARRA}>
@@ -492,18 +497,14 @@ export const AgenteIA: React.FC = () => {
   const { width, height } = useVideoConfig();
   const pantalla = { ancho: width, alto: height };
   const camara = (f: number) => camaraEn(f, pantalla);
-  // El blur solo trabaja en los viajes: una muestra cuando todo está quieto.
+  // El blur de obturador trabaja solo en los viajes de cámara: una muestra cuando está quieta. La
+  // nota lleva su propio desenfoque por velocidad (más barato que barrer toda la pizarra de tiza).
   const vCamara = velocidadCamara(camara, frame, pantalla, 0);
-  const vNota = sinAuditar(() => {
-    const a = nota(frame - 0.5);
-    const b = nota(frame + 0.5);
-    return Math.hypot(b.x - a.x, b.y - a.y) * camara(frame).zoom;
-  });
   return (
     <AbsoluteFill style={{ background: PIZARRA }}>
       <Audio src={staticFile(voz.audio)} />
       <Look grain={0.06} vignette={0.32}>
-        <BlurCamara velocidad={Math.max(vCamara, vNota)} fondo={PIZARRA} maxMuestras={14}>
+        <BlurCamara velocidad={vCamara} fondo={PIZARRA} maxMuestras={10}>
           <Escena />
         </BlurCamara>
       </Look>
