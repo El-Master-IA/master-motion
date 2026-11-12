@@ -48,6 +48,7 @@ const T = {
   sola: en("sola"),
   agente: en("agente"),
   mismo: en("mismo"),
+  mas: en("más"),
   herramientas: en("herramientas"),
   piensa: en("piensa"),
   actua: en("actúa"),
@@ -410,6 +411,9 @@ const Escena: React.FC = () => {
             ) : null;
           })}
           <Capa opacidad={1 - fueraCallout}>
+            {/* «con algo más»: un signo más junto al modelo, antes de que lleguen las herramientas. */}
+            <Trazo d="M 196 1500 L 262 1500" inicio={T.mas - 8} dur={5} color={LIMA} grosor={11} semilla="mas-h" sonido="tick" />
+            <Trazo d="M 229 1467 L 229 1533" inicio={T.mas - 3} dur={5} color={LIMA} grosor={11} semilla="mas-v" />
             <Callout
               ancla={{ x: 318, y: 1040 }}
               en={{ x: 255, y: 905 }}
