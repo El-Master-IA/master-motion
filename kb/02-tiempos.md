@@ -95,12 +95,12 @@ Intervalo máximo sin un evento visual nuevo (corte, entrada, highlight, cambio 
 
 | Género | Máximo sin evento | `motion-audit --genre` |
 |---|---|---|
-| Anuncio | 0,5 s | `anuncio` |
-| Explainer | 1 s | `explainer` |
+| Anuncio | 1 s (el gancho, primeros 3 s: 0,5 s) | `anuncio` |
+| Explainer | 1,2 s | `explainer` |
 | VSL | 1,5–2 s | `vsl` |
 | Talking head | 3 s | `talking` |
 
-El hold final del logo no cuenta. Variar los intervalos: golpes exactos cada N cuadros es AI-11 (lo mide `motion-audit`). La duración de un gráfico la fija su coreografía (entradas + `readingHold` + hold final), no un número redondo.
+El hold final del logo no cuenta. Corregido el 2026-11-07: "algo nuevo cada 0,5 s" en toda la pieza choca con el tiempo de lectura (§3) y la ficha `dTWwA2u42tc` lo descarta como regla universal; queda para el gancho. Variar los intervalos: golpes exactos cada N cuadros es AI-11 (lo mide `motion-audit`). La duración de un gráfico la fija su coreografía (entradas + `readingHold` + hold final), no un número redondo.
 
 ## Fuentes
 

@@ -10,3 +10,4 @@ referentes/_raw/
 
 # Chrome headless que descarga el renderer de Remotion
 .remotion/
+.playwright-mcp/

@@ -49,13 +49,16 @@ export type SfxRole =
   | "hit"
   | "tick"
   | "snap"
-  | "click";
+  | "click"
+  | "glitch";
 
 /**
  * Marca un sonido en el cuadro del gesto visual (`at`, local al componente). No suena por sí solo:
- * en modo auditoría queda en `sfx-cues.json`, que arma la cama de sonido en el servidor.
+ * en modo auditoría queda en `sfx-cues.json` y `scripts/sfx-db/cama.py` arma la pista en el servidor.
+ * `id` elige un sonido concreto de la DB (`node scripts/sfx-db/buscar.mjs`); sin `id` se usa el de la
+ * paleta de la pieza para ese rol (`studio/src/marca/sonido.json`). `gain` en dB sobre el nivel del rol.
  * Llamarlo en cada render del componente, igual que los helpers de motion.
  */
-export const sfx = (frame: number, role: SfxRole, at: number, opts: { keep?: boolean } = {}) => {
-  auditEvent(frame, at, { kind: "sfx", role, keep: opts.keep ?? false });
+export const sfx = (frame: number, role: SfxRole, at: number, opts: { keep?: boolean; id?: string; gain?: number } = {}) => {
+  auditEvent(frame, at, { kind: "sfx", role, keep: opts.keep ?? false, sound: opts.id, gain: opts.gain });
 };

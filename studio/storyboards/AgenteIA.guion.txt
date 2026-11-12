@@ -1,0 +1,5 @@
+Le pides algo a un chatbot y te responde con un texto. Muy bonito, pero el trabajo sigue ahí, esperándote.
+Porque un chatbot solo hace una cosa: recibe una pregunta y devuelve una respuesta. Una sola vuelta.
+Un agente es el mismo modelo, pero con algo más: herramientas para actuar y permiso para repetir.
+Piensa, actúa, mira qué pasó y vuelve a empezar. Da vueltas hasta que la tarea queda hecha.
+Esa es la diferencia: el chatbot te dice cómo se hace. El agente lo hace.

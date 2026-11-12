@@ -70,15 +70,15 @@ Cómo usar la plantilla *Animation* de Claude Design como "motion designer" para
 - Lista de espera de la comunidad "Inercia" (davidzamora.blog/lista-espera-inercia) — no aplica.
 - Claude Design (plantilla *Animation*) — revisado por cuadros; ver también la ficha `EWsYzp9d1Q8.md` (Open Design como alternativa).
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 1. **Preset nuevo `BarChart`** (escala que se dibuja primero → barras con stagger 3–4 f y `CountUp` sincronizado → hold → resaltado del ganador al final con `MarkerHighlight` o subida de luminancia, nota de fuente/ficticio obligatoria) → `studio/src/components/presets/BarChart.tsx`, reutiliza `CountUp` y `LineDraw`; tiempos de `kb/02-tiempos.md`. Color por barra desde `brand.json`, no glow neón.
 2. **Preset nuevo `NodeFlow`** (diagrama de workflow): estados apagado / pendiente (línea discontinua gris) / activo (acento), cometa con cola afinada recorriendo cada enlace con `LineDraw` + `stroke-dashoffset`, pulso del anillo con `springPop` pequeño al llegar, barrido final y **apagado inverso para bucle sin salto** → `studio/src/components/presets/NodeFlow.tsx`. Acento desde la marca: si queda violeta sobre negro, debe pasar AI-20/AI-23.
 3. **Plantilla de escena "UI que se genera"** en 4 actos (Process → Build → Reveal → Outro) como storyboard reutilizable → `studio/storyboards/ui-generate.md` + escena con `DepthCards` (chips a distintas Z) y `CameraRig` (pull-out final). Assets reales del cliente siempre; nada de imágenes inventadas.
 4. **Chequeo de bucle**: en `scripts/stills.mjs`, si la composición se marca `loop: true`, comparar el cuadro 0 con el último (diferencia de píxeles bajo umbral) y fallar si no cierran. Viene del error que Claude Design tuvo que corregir.
 5. **Regla de textura visible tras compresión** → `kb/06-color-y-textura.md` §7: rejillas de puntos, grano y patrones se validan sobre el MP4 final (H.264), no sobre el still PNG; contraste mínimo de la textura definido ahí. Viene de la rejilla que "no salía en los stills".
-6. **Motion sincronizado a la transcripción**: transcripción con timestamps por palabra (ya la genera `skills/tutorial-voice-captions/scripts/captions.py`) → lista de cues `{t, idea, preset}` que alimenta el storyboard → paso explícito en `skills/motion-architect` y `kb/07-sonido-y-sync.md` §2 (los acentos caen en la palabra, ±1 f).
+6. **Motion sincronizado a la transcripción**: transcripción con timestamps por palabra (ya la genera `skills/tutorial-voice-captions/scripts/captions.py`) → lista de cues `{t, idea, preset}` que alimenta el storyboard → paso explícito en `skills/master-motion` y `kb/07-sonido-y-sync.md` §2 (los acentos caen en la palabra, ±1 f).
 7. **Layouts de montaje "cámara + motion"** (cámara en círculo sobre la pieza, overlays sobre el talking head, pantalla completa y vuelta) → `skills/video-assembly` como tres layouts con nombre, con la cámara entrando y saliendo por transición de la familia de la pieza.
-8. **Plantilla de brief en 5 bloques** (qué / elementos / movimiento / datos clave / estilo) + iteraciones de "cambiar 3–4 cosas y decir qué se conserva" → intake de `skills/motion-architect` (reforzar si ya existe por otras fichas).
+8. **Plantilla de brief en 5 bloques** (qué / elementos / movimiento / datos clave / estilo) + iteraciones de "cambiar 3–4 cosas y decir qué se conserva" → intake de `skills/master-motion` (reforzar si ya existe por otras fichas).
 
 **Descartamos:**
 - **Claude Design como motor de producción**: es útil para bocetar el storyboard, pero el render final va por Remotion/HyperFrames con curvas con nombre, determinismo y audio.

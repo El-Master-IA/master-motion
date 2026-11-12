@@ -73,7 +73,7 @@ Construye en vivo una pieza de motion abstracto (esferas, anillos, trazos y tipo
 - Sitio de paletas neón usado en [38:17]: sin nombre en el audio, **no aplica**.
 - Inspiración declarada: Pinterest, Behance, Freepik, Instagram (genérico).
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 1. **"Easy Ease con asas al extremo" = curva por defecto de acciones cortas.** Documentar en `kb/01-easing-y-curvas.md` §1 que F9 + Shift-arrastrar las dos asas equivale a influencia ~85–95 % → `snap` (`0.85, 0, 0.15, 1`) o una variante más dura `snapHard` (`0.9, 0, 0.1, 1`) para coberturas y giros de pocos cuadros. Agregar `snapHard` a `studio/src/lib/motion.ts` solo si `snap` se queda corto al compararlo en un still.
 2. **Jerarquía de nulls → wrappers anidados.** Nueva sección en `kb/08-after-effects.md` ("Nulls: una transformación por envoltorio"): en Remotion, `<NullStack>` con `<AbsoluteFill>` anidados (escala global › rotación › posición), cada uno con su propia curva y su propio `from`. Helper `nullStack()` en `studio/src/lib/motion.ts`. El linter puede avisar cuando un mismo `transform` combina más de dos propiedades animadas con curvas distintas.
 3. **Escala global lenta como cámara mínima.** Agregar a `kb/05-camara-y-profundidad.md` §2 el valor "pull-out 100 → 90 % en 3 s (`glide`) sobre toda la escena mientras pasan acciones cortas". Ofrecerlo como opción `breath` de `CameraRig` (1.00 → 0.90 o 1.00 → 1.06) para cumplir AI-08 sin mover la cámara a mano.

@@ -1,0 +1,5 @@
+[
+  { "id": "despertador", "tipo": "objeto", "descripcion": "A classic twin-bell alarm clock with a blank dial and two plain hands", "tamano": [1024, 1024] },
+  { "id": "lupa", "tipo": "objeto", "descripcion": "A magnifying glass with a round lens and a short thick handle, tilted", "tamano": [1024, 1024] },
+  { "id": "megafono", "tipo": "objeto", "descripcion": "A hand megaphone with a wide cone and a pistol grip, seen from the side", "tamano": [1024, 1024] }
+]

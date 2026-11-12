@@ -51,11 +51,11 @@ Cómo dejar Remotion listo con un solo prompt de instalación y luego hacer piez
 - Skills oficiales de Remotion (`npx remotion skills add`) — no revisado en este análisis.
 - Claude desktop (claude.com/download) — herramienta.
 
-## Qué adopta Estudio Motion
-1. **Plantilla de brief de pieza en la skill `skills/motion-architect` (intake):** composición (id, tamaño, fps, duración) → contenido + verificación web de datos → movimiento por viñetas (cámara, entradas, evolución del objeto, final) → estilo con tokens de marca (hex, fuentes del estudio, nunca Inter por defecto) → datos en archivo aparte → reglas técnicas (kit de `motion.ts`, sin CSS transitions, sin marcas ajenas). Es el antídoto práctico al «brief de adjetivos» (AI-45/46 de las fichas dTWwA2u42tc y vJ8rgCjkjUo).
+## Qué adopta Master Motion
+1. **Plantilla de brief de pieza en la skill `skills/master-motion` (intake):** composición (id, tamaño, fps, duración) → contenido + verificación web de datos → movimiento por viñetas (cámara, entradas, evolución del objeto, final) → estilo con tokens de marca (hex, fuentes del estudio, nunca Inter por defecto) → datos en archivo aparte → reglas técnicas (kit de `motion.ts`, sin CSS transitions, sin marcas ajenas). Es el antídoto práctico al «brief de adjetivos» (AI-45/46 de las fichas dTWwA2u42tc y vJ8rgCjkjUo).
 2. **Datos fuera de la animación (`kb/00-principios.md` + `studio/src/data/`):** cada composición con datos (timelines, cifras, listas) los lee de un JSON validado con zod; los presets reciben los datos por props. Así un cambio de fecha es una línea y no un re-prompt.
 3. **Preset nuevo `TimelineScroller` (`studio/src/components/presets/`):** regla de años con paneo de cámara (usa `CameraRig`), marcador activo con `springs` del kit, año activo grande con `CharCascade`/`MaskTitle`, lista con el ítem activo resaltado, y un slot para un objeto que evoluciona (morph de contorno con `@remotion/paths`). Variantes horizontal y vertical (la cámara baja en 9:16).
-4. **Orientación en todos los presets:** cada preset con escena `-landscape` y `-portrait` y layout que lee `useVideoConfig()`; `scripts/stills.mjs` renderiza ambas para revisar.
+4. **Orientación en todos los presets:** cada preset con escena `-horizontal` y `-portrait` y layout que lee `useVideoConfig()`; `scripts/stills.mjs` renderiza ambas para revisar.
 5. **Skills oficiales de Remotion en el estudio:** comprobar que `studio/` tenga las skills de Remotion (`.claude/skills` o `.agents/skills`) en el `/bootstrap` y anotar en `README.md` (Comandos) que después de instalarlas hay que abrir una sesión nueva en la carpeta del estudio.
 6. **Checklist de cierre de tarea (skill):** `tsc --noEmit` + `eslint` + `scripts/lint-motion.mjs` + stills antes de dar por terminada una composición, como hace Claude en su sesión.
 7. **`kb/07-sonido-y-sync.md`:** dejar como contraejemplo explícito «un whoosh en cada transición» (ver contención en la ficha bQ_8Eu-hWCs).

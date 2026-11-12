@@ -1,39 +1,77 @@
 import { Composition, Folder, useCurrentFrame } from "remotion";
+import { composiciones } from "./compositions";
 import { setAuditFrame } from "./lib/audit";
-import { compositions } from "./compositions";
-import { FORMATS, FPS } from "./lib/formats";
+import { FORMATOS, FPS } from "./lib/formatos";
+import { plantillas } from "./plantillas";
 
-// Envoltorio de auditoría: anota el cuadro absoluto antes de que rendericen los hijos.
-const withAudit = (C: React.FC): React.FC => {
-  const Wrapped: React.FC = () => {
-    setAuditFrame(useCurrentFrame());
-    return <C />;
-  };
-  return Wrapped;
+/**
+ * Registro de Remotion. Cada pieza de `compositions/index.ts` se publica en los formatos que declara,
+ * con el id `<Pieza>-<formato>` (por ejemplo `MasterMotion-vertical`).
+ * Cada composición va envuelta en el reloj de auditoría (lib/audit.ts): en render normal no hace nada.
+ */
+const conReloj = new Map<React.FC, React.FC>();
+const auditada = (Pieza: React.FC): React.FC => {
+  let envuelta = conReloj.get(Pieza);
+  if (!envuelta) {
+    envuelta = () => {
+      setAuditFrame(useCurrentFrame());
+      return <Pieza />;
+    };
+    conReloj.set(Pieza, envuelta);
+  }
+  return envuelta;
 };
 
-const wrapped = new Map<React.FC, React.FC>();
-const audited = (C: React.FC) => {
-  if (!wrapped.has(C)) wrapped.set(C, withAudit(C));
-  return wrapped.get(C)!;
+/** Igual que `auditada`, pero pasa las props (las plantillas de plantillas/ tienen schema). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const conRelojProps = new Map<React.FC<any>, React.FC<Record<string, unknown>>>();
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const auditadaConProps = (Pieza: React.FC<any>): React.FC<Record<string, unknown>> => {
+  let envuelta = conRelojProps.get(Pieza);
+  if (!envuelta) {
+    envuelta = (props) => {
+      setAuditFrame(useCurrentFrame());
+      return <Pieza {...props} />;
+    };
+    conRelojProps.set(Pieza, envuelta);
+  }
+  return envuelta;
 };
 
-export const RemotionRoot: React.FC = () => (
+export const Raiz: React.FC = () => (
   <>
-    {compositions.map((c) => (
+    {composiciones.map((c) => (
       <Folder key={c.id} name={c.id}>
-        {c.formats.map((f) => (
+        {c.formatos.map((f) => (
           <Composition
             key={f}
             id={`${c.id}-${f}`}
-            component={audited(c.component)}
-            durationInFrames={c.durationInFrames}
+            component={auditada(c.componente)}
+            durationInFrames={c.duracion}
             fps={FPS}
-            width={FORMATS[f].width}
-            height={FORMATS[f].height}
+            width={FORMATOS[f].ancho}
+            height={FORMATOS[f].alto}
           />
         ))}
       </Folder>
     ))}
+    <Folder name="Plantillas">
+      {plantillas.map((p) =>
+        p.formatos.map((f) => (
+          <Composition
+            key={`${p.id}-${f}`}
+            id={`${p.id}-${f}`}
+            component={auditadaConProps(p.componente)}
+            schema={p.schema}
+            defaultProps={p.defaultProps}
+            calculateMetadata={({ props }) => ({ durationInFrames: p.duracion(props) })}
+            durationInFrames={p.duracion(p.defaultProps)}
+            fps={FPS}
+            width={FORMATOS[f].ancho}
+            height={FORMATOS[f].alto}
+          />
+        )),
+      )}
+    </Folder>
   </>
 );

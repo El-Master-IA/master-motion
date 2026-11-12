@@ -133,21 +133,17 @@ export const enterStyle = (p: number, distance = 24): React.CSSProperties => ({
 
 export const mix = (p: number, a: number, b: number) => a + (b - a) * p;
 
-// ── Compatibilidad con los componentes heredados de motion-architect ──
-export const ease = {
-  out: curves.arrive,
-  inOut: curves.move,
-  in: curves.leave,
-};
+/**
+ * Tiempo posterizado: congela el cuadro en bloques de `n` (animar "en 2s" o "en 3s").
+ * A 30 fps, n=2 da 15 fps (cel), n=3 da 10 fps (riso, collage, stop motion). kb/13 estilos 5, 6, 13.
+ */
+export const posterizeTime = (frame: number, n = 2) => Math.floor(frame / Math.max(1, n)) * Math.max(1, n);
 
-/** @deprecated usar arrive(). Se mantiene para los componentes heredados. */
-export const progress = (frame: number, start: number, duration: number, easing = ease.out) => {
-  auditEvent(frame, start, { kind: "arrive", duration, curve: "legacy" });
-  return interpolate(frame, [start, start + duration], [0, 1], { easing, ...clamp });
-};
-
-/** @deprecated usar springPreset(). */
-export const springAt = (frame: number, fps: number, delay = 0, config: Partial<SpringConfig> = springs.smooth) => {
-  auditEvent(frame, delay, { kind: "spring", curve: "legacy" });
-  return spring({ frame: frame - delay, fps, config });
+/**
+ * Semilla determinista que cambia cada `cada` cuadros, para texturas vivas (grano, boil, registro).
+ * Con `versiones` recorre un ciclo corto (el line boil clásico usa 2–3 dibujos). kb/13 §2.
+ */
+export const semilla = (frame: number, cada = 2, versiones = 0) => {
+  const i = Math.floor(frame / Math.max(1, cada));
+  return versiones > 0 ? i % versiones : i;
 };

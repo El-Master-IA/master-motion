@@ -53,9 +53,9 @@ No enseña técnica de motion. Lo técnico está en **cómo está montado el pro
 - Curso gratis de After Effects, "5 programas gratis", Discord de Koncepto, cursos de loops, texto, intros y transiciones (enlaces k-to.me) — no aplica (material de principiante y promociones).
 - Enlaces de afiliados de bit.ly (packs y plugins de AE) — no aplica.
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 1. **Definición operativa en la KB** → `kb/00-principios.md`, nueva §0 "Qué hacemos": motion = comunicar **una idea** con gráficos, imagen y audio; el motion designer es responsable de la **puesta en escena** (staging). Check para el brief: cada pieza responde en una línea "qué idea comunica" y "qué proceso explica"; si no, no se anima.
-2. **Campo `tipo` en el brief y en el storyboard** de `skills/motion-architect`, con mapeo a presets:
+2. **Campo `tipo` en el brief y en el storyboard** de `skills/master-motion`, con mapeo a presets:
    - Tipografía cinética → `MaskTitle`, `CharCascade`, `WordRotator`, `KaraokeCaption`.
    - Títulos / idents → `LogoSting`, `Look`, `CameraRig`.
    - HUD / UI → `LineDraw`, `CountUp`, `GlitchHit`, `LowerThird`.

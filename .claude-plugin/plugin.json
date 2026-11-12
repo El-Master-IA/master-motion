@@ -1,8 +1,10 @@
 {
-  "name": "estudio-motion",
-  "version": "0.0.1",
-  "description": "Estudio propio de motion graphics: Remotion, Blender y HyperFrames con una base de conocimiento de motion design profesional.",
-  "author": { "name": "Alexander Cast", "email": "jacsolucionesgraficas@gmail.com" },
+  "name": "master-motion",
+  "version": "0.1.0-dev",
+  "description": "Master Motion: motion graphics con criterio de motion designer, dirigidos con Claude Code. Remotion, Blender, HyperFrames y After Effects, con KB, presets, linter y auditoría anti-look-IA.",
+  "author": { "name": "Alexander Cast", "email": "jacsolucionesgraficas@gmail.com", "url": "https://github.com/AlexanderKast" },
+  "homepage": "https://github.com/AlexanderKast/master-motion",
+  "repository": "https://github.com/AlexanderKast/master-motion",
   "license": "MIT",
-  "keywords": ["remotion", "motion-graphics", "blender", "hyperframes", "video", "animation"]
+  "keywords": ["remotion", "motion-graphics", "after-effects", "blender", "hyperframes", "video", "animation", "el-master-ia"]
 }

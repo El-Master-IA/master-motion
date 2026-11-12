@@ -1,6 +1,6 @@
 import { Img, Loop, OffthreadVideo, useCurrentFrame, useVideoConfig } from "remotion";
 import { springPreset } from "../../lib/motion";
-import { useScale } from "../../lib/useScale";
+import { useEscala } from "../../lib/escala";
 
 type Props = {
   src: string; // staticFile(...) o URL. Video con alfa (ProRes 4444 / WebM VP9) o imagen PNG.
@@ -19,7 +19,7 @@ type Props = {
 export const BlenderLayer: React.FC<Props> = ({ src, kind = "video", width = 620, delay = 0, shadow = true, loopFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { u } = useScale();
+  const { u } = useEscala();
   const s = springPreset(frame, fps, "heavy", delay);
   const w = width * u;
   return (

@@ -1,0 +1,22 @@
+{
+  "nombre": "Master Motion",
+  "firma": "Motion con criterio de motion designer.",
+  "origen": "Paleta de El Master IA / La Bóveda del Master (tokens del sitio, 2026-11-07)",
+  "colores": {
+    "fondo": "#050705",
+    "superficie": "#10160C",
+    "linea": "#24301C",
+    "texto": "#F7FEE7",
+    "suave": "#A8B39F",
+    "acento": "#A3E635",
+    "acentoProfundo": "#3F6212",
+    "acentoClaro": "#ECFCCB",
+    "sombraCalida": "#0B1406"
+  },
+  "fuentes": {
+    "titulo": "Space Grotesk",
+    "texto": "Inter",
+    "mono": "JetBrains Mono"
+  },
+  "radios": { "chico": 12, "medio": 16, "grande": 24 }
+}

@@ -1,7 +1,7 @@
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { brand } from "../../brand/brand";
+import { marca } from "../../marca/marca";
 import { arrive, inertialBounce, mix } from "../../lib/motion";
-import { useScale } from "../../lib/useScale";
+import { useEscala } from "../../lib/escala";
 
 type Props = {
   to: number;
@@ -22,14 +22,14 @@ type Props = {
 export const CountUp: React.FC<Props> = ({ to, from = 0, prefix = "", suffix = "", decimals = 0, label, delay = 0, duration = 40 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { u } = useScale();
+  const { u } = useEscala();
   const p = arrive(frame, delay, duration, "arriveSoft");
   const value = mix(p, from, to);
   const bounce = inertialBounce(frame - (delay + duration * 0.8), fps, 0.05);
   const bar = arrive(frame, delay + 6, duration, "arriveSoft");
   const labelIn = arrive(frame, delay + 10, 16);
   return (
-    <div style={{ fontFamily: brand.fontDisplay, color: brand.colors.text }}>
+    <div style={{ fontFamily: marca.fuenteTitulo, color: marca.colores.texto }}>
       <div
         style={{
           fontSize: 260 * u,
@@ -43,17 +43,17 @@ export const CountUp: React.FC<Props> = ({ to, from = 0, prefix = "", suffix = "
       >
         {prefix}
         {value.toLocaleString("es-CO", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
-        <span style={{ color: brand.colors.accent }}>{suffix}</span>
+        <span style={{ color: marca.colores.acento }}>{suffix}</span>
       </div>
-      <div style={{ height: 10 * u, width: 520 * u, background: `${brand.colors.text}1f`, marginTop: 28 * u, borderRadius: 2 }}>
-        <div style={{ height: "100%", width: `${bar * 100}%`, background: brand.colors.accent, borderRadius: 2 }} />
+      <div style={{ height: 10 * u, width: 520 * u, background: `${marca.colores.texto}1f`, marginTop: 28 * u, borderRadius: 2 }}>
+        <div style={{ height: "100%", width: `${bar * 100}%`, background: marca.colores.acento, borderRadius: 2 }} />
       </div>
       {label ? (
         <div
           style={{
-            fontFamily: brand.fontBody,
+            fontFamily: marca.fuenteTexto,
             fontSize: 38 * u,
-            color: brand.colors.muted,
+            color: marca.colores.suave,
             marginTop: 22 * u,
             opacity: Math.min(1, labelIn / 0.6),
             transform: `translateY(${(1 - labelIn) * 16 * u}px)`,

@@ -36,7 +36,7 @@
 - **Vercel** (Ship keynotes): tipografía grande, monocromo + acento, cortes en beat.
 - **Nike / Adidas** (campañas): energía, cortes rápidos, contraste de ritmo, SFX de impacto.
 
-**Método de desmontaje** (usar el agente `motion-architect:reference-analyst` en local): descargar → extraer frames cada 2 f → medir duraciones de entrada, stagger, curvas percibidas (posición vs frame), cortes por minuto, paleta, tipografía → escribir motion spec JSON.
+**Método de desmontaje** (usar el agente `analista-referencias` en local): descargar → extraer frames cada 2 f → medir duraciones de entrada, stagger, curvas percibidas (posición vs frame), cortes por minuto, paleta, tipografía → escribir motion spec JSON.
 
 ## 4. Herramientas y repos (para leer código)
 

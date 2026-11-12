@@ -1,7 +1,7 @@
 import { interpolateColors, useCurrentFrame } from "remotion";
-import { brand } from "../../brand/brand";
+import { marca } from "../../marca/marca";
 import { arrive } from "../../lib/motion";
-import { useScale } from "../../lib/useScale";
+import { useEscala } from "../../lib/escala";
 
 type Props = {
   before: string;
@@ -18,18 +18,18 @@ type Props = {
  */
 export const MarkerHighlight: React.FC<Props> = ({ before, mark, after = "", delay = 10, size = 84 }) => {
   const frame = useCurrentFrame();
-  const { u } = useScale();
+  const { u } = useEscala();
   const p = arrive(frame, delay, 12);
   const textIn = arrive(frame, 0, 16, "arriveGentle");
   return (
     <div
       style={{
-        fontFamily: brand.fontDisplay,
+        fontFamily: marca.fuenteTitulo,
         fontWeight: 700,
         fontSize: size * u,
         lineHeight: 1.15,
         letterSpacing: "-0.03em",
-        color: brand.colors.text,
+        color: marca.colores.texto,
         maxWidth: 1400 * u,
         opacity: Math.min(1, textIn / 0.6),
         transform: `translateY(${(1 - textIn) * 20 * u}px)`,
@@ -41,13 +41,13 @@ export const MarkerHighlight: React.FC<Props> = ({ before, mark, after = "", del
           style={{
             position: "absolute",
             inset: "8% -0.12em 2% -0.12em",
-            background: brand.colors.accent,
+            background: marca.colores.acento,
             transform: `scaleX(${p}) skewX(-8deg)`,
             transformOrigin: "0% 50%",
             borderRadius: 3,
           }}
         />
-        <span style={{ position: "relative", color: interpolateColors(p, [0.3, 0.7], [brand.colors.text, brand.colors.background]) }}>
+        <span style={{ position: "relative", color: interpolateColors(p, [0.3, 0.7], [marca.colores.texto, marca.colores.fondo]) }}>
           {mark}
         </span>
       </span>{" "}

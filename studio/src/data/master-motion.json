@@ -1,0 +1,10 @@
+{
+  "referentes": 16,
+  "archivosKb": 14,
+  "presets": 20,
+  "reglasLinter": 13,
+  "reglasAuditoria": 7,
+  "blenderGpuSegPorCuadro": 3.1,
+  "blenderCpuSegPorCuadro": 105,
+  "fuente": "Medido en el repo y en servidor-casa el 2026-11-07"
+}

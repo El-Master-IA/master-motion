@@ -76,17 +76,64 @@ type Finding = {id: string; level: 'error' | 'warning' | 'info'; file: string; l
 | ID | Tell | Qué hacer | Cómo se verifica |
 |---|---|---|---|
 | AI-33 | Recortes (frutas, objetos) pegados alrededor del producto con la misma sombra | Objetos en la misma escena de Blender con la misma luz, o foto real con sombra coherente | Revisión humana |
-| AI-45 | Brief sin reglas, marca, referencias ni revisión ("vistoso, moderno, oscuro") | Preflight de 4 insumos y brief en 5 bloques (skill `motion-architect`) | Puerta 1 de la skill |
+| AI-45 | Brief sin reglas, marca, referencias ni revisión ("vistoso, moderno, oscuro") | Preflight de 4 insumos y brief en 5 bloques (skill `master-motion`) | Puerta 1 de la skill |
 | AI-46 | El titular repite lo que dice el subtítulo o la voz | El texto grande lleva el dato o la palabra clave; la voz cuenta el resto | Revisión humana |
 | AI-47 | Datos, cifras o gráficas dentro de un clip generado | Se dibujan en código desde el JSON de datos (`CountUp`, `LineDraw`) | Revisión humana |
 | AI-48 | Texto que asoma antes de su entrada | Máscara u ocultar hasta el inicio | Fotogramas de control; pendiente en `motion-audit` |
+
+## 5b. Tells de dirección de arte (lección de la demo v0.1.0, 2026-11-07)
+
+La primera versión de la demo pasó el linter y la auditoría en 0 y aun así se veía "igual que todo". El linter caza
+errores de **oficio** (curvas, tiempos, fuentes); estos son errores de **dirección de arte** y solo los frena la
+puerta de estilo (style card + styleframes aprobados, skill `master-motion` paso 2b):
+
+| ID | Tell | Qué hacer en su lugar |
+|---|---|---|
+| AI-49 | La pieza es una sucesión de tarjetas de texto sobre un mismo fondo oscuro | Cada escena con una imagen protagonista distinta; el texto acompaña, no es la escena |
+| AI-50 | Todo abstracto: sin foto, material, objeto, textura física ni metraje real | Material real del producto o del proceso (capturas reales, render 3D con luz, papel, objetos) |
+| AI-51 | Se dice lo que el producto hace en vez de mostrarlo funcionando | Prueba visual: el producto trabajando en cuadro, el antes y el después |
+| AI-52 | Una sola composición repetida (titular arriba a la izquierda, mismo tamaño) | Sistema de layouts con contraste de escala y de valor (claro/oscuro) entre escenas |
+| AI-53 | Paleta de "dark mode de herramienta dev" por defecto | Decidir la paleta desde la referencia y la idea, no desde la interfaz |
+| AI-54 | Sin referencia visual: la dirección sale del modelo | Mínimo 2 referencias visuales aprobadas antes de diseñar |
 
 ## 6. Qué herramienta verifica qué
 
 - `scripts/lint-motion.mjs` (estático): AI-01, AI-02, AI-05, AI-06, AI-07, AI-10, AI-20, AI-21, AI-22, AI-24, CURVE-01, T-01 y **F-01** (fuente no cargada).
 - `scripts/motion-audit.mjs` (dinámico, renderiza sin guardar imágenes): AI-02, AI-04, AI-11, **D-01** (densidad por género) y sonido **S-01** (risers), **S-02** (whoosh largos), **S-03** (gestos por 10 s), **S-04** (sonido tapado por un hit).
 - `scripts/stills.mjs`: fotogramas de control, hoja de storyboard y cierre de bucle.
-- `scripts/verify.mjs`: corre todo lo anterior en orden.
+- `scripts/critica/medir-pieza.sh` (sobre el **render**, con flujo óptico por zonas): mide lo que se ve moverse, no lo que el código dice. Marca **AI-01** (velocidad constante de punta a punta), **V-01** (frenada en seco: termina a más del 70 % de su velocidad con el elemento a la vista, o cae a menos del 35 % de un cuadro al siguiente), **V-02** (salida en seco: la mitad o más del contenido desaparece en un solo cuadro, sin salida ni transición; cuenta también los cuadros vacíos que deja), **AI-02** (tres o más grupos separados arrancan en el mismo cuadro), **D-01** (hueco sin eventos nuevos sobre el umbral del género, el mismo de `motion-audit`), **AI-08** (cuadro congelado, sin deriva, más de 2 s), **AI-09** (más de 30 px/f: confirmar el blur en la tira), **L-01** (contenido que llega y se va antes del hold de lectura, `readingHold`) y **AI-44** (hold final de menos de 1,5 s).
+- `agents/critico-motion.md` (mira el render medido): historia, mirada, oficio (los 12 principios de `kb/00`), acabado y **AI-49 a AI-54**, que ninguna herramienta de código puede ver. Devuelve puntajes, los 5 peores momentos y veredicto.
+- `scripts/verify.mjs`: corre el linter, las pruebas y la auditoría en orden; con `--render <mp4>` suma la medición del render.
+
+### 6.1 El bucle: construir → medir → criticar → corregir
+
+Las cuatro herramientas miran cosas distintas y ninguna reemplaza a otra. La demo v0.1.0 pasó las dos primeras en 0 y se veía igual que todo (§5b): por eso el cierre de una pieza es el veredicto del crítico, no el verde del linter.
+
+| Paso | Herramienta | Qué mira | Qué no puede ver |
+|---|---|---|---|
+| Construir | `lint-motion.mjs` | El código: curvas, fuentes, colores, staggers escritos | Si el resultado se mueve bien |
+| Construir | `motion-audit.mjs` | Los eventos que emiten los helpers del kit: cuándo arranca cada animación y cada sonido | Lo que no pasa por el kit (CSS a mano, video, 3D) y cómo se ve |
+| Medir | `critica/medir-pieza.sh` | Los píxeles del render: velocidad real por zona, cuadro a cuadro | Si la historia se entiende; qué es texto y qué no |
+| Criticar | agente `critico-motion` | Hoja de contactos, tiras y medición: rúbrica de 5 criterios | Nada que no esté en una imagen o un número (no lee el código antes de puntuar) |
+| Corregir | quien construye | Los 5 peores momentos, cada uno con tiempo, causa y corrección | — |
+
+```
+ssh servidor-casa 'cd /srv/data/repos/master-motion/studio && npx remotion render src/index.ts <Pieza>-<formato> out/<pieza>.mp4'
+scripts/critica/medir-pieza.sh studio/out/<pieza>.mp4 --genre <género> --host servidor-casa
+# agente critico-motion sobre studio/out/critica/<pieza>/  →  critica.json
+# corregir los peores momentos, volver a renderizar y repetir hasta "pasa"
+```
+
+Reglas del bucle:
+
+1. **Quien construye no critica.** El crítico es un agente aparte, sin el storyboard ni el código delante al puntuar historia y mirada.
+2. **Umbral por defecto:** promedio ≥ 4,0 y ningún criterio por debajo de 3. Se puede cambiar por pieza, antes de criticar, no después.
+3. **La medición es una estimación.** El flujo óptico no distingue un fundido de una aparición en seco, no ve dentro de un color plano se confunde donde dos objetos se cruzan y lee una máscara que termina de revelar o un barrido de luz como un objeto que frena en seco (falsos V-01 y AI-09). Cada hallazgo trae su tira (`tiras/hallazgo_NN.jpg`): si la tira lo contradice, gana la tira.
+4. **Contra un referente:** `medir-pieza.sh <render> --referente <carpeta del referente>` agrega `comparacion` (ritmo, formas de movimiento, eventos por 10 s) y `lado-a-lado.jpg` con los mismos momentos de las dos piezas; el crítico en modo `comparar` dice qué tiene el cuadro del referente que el nuestro no.
+5. **Lectura:** con `tesseract` (instalado en servidor-casa) el script cuenta las palabras nuevas de cada llegada, por zona, y marca L-01 contra `max(1, 0,4 + palabras / 3,5)` s (`02-tiempos.md` §3). El OCR se equivoca con texto pequeño o a medio revelar, así que deja un cuadro de cada llegada en `estados/` y el crítico confirma el conteo. Sin `tesseract` (por ejemplo, midiendo en el PC) L-01 queda como aviso informativo y las cuenta el crítico.
+6. **Tres vueltas sin pasar** es señal de que el problema es de guion o de dirección de arte, no de curvas: se vuelve a la puerta de estilo, no se sigue puliendo.
+
+El medidor tiene su propia prueba con un clip sintético de errores conocidos: `python3 scripts/critica/prueba-sintetica.py` (lineal, tres arranques a la vez, cuadro congelado, frenazo, salida en seco, final sin hold).
 
 ## Fuentes
 

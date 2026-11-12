@@ -1,7 +1,7 @@
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { brand } from "../../brand/brand";
+import { marca } from "../../marca/marca";
 import { tween } from "../../lib/motion";
-import { useScale } from "../../lib/useScale";
+import { useEscala } from "../../lib/escala";
 
 type Props = { children: React.ReactNode; label?: string; at?: number };
 
@@ -12,23 +12,23 @@ type Props = { children: React.ReactNode; label?: string; at?: number };
  */
 export const SplitReveal: React.FC<Props> = ({ children, label = "", at = 24 }) => {
   const frame = useCurrentFrame();
-  const { u } = useScale();
+  const { u } = useEscala();
   const p = tween(frame, at, 16, "snap");
   const labelOut = tween(frame, at - 4, 8, "leave");
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ transform: `scale(${1.08 - 0.08 * p})` }}>{children}</AbsoluteFill>
-      <AbsoluteFill style={{ top: 0, height: "50.2%", background: brand.colors.surface, transform: `translateY(${-p * 100}%)` }} />
-      <AbsoluteFill style={{ top: "49.8%", height: "50.2%", background: brand.colors.surface, transform: `translateY(${p * 100}%)` }} />
+      <AbsoluteFill style={{ top: 0, height: "50.2%", background: marca.colores.superficie, transform: `translateY(${-p * 100}%)` }} />
+      <AbsoluteFill style={{ top: "49.8%", height: "50.2%", background: marca.colores.superficie, transform: `translateY(${p * 100}%)` }} />
       <AbsoluteFill style={{ justifyContent: "center", paddingLeft: 120 * u, opacity: 1 - labelOut }}>
         <div
           style={{
-            fontFamily: brand.fontBody,
+            fontFamily: marca.fuenteTexto,
             fontWeight: 600,
             fontSize: 30 * u,
             letterSpacing: "0.3em",
             textTransform: "uppercase",
-            color: brand.colors.muted,
+            color: marca.colores.suave,
             transform: `translateY(${-labelOut * 20 * u}px)`,
           }}
         >

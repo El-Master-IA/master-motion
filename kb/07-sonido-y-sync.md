@@ -120,6 +120,35 @@ Reglas: sin repetir el mismo archivo de SFX > 3 veces seguidas (variar pitch ±2
 - **Música al final:** se prueban 3 opciones sin tocar la imagen.
 - **Master:** `scripts/master.sh` deja −14 LUFS y −1 dBTP, y reporta silencios para comparar con el plan de voz. El audio de metraje original se remezcla con `--audio` sin tocar su ganancia.
 
+## 8. DB de SFX y música del estudio (2026-11-07)
+
+**DB de SFX** (`studio/public/sfx-db/index.json`, 512 sonidos, 18 roles): 252 sonidos de earshot generados en código
+(MIT) y 260 CC0 (Kenney, opengameart). Cada entrada tiene id, archivo, categoría, roles, descripción, duración,
+momento del pico, ataque, brillo, nota, pico en dBFS y licencia.
+
+- Buscar: `node scripts/sfx-db/buscar.mjs whoosh` · `--rol hit --max 0.5` · `--roles`.
+- **Paleta por pieza** (`studio/src/marca/sonido.json`): un sonido por rol y su nivel en dB. Un solo kit por pieza; no
+  se mezclan librerías dentro de una pieza.
+- En la composición: `sfx(frame, "hit", cuadro, { keep: true })`; con `id` se elige un sonido concreto de la DB.
+- **Cama de sonido:** `motion-audit` escribe `studio/out/audit/<comp>.sfx-cues.json` y, en servidor-casa,
+  `scripts/sfx-db/cama.py <cues> -o cama.wav [--musica pista.flac]` coloca el **pico** de cada sonido en el cuadro del
+  gesto, aplica los niveles de la paleta y baja la música 9 dB antes de cada hit. Con locución, `--voz <audio>` la
+  mezcla encima (pico −3 dBFS) para que el master no la pierda. Después:
+  `scripts/master.sh pieza.mp4 --audio cama.wav`.
+- Reconstruir la DB (servidor, venv de earshot): `python scripts/sfx-db/build.py /srv/data/master-motion-sfx/db`.
+- Chequeo: `node scripts/sfx-db/check.mjs` (corre dentro de `verify`).
+
+**Música con ACE-Step 1.5** (MIT, uso comercial de lo generado permitido), instalada en servidor-casa en
+`/srv/data/ace-step/ACE-Step-1.5`, modelo DiT 2B turbo con el LM de 1,7B (recomendado para 16 GB de VRAM):
+
+```bash
+/srv/data/ace-step/ACE-Step-1.5/.venv/bin/python scripts/musica/generar.py   --descripcion "minimal electronic, warm analog synths, confident, tight drums" --bpm 112 --duracion 22   --opciones 3 --salida studio/out/musica/<pieza>
+```
+
+Deja 3 opciones en FLAC con su tonalidad y semilla. Se elige una al final sin tocar la imagen. La descripción va en
+inglés: género, ánimo, instrumentos y energía; nada de nombres de artistas. Si ollama tiene un modelo cargado en la GPU,
+hay que liberarla antes. Respaldo pago: `audio_music_generate` de Magnific, solo con aprobación.
+
 ## Fuentes
 
 - Remotion — `visualizeAudio()`: https://www.remotion.dev/docs/visualize-audio (consultado 2026-11-07)
@@ -130,3 +159,5 @@ Reglas: sin repetir el mismo archivo de SFX > 3 veces seguidas (variar pitch ±2
 - AES TD1008 — Recommendations for Loudness of Internet Audio Streaming (recomienda entregar ~−16 LUFS; plataformas como YouTube/Spotify normalizan a ~−14): https://aes.org/community/technical-council/technical-document-aestd1008/ (consultado 2026-11-07)
 - Telos Alliance — Understanding Loudness for Streaming Audio: https://docs.telosalliance.com/docs/understanding-loudness-for-streaming-audio (consultado 2026-11-07)
 - HyperFrames — media controlada por el runtime (no hacer `play()`/`currentTime` desde GSAP): https://hyperframes.heygen.com/guides/gsap-animation (consultado 2026-11-07)
+- Leon Lin — earshot (bank, kits, launch preset), commit 4ac3d2a: https://github.com/Leonxlnx/earshot (consultado 2026-11-07)
+- ACE-Step — ACE-Step 1.5 (README, INFERENCE.md, licencia MIT), commit ca1e85f: https://github.com/ace-step/ACE-Step-1.5 (consultado 2026-11-07)

@@ -1,8 +1,8 @@
 {
-  "name": "estudio-motion-studio",
+  "name": "master-motion-studio",
   "version": "0.1.0",
   "private": true,
-  "description": "Remotion studio for Motion Architect",
+  "description": "Estudio Remotion de Master Motion",
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render",
@@ -19,10 +19,12 @@
     "@remotion/paths": "4.0.533",
     "@remotion/renderer": "4.0.533",
     "@remotion/transitions": "4.0.533",
+    "@remotion/zod-types": "4.0.533",
     "lottie-web": "5.13.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "remotion": "4.0.533"
+    "remotion": "4.0.533",
+    "zod": "4.5.4"
   },
   "devDependencies": {
     "@types/react": "^19.2.0",

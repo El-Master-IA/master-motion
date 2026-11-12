@@ -1,0 +1,52 @@
+{
+  "pieza": "AgenteIA",
+  "formato": "vertical",
+  "bocetos": "assets/agente-ia-boceto",
+  "beats": [
+    {
+      "id": "01-pides",
+      "acto": "problema",
+      "voz": "Le pides algo a un chatbot y te responde con un texto. Muy bonito, pero el trabajo sigue ahí, esperándote.",
+      "cue": "pides",
+      "se_ve": "La nota de la tarea entra; el monitor devuelve una hoja llena de renglones; la nota sigue con la casilla vacía.",
+      "diagrama": "Monitor (chatbot) + hoja de texto + nota pendiente.",
+      "anotacion": "Círculo sobre la casilla vacía de la nota en «ahí»."
+    },
+    {
+      "id": "02-vuelta",
+      "acto": "tensión",
+      "voz": "Porque un chatbot solo hace una cosa: recibe una pregunta y devuelve una respuesta. Una sola vuelta.",
+      "cue": "porque",
+      "se_ve": "Bajo el monitor se dibuja la línea pregunta → modelo → respuesta.",
+      "diagrama": "Tres nodos en fila.",
+      "anotacion": "Llave «una vuelta» bajo la fila en «sola»."
+    },
+    {
+      "id": "03-herramientas",
+      "acto": "tensión",
+      "voz": "Un agente es el mismo modelo, pero con algo más: herramientas para actuar y permiso para repetir.",
+      "cue": "agente",
+      "se_ve": "La cámara baja a la pizarra: el nodo «modelo» y los recortes de herramientas que llegan a su alrededor.",
+      "diagrama": "Modelo + 4 herramientas.",
+      "anotacion": "Callout «herramientas» sobre los recortes en «herramientas»."
+    },
+    {
+      "id": "04-rueda",
+      "acto": "revelación",
+      "voz": "Piensa, actúa, mira qué pasó y vuelve a empezar. Da vueltas hasta que la tarea queda hecha.",
+      "cue": "piensa",
+      "se_ve": "La rueda se dibuja alrededor del modelo con tres paradas; la nota la recorre y en la última vuelta se marca la casilla.",
+      "diagrama": "Bucle completo; casilla marcada.",
+      "anotacion": "Círculo de énfasis sobre la casilla marcada en «hecha»."
+    },
+    {
+      "id": "05-diferencia",
+      "acto": "cierre",
+      "voz": "Esa es la diferencia: el chatbot te dice cómo se hace. El agente lo hace.",
+      "cue": "diferencia",
+      "se_ve": "La cámara abre a las dos zonas: arriba la línea y la hoja; abajo la rueda y la nota hecha.",
+      "diagrama": "Línea frente a rueda.",
+      "anotacion": "Subrayado doble de «lo hace» en el segundo «hace»."
+    }
+  ]
+}

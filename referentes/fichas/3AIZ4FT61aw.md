@@ -115,16 +115,16 @@ Cómo conectar Claude Desktop a After Effects por MCP para que construya composi
 | ElevenLabs v4 con audio tags (vía Artlist) | no aplica directo; tenemos ElevenLabs propio |
 | Premiere Pro (XML de AE → Premiere) | no aplica al estudio (sin Premiere en el pipeline) |
 
-## Qué adopta Estudio Motion
+## Qué adopta Master Motion
 1. **Documentar el puente Claude ↔ AE** como opción de salida "proyecto .aep editable" para clientes que lo exijan → `kb/08-after-effects.md`, nueva sección "9. Puente MCP con After Effects": requisitos (Node ≥ 24, permiso de scripts, Claude Desktop, sin diálogos modales, carpetas conectadas), arquitectura inferida, límites (undo por build, stills ≠ movimiento, cuelgues con efectos pesados) y la tarea pendiente de identificar el paquete. Remotion/HyperFrames sigue siendo el camino por defecto.
 2. **Preset nuevo `FollowTrail`**: N elementos que leen la posición de un líder con `f(frame - i*delay)` y tamaño/color por `random(seed+i)` → `studio/src/components/presets/FollowTrail.tsx`, base en `kb/08` §0 (`valueAtTime`). Regla para no caer en AI-30: el rastro debe dibujar una trayectoria con sentido (logo, flecha, ruta de producto), no orbes decorativos.
 3. **Tracking por CV en el servidor** → script `scripts/track-points.py` (servidor-casa, GPU): puntos/cajas por cuadro, suavizado (One-Euro o Savitzky-Golay), salida `track.json` con `{frame, x, y, w, h}`. Consumido por un **preset nuevo `TrackedCallout`** (corchetes de bloqueo + `LowerThird` + `CountUp` para precio rodante + badge de rebaja). Entradas en downbeat según `kb/07` §2.
-4. **Autoverificación por stills** en la skill `skills/motion-architect`: antes de entregar, `scripts/stills.mjs` en frames clave + chequeo de recortes (elemento que toca el borde del cuadro o de su contenedor, glow cortado). Complementar con lo que ellos no tienen: el linter dinámico (`kb/10` AI-02/04/11) para juzgar tiempos, porque los stills no juzgan easing.
+4. **Autoverificación por stills** en la skill `skills/master-motion`: antes de entregar, `scripts/stills.mjs` en frames clave + chequeo de recortes (elemento que toca el borde del cuadro o de su contenedor, glow cortado). Complementar con lo que ellos no tienen: el linter dinámico (`kb/10` AI-02/04/11) para juzgar tiempos, porque los stills no juzgan easing.
 5. **Verificación de fuentes** → script `scripts/check-fonts.mjs`: cada `fontFamily` usada debe estar cargada (`@remotion/fonts`/`@remotion/google-fonts`) y no caer a fallback; reporte de fuente faltante con la candidata más cercana. Evita el error que el autor tuvo que pedir corregir.
-6. **Brief completo antes de construir** (voz, estilo cinético, energía, visuales por escena, texto literal entre comillas) → plantilla en `kb/11-referentes.md` §5 y paso obligatorio del intake de `skills/motion-architect`. Notas de revisión con formato conservar / cambiar / por qué / qué quiero.
+6. **Brief completo antes de construir** (voz, estilo cinético, energía, visuales por escena, texto literal entre comillas) → plantilla en `kb/11-referentes.md` §5 y paso obligatorio del intake de `skills/master-motion`. Notas de revisión con formato conservar / cambiar / por qué / qué quiero.
 7. **Sonido al final, con 3 opciones de música y sin SFX caricaturescos en piezas de UI** → `kb/07-sonido-y-sync.md` §5: "pop de burbuja" solo en piezas lúdicas; UI = clicks secos. Chequeo de mezcla automático (pico/LUFS) antes de mostrar → `skills/video-assembly`.
 8. **Voz con ElevenLabs y audio tags** (pausas, énfasis) como respuesta a AI-42 → `kb/07` §1 paso 1.
-9. **Higiene de costo**: un chat nuevo por proyecto y presupuesto de tokens por pieza → `skills/motion-architect` (nota de sesión) y `README.md` (sección de uso).
+9. **Higiene de costo**: un chat nuevo por proyecto y presupuesto de tokens por pieza → `skills/master-motion` (nota de sesión) y `README.md` (sección de uso).
 
 **Descartamos:**
 - Depender del **MCP de Artlist** (suscripción y login): ya tenemos Magnific/Higgsfield/ElevenLabs y librería propia de SFX.

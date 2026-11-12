@@ -1,6 +1,6 @@
 # 00 · Principios de motion profesional
 
-> Borrador KB `estudio-motion`. Reglas accionables, no teoría. Cada regla tiene un **check** que un humano o un linter puede verificar.
+> Borrador KB `master-motion`. Reglas accionables, no teoría. Cada regla tiene un **check** que un humano o un linter puede verificar.
 
 ## 1. Los 12 principios de Disney, traducidos a motion graphics
 

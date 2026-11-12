@@ -6,9 +6,14 @@
  *   node scripts/stills.mjs MaskTitle,CountUp       solo esos presets
  *   node scripts/stills.mjs --comp <Id> --at 0.5,2,3.5
  *                                                   stills en esos segundos + hoja de contactos
+ *   node scripts/stills.mjs --comp <Id> --cada 0.5  un still cada 0,5 s de toda la composición
+ *     … --props '{"variante":"papel-tinta"}'        input props (plantillas con schema); también ruta a un .json
+ *     … --out antes                                 nombre de la carpeta de salida (por defecto, el id): sirve para
+ *                                                   guardar un «antes» y un «después» sin que se pisen
  *   node scripts/stills.mjs --storyboard <Id>       un still por escena de studio/storyboards/<Id>.json
  *                                                   ({"comp": "<Id>-vertical", "scenes": [{"name": "Gancho", "at": 1.2}, ...]})
- *                                                   + hoja de contactos: es la puerta de storyboard
+ *                                                   + hoja de contactos de la animática o de la pieza ya armada
+ *                                                   (la hoja de bocetos de la puerta 2 es scripts/storyboard.mjs)
  *   node scripts/stills.mjs --loop <Id>             compara el cuadro 0 con el último (SSIM ≥ 0.98): el bucle cierra
  *
  * Correr en servidor-casa para lotes grandes. Sale 1 si algo falla.
@@ -18,12 +23,13 @@ import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { sheet } from "./lib/hoja.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const studio = join(root, "studio");
 const require = createRequire(join(studio, "package.json"));
 const { bundle } = require("@remotion/bundler");
-const { getCompositions, renderStill } = require("@remotion/renderer");
+const { getCompositions, renderStill, selectComposition } = require("@remotion/renderer");
 
 const arg = (name) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -31,6 +37,9 @@ const arg = (name) => {
 };
 const outDir = join(studio, "out/stills");
 mkdirSync(outDir, { recursive: true });
+
+const propsArg = arg("props");
+const inputProps = propsArg ? JSON.parse(existsSync(propsArg) ? readFileSync(propsArg, "utf8") : propsArg) : {};
 
 const serveUrl = await bundle({ entryPoint: join(studio, "src/index.ts"), onProgress: () => {} });
 const comps = await getCompositions(serveUrl, { logLevel: "error" });
@@ -41,22 +50,9 @@ const findComp = (id) => {
 };
 const still = async (comp, frame, output) => {
   const f = Math.min(comp.durationInFrames - 1, Math.max(0, Math.round(frame)));
-  await renderStill({ composition: comp, serveUrl, output, frame: f, logLevel: "error" });
+  await renderStill({ composition: comp, serveUrl, output, frame: f, logLevel: "error", inputProps });
   return f;
 };
-// Hoja de contactos con ffmpeg: 4 columnas, cuadros a 480 px.
-const sheet = (files, output) => {
-  const n = files.length;
-  const cols = Math.min(4, n);
-  const inputs = files.flatMap((f) => ["-i", f]);
-  const scaled = files.map((_, i) => `[${i}]scale=480:-2[s${i}]`).join(";");
-  // Posición de cada celda: columna × ancho, fila × alto (todas miden lo mismo).
-  const cells = files.map((_, i) => `${i % cols ? Array(i % cols).fill("w0").join("+") : "0"}_${Math.floor(i / cols) ? Array(Math.floor(i / cols)).fill("h0").join("+") : "0"}`).join("|");
-  const filter = n === 1 ? `${scaled};[s0]copy[o]` : `${scaled};${files.map((_, i) => `[s${i}]`).join("")}xstack=inputs=${n}:layout=${cells}:fill=black[o]`;
-  const r = spawnSync("ffmpeg", ["-loglevel", "error", "-y", ...inputs, "-filter_complex", filter, "-map", "[o]", output], { stdio: "inherit" });
-  return r.status === 0;
-};
-
 let failed = 0;
 
 if (arg("loop")) {
@@ -83,11 +79,15 @@ if (arg("comp") || arg("storyboard")) {
     shots = sb.scenes.map((s, i) => ({ name: `${String(i + 1).padStart(2, "0")}-${s.name}`, at: s.at }));
   } else {
     comp = findComp(arg("comp"));
-    const at = (arg("at") ?? "").split(",").filter(Boolean).map(Number);
-    if (!at.length) throw new Error("Usa --at 0.5,2,3.5 (segundos)");
+    // Las props valen solo para esta composición (cada plantilla tiene su schema): se resuelve aparte, con su duración.
+    if (propsArg) comp = await selectComposition({ serveUrl, id: comp.id, inputProps, logLevel: "error" });
+    const cada = Number(arg("cada") ?? 0);
+    const total = comp.durationInFrames / comp.fps;
+    const at = cada > 0 ? Array.from({ length: Math.ceil(total / cada) }, (_, i) => Number((i * cada).toFixed(3))) : (arg("at") ?? "").split(",").filter(Boolean).map(Number);
+    if (!at.length) throw new Error("Usa --at 0.5,2,3.5 (segundos) o --cada 0.5");
     shots = at.map((t) => ({ name: `t${t}s`, at: t }));
   }
-  const dir = join(outDir, comp.id);
+  const dir = join(outDir, arg("out") ?? comp.id);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const files = [];
@@ -112,7 +112,7 @@ const only = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv
 for (const p of manifest.filter((m) => !only || only.includes(m.id))) {
   const out = join(outDir, `${p.id}.png`);
   try {
-    await still(findComp(`Preset-${p.id}-landscape`), p.still, out);
+    await still(findComp(`Preset-${p.id}-horizontal`), p.still, out);
     console.log(`ok    ${p.id} → studio/out/stills/${p.id}.png`);
   } catch (e) {
     failed++;
