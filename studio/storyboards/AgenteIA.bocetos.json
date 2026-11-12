@@ -1,0 +1,18 @@
+{
+  "pieza": "agente-ia-boceto",
+  "prompt_estilo": "Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, vertical phone-screen composition",
+  "paleta": [
+    { "nombre": "black", "hex": "#14110D" },
+    { "nombre": "mid gray", "hex": "#8C8A84" },
+    { "nombre": "off-white", "hex": "#F4F1EA" }
+  ],
+  "negativo": "photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, people, hands",
+  "modelo": "zimage",
+  "assets": [
+    { "id": "01-pides", "tipo": "boceto", "tamano": [576, 1024], "descripcion": "An old computer monitor in the upper half, a sheet of paper full of horizontal lines coming out below it, a small square sticky note with an empty checkbox on the left circled with a marker" },
+    { "id": "02-vuelta", "tipo": "boceto", "tamano": [576, 1024], "descripcion": "Three rounded boxes in a horizontal row connected by two straight arrows from left to right, a curly bracket under the row, large empty space above and below" },
+    { "id": "03-herramientas", "tipo": "boceto", "tamano": [576, 1024], "descripcion": "A dark chalkboard with one rounded box in the center and four simple objects around it: a wrench, a calendar, an envelope and a magnifying glass" },
+    { "id": "04-rueda", "tipo": "boceto", "tamano": [576, 1024], "descripcion": "A dark chalkboard with a big circular arrow loop with three small round stops on it, a rounded box in the center of the loop, a small square sticky note riding on the loop" },
+    { "id": "05-diferencia", "tipo": "boceto", "tamano": [576, 1024], "descripcion": "A tall composition split in two halves: the upper half light paper with three boxes in a straight row, the lower half a dark chalkboard with a big circular arrow loop and a small sticky note with a check mark" }
+  ]
+}

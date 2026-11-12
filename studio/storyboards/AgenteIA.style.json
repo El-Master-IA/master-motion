@@ -1,0 +1,19 @@
+{
+  "pieza": "agente-ia",
+  "prompt_estilo": "Black and white studio photograph of a single object cut out from a 1970s printed magazine, high contrast monochrome, visible halftone print dots and slight paper grain, soft even light from the top left, matte, centered, whole object visible",
+  "paleta": [
+    { "nombre": "black", "hex": "#14110D" },
+    { "nombre": "mid gray", "hex": "#8C8A84" },
+    { "nombre": "off-white", "hex": "#EFE9DC" }
+  ],
+  "fondo_recorte": "mid gray",
+  "negativo": "color, 3d render, glossy, neon, purple, blue gradient, drop shadow, frame, border, hands, people, screen content",
+  "modelo": "zimage",
+  "assets": [
+    { "id": "monitor", "tipo": "objeto", "tamano": [1024, 1024], "descripcion": "A vintage beige CRT computer monitor seen straight from the front, thick plastic bezel, completely blank dark screen, small base" },
+    { "id": "llave", "tipo": "objeto", "tamano": [1024, 1024], "descripcion": "A steel adjustable wrench lying diagonally, seen from directly above" },
+    { "id": "calendario", "tipo": "objeto", "tamano": [1024, 1024], "descripcion": "A desk tear-off calendar block with a blank white page and metal binding rings at the top, seen from the front" },
+    { "id": "sobre", "tipo": "objeto", "tamano": [1024, 1024], "descripcion": "A closed paper mail envelope with the triangular flap visible, seen from directly above, slightly rotated" },
+    { "id": "lupa", "tipo": "objeto", "tamano": [1024, 1024], "descripcion": "A magnifying glass with a round lens and a dark wooden handle, seen from directly above, handle pointing to the lower right" }
+  ]
+}
