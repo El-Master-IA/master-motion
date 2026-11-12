@@ -294,9 +294,9 @@ const USOS = [
 ];
 
 const NODO = {
-  pregunta: { x: -360, y: 20, ancho: 296, alto: 144 } satisfies Caja,
-  modelo: { x: 0, y: 20, ancho: 296, alto: 144 } satisfies Caja,
-  respuesta: { x: 360, y: 20, ancho: 296, alto: 144 } satisfies Caja,
+  pregunta: { x: -360, y: 20, ancho: 262, alto: 144 } satisfies Caja,
+  modelo: { x: 0, y: 20, ancho: 262, alto: 144 } satisfies Caja,
+  respuesta: { x: 360, y: 20, ancho: 262, alto: 144 } satisfies Caja,
   agente: { x: RUEDA.x, y: RUEDA.y, ancho: 290, alto: 128 } satisfies Caja,
 };
 
@@ -374,7 +374,9 @@ const Escena: React.FC = () => {
               semilla="pendiente"
             />
           </Capa>
-          <Rotulo en={{ x: -480, y: -425 }} texto="pendiente" tam={54} inicio={T.ahi + 8} color={ROJO} />
+          <Capa opacidad={1 - leave(frame, T.agente - 24, 6)}>
+            <Rotulo en={{ x: -480, y: -425 }} texto="pendiente" tam={54} inicio={T.ahi + 8} color={ROJO} />
+          </Capa>
 
           {/* Beat 2 · una pregunta, una respuesta: una sola vuelta. */}
           <Nodo {...NODO.modelo} texto="modelo" tam={50} inicio={T.solo - 4} semilla="n-modelo" />
