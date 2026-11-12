@@ -79,12 +79,23 @@ bash scripts/instalar.sh
 ```
 
 El script revisa Node, ffmpeg y Python, instala las dependencias de `studio/` y muestra los dos pasos que quedan:
-la variable `MASTER_MOTION_HOME` (dónde está el estudio) y el alta del plugin dentro de Claude Code:
+la variable `MASTER_MOTION_HOME` (dónde está el estudio) y el alta del plugin, que se hace desde el repo de GitHub.
+En una terminal:
 
+```bash
+claude plugin marketplace add AlexanderKast/master-motion
+claude plugin install master-motion@master-motion
 ```
-/plugin marketplace add <carpeta del repo>
-/plugin install master-motion@master-motion
-```
+
+Dentro de una sesión de Claude Code en terminal son los mismos dos comandos escritos como `/plugin ...`. No sirven
+en PowerShell ni en bash a secas: ahí van con `claude` delante.
+
+- **No uses la carpeta del repo como origen.** Claude Code copia la carpeta entera, con `node_modules` y las copias
+  de trabajo de `.claude/worktrees/`, y en Windows falla con `EPERM ... symlink`. Desde GitHub solo llega lo que
+  está en git.
+- **El plugin se actualiza desde `main` en GitHub**, no desde tu carpeta. Después de cambiar un comando o una skill:
+  `git push` y `claude plugin marketplace update master-motion`. Las sesiones abiertas lo ven al reiniciarse.
+- El repo es privado: la máquina necesita credenciales de git para clonarlo.
 
 | Comando | Para qué |
 |---|---|
