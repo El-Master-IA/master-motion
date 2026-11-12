@@ -141,15 +141,15 @@ const nota = (f: number) => {
     const base = trackObj(f, [
       { t: 4, x: -900, y: -700, rot: -16, escala: 1.25 },
       { t: 22, ...POSE.papel, curva: "arriveSoft" },
-      { t: T.agente - 18, ...POSE.papel, curva: "hold" },
-      { t: T.mismo + 20, ...POSE.taller, curva: "move" },
+      { t: T.agente + 20, ...POSE.papel, curva: "hold" },
+      { t: T.mismo + 26, ...POSE.taller, curva: "move" },
       { t: T.piensa - 2, ...POSE.taller, curva: "hold" },
       { t: SUBE, ...notaEn(-90), rot: 0, escala: 0.6, curva: "move" },
     ]);
-    // Al bajar a la pizarra rodea la fila de nodos por la izquierda en vez de cruzarla.
+    // Sale después que la cámara y la alcanza en la pizarra: cuando cruza la altura de la fila, la fila ya no está en cuadro.
     const bajada = Math.min(1, Math.max(0, (base.y - POSE.papel.y) / (POSE.taller.y - POSE.papel.y)));
     const arco = Math.sin(Math.PI * bajada);
-    return { ...base, x: base.x - 170 * arco, rot: base.rot - 12 * arco };
+    return { ...base, x: base.x - 60 * arco, rot: base.rot - 12 * arco };
   }
   if (f < BAJA) {
     const grados = gradosEn(f);
