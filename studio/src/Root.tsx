@@ -3,6 +3,7 @@ import { composiciones } from "./compositions";
 import { setAuditFrame } from "./lib/audit";
 import { FORMATOS, FPS } from "./lib/formatos";
 import { plantillas } from "./plantillas";
+import { datosCatalogo } from "./plantillas/catalogo";
 
 /**
  * Registro de Remotion. Cada pieza de `compositions/index.ts` se publica en los formatos que declara,
@@ -38,6 +39,9 @@ const auditadaConProps = (Pieza: React.FC<any>): React.FC<Record<string, unknown
   return envuelta;
 };
 
+/** Composición sin imagen: solo transporta datos en sus props (ver `plantillas/catalogo.ts`). */
+const SoloDatos: React.FC<Record<string, unknown>> = () => null;
+
 export const Raiz: React.FC = () => (
   <>
     {composiciones.map((c) => (
@@ -72,6 +76,18 @@ export const Raiz: React.FC = () => (
           />
         )),
       )}
+    </Folder>
+    {/* Las composiciones `Interno-*` no son piezas: la auditoría y los lotes de stills las saltan. */}
+    <Folder name="Interno">
+      <Composition
+        id="Interno-Catalogo"
+        component={SoloDatos}
+        defaultProps={{ plantillas: datosCatalogo() }}
+        durationInFrames={1}
+        fps={FPS}
+        width={FORMATOS.horizontal.ancho}
+        height={FORMATOS.horizontal.alto}
+      />
     </Folder>
   </>
 );

@@ -431,6 +431,8 @@ export const talkingHeadInsertos = definir({
   id: "Plantilla-TalkingHeadInsertos",
   fuente:
     "referentes/lote-2026-11-08.md · talking-head-insertos (tiktok-7701672067120368948, tiktok-7702620779518643478, tiktok-7698456660611796231, tiktok-7690371798784871701)",
+  resumen: "Presentador a cámara con punch-in en los golpes, subtítulo con chip de acento, pill fija y capturas insertadas.",
+  cuando: "Editar una grabación tuya hablando a cámara, con su transcripción por palabras, sin montarla a mano.",
   schema,
   componente: TalkingHeadInsertos,
   defaultProps: {

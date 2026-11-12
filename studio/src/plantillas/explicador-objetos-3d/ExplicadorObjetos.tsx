@@ -791,6 +791,8 @@ export const ExplicadorObjetos: React.FC<Props> = ({ variante, beats, cierre, co
 export const explicadorObjetos = definir({
   id: "Plantilla-ExplicadorObjetos",
   fuente: "tiktok-7660733665353272583, tiktok-7560567761760505110",
+  resumen: "Texto cinético sans y serif itálica alternando fondo claro y oscuro, con objetos 3D flotando y pills.",
+  cuando: "Explicar un concepto abstracto con objetos como metáfora, sin persona en cámara.",
   schema,
   componente: ExplicadorObjetos,
   defaultProps: {

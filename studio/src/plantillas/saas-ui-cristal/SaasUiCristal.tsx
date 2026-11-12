@@ -1228,6 +1228,8 @@ export const SaasUiCristal: React.FC<Props> = (p) => {
 export const saasUiCristal = definir({
   id: "Plantilla-SaasUiCristal",
   fuente: "saas-ui-cristal: lpFv-bB-RuM, tiktok-7521798862521060630, tiktok-7613879612723957012, tiktok-7698861538307788033, DryieyoUmLc",
+  resumen: "Una toma continua donde cada idea sale de la anterior: tarjetas de cristal, contador, bento, morph y captura con cursor.",
+  cuando: "Presentar un software o una función: anuncio de producto, lanzamiento o demo de interfaz.",
   schema,
   componente: SaasUiCristal,
   defaultProps: {

@@ -875,6 +875,8 @@ export const AntesDespues: React.FC<Props> = (p) => {
 export const antesDespues = definir({
   id: "Plantilla-AntesDespues",
   fuente: "antes-despues: MoVlt-ptxIk, tiktok-7519674033076571397",
+  resumen: "El antes chico y el después grande en perspectiva, recorriendo varios resultados con cortina, rasgado o barrido.",
+  cuando: "Mostrar transformaciones: rediseños, ediciones de foto, estilos generados con IA o resultados de un servicio.",
   schema,
   componente: AntesDespues,
   defaultProps: {

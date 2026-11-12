@@ -84,6 +84,8 @@ export const Molde: React.FC<Props> = ({ beats, cierre, segundosCierre, colores:
 export const molde = definir({
   id: "Plantilla-Molde",
   fuente: "ninguna (molde base)",
+  resumen: "Texto con gancho letra a letra, cortes secos y punch-in sobre tu material, con rótulo abajo a la izquierda.",
+  cuando: "Un reel corto de frases sobre video o fotos, o como punto de partida para una plantilla nueva.",
   schema,
   componente: Molde,
   defaultProps: {

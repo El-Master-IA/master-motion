@@ -1,0 +1,594 @@
+[
+  {
+    "id": "MaskTitle",
+    "grupo": "Tipografía",
+    "resumen": "Titular cuyas líneas salen de una máscara",
+    "composicion": "Preset-MaskTitle-horizontal",
+    "segundos": 2.5,
+    "miniatura": "catalogo/miniaturas/Preset-MaskTitle.jpg"
+  },
+  {
+    "id": "CharCascade",
+    "grupo": "Tipografía",
+    "resumen": "Texto que entra letra por letra con spring",
+    "composicion": "Preset-CharCascade-horizontal",
+    "segundos": 2,
+    "miniatura": "catalogo/miniaturas/Preset-CharCascade.jpg"
+  },
+  {
+    "id": "WordRotator",
+    "grupo": "Tipografía",
+    "resumen": "Una palabra de la frase que va cambiando",
+    "composicion": "Preset-WordRotator-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-WordRotator.jpg"
+  },
+  {
+    "id": "LineDraw",
+    "grupo": "Datos",
+    "resumen": "Línea o forma que se dibuja",
+    "composicion": "Preset-LineDraw-horizontal",
+    "segundos": 2,
+    "miniatura": "catalogo/miniaturas/Preset-LineDraw.jpg"
+  },
+  {
+    "id": "CountUp",
+    "grupo": "Datos",
+    "resumen": "Cifra que cuenta hasta su valor",
+    "composicion": "Preset-CountUp-horizontal",
+    "segundos": 2.5,
+    "miniatura": "catalogo/miniaturas/Preset-CountUp.jpg"
+  },
+  {
+    "id": "MarkerHighlight",
+    "grupo": "Tipografía",
+    "resumen": "Resaltador a mano sobre una palabra",
+    "composicion": "Preset-MarkerHighlight-horizontal",
+    "segundos": 2,
+    "miniatura": "catalogo/miniaturas/Preset-MarkerHighlight.jpg"
+  },
+  {
+    "id": "LowerThird",
+    "grupo": "Retención y captions",
+    "resumen": "Rótulo de nombre y cargo",
+    "composicion": "Preset-LowerThird-horizontal",
+    "segundos": 3,
+    "miniatura": "catalogo/miniaturas/Preset-LowerThird.jpg"
+  },
+  {
+    "id": "KaraokeCaption",
+    "grupo": "Retención y captions",
+    "resumen": "Subtítulo que se ilumina palabra a palabra",
+    "composicion": "Preset-KaraokeCaption-horizontal",
+    "segundos": 3,
+    "miniatura": "catalogo/miniaturas/Preset-KaraokeCaption.jpg"
+  },
+  {
+    "id": "CameraRig",
+    "grupo": "Forma, cámara y 3D",
+    "resumen": "Cámara viva: deriva, empuje y mano",
+    "composicion": "Preset-CameraRig-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-CameraRig.jpg"
+  },
+  {
+    "id": "Parallax",
+    "grupo": "Forma, cámara y 3D",
+    "resumen": "Planos que se mueven a distinta velocidad",
+    "composicion": "Preset-Parallax-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-Parallax.jpg"
+  },
+  {
+    "id": "DepthCards",
+    "grupo": "Forma, cámara y 3D",
+    "resumen": "Tarjetas apiladas con profundidad",
+    "composicion": "Preset-DepthCards-horizontal",
+    "segundos": 2.5,
+    "miniatura": "catalogo/miniaturas/Preset-DepthCards.jpg"
+  },
+  {
+    "id": "LogoSting",
+    "grupo": "Forma, cámara y 3D",
+    "resumen": "Cierre de logo",
+    "composicion": "Preset-LogoSting-horizontal",
+    "segundos": 3.5,
+    "miniatura": "catalogo/miniaturas/Preset-LogoSting.jpg"
+  },
+  {
+    "id": "SplitReveal",
+    "grupo": "Transiciones",
+    "resumen": "La escena se abre en dos y revela la siguiente",
+    "composicion": "Preset-SplitReveal-horizontal",
+    "segundos": 2.5,
+    "miniatura": "catalogo/miniaturas/Preset-SplitReveal.jpg"
+  },
+  {
+    "id": "GlitchHit",
+    "grupo": "Texturas y estilos",
+    "resumen": "Glitch corto de acento",
+    "composicion": "Preset-GlitchHit-horizontal",
+    "segundos": 1.5,
+    "miniatura": "catalogo/miniaturas/Preset-GlitchHit.jpg"
+  },
+  {
+    "id": "BlenderLayer",
+    "grupo": "Forma, cámara y 3D",
+    "resumen": "Render 3D de Blender con alfa como capa",
+    "composicion": "Preset-BlenderLayer-horizontal",
+    "segundos": 2.5,
+    "miniatura": "catalogo/miniaturas/Preset-BlenderLayer.jpg"
+  },
+  {
+    "id": "LottieLayer",
+    "grupo": "Texturas y estilos",
+    "resumen": "Animación de After Effects exportada con Bodymovin",
+    "composicion": "Preset-LottieLayer-horizontal",
+    "segundos": 2,
+    "miniatura": "catalogo/miniaturas/Preset-LottieLayer.jpg"
+  },
+  {
+    "id": "Whip",
+    "grupo": "Transiciones",
+    "resumen": "Barrido rápido de cámara",
+    "composicion": "Preset-Whip-horizontal",
+    "segundos": 2,
+    "miniatura": "catalogo/miniaturas/Preset-Whip.jpg"
+  },
+  {
+    "id": "ZoomThrough",
+    "grupo": "Transiciones",
+    "resumen": "Zoom que atraviesa hacia la siguiente escena",
+    "composicion": "Preset-ZoomThrough-horizontal",
+    "segundos": 2,
+    "miniatura": "catalogo/miniaturas/Preset-ZoomThrough.jpg"
+  },
+  {
+    "id": "MaskWipe",
+    "grupo": "Transiciones",
+    "resumen": "Barrido por máscara",
+    "composicion": "Preset-MaskWipe-horizontal",
+    "segundos": 2,
+    "miniatura": "catalogo/miniaturas/Preset-MaskWipe.jpg"
+  },
+  {
+    "id": "Look",
+    "grupo": "Texturas y estilos",
+    "resumen": "Acabado de la pieza: grano, viñeta, temperatura y tonos",
+    "composicion": "Preset-Look-horizontal",
+    "segundos": 1,
+    "miniatura": "catalogo/miniaturas/Preset-Look.jpg"
+  },
+  {
+    "id": "ScrambleResolve",
+    "grupo": "Tipografía",
+    "resumen": "Texto que se descifra hasta quedar legible",
+    "composicion": "Preset-ScrambleResolve-horizontal",
+    "segundos": 2,
+    "miniatura": "catalogo/miniaturas/Preset-ScrambleResolve.jpg"
+  },
+  {
+    "id": "StretchRepeater",
+    "grupo": "Tipografía",
+    "resumen": "Repetición suiza de una palabra estirada",
+    "composicion": "Preset-StretchRepeater-horizontal",
+    "segundos": 2,
+    "miniatura": "catalogo/miniaturas/Preset-StretchRepeater.jpg"
+  },
+  {
+    "id": "VariableAxisType",
+    "grupo": "Tipografía",
+    "resumen": "Fuente variable con el peso en onda",
+    "composicion": "Preset-VariableAxisType-horizontal",
+    "segundos": 3,
+    "miniatura": "catalogo/miniaturas/Preset-VariableAxisType.jpg"
+  },
+  {
+    "id": "BoilLine",
+    "grupo": "Texturas y estilos",
+    "resumen": "Trazo que hierve como dibujado a mano",
+    "composicion": "Preset-BoilLine-horizontal",
+    "segundos": 2,
+    "miniatura": "catalogo/miniaturas/Preset-BoilLine.jpg"
+  },
+  {
+    "id": "RisoLayer",
+    "grupo": "Texturas y estilos",
+    "resumen": "Risografía con fuera de registro",
+    "composicion": "Preset-RisoLayer-horizontal",
+    "segundos": 2,
+    "miniatura": "catalogo/miniaturas/Preset-RisoLayer.jpg"
+  },
+  {
+    "id": "BayerDither",
+    "grupo": "Texturas y estilos",
+    "resumen": "Trama de un bit (dither)",
+    "composicion": "Preset-BayerDither-horizontal",
+    "segundos": 2,
+    "miniatura": "catalogo/miniaturas/Preset-BayerDither.jpg"
+  },
+  {
+    "id": "MapTrace",
+    "grupo": "Datos",
+    "resumen": "Ruta que se traza sobre un mapa editorial",
+    "composicion": "Preset-MapTrace-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-MapTrace.jpg"
+  },
+  {
+    "id": "WordWindowCaption",
+    "grupo": "Retención y captions",
+    "resumen": "Subtítulo en ventanas de 1 a 3 palabras",
+    "composicion": "Preset-WordWindowCaption-horizontal",
+    "segundos": 3,
+    "miniatura": "catalogo/miniaturas/Preset-WordWindowCaption.jpg"
+  },
+  {
+    "id": "PunchIn",
+    "grupo": "Retención y captions",
+    "resumen": "Golpe de encuadre en cada evento",
+    "composicion": "Preset-PunchIn-horizontal",
+    "segundos": 3,
+    "miniatura": "catalogo/miniaturas/Preset-PunchIn.jpg"
+  },
+  {
+    "id": "ShapeMorph",
+    "grupo": "Forma, cámara y 3D",
+    "resumen": "Una forma que se convierte en otra",
+    "composicion": "Preset-ShapeMorph-horizontal",
+    "segundos": 3.5,
+    "miniatura": "catalogo/miniaturas/Preset-ShapeMorph.jpg"
+  },
+  {
+    "id": "GooeyMerge",
+    "grupo": "Forma, cámara y 3D",
+    "resumen": "Formas que se funden como gotas",
+    "composicion": "Preset-GooeyMerge-horizontal",
+    "segundos": 3,
+    "miniatura": "catalogo/miniaturas/Preset-GooeyMerge.jpg"
+  },
+  {
+    "id": "IsoScene",
+    "grupo": "Forma, cámara y 3D",
+    "resumen": "Diagrama isométrico que se arma",
+    "composicion": "Preset-IsoScene-horizontal",
+    "segundos": 2.5,
+    "miniatura": "catalogo/miniaturas/Preset-IsoScene.jpg"
+  },
+  {
+    "id": "BarRace",
+    "grupo": "Datos",
+    "resumen": "Barras que compiten y se adelantan",
+    "composicion": "Preset-BarRace-horizontal",
+    "segundos": 5,
+    "miniatura": "catalogo/miniaturas/Preset-BarRace.jpg"
+  },
+  {
+    "id": "UnitGrid",
+    "grupo": "Datos",
+    "resumen": "Proporción en una rejilla de unidades (37 de cada 100)",
+    "composicion": "Preset-UnitGrid-horizontal",
+    "segundos": 3,
+    "miniatura": "catalogo/miniaturas/Preset-UnitGrid.jpg"
+  },
+  {
+    "id": "NoiseBlocks",
+    "grupo": "Transiciones",
+    "resumen": "Bloques de ruido que tapan y destapan",
+    "composicion": "Preset-NoiseBlocks-horizontal",
+    "segundos": 1.8,
+    "miniatura": "catalogo/miniaturas/Preset-NoiseBlocks.jpg"
+  },
+  {
+    "id": "ClockWipe",
+    "grupo": "Transiciones",
+    "resumen": "Barrido de reloj con spring",
+    "composicion": "Preset-ClockWipe-horizontal",
+    "segundos": 1.5,
+    "miniatura": "catalogo/miniaturas/Preset-ClockWipe.jpg"
+  },
+  {
+    "id": "LightLeak",
+    "grupo": "Transiciones",
+    "resumen": "Fuga de luz entre escenas",
+    "composicion": "Preset-LightLeak-horizontal",
+    "segundos": 2,
+    "miniatura": "catalogo/miniaturas/Preset-LightLeak.jpg"
+  },
+  {
+    "id": "PaperTear",
+    "grupo": "Texturas y estilos",
+    "resumen": "Papel que se arranca para revelar",
+    "composicion": "Preset-PaperTear-horizontal",
+    "segundos": 2,
+    "miniatura": "catalogo/miniaturas/Preset-PaperTear.jpg"
+  },
+  {
+    "id": "SpeedLines",
+    "grupo": "Retención y captions",
+    "resumen": "Líneas de velocidad de anime",
+    "composicion": "Preset-SpeedLines-horizontal",
+    "segundos": 1.5,
+    "miniatura": "catalogo/miniaturas/Preset-SpeedLines.jpg"
+  },
+  {
+    "id": "ImpactFrame",
+    "grupo": "Retención y captions",
+    "resumen": "Cuadro de impacto: flash invertido y temblor",
+    "composicion": "Preset-ImpactFrame-horizontal",
+    "segundos": 2,
+    "miniatura": "catalogo/miniaturas/Preset-ImpactFrame.jpg"
+  },
+  {
+    "id": "DeviceOrbit",
+    "grupo": "Renders de servidor",
+    "resumen": "Grabación real dentro de un teléfono 3D que orbita",
+    "composicion": "Preset-DeviceOrbit-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-DeviceOrbit.jpg"
+  },
+  {
+    "id": "ClayRebote",
+    "grupo": "Renders de servidor",
+    "resumen": "Plastilina con squash & stretch",
+    "composicion": "Preset-ClayRebote-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-ClayRebote.jpg"
+  },
+  {
+    "id": "Datamosh",
+    "grupo": "Renders de servidor",
+    "resumen": "Datamosh real entre dos tomas",
+    "composicion": "Preset-Datamosh-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-Datamosh.jpg"
+  },
+  {
+    "id": "TextOnPath",
+    "grupo": "Tipografía",
+    "resumen": "Texto que recorre un trayecto curvo",
+    "composicion": "Preset-TextOnPath-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-TextOnPath.jpg"
+  },
+  {
+    "id": "TextWarp",
+    "grupo": "Tipografía",
+    "resumen": "Texto deformado en arco u onda",
+    "composicion": "Preset-TextWarp-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-TextWarp.jpg"
+  },
+  {
+    "id": "TextTunnel",
+    "grupo": "Tipografía",
+    "resumen": "Túnel de texto en profundidad",
+    "composicion": "Preset-TextTunnel-horizontal",
+    "segundos": 4.5,
+    "miniatura": "catalogo/miniaturas/Preset-TextTunnel.jpg"
+  },
+  {
+    "id": "SliceDisplace",
+    "grupo": "Texturas y estilos",
+    "resumen": "Imagen cortada en franjas que se desplazan",
+    "composicion": "Preset-SliceDisplace-horizontal",
+    "segundos": 3.3,
+    "miniatura": "catalogo/miniaturas/Preset-SliceDisplace.jpg"
+  },
+  {
+    "id": "MarqueeRows",
+    "grupo": "Tipografía",
+    "resumen": "Filas de texto que corren en sentidos opuestos",
+    "composicion": "Preset-MarqueeRows-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-MarqueeRows.jpg"
+  },
+  {
+    "id": "ChipCaption",
+    "grupo": "Retención y captions",
+    "resumen": "Subtítulo con la palabra clave en un chip de color",
+    "composicion": "Preset-ChipCaption-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-ChipCaption.jpg"
+  },
+  {
+    "id": "Pill",
+    "grupo": "Retención y captions",
+    "resumen": "Etiqueta fija en forma de pastilla",
+    "composicion": "Preset-Pill-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-Pill.jpg"
+  },
+  {
+    "id": "BlurStack",
+    "grupo": "Tipografía",
+    "resumen": "Pila de líneas donde solo una queda nítida",
+    "composicion": "Preset-BlurStack-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-BlurStack.jpg"
+  },
+  {
+    "id": "TypeSandwich",
+    "grupo": "Tipografía",
+    "resumen": "Un objeto metido entre dos capas de titular",
+    "composicion": "Preset-TypeSandwich-horizontal",
+    "segundos": 3.7,
+    "miniatura": "catalogo/miniaturas/Preset-TypeSandwich.jpg"
+  },
+  {
+    "id": "Cursor",
+    "grupo": "Interfaz y producto",
+    "resumen": "Cursor que viaja y hace clic",
+    "composicion": "Preset-Cursor-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-Cursor.jpg"
+  },
+  {
+    "id": "ScreenFrame",
+    "grupo": "Interfaz y producto",
+    "resumen": "Captura de pantalla con zoom a una región",
+    "composicion": "Preset-ScreenFrame-horizontal",
+    "segundos": 5,
+    "miniatura": "catalogo/miniaturas/Preset-ScreenFrame.jpg"
+  },
+  {
+    "id": "BentoGrid",
+    "grupo": "Interfaz y producto",
+    "resumen": "Rejilla bento que se arma por celdas",
+    "composicion": "Preset-BentoGrid-horizontal",
+    "segundos": 7,
+    "miniatura": "catalogo/miniaturas/Preset-BentoGrid.jpg"
+  },
+  {
+    "id": "CardMorph",
+    "grupo": "Interfaz y producto",
+    "resumen": "Tarjeta que se transforma en otra",
+    "composicion": "Preset-CardMorph-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-CardMorph.jpg"
+  },
+  {
+    "id": "CardCarousel",
+    "grupo": "Interfaz y producto",
+    "resumen": "Carrusel de tarjetas",
+    "composicion": "Preset-CardCarousel-horizontal",
+    "segundos": 5,
+    "miniatura": "catalogo/miniaturas/Preset-CardCarousel.jpg"
+  },
+  {
+    "id": "CutoutObject",
+    "grupo": "Forma, cámara y 3D",
+    "resumen": "Objeto recortado que cae al papel con su sombra",
+    "composicion": "Preset-CutoutObject-horizontal",
+    "segundos": 3,
+    "miniatura": "catalogo/miniaturas/Preset-CutoutObject.jpg"
+  },
+  {
+    "id": "BeforeAfter",
+    "grupo": "Interfaz y producto",
+    "resumen": "Comparación antes y después con cortina",
+    "composicion": "Preset-BeforeAfter-horizontal",
+    "segundos": 5.7,
+    "miniatura": "catalogo/miniaturas/Preset-BeforeAfter.jpg"
+  },
+  {
+    "id": "SplitStack",
+    "grupo": "Interfaz y producto",
+    "resumen": "Pantalla partida: gráfico arriba, presentador abajo",
+    "composicion": "Preset-SplitStack-horizontal",
+    "segundos": 2.5,
+    "miniatura": "catalogo/miniaturas/Preset-SplitStack.jpg"
+  },
+  {
+    "id": "GradientFlow",
+    "grupo": "Texturas y estilos",
+    "resumen": "Fondo de color que fluye despacio",
+    "composicion": "Preset-GradientFlow-horizontal",
+    "segundos": 5,
+    "miniatura": "catalogo/miniaturas/Preset-GradientFlow.jpg"
+  },
+  {
+    "id": "Trazo",
+    "grupo": "Anotación",
+    "resumen": "Línea que se dibuja como a mano, base del kit",
+    "composicion": "Preset-Trazo-horizontal",
+    "segundos": 2.5,
+    "miniatura": "catalogo/miniaturas/Preset-Trazo.jpg"
+  },
+  {
+    "id": "Circulo",
+    "grupo": "Anotación",
+    "resumen": "Círculo de resalte alrededor de algo",
+    "composicion": "Preset-Circulo-horizontal",
+    "segundos": 2.5,
+    "miniatura": "catalogo/miniaturas/Preset-Circulo.jpg"
+  },
+  {
+    "id": "Recuadro",
+    "grupo": "Anotación",
+    "resumen": "Recuadro dibujado alrededor de una zona",
+    "composicion": "Preset-Recuadro-horizontal",
+    "segundos": 2.5,
+    "miniatura": "catalogo/miniaturas/Preset-Recuadro.jpg"
+  },
+  {
+    "id": "Flecha",
+    "grupo": "Anotación",
+    "resumen": "Flecha curva entre dos puntos",
+    "composicion": "Preset-Flecha-horizontal",
+    "segundos": 3,
+    "miniatura": "catalogo/miniaturas/Preset-Flecha.jpg"
+  },
+  {
+    "id": "Subrayado",
+    "grupo": "Anotación",
+    "resumen": "Subrayado simple o doble",
+    "composicion": "Preset-Subrayado-horizontal",
+    "segundos": 3,
+    "miniatura": "catalogo/miniaturas/Preset-Subrayado.jpg"
+  },
+  {
+    "id": "Tachado",
+    "grupo": "Anotación",
+    "resumen": "Tachado de una palabra",
+    "composicion": "Preset-Tachado-horizontal",
+    "segundos": 3,
+    "miniatura": "catalogo/miniaturas/Preset-Tachado.jpg"
+  },
+  {
+    "id": "Callout",
+    "grupo": "Anotación",
+    "resumen": "Punto, línea guía y rótulo que nombra algo",
+    "composicion": "Preset-Callout-horizontal",
+    "segundos": 3,
+    "miniatura": "catalogo/miniaturas/Preset-Callout.jpg"
+  },
+  {
+    "id": "Nodo",
+    "grupo": "Anotación",
+    "resumen": "Cajas y conectores de un diagrama que se construye",
+    "composicion": "Preset-Nodo-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-Nodo.jpg"
+  },
+  {
+    "id": "AnilloPunteado",
+    "grupo": "Anotación",
+    "resumen": "Anillo punteado que marca una zona",
+    "composicion": "Preset-AnilloPunteado-horizontal",
+    "segundos": 3.7,
+    "miniatura": "catalogo/miniaturas/Preset-AnilloPunteado.jpg"
+  },
+  {
+    "id": "Llave",
+    "grupo": "Anotación",
+    "resumen": "Llave que agrupa varios elementos con su rótulo",
+    "composicion": "Preset-Llave-horizontal",
+    "segundos": 3.3,
+    "miniatura": "catalogo/miniaturas/Preset-Llave.jpg"
+  },
+  {
+    "id": "DatoCallout",
+    "grupo": "Anotación",
+    "resumen": "Cifra grande que sale de un punto del objeto",
+    "composicion": "Preset-DatoCallout-horizontal",
+    "segundos": 4,
+    "miniatura": "catalogo/miniaturas/Preset-DatoCallout.jpg"
+  },
+  {
+    "id": "PasoTracker",
+    "grupo": "Anotación",
+    "resumen": "Lista de pasos que lleva la cuenta",
+    "composicion": "Preset-PasoTracker-horizontal",
+    "segundos": 5,
+    "miniatura": "catalogo/miniaturas/Preset-PasoTracker.jpg"
+  },
+  {
+    "id": "Lupa",
+    "grupo": "Anotación",
+    "resumen": "Lupa que amplía una zona en un recuadro",
+    "composicion": "Preset-Lupa-horizontal",
+    "segundos": 3.7,
+    "miniatura": "catalogo/miniaturas/Preset-Lupa.jpg"
+  }
+]
