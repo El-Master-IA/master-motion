@@ -1,4 +1,5 @@
 import { evolvePath } from "@remotion/paths";
+import { useId } from "react";
 import { useCurrentFrame } from "remotion";
 import { sfx, type SfxRole } from "../../lib/cues";
 import {
@@ -20,6 +21,8 @@ export type TrazoProps = {
   sonido?: SfxRole | false;
   anclar?: boolean; // false en formas cerradas: el temblor también afecta los extremos
   curva?: CurveName;
+  opacidad?: number; // multiplica la de la piel (guías tenues, barridos)
+  punteado?: [number, number]; // [raya, hueco] en px: la línea se dibuja ya punteada
 };
 
 /**
@@ -38,11 +41,14 @@ export const Trazo: React.FC<TrazoProps> = ({
   sonido = false,
   anclar = true,
   curva = "arriveSoft",
+  opacidad = 1,
+  punteado,
 }) => {
   const frame = useCurrentFrame();
-  const { cfg, color: tinta } = usePiel(piel, color);
+  const idMascara = `trazo-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const { cfg, color: tinta, mudo } = usePiel(piel, color);
   const duracion = dur ?? durTrazo(d);
-  if (sonido) sfx(frame, sonido, inicio);
+  if (sonido && !mudo) sfx(frame, sonido, inicio);
   const pasadas = Array.from({ length: cfg.pasadas }, (_, i) =>
     arrive(frame, inicio + i * 2, duracion, curva),
   );
@@ -50,6 +56,7 @@ export const Trazo: React.FC<TrazoProps> = ({
   const vivo = cfg.hierve > 0 ? semillaViva(frame, cfg.hierve, 3) : 0;
   const ancho = grosor ?? cfg.grosor;
   const caja = cfg.rugoso ? cajaDe(d, ancho * 3) : null;
+  const cajaMascara = punteado ? cajaDe(d, ancho * 2 + 8) : null;
   const filtro = `tiza-${semilla.replace(/[^\w-]/g, "")}`;
   return (
     <svg
@@ -60,7 +67,7 @@ export const Trazo: React.FC<TrazoProps> = ({
         left: 0,
         top: 0,
         overflow: "visible",
-        opacity: cfg.opacidad,
+        opacity: cfg.opacidad * opacidad,
       }}
     >
       {caja ? (
@@ -106,6 +113,40 @@ export const Trazo: React.FC<TrazoProps> = ({
             anclar,
           );
           const { strokeDasharray, strokeDashoffset } = evolvePath(p, camino);
+          // Punteado: las rayas no pueden animarse con el mismo dasharray, así que el avance va en una máscara.
+          if (punteado && cajaMascara) {
+            return (
+              <g key={i}>
+                <mask
+                  id={`${idMascara}-${i}`}
+                  maskUnits="userSpaceOnUse"
+                  x={cajaMascara.x}
+                  y={cajaMascara.y}
+                  width={cajaMascara.ancho}
+                  height={cajaMascara.alto}
+                >
+                  <path
+                    d={camino}
+                    fill="none"
+                    stroke="#FFFFFF"
+                    strokeWidth={ancho + 8}
+                    strokeDasharray={strokeDasharray}
+                    strokeDashoffset={strokeDashoffset}
+                  />
+                </mask>
+                <path
+                  d={camino}
+                  fill="none"
+                  stroke={tinta}
+                  strokeWidth={i === 0 ? ancho : ancho * 0.7}
+                  strokeOpacity={i === 0 ? 1 : 0.6}
+                  strokeLinecap="round"
+                  strokeDasharray={`${punteado[0]} ${punteado[1]}`}
+                  mask={`url(#${idMascara}-${i})`}
+                />
+              </g>
+            );
+          }
           return (
             <path
               key={i}

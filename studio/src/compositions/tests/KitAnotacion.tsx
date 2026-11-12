@@ -90,7 +90,7 @@ const Columna: React.FC<{ i: number }> = ({ i }) => {
           }}
         />
       ) : null}
-      <Anotaciones piel={col.piel} color={col.tinta}>
+      <Anotaciones piel={col.piel} color={col.tinta} mudo={i > 0}>
         <Rotulo
           en={{ x: 60, y: 140 }}
           texto={col.titulo}

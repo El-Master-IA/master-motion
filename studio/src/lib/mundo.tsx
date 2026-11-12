@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Punto } from "./anclas";
+import { sinAuditar } from "./audit";
 import { wiggle } from "./motion";
 
 /**
@@ -119,3 +120,42 @@ export const encuadrar = (zona: { x: number; y: number; ancho: number; alto: num
   y: zona.y,
   zoom: Math.min(pantalla.ancho / zona.ancho, pantalla.alto / zona.alto) * (1 - margen * 2),
 });
+
+/**
+ * Velocidad de la cámara en pantalla, en px por cuadro, para el plano a profundidad `z`: cuánto se
+ * desplaza lo que está en el centro y en las esquinas del cuadro entre medio cuadro antes y medio
+ * después (traslación y zoom juntos; se queda con el mayor). Es el dato que pide `<BlurCamara
+ * velocidad>` para elegir las muestras. `camara` es la función de cámara de la escena (cuadro →
+ * cámara); se evalúa sin registrar eventos en la auditoría. Los planos cercanos (z < 0) van más
+ * rápido que el principal: pide la del plano más cercano que tenga bordes duros.
+ */
+export const velocidadCamara = (
+  camara: (frame: number) => Camara,
+  frame: number,
+  pantalla: { ancho: number; alto: number },
+  z = 0,
+  focal = 1200,
+): number =>
+  sinAuditar(() => {
+    const ahora = camara(frame);
+    const antes = camara(frame - 0.5);
+    const despues = camara(frame + 0.5);
+    const s = escalaPlano(focal, ahora.zoom ?? 1, z);
+    const k = s / escalaPlano(focal, 1, z);
+    if (!(k > 0)) return 0;
+    let max = 0;
+    for (const [u, v] of [
+      [0, 0],
+      [-1, -1],
+      [1, -1],
+      [-1, 1],
+      [1, 1],
+    ]) {
+      // Punto del mundo que ahora cae en esa parte del cuadro.
+      const punto = { x: ((u * pantalla.ancho) / 2 + ahora.x * s) / k, y: ((v * pantalla.alto) / 2 + ahora.y * s) / k };
+      const a = proyectar(antes, pantalla, punto, z, focal);
+      const b = proyectar(despues, pantalla, punto, z, focal);
+      max = Math.max(max, Math.hypot(b.x - a.x, b.y - a.y));
+    }
+    return max;
+  });

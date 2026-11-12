@@ -2,6 +2,7 @@ import { random, useCurrentFrame } from "remotion";
 import { arrive, type CurveName, curves, durationForDistance, enterStyle, leave, mix, tween } from "../../lib/motion";
 import { useEscala } from "../../lib/escala";
 import { marca } from "../../marca/marca";
+import { Circulo, Recuadro } from "../anotacion";
 
 /**
  * ScreenFrame — captura o video en un marco redondeado con sombra, con zoom digital a regiones.
@@ -10,8 +11,8 @@ import { marca } from "../../marca/marca";
  * {x, y, w, h, at}: el zoom se interpola en escala logarítmica (se percibe uniforme) y el centro se acota para no
  * mostrar fuera de la captura. Cada zona usa una curva del kit (por defecto `arriveSoft`: pico rápido y frenada,
  * como los zooms de Screen Studio). Mientras la cámara se mueve rápido el contenido se desenfoca un poco (AI-09).
- * Al llegar, una anotación (rectángulo o círculo a mano alzada) se dibuja con `aeEasy` en 14 f y una nota la
- * acompaña con tamaño constante en pantalla. Variante `ventana` con barra de título.
+ * Al llegar, una anotación del kit (`Recuadro` en piel vector o `Circulo` en piel marcador, components/anotacion)
+ * se dibuja con `aeEasy` en 14 f y una nota la acompaña con tamaño constante en pantalla. Variante `ventana` con barra de título.
  *
  * Origen: tiktok-7701672067120368948 (grabación en marco redondeado, zooms digitales ease-out de 8 f),
  * n50KkoucMpU (screencast con zoom a la zona de acción), tHzfsCsWL6M (zoom-out suave 130 → 100 %),
@@ -163,47 +164,45 @@ export const ScreenFrame: React.FC<Props> = ({
         >
           <div style={{ position: "absolute", inset: 0, filter: desenfoque > 0.15 ? `blur(${desenfoque / cam.s}px)` : undefined }}>{children}</div>
 
-          <svg width={ancho * u} height={alto * u} viewBox={`0 0 ${ancho} ${alto}`} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+          {/* Anotaciones del kit, en unidades `u` (el contenedor escala): rectángulo limpio o círculo a mano. */}
+          <div style={{ position: "absolute", left: 0, top: 0, width: 0, height: 0, transformOrigin: "0 0", transform: `scale(${u})` }}>
             {plan.map((p, i) => {
               if (!p.z.anotacion) return null;
               const ini = p.z.at + p.dur - 4;
-              const traza = tween(f, ini, 14, "aeEasy");
               const siguiente = plan[i + 1]?.z.at;
               const fuera = siguiente !== undefined ? leave(f, siguiente, 6) : 0;
-              if (traza <= 0 || fuera >= 1) return null;
+              if (fuera >= 1) return null;
               const pad = 12;
-              const grosor = 4 / cam.s;
-              const comun = {
-                fill: "none",
-                stroke: colorAnotacion,
-                strokeWidth: grosor,
-                strokeLinecap: "round" as const,
-                pathLength: 1,
-                strokeDasharray: 1,
-                strokeDashoffset: 1 - traza,
-                opacity: 1 - fuera,
-              };
-              if (p.z.anotacion === "rect") {
-                return (
-                  <rect key={i} x={p.z.x - pad} y={p.z.y - pad} width={p.z.w + pad * 2} height={p.z.h + pad * 2} rx={16} {...comun} />
-                );
-              }
-              // Círculo a mano alzada: algo más de una vuelta, con radio que respira.
-              const cx = p.z.x + p.z.w / 2;
-              const cy = p.z.y + p.z.h / 2;
-              const rx = p.z.w * 0.62;
-              const ry = p.z.h * 0.66;
-              const a0 = -2.2 + random(`circ-${i}`) * 0.6;
-              const pasos = 48;
-              const d = Array.from({ length: pasos + 1 }, (_, k) => {
-                const t = k / pasos;
-                const a = a0 + t * Math.PI * 2 * 1.08;
-                const r = 1 + 0.035 * Math.sin(t * 9 + i) + 0.05 * t;
-                return `${k === 0 ? "M" : "L"}${(cx + Math.cos(a) * rx * r).toFixed(1)} ${(cy + Math.sin(a) * ry * r).toFixed(1)}`;
-              }).join(" ");
-              return <path key={i} d={d} strokeLinejoin="round" {...comun} />;
+              const comun = { inicio: ini, dur: 14, curva: "aeEasy" as CurveName, color: colorAnotacion, grosor: 4 / cam.s, sonido: false as const };
+              return (
+                <div key={i} style={{ opacity: 1 - fuera }}>
+                  {p.z.anotacion === "rect" ? (
+                    <Recuadro
+                      piel="vector"
+                      x={p.z.x + p.z.w / 2}
+                      y={p.z.y + p.z.h / 2}
+                      ancho={p.z.w + pad * 2}
+                      alto={p.z.h + pad * 2}
+                      radio={16}
+                      semilla={`rect-${i}`}
+                      {...comun}
+                    />
+                  ) : (
+                    <Circulo
+                      piel="marcador"
+                      en={{ x: p.z.x + p.z.w / 2, y: p.z.y + p.z.h / 2 }}
+                      rx={p.z.w * 0.64}
+                      ry={p.z.h * 0.68}
+                      desde={-126 + random(`circ-${i}`) * 34}
+                      sentido={1}
+                      semilla={`circ-${i}`}
+                      {...comun}
+                    />
+                  )}
+                </div>
+              );
             })}
-          </svg>
+          </div>
 
           {plan.map((p, i) => {
             if (!p.z.nota) return null;
