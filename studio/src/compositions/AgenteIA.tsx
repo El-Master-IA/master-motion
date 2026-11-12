@@ -43,6 +43,7 @@ const T = {
   ahi: en("ahí"),
   porque: en("porque"),
   solo: en("solo"),
+  recibe: en("recibe"),
   pregunta: en("pregunta"),
   respuesta: en("respuesta"),
   sola: en("sola"),
@@ -74,10 +75,10 @@ const BORDE = 700; // y del mundo donde termina la hoja y empieza la pizarra
 // Encuadres: qué se quiere ver en cada beat.
 const VER = {
   pides: { x: 0, y: -900, ancho: 1000, alto: 1778 },
-  vuelta: { x: 0, y: -230, ancho: 1060, alto: 1884 },
+  vuelta: { x: 0, y: -330, ancho: 1080, alto: 1920 },
   taller: { x: 0, y: 1450, ancho: 1060, alto: 1884 },
   rueda: { x: 0, y: 1470, ancho: 980, alto: 1742 },
-  todo: { x: 0, y: 880, ancho: 1180, alto: 2098 },
+  todo: { x: 0, y: 1020, ancho: 1320, alto: 2347 },
 };
 type Pantalla = { ancho: number; alto: number };
 const ver = (zona: (typeof VER)[keyof typeof VER], pantalla: Pantalla, k = 1) => {
@@ -91,7 +92,7 @@ const camaraEn = (f: number, p: Pantalla) =>
     { t: T.porque - 16, ...ver(VER.pides, p), curva: "glide" },
     { t: T.porque + 14, ...ver(VER.vuelta, p), curva: "move" },
     { t: T.agente - 14, ...ver(VER.vuelta, p, 1.03), curva: "glide" },
-    { t: T.mismo + 2, ...ver(VER.taller, p), curva: "move" },
+    { t: T.mismo + 16, ...ver(VER.taller, p), curva: "move" },
     { t: T.piensa - 10, ...ver(VER.taller, p, 1.02), curva: "glide" },
     { t: T.piensa + 16, ...ver(VER.rueda, p), curva: "aeEasy" },
     { t: T.diferencia - 26, ...ver(VER.rueda, p, 1.03), curva: "glide" },
@@ -116,29 +117,39 @@ const POSE = {
   hecha: { x: -260, y: 905, rot: -4, escala: 0.9 },
 };
 const CASILLA: Punto = { x: -46, y: 46 }; // centro de la casilla, medido desde el centro de la nota
+const gradosEn = (f: number) =>
+  track(f, [
+    { t: T.actua - 2, v: -90 },
+    { t: T.actua + 12, v: 30, curva: "move" },
+    { t: T.mira, v: 30, curva: "hold" },
+    { t: T.mira + 14, v: 150, curva: "move" },
+    { t: T.vuelve + 2, v: 150, curva: "hold" },
+    { t: T.vuelve + 18, v: 270, curva: "move" },
+    { t: T.vueltas - 4, v: 270, curva: "hold" },
+    { t: BAJA, v: 630, curva: "move" },
+  ]);
+const LLEGADAS = [T.actua + 12, T.mira + 14, T.vuelve + 18];
 const nota = (f: number) => {
   if (f < SUBE) {
-    return trackObj(f, [
+    const base = trackObj(f, [
       { t: 4, x: -900, y: -700, rot: -16, escala: 1.25 },
       { t: 22, ...POSE.papel, curva: "arriveSoft" },
       { t: T.agente - 18, ...POSE.papel, curva: "hold" },
-      { t: T.mismo + 6, ...POSE.taller, curva: "move" },
+      { t: T.mismo + 20, ...POSE.taller, curva: "move" },
       { t: T.piensa - 2, ...POSE.taller, curva: "hold" },
       { t: SUBE, ...enRueda(-90), rot: 0, escala: 0.6, curva: "move" },
     ]);
+    // Al bajar a la pizarra rodea la fila de nodos por la izquierda en vez de cruzarla.
+    const bajada = Math.min(1, Math.max(0, (base.y - POSE.papel.y) / (POSE.taller.y - POSE.papel.y)));
+    const arco = Math.sin(Math.PI * bajada);
+    return { ...base, x: base.x - 330 * arco, rot: base.rot - 14 * arco };
   }
   if (f < BAJA) {
-    const grados = track(f, [
-      { t: T.actua - 2, v: -90 },
-      { t: T.actua + 12, v: 30, curva: "move" },
-      { t: T.mira, v: 30, curva: "hold" },
-      { t: T.mira + 14, v: 150, curva: "move" },
-      { t: T.vuelve + 2, v: 150, curva: "hold" },
-      { t: T.vuelve + 18, v: 270, curva: "move" },
-      { t: T.vueltas - 4, v: 270, curva: "hold" },
-      { t: BAJA, v: 630, curva: "move" },
-    ]);
-    return { ...enRueda(grados), rot: 0, escala: 0.6 };
+    const grados = gradosEn(f);
+    // Se inclina hacia donde va (arrastre) y al llegar a cada parada se asienta con un rebote que se apaga.
+    const giro = sinAuditar(() => gradosEn(f + 0.5) - gradosEn(f - 0.5));
+    const asiento = LLEGADAS.reduce((suma, t) => suma + inertialBounce(f - t, FPS, 1, 3, 6), 0);
+    return { ...enRueda(grados), rot: Math.min(10, giro * 0.7) - 7 * asiento, escala: 0.6 };
   }
   return trackObj(f, [
     { t: BAJA, ...enRueda(-90), rot: 0, escala: 0.6 },
@@ -267,21 +278,25 @@ const Hoja: React.FC<{ frame: number }> = ({ frame }) => (
 );
 
 const HERRAMIENTAS = [
-  { id: "llave", x: -400, y: 1150, rot: -8, ancho: 190, retraso: 0 },
-  { id: "calendario", x: 390, y: 1130, rot: 6, ancho: 180, retraso: 5 },
-  { id: "lupa", x: 390, y: 1880, rot: -5, ancho: 170, retraso: 12 },
-  { id: "sobre", x: -390, y: 1890, rot: 7, ancho: 210, retraso: 22 },
+  // En el sentido del reloj desde el callout, para que la mirada dé una sola vuelta.
+  { id: "calendario", x: 410, y: 1175, rot: 6, ancho: 180, retraso: 0 },
+  { id: "lupa", x: 390, y: 1880, rot: -5, ancho: 170, retraso: 10 },
+  { id: "sobre", x: -390, y: 1890, rot: 7, ancho: 210, retraso: 20 },
+  { id: "llave", x: -420, y: 1205, rot: -8, ancho: 190, retraso: 30 },
 ];
-// Cada vez que la nota pasa por «actúa», una herramienta trabaja.
+// Cada vez que la nota pasa por una parada, la herramienta más cercana trabaja.
 const USOS = [
-  { id: "llave", t: T.actua + 12 },
-  { id: "lupa", t: T.vueltas + 12 },
+  { id: "lupa", t: T.actua + 15 },
+  { id: "sobre", t: T.mira + 17 },
+  { id: "calendario", t: T.vuelve + 21 },
+  { id: "lupa", t: T.vueltas + 17 },
+  { id: "sobre", t: T.vueltas + 22 },
 ];
 
 const NODO = {
-  pregunta: { x: -365, y: 20, ancho: 270, alto: 124 } satisfies Caja,
-  modelo: { x: 0, y: 20, ancho: 270, alto: 124 } satisfies Caja,
-  respuesta: { x: 365, y: 20, ancho: 270, alto: 124 } satisfies Caja,
+  pregunta: { x: -360, y: 20, ancho: 296, alto: 144 } satisfies Caja,
+  modelo: { x: 0, y: 20, ancho: 296, alto: 144 } satisfies Caja,
+  respuesta: { x: 360, y: 20, ancho: 296, alto: 144 } satisfies Caja,
   agente: { x: RUEDA.x, y: RUEDA.y, ancho: 290, alto: 128 } satisfies Caja,
 };
 
@@ -301,6 +316,7 @@ const Escena: React.FC = () => {
   const fueraCallout = leave(frame, T.piensa - 14, 8);
   sfx(frame, "land", 22);
   sfx(frame, "whoosh.long", T.agente - 12);
+  sfx(frame, "snap", T.loHace + 6);
 
   return (
     <Mundo camara={{ ...camara, foco: 0 }} mano={2} semilla="agente-ia">
@@ -348,25 +364,27 @@ const Escena: React.FC = () => {
             color={ROJO}
             semilla="sub-chatbot"
           />
-          <Circulo
-            en={casillaPapel}
-            rx={102}
-            ry={82}
-            inicio={T.ahi - 6}
-            color={ROJO}
-            semilla="pendiente"
-          />
+          <Capa opacidad={1 - leave(frame, T.agente - 26, 6)}>
+            <Circulo
+              en={casillaPapel}
+              rx={102}
+              ry={82}
+              inicio={T.ahi - 6}
+              color={ROJO}
+              semilla="pendiente"
+            />
+          </Capa>
           <Rotulo en={{ x: -480, y: -425 }} texto="pendiente" tam={54} inicio={T.ahi + 8} color={ROJO} />
 
           {/* Beat 2 · una pregunta, una respuesta: una sola vuelta. */}
-          <Nodo {...NODO.modelo} texto="modelo" tam={42} inicio={T.solo - 4} semilla="n-modelo" />
-          <Nodo {...NODO.pregunta} texto="pregunta" tam={42} inicio={T.pregunta - 12} semilla="n-pregunta" />
-          <Conector de={NODO.pregunta} a={NODO.modelo} inicio={T.pregunta + 4} semilla="c-entra" sonido={false} />
+          <Nodo {...NODO.modelo} texto="modelo" tam={50} inicio={T.solo - 4} semilla="n-modelo" />
+          <Nodo {...NODO.pregunta} texto="pregunta" tam={50} inicio={T.recibe - 2} semilla="n-pregunta" />
+          <Conector de={NODO.pregunta} a={NODO.modelo} inicio={T.pregunta - 2} semilla="c-entra" sonido={false} />
           <Conector de={NODO.modelo} a={NODO.respuesta} inicio={T.respuesta - 16} semilla="c-sale" sonido={false} />
-          <Nodo {...NODO.respuesta} texto="respuesta" tam={42} inicio={T.respuesta - 8} semilla="n-respuesta" />
+          <Nodo {...NODO.respuesta} texto="respuesta" tam={50} inicio={T.respuesta - 8} semilla="n-respuesta" />
           <Llave
-            de={{ x: -500, y: 112 }}
-            a={{ x: 500, y: 112 }}
+            de={{ x: -505, y: 122 }}
+            a={{ x: 505, y: 122 }}
             lado={-1}
             texto="una vuelta"
             tam={58}
@@ -377,8 +395,8 @@ const Escena: React.FC = () => {
           {/* Beat 5 · lo que hace el chatbot, dicho en la hoja. */}
           <Rotulo
             en={{ x: 0, y: 470 }}
-            texto="te dice cómo"
-            tam={80}
+            texto="el chatbot te dice cómo"
+            tam={66}
             alinear="centro"
             inicio={T.dice - 6}
           />
@@ -386,22 +404,23 @@ const Escena: React.FC = () => {
 
         {/* Beat 3 · el mismo modelo, ahora con herramientas. */}
         <Anotaciones piel="tiza" color={TIZA} fondo={PIZARRA}>
-          <Nodo {...NODO.agente} texto="modelo" tam={46} inicio={T.mismo - 2} semilla="n-agente" />
+          <Nodo {...NODO.agente} texto="modelo" tam={46} inicio={T.mismo + 10} semilla="n-agente" />
           {HERRAMIENTAS.map((h) => {
             const t0 = T.herramientas - 6 + h.retraso;
-            const p = arrive(frame, t0, 13, "arrive");
-            if (h.retraso === 0 || h.retraso === 12) sfx(frame, "pop", t0);
+            const p = arrive(frame, t0, 11, "arrive");
+            if (h.retraso === 0 || h.retraso === 20) sfx(frame, "pop", t0);
             const uso = USOS.filter((u) => u.id === h.id).reduce(
-              (suma, u) => suma + inertialBounce(frame - u.t, FPS, 1, 3.2, 7),
+              (suma, u) => suma + inertialBounce(frame - u.t, FPS, 1, 2.6, 4.5),
               0,
             );
+            const fuera = 46 * (1 - p); // entra deslizándose desde afuera, hacia el modelo
             return p > 0 ? (
               <Capa
                 key={h.id}
-                x={h.x}
-                y={h.y}
-                rot={h.rot + (1 - p) * 14 + uso * 16}
-                escala={1.28 - 0.28 * p + Math.abs(uso) * 0.08}
+                x={h.x + Math.sign(h.x) * fuera}
+                y={h.y + Math.sign(h.y - RUEDA.y) * fuera}
+                rot={h.rot + (1 - p) * 9 + uso * 18}
+                escala={1.08 - 0.08 * p + Math.abs(uso) * 0.14}
                 opacidad={Math.min(1, p * 2.5)}
                 centrar
                 sombra={0.2 + (1 - p) * 0.5}
@@ -415,7 +434,7 @@ const Escena: React.FC = () => {
             <Trazo d="M 196 1500 L 262 1500" inicio={T.mas - 8} dur={5} color={LIMA} grosor={11} semilla="mas-h" sonido="tick" />
             <Trazo d="M 229 1467 L 229 1533" inicio={T.mas - 3} dur={5} color={LIMA} grosor={11} semilla="mas-v" />
             <Callout
-              ancla={{ x: 318, y: 1040 }}
+              ancla={{ x: 338, y: 1082 }}
               en={{ x: 255, y: 905 }}
               texto="herramientas"
               tam={54}
@@ -467,16 +486,16 @@ const Escena: React.FC = () => {
 
           {/* Beat 5 · lo que hace el agente. */}
           <Rotulo
-            en={{ x: 170, y: 900 }}
-            texto="lo hace"
-            tam={96}
+            en={{ x: 190, y: 888 }}
+            texto={"el agente\nlo hace"}
+            tam={78}
             alinear="centro"
             inicio={T.loHace - 8}
             color={LIMA}
           />
           <Subrayado
-            de={{ x: 10, y: 990 }}
-            ancho={320}
+            de={{ x: 62, y: 1010 }}
+            ancho={256}
             doble
             inicio={T.loHace + 4}
             color={LIMA}
@@ -490,6 +509,9 @@ const Escena: React.FC = () => {
         </Capa>
         <Anotaciones piel="tiza" color={LIMA} fondo={PIZARRA}>
           <Circulo en={casillaHecha} rx={78} ry={62} inicio={T.hecha + 6} semilla="hecha-circ" grosor={9} />
+          <Capa opacidad={1 - leave(frame, T.loHace - 24, 8)}>
+            <Rotulo en={{ x: -150, y: 930 }} texto="hecha" tam={54} inicio={T.hecha + 12} />
+          </Capa>
         </Anotaciones>
       </Plano>
     </Mundo>
@@ -508,7 +530,7 @@ export const AgenteIA: React.FC = () => {
     <AbsoluteFill style={{ background: PIZARRA }}>
       <Audio src={staticFile(voz.audio)} />
       <Look grain={0.06} vignette={0.32}>
-        <BlurCamara velocidad={vCamara} fondo={PIZARRA} maxMuestras={10}>
+        <BlurCamara velocidad={vCamara} fondo={PIZARRA} obturador={90} maxMuestras={16}>
           <Escena />
         </BlurCamara>
       </Look>
