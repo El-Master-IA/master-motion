@@ -113,7 +113,7 @@ const Tres: React.FC<{ titulo: string; pieza: Pieza }> = ({ titulo, pieza }) => 
               {titulo} · {col.nombre}
             </div>
             <Anotaciones piel={col.piel} color={col.tinta} fondo={col.fondo} mudo={i > 0}>
-              {pieza(col, 8 + [0, 9, 23][i % 3], i)}
+              {pieza(col, 8 + [0, 7, 19][i % 3], i)}
             </Anotaciones>
           </div>
         ))}
