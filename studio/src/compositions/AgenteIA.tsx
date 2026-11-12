@@ -72,10 +72,10 @@ const BORDE = 700; // y del mundo donde termina la hoja y empieza la pizarra
 // Encuadres: qué se quiere ver en cada beat.
 const VER = {
   pides: { x: 0, y: -900, ancho: 1000, alto: 1778 },
-  vuelta: { x: 0, y: -80, ancho: 1060, alto: 1884 },
+  vuelta: { x: 0, y: -230, ancho: 1060, alto: 1884 },
   taller: { x: 0, y: 1450, ancho: 1060, alto: 1884 },
   rueda: { x: 0, y: 1470, ancho: 980, alto: 1742 },
-  todo: { x: 0, y: 1000, ancho: 1500, alto: 2667 },
+  todo: { x: 0, y: 880, ancho: 1180, alto: 2098 },
 };
 type Pantalla = { ancho: number; alto: number };
 const ver = (zona: (typeof VER)[keyof typeof VER], pantalla: Pantalla, k = 1) => {
@@ -109,7 +109,7 @@ const BAJA = T.vueltas + 34; // la nota termina la última vuelta
 
 // La nota de la tarea: una sola capa con una pose por momento.
 const POSE = {
-  papel: { x: -270, y: -640, rot: -5, escala: 1 },
+  papel: { x: -270, y: -640, rot: -5, escala: 1.25 },
   taller: { x: -350, y: 860, rot: 4, escala: 0.8 },
   hecha: { x: -260, y: 905, rot: -4, escala: 0.9 },
 };
@@ -117,7 +117,7 @@ const CASILLA: Punto = { x: -46, y: 46 }; // centro de la casilla, medido desde 
 const nota = (f: number) => {
   if (f < SUBE) {
     return trackObj(f, [
-      { t: 4, x: -880, y: -700, rot: -16, escala: 1 },
+      { t: 4, x: -900, y: -700, rot: -16, escala: 1.25 },
       { t: 22, ...POSE.papel, curva: "arriveSoft" },
       { t: T.agente - 18, ...POSE.papel, curva: "hold" },
       { t: T.mismo + 6, ...POSE.taller, curva: "move" },
@@ -277,10 +277,10 @@ const USOS = [
 ];
 
 const NODO = {
-  pregunta: { x: -350, y: 130, ancho: 250, alto: 110 } satisfies Caja,
-  modelo: { x: 0, y: 130, ancho: 250, alto: 110 } satisfies Caja,
-  respuesta: { x: 350, y: 130, ancho: 250, alto: 110 } satisfies Caja,
-  agente: { x: RUEDA.x, y: RUEDA.y, ancho: 260, alto: 110 } satisfies Caja,
+  pregunta: { x: -365, y: 20, ancho: 270, alto: 124 } satisfies Caja,
+  modelo: { x: 0, y: 20, ancho: 270, alto: 124 } satisfies Caja,
+  respuesta: { x: 365, y: 20, ancho: 270, alto: 124 } satisfies Caja,
+  agente: { x: RUEDA.x, y: RUEDA.y, ancho: 290, alto: 128 } satisfies Caja,
 };
 
 const Escena: React.FC = () => {
@@ -304,6 +304,16 @@ const Escena: React.FC = () => {
           style={{
             position: "absolute",
             left: -1536,
+            top: BORDE - 400,
+            width: 3072,
+            height: 4096,
+            background: "rgba(150, 165, 160, 0.12)",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: -1536,
             top: BORDE - 4096,
             width: 3072,
             height: 4096,
@@ -316,52 +326,52 @@ const Escena: React.FC = () => {
         </div>
 
         {/* Beat 1 · el chatbot responde con un texto y la tarea sigue pendiente. */}
-        <Capa x={60 + 180 * sale} y={-1000 + 400 * sale} rot={7 * sale} centrar sombra={0.15}>
+        <Capa x={60 + 190 * sale} y={-1150 + 560 * sale} rot={7 * sale} escala={1.15} centrar sombra={0.15}>
           <Hoja frame={frame} />
         </Capa>
         <Capa x={40} y={-1180} rot={-1.5} centrar sombra={0.3}>
           <Img src={staticFile("assets/agente-ia/monitor-papel.png")} style={{ width: 560 }} />
         </Capa>
         <Anotaciones piel="marcador" color={TINTA} fondo={PAPEL}>
-          <Rotulo en={{ x: -470, y: -1535 }} texto="chatbot" tam={48} inicio={T.chatbot - 4} />
+          <Rotulo en={{ x: -470, y: -1535 }} texto="chatbot" tam={64} inicio={T.chatbot - 4} />
           <Subrayado
-            de={{ x: -470, y: -1488 }}
-            ancho={210}
+            de={{ x: -470, y: -1474 }}
+            ancho={270}
             inicio={T.chatbot + 6}
             color={ROJO}
             semilla="sub-chatbot"
           />
           <Circulo
             en={casillaPapel}
-            rx={82}
-            ry={66}
+            rx={102}
+            ry={82}
             inicio={T.ahi - 6}
             color={ROJO}
             semilla="pendiente"
           />
-          <Rotulo en={{ x: -470, y: -462 }} texto="pendiente" tam={42} inicio={T.ahi + 8} color={ROJO} />
+          <Rotulo en={{ x: -480, y: -425 }} texto="pendiente" tam={54} inicio={T.ahi + 8} color={ROJO} />
 
           {/* Beat 2 · una pregunta, una respuesta: una sola vuelta. */}
-          <Nodo {...NODO.modelo} texto="modelo" tam={34} inicio={T.solo - 4} semilla="n-modelo" />
-          <Nodo {...NODO.pregunta} texto="pregunta" tam={34} inicio={T.pregunta - 12} semilla="n-pregunta" />
+          <Nodo {...NODO.modelo} texto="modelo" tam={42} inicio={T.solo - 4} semilla="n-modelo" />
+          <Nodo {...NODO.pregunta} texto="pregunta" tam={42} inicio={T.pregunta - 12} semilla="n-pregunta" />
           <Conector de={NODO.pregunta} a={NODO.modelo} inicio={T.pregunta + 4} semilla="c-entra" />
           <Conector de={NODO.modelo} a={NODO.respuesta} inicio={T.respuesta - 16} semilla="c-sale" />
-          <Nodo {...NODO.respuesta} texto="respuesta" tam={34} inicio={T.respuesta - 8} semilla="n-respuesta" />
+          <Nodo {...NODO.respuesta} texto="respuesta" tam={42} inicio={T.respuesta - 8} semilla="n-respuesta" />
           <Llave
-            de={{ x: -475, y: 215 }}
-            a={{ x: 475, y: 215 }}
+            de={{ x: -500, y: 112 }}
+            a={{ x: 500, y: 112 }}
             lado={-1}
             texto="una vuelta"
-            tam={44}
+            tam={58}
             inicio={T.sola - 6}
             color={ROJO}
             semilla="llave-vuelta"
           />
           {/* Beat 5 · lo que hace el chatbot, dicho en la hoja. */}
           <Rotulo
-            en={{ x: 0, y: 545 }}
+            en={{ x: 0, y: 470 }}
             texto="te dice cómo"
-            tam={58}
+            tam={80}
             alinear="centro"
             inicio={T.dice - 6}
           />
@@ -369,7 +379,7 @@ const Escena: React.FC = () => {
 
         {/* Beat 3 · el mismo modelo, ahora con herramientas. */}
         <Anotaciones piel="tiza" color={TIZA} fondo={PIZARRA}>
-          <Nodo {...NODO.agente} texto="modelo" tam={36} inicio={T.mismo - 2} semilla="n-agente" />
+          <Nodo {...NODO.agente} texto="modelo" tam={46} inicio={T.mismo - 2} semilla="n-agente" />
           {HERRAMIENTAS.map((h) => {
             const t0 = T.herramientas - 6 + h.retraso;
             const p = arrive(frame, t0, 13, "arrive");
@@ -396,9 +406,9 @@ const Escena: React.FC = () => {
           <Capa opacidad={1 - fueraCallout}>
             <Callout
               ancla={{ x: 318, y: 1040 }}
-              en={{ x: -60, y: 930 }}
+              en={{ x: 255, y: 905 }}
               texto="herramientas"
-              tam={44}
+              tam={54}
               inicio={T.herramientas - 2}
               color={LIMA}
               semilla="call-herr"
@@ -416,7 +426,7 @@ const Escena: React.FC = () => {
               </Capa>
             ) : null;
           })}
-          <Rotulo en={{ x: 0, y: 1262 }} texto="piensa" tam={38} alinear="centro" inicio={T.piensa - 2} />
+          <Rotulo en={{ x: 0, y: 1262 }} texto="piensa" tam={46} alinear="centro" inicio={T.piensa - 2} />
           <Flecha
             de={enRueda(-90 + 9)}
             a={enRueda(30 - 11)}
@@ -425,7 +435,7 @@ const Escena: React.FC = () => {
             semilla="arco-1"
             cabeza={30}
           />
-          <Rotulo en={{ x: 196, y: 1632 }} texto="actúa" tam={38} alinear="centro" inicio={T.actua - 2} />
+          <Rotulo en={{ x: 190, y: 1640 }} texto="actúa" tam={46} alinear="centro" inicio={T.actua - 2} />
           <Flecha
             de={enRueda(30 + 9)}
             a={enRueda(150 - 11)}
@@ -434,7 +444,7 @@ const Escena: React.FC = () => {
             semilla="arco-2"
             cabeza={30}
           />
-          <Rotulo en={{ x: -196, y: 1632 }} texto="revisa" tam={38} alinear="centro" inicio={T.mira - 2} />
+          <Rotulo en={{ x: -190, y: 1640 }} texto="revisa" tam={46} alinear="centro" inicio={T.mira - 2} />
           <Flecha
             de={enRueda(150 + 9)}
             a={enRueda(270 - 11)}
@@ -447,16 +457,16 @@ const Escena: React.FC = () => {
 
           {/* Beat 5 · lo que hace el agente. */}
           <Rotulo
-            en={{ x: 150, y: 915 }}
+            en={{ x: 170, y: 900 }}
             texto="lo hace"
-            tam={72}
+            tam={96}
             alinear="centro"
             inicio={T.loHace - 8}
             color={LIMA}
           />
           <Subrayado
-            de={{ x: 28, y: 990 }}
-            ancho={250}
+            de={{ x: 10, y: 990 }}
+            ancho={320}
             doble
             inicio={T.loHace + 4}
             color={LIMA}
