@@ -51,6 +51,7 @@ const T = {
   mismo: en("mismo"),
   mas: en("más"),
   herramientas: en("herramientas"),
+  repetir: en("repetir"),
   piensa: en("piensa"),
   actua: en("actúa"),
   mira: en("mira"),
@@ -75,7 +76,7 @@ const BORDE = 700; // y del mundo donde termina la hoja y empieza la pizarra
 // Encuadres: qué se quiere ver en cada beat.
 const VER = {
   pides: { x: 0, y: -900, ancho: 1000, alto: 1778 },
-  vuelta: { x: 0, y: -330, ancho: 1080, alto: 1920 },
+  vuelta: { x: 0, y: 20, ancho: 1080, alto: 1920 },
   taller: { x: 0, y: 1450, ancho: 1060, alto: 1884 },
   rueda: { x: 0, y: 1470, ancho: 980, alto: 1742 },
   todo: { x: 0, y: 1020, ancho: 1320, alto: 2347 },
@@ -95,8 +96,8 @@ const camaraEn = (f: number, p: Pantalla) =>
     { t: T.mismo + 16, ...ver(VER.taller, p), curva: "move" },
     { t: T.piensa - 10, ...ver(VER.taller, p, 1.02), curva: "glide" },
     { t: T.piensa + 16, ...ver(VER.rueda, p), curva: "aeEasy" },
-    { t: T.diferencia - 26, ...ver(VER.rueda, p, 1.03), curva: "glide" },
-    { t: T.diferencia + 6, ...ver(VER.todo, p), curva: "move" },
+    { t: T.diferencia - 14, ...ver(VER.rueda, p, 1.03), curva: "glide" },
+    { t: T.diferencia + 18, ...ver(VER.todo, p), curva: "move" },
     { t: AGENTE_IA_DURACION, ...ver(VER.todo, p, 1.025), curva: "glide" },
   ]);
 
@@ -107,6 +108,12 @@ const enRueda = (grados: number): Punto => ({
   y: RUEDA.y + RUEDA.r * Math.sin((grados * Math.PI) / 180),
 });
 const PARADAS = [-90, 30, 150]; // piensa, actúa, revisa
+/** Por dónde va la nota: 70 px por fuera de la rueda, para no tapar paradas ni rótulos. */
+const notaEn = (grados: number): Punto => {
+  const c = enRueda(grados);
+  const k = (RUEDA.r + 70) / RUEDA.r;
+  return { x: RUEDA.x + (c.x - RUEDA.x) * k, y: RUEDA.y + (c.y - RUEDA.y) * k };
+};
 const SUBE = T.piensa + 12; // la nota llega a la primera parada
 const BAJA = T.vueltas + 34; // la nota termina la última vuelta
 
@@ -137,22 +144,26 @@ const nota = (f: number) => {
       { t: T.agente - 18, ...POSE.papel, curva: "hold" },
       { t: T.mismo + 20, ...POSE.taller, curva: "move" },
       { t: T.piensa - 2, ...POSE.taller, curva: "hold" },
-      { t: SUBE, ...enRueda(-90), rot: 0, escala: 0.6, curva: "move" },
+      { t: SUBE, ...notaEn(-90), rot: 0, escala: 0.6, curva: "move" },
     ]);
     // Al bajar a la pizarra rodea la fila de nodos por la izquierda en vez de cruzarla.
     const bajada = Math.min(1, Math.max(0, (base.y - POSE.papel.y) / (POSE.taller.y - POSE.papel.y)));
     const arco = Math.sin(Math.PI * bajada);
-    return { ...base, x: base.x - 330 * arco, rot: base.rot - 14 * arco };
+    return { ...base, x: base.x - 170 * arco, rot: base.rot - 12 * arco };
   }
   if (f < BAJA) {
     const grados = gradosEn(f);
     // Se inclina hacia donde va (arrastre) y al llegar a cada parada se asienta con un rebote que se apaga.
     const giro = sinAuditar(() => gradosEn(f + 0.5) - gradosEn(f - 0.5));
     const asiento = LLEGADAS.reduce((suma, t) => suma + inertialBounce(f - t, FPS, 1, 3, 6), 0);
-    return { ...enRueda(grados), rot: Math.min(10, giro * 0.7) - 7 * asiento, escala: 0.6 };
+    // En la primera revisión la tarea todavía no está: la nota niega con la cabeza.
+    const duda = f - (T.mira + 17);
+    const no = duda > 0 && duda < 10 ? 7 * Math.sin((duda / 10) * 4 * Math.PI) : 0;
+    const c = notaEn(grados);
+    return { x: c.x + no, y: c.y, rot: Math.min(10, giro * 0.7) - 7 * asiento, escala: 0.6 };
   }
   return trackObj(f, [
-    { t: BAJA, ...enRueda(-90), rot: 0, escala: 0.6 },
+    { t: BAJA, ...notaEn(-90), rot: 0, escala: 0.6 },
     { t: BAJA + 16, ...POSE.hecha, curva: "arriveSoft" },
   ]);
 };
@@ -280,23 +291,37 @@ const Hoja: React.FC<{ frame: number }> = ({ frame }) => (
 const HERRAMIENTAS = [
   // En el sentido del reloj desde el callout, para que la mirada dé una sola vuelta.
   { id: "calendario", x: 410, y: 1175, rot: 6, ancho: 180, retraso: 0 },
-  { id: "lupa", x: 390, y: 1880, rot: -5, ancho: 170, retraso: 10 },
-  { id: "sobre", x: -390, y: 1890, rot: 7, ancho: 210, retraso: 20 },
-  { id: "llave", x: -420, y: 1205, rot: -8, ancho: 190, retraso: 30 },
+  { id: "llave", x: 415, y: 1905, rot: 52, ancho: 190, retraso: 10 },
+  { id: "lupa", x: -395, y: 1890, rot: 62, ancho: 170, retraso: 20 },
+  { id: "sobre", x: -420, y: 1200, rot: -7, ancho: 200, retraso: 30 },
 ];
-// Cada vez que la nota pasa por una parada, la herramienta más cercana trabaja.
-const USOS = [
-  { id: "lupa", t: T.actua + 15 },
-  { id: "sobre", t: T.mira + 17 },
-  { id: "calendario", t: T.vuelve + 21 },
-  { id: "lupa", t: T.vueltas + 17 },
-  { id: "sobre", t: T.vueltas + 22 },
-];
+// Momentos en que la nota llega a «actúa» y a «revisa» (primera pasada y última vuelta).
+const ACTUA = [T.actua + 15, T.vueltas + 16];
+const REVISA = [T.mira + 17, T.vueltas + 24];
+const idaYVuelta = (f: number, t: number, dur: number) => {
+  const p = (f - t) / dur;
+  return p <= 0 || p >= 1 ? 0 : Math.sin(Math.PI * p);
+};
+/** Cada herramienta trabaja a su manera: la llave gira, la lupa se acerca a mirar y el sobre sale y vuelve. */
+const gesto = (id: string, f: number) => {
+  if (id === "llave") {
+    return { dx: 0, dy: 0, rot: 25 * ACTUA.reduce((s, t) => s + inertialBounce(f - t, FPS, 1, 2.6, 4.5), 0) };
+  }
+  if (id === "lupa") {
+    const k = REVISA.reduce((s, t) => s + idaYVuelta(f, t, 14), 0);
+    return { dx: 16 * k, dy: -40 * k, rot: -8 * k };
+  }
+  if (id === "sobre") {
+    const k = ACTUA.reduce((s, t) => s + idaYVuelta(f, t + 5, 13), 0);
+    return { dx: 34 * k, dy: 0, rot: 4 * k };
+  }
+  return { dx: 0, dy: 0, rot: 0 };
+};
 
 const NODO = {
-  pregunta: { x: -360, y: 20, ancho: 262, alto: 144 } satisfies Caja,
-  modelo: { x: 0, y: 20, ancho: 262, alto: 144 } satisfies Caja,
-  respuesta: { x: 360, y: 20, ancho: 262, alto: 144 } satisfies Caja,
+  pregunta: { x: -366, y: 20, ancho: 276, alto: 144 } satisfies Caja,
+  modelo: { x: 0, y: 20, ancho: 276, alto: 144 } satisfies Caja,
+  respuesta: { x: 366, y: 20, ancho: 276, alto: 144 } satisfies Caja,
   agente: { x: RUEDA.x, y: RUEDA.y, ancho: 290, alto: 128 } satisfies Caja,
 };
 
@@ -316,7 +341,7 @@ const Escena: React.FC = () => {
   const fueraCallout = leave(frame, T.piensa - 14, 8);
   sfx(frame, "land", 22);
   sfx(frame, "whoosh.long", T.agente - 12);
-  sfx(frame, "snap", T.loHace + 6);
+  sfx(frame, "tick", T.loHace + 12);
 
   return (
     <Mundo camara={{ ...camara, foco: 0 }} mano={2} semilla="agente-ia">
@@ -364,26 +389,16 @@ const Escena: React.FC = () => {
             color={ROJO}
             semilla="sub-chatbot"
           />
-          <Capa opacidad={1 - leave(frame, T.agente - 26, 6)}>
-            <Circulo
-              en={casillaPapel}
-              rx={102}
-              ry={82}
-              inicio={T.ahi - 6}
-              color={ROJO}
-              semilla="pendiente"
-            />
-          </Capa>
           <Capa opacidad={1 - leave(frame, T.agente - 24, 6)}>
             <Rotulo en={{ x: -480, y: -425 }} texto="pendiente" tam={54} inicio={T.ahi + 8} color={ROJO} />
           </Capa>
 
           {/* Beat 2 · una pregunta, una respuesta: una sola vuelta. */}
-          <Nodo {...NODO.modelo} texto="modelo" tam={50} inicio={T.solo - 4} semilla="n-modelo" />
-          <Nodo {...NODO.pregunta} texto="pregunta" tam={50} inicio={T.recibe - 2} semilla="n-pregunta" />
+          <Nodo {...NODO.modelo} texto="modelo" tam={46} inicio={T.solo - 4} semilla="n-modelo" />
+          <Nodo {...NODO.pregunta} texto="pregunta" tam={46} inicio={T.recibe - 2} semilla="n-pregunta" />
           <Conector de={NODO.pregunta} a={NODO.modelo} inicio={T.pregunta - 2} semilla="c-entra" sonido={false} />
           <Conector de={NODO.modelo} a={NODO.respuesta} inicio={T.respuesta - 16} semilla="c-sale" sonido={false} />
-          <Nodo {...NODO.respuesta} texto="respuesta" tam={50} inicio={T.respuesta - 8} semilla="n-respuesta" />
+          <Nodo {...NODO.respuesta} texto="respuesta" tam={46} inicio={T.respuesta - 8} semilla="n-respuesta" />
           <Llave
             de={{ x: -505, y: 122 }}
             a={{ x: 505, y: 122 }}
@@ -411,18 +426,15 @@ const Escena: React.FC = () => {
             const t0 = T.herramientas - 6 + h.retraso;
             const p = arrive(frame, t0, 11, "arrive");
             if (h.retraso === 0 || h.retraso === 20) sfx(frame, "pop", t0);
-            const uso = USOS.filter((u) => u.id === h.id).reduce(
-              (suma, u) => suma + inertialBounce(frame - u.t, FPS, 1, 2.6, 4.5),
-              0,
-            );
+            const g = gesto(h.id, frame);
             const fuera = 46 * (1 - p); // entra deslizándose desde afuera, hacia el modelo
             return p > 0 ? (
               <Capa
                 key={h.id}
-                x={h.x + Math.sign(h.x) * fuera}
-                y={h.y + Math.sign(h.y - RUEDA.y) * fuera}
-                rot={h.rot + (1 - p) * 9 + uso * 18}
-                escala={1.08 - 0.08 * p + Math.abs(uso) * 0.14}
+                x={h.x + Math.sign(h.x) * fuera + g.dx}
+                y={h.y + Math.sign(h.y - RUEDA.y) * fuera + g.dy}
+                rot={h.rot + (1 - p) * 9 + g.rot}
+                escala={1.08 - 0.08 * p}
                 opacidad={Math.min(1, p * 2.5)}
                 centrar
                 sombra={0.2 + (1 - p) * 0.5}
@@ -445,6 +457,20 @@ const Escena: React.FC = () => {
               semilla="call-herr"
             />
           </Capa>
+
+          {/* «permiso para repetir»: la rueda se insinúa punteada antes de dibujarse. */}
+          <Trazo
+            d={`M ${RUEDA.x} ${RUEDA.y - RUEDA.r} A ${RUEDA.r} ${RUEDA.r} 0 1 1 ${RUEDA.x - 1} ${RUEDA.y - RUEDA.r}`}
+            inicio={T.repetir - 12}
+            dur={30}
+            opacidad={0.3}
+            punteado={[14, 20]}
+            grosor={5}
+            semilla="rueda-guia"
+          />
+          {/* El bloc anota el plan cuando el agente piensa. */}
+          <Trazo d="M 372 1158 L 452 1166" inicio={T.piensa + 14} dur={6} piel="marcador" color={TINTA} grosor={6} semilla="plan-1" sonido="tick" />
+          <Trazo d="M 370 1192 L 430 1198" inicio={T.piensa + 21} dur={5} piel="marcador" color={TINTA} grosor={6} semilla="plan-2" />
 
           {/* Beat 4 · piensa, actúa, revisa: la rueda que gira hasta terminar. */}
           {PARADAS.map((g, i) => {
@@ -509,10 +535,15 @@ const Escena: React.FC = () => {
         <Capa {...n} centrar sombra={0.25} desenfoque={Math.min(5, Math.max(0, vNota - 14) * 0.09)}>
           <Nota frame={frame} />
         </Capa>
+        <Anotaciones piel="marcador" color={ROJO} fondo={PAPEL}>
+          <Capa opacidad={1 - leave(frame, T.agente - 26, 6)}>
+            <Circulo en={casillaPapel} rx={86} ry={70} inicio={T.ahi - 6} semilla="pendiente" />
+          </Capa>
+        </Anotaciones>
         <Anotaciones piel="tiza" color={LIMA} fondo={PIZARRA}>
           <Circulo en={casillaHecha} rx={78} ry={62} inicio={T.hecha + 6} semilla="hecha-circ" grosor={9} />
           <Capa opacidad={1 - leave(frame, T.loHace - 24, 8)}>
-            <Rotulo en={{ x: -150, y: 930 }} texto="hecha" tam={54} inicio={T.hecha + 12} />
+            <Rotulo en={{ x: -150, y: 930 }} texto="hecha" tam={54} inicio={T.hecha + 4} />
           </Capa>
         </Anotaciones>
       </Plano>
