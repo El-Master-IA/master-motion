@@ -113,7 +113,7 @@ const Tres: React.FC<{ titulo: string; pieza: Pieza }> = ({ titulo, pieza }) => 
               {titulo} · {col.nombre}
             </div>
             <Anotaciones piel={col.piel} color={col.tinta} fondo={col.fondo} mudo={i > 0}>
-              {pieza(col, 8 + [0, 9, 23][i % 3], i)}
+              {pieza(col, 8 + [0, 7, 19][i % 3], i)}
             </Anotaciones>
           </div>
         ))}
@@ -173,8 +173,8 @@ const PIEZAS: Record<string, Pieza> = {
   Nodo: (_, t, i) => (
     <>
       <Nodo {...A} texto="causa" inicio={t} semilla={`na-${i}`} />
-      <Conector de={A} a={B} inicio={t + durNodo(A)} semilla={`con-${i}`} />
-      <Nodo {...B} texto="efecto" inicio={t + durNodo(A) + 12} semilla={`nb-${i}`} />
+      <Conector de={A} a={B} inicio={t + durNodo(A) + 4} semilla={`con-${i}`} />
+      <Nodo {...B} texto="efecto" inicio={t + durNodo(A) + 21} semilla={`nb-${i}`} />
     </>
   ),
   AnilloPunteado: (col, t, i) => (
