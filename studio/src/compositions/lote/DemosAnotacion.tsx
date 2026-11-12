@@ -186,9 +186,9 @@ const PIEZAS: Record<string, Pieza> = {
   Llave: (col, t, i) => (
     <>
       {["idea", "guion", "voz"].map((texto, k) => (
-        <Rotulo key={texto} en={{ x: 130, y: 440 + k * 100 }} texto={texto} tam={46} inicio={t + k * 5} color={tintaTexto(col)} />
+        <Rotulo key={texto} en={{ x: 130, y: 440 + k * 100 }} texto={texto} tam={46} inicio={t + [0, 6, 15][k]} color={tintaTexto(col)} />
       ))}
-      <Llave de={{ x: 330, y: 400 }} a={{ x: 330, y: 680 }} fondo={44} texto="antes de animar" tam={30} inicio={t + 20} semilla={`llave-${i}`} />
+      <Llave de={{ x: 330, y: 400 }} a={{ x: 330, y: 680 }} fondo={44} texto="antes de animar" tam={30} inicio={t + 31} semilla={`llave-${i}`} />
     </>
   ),
   DatoCallout: (col, t, i) => (

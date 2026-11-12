@@ -273,7 +273,12 @@ export const Rotulo: React.FC<RotuloProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { nombre, cfg, color: tinta } = usePiel(piel, color);
-  const p = arrive(frame, inicio, 12);
+  // La letra de imprenta (vector) entra con fundido; la manuscrita se escribe de izquierda a derecha,
+  // a doses en marcador, y tarda según su largo (kb/17: en los referentes el rótulo se traza, no aparece).
+  const escrita = nombre !== "vector";
+  const durEscrita = Math.min(20, Math.max(7, Math.round(texto.length * 1.1)));
+  const cuadro = escrita ? inicio + Math.floor((frame - inicio) / cfg.paso) * cfg.paso : frame;
+  const p = escrita ? arrive(cuadro, inicio, durEscrita, "move") : arrive(frame, inicio, 12);
   if (p <= 0) return null;
   const conCaja = caja && nombre === "vector";
   const tx = alinear === "izq" ? "0" : alinear === "centro" ? "-50%" : "-100%";
@@ -289,7 +294,7 @@ export const Rotulo: React.FC<RotuloProps> = ({
     >
       <div
         style={{
-          ...enterStyle(p, 14),
+          ...(escrita ? { clipPath: `inset(-20% ${((1 - p) * 112 - 8).toFixed(1)}% -20% -4%)` } : enterStyle(p, 14)),
           fontFamily: cfg.fuente,
           fontWeight: cfg.pesoFuente,
           fontSize: tam * cfg.escalaFuente,
