@@ -142,7 +142,11 @@ Sobre el mismo archivo, sin rehacer la escena ni tocar los tiempos (tabla de con
   1. `node scripts/verify.mjs --genre <género> --comp <Pieza>-<formato>` en verde.
   2. Fotogramas de control con `node scripts/stills.mjs --comp <Pieza>-<formato> --at ...` o `--storyboard <Pieza>`. Míralos con Read junto a la hoja de bocetos y revisa: texto sobre caras, bordes de recortes, objetos flotando sin sombra, cámara viva en cada escena y que se construyó lo que se aprobó.
   3. Arregla los 3 peores puntos y vuelve a sacar fotogramas. Si es un bucle, usa `--loop`.
-- **Render** en el servidor: `npx remotion render src/index.ts <Pieza>-<formato> out/<pieza>-<formato>.mp4`.
+- **Render** en el servidor: `npx remotion render src/index.ts <Pieza>-<formato> out/<pieza>-<formato>.mp4 --timeout=180000 --concurrency=4`.
+  Si muere con «Page crashed», casi siempre es `BlurCamara` multiplicando una escena con filtros: ver la nota de
+  memoria en `studio/src/lib/blur.tsx`.
+- **Mezcla** con locución: `cama.py <cues> -o cama.wav --musica <pista> --voz studio/public/voz/<pieza>.wav` y después
+  `master.sh render.mp4 salida.mp4 --audio cama.wav` (sin `--voz` el master pierde la locución).
 
 ### 9. Crítico
 Los stills no juzgan el movimiento y quien construyó la pieza no la critica. El cierre es un bucle con un umbral que se fija **antes** de criticar (el del brief):

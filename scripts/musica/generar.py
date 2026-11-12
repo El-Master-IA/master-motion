@@ -5,6 +5,9 @@
       --opciones 3 --salida studio/out/musica/<pieza>
 
 Deja `opcion-1.flac`, `opcion-2.flac`... y `musica.json` con la descripción, BPM, tonalidad y semilla de cada una.
+Ojo: ACE-Step compone un final y la pista se apaga unos 6–8 s antes de la duración pedida. Pide la duración de la
+pieza más 12 s, o empalma un tramo del medio a un número entero de compases (ffmpeg `acrossfade`) y cierra con
+`afade` sobre el hold final.
 En un explainer la música se elige en la animática; en una pieza corta, al final, sin tocar la imagen (kb/07). Antes de una corrida grande conviene
 que ollama libere la GPU (`ollama stop <modelo>`): ACE-Step 2B turbo usa ~5 GB y el LM 1.7B unos 4 GB más.
 """

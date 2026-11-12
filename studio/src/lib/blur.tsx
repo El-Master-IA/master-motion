@@ -74,6 +74,12 @@ const MAX_ADITIVO = 12;
  * - Sin `fondo`: `CameraMotionBlur` de Remotion (suma copias con peso 1/n). Respeta la
  *   transparencia, pero con muchas muestras los oscuros se agrisan; por eso se limita a 12.
  *
+ * Costo en memoria: cada muestra vuelve a pintar todo lo que envuelve. Con muchas capas con filtro SVG
+ * (la piel `tiza`, sombras) y más de ~16 muestras, Chrome se queda sin memoria y el render muere con
+ * «Page crashed». Por eso `velocidad` debe ser la de la cámara, no la de un objeto suelto que cruza una
+ * escena quieta: a ese objeto se le da `desenfoque` propio en su `<Capa>`. Si aun así el barrido deja
+ * escalones, baja el obturador a 90° antes de subir las muestras (piloto AgenteIA, 2026-11-11).
+ *
  * En la auditoría no se aplica (no hay píxeles) y deja constancia de que la pieza tiene blur, para
  * la regla B-01.
  */
