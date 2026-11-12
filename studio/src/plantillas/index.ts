@@ -5,6 +5,7 @@ import { editorialRecorte } from "./editorial-recorte/EditorialRecorte";
 import { explicadorObjetos } from "./explicador-objetos-3d/ExplicadorObjetos";
 import { glosarioHibrido } from "./glosario-hibrido/GlosarioHibrido";
 import { molde } from "./molde/Molde";
+import { recapEvento } from "./recap-evento/RecapEvento";
 import { saasUiCristal } from "./saas-ui-cristal/SaasUiCristal";
 import { showcaseDispositivo } from "./showcase-dispositivo/ShowcaseDispositivo";
 import { splitStack } from "./split-stack/SplitStackPlantilla";
@@ -30,4 +31,6 @@ export const plantillas: PlantillaRegistrada[] = [
   tutorialPasos,
   // Master del Máster IA (elmaster-contenido T14): glosario con Alexander + Bambú.
   glosarioHibrido,
+  // Recap de evento con voz en off (El Máster IA): clips, subtítulos por palabra, rótulo y cierre de marca.
+  recapEvento,
 ];
