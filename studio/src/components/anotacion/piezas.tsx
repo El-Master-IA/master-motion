@@ -294,7 +294,7 @@ export const Rotulo: React.FC<RotuloProps> = ({
     >
       <div
         style={{
-          ...(escrita ? { clipPath: `inset(-20% ${((1 - p) * 104).toFixed(1)}% -20% -4%)` } : enterStyle(p, 14)),
+          ...(escrita ? { clipPath: `inset(-20% ${((1 - p) * 112 - 8).toFixed(1)}% -20% -4%)` } : enterStyle(p, 14)),
           fontFamily: cfg.fuente,
           fontWeight: cfg.pesoFuente,
           fontSize: tam * cfg.escalaFuente,
