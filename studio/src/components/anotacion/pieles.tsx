@@ -25,26 +25,28 @@ export type PielCfg = {
   fuente: string;
   pesoFuente: number;
   escalaFuente: number; // la manuscrita necesita más cuerpo para leerse igual
+  paso: number; // cada cuántos cuadros avanza el trazo (2 = a doses, como dibuja una mano; kb/17 §8)
   relleno: number | null; // opacidad del lavado de tinta que rellena cajas; null = superficie de la marca
 };
 
 export const PIELES: Record<Piel, PielCfg> = {
   marcador: {
     temblor: 2.4,
-    grosor: 7,
+    grosor: 5,
     pasadas: 1,
     hierve: 0,
-    sobrepaso: 0.08,
+    sobrepaso: 0.12,
     opacidad: 0.97,
     rugoso: false,
     fuente: caveat.fontFamily,
     pesoFuente: 700,
-    escalaFuente: 1.3,
+    escalaFuente: 1.5,
+    paso: 2,
     relleno: 0.12, // pasada de resaltador: se lee sobre papel claro sin tapar la textura
   },
   vector: {
     temblor: 0,
-    grosor: 5,
+    grosor: 7,
     pasadas: 1,
     hierve: 0,
     sobrepaso: 0,
@@ -53,19 +55,21 @@ export const PIELES: Record<Piel, PielCfg> = {
     fuente: marca.fuenteTexto,
     pesoFuente: 600,
     escalaFuente: 1,
+    paso: 1,
     relleno: null,
   },
   tiza: {
     temblor: 1.9,
     grosor: 8,
-    pasadas: 2,
-    hierve: 4,
-    sobrepaso: 0.05,
+    pasadas: 1,
+    hierve: 0,
+    sobrepaso: 0.02,
     opacidad: 0.9,
     rugoso: true,
     fuente: caveat.fontFamily,
     pesoFuente: 600,
-    escalaFuente: 1.3,
+    escalaFuente: 1.5,
+    paso: 1,
     relleno: 0.1, // tiza frotada sobre la pizarra
   },
 };

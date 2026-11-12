@@ -67,7 +67,7 @@ MAX_ESTADOS = 60
 
 def umbrales_genero():
     """Los de D-01 en scripts/motion-audit.mjs; la copia de abajo solo se usa si ese archivo no está."""
-    por_defecto = {"anuncio": 1.0, "explainer": 1.2, "vsl": 2.0, "talking": 3.0}
+    por_defecto = {"anuncio": 1.0, "explainer": 2.5, "vsl": 2.0, "talking": 3.0}
     try:
         src = open(os.path.join(AQUI, "..", "motion-audit.mjs"), encoding="utf-8").read()
         cuerpo = re.search(r"GENRE_GAP\s*=\s*\{([^}]*)\}", src).group(1)

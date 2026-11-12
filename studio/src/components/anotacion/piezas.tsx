@@ -90,7 +90,7 @@ type FlechaProps = Comun & {
 
 /** Cuánto dura una flecha completa (cuerpo + punta), para encadenar lo que venga después. */
 export const durFlecha = (de: Punto, a: Punto, curvatura = 0.18) =>
-  durTrazo(curvaEntre(de, a, curvatura)) + 5;
+  durTrazo(curvaEntre(de, a, curvatura)) + 2;
 
 /** Flecha curva entre dos puntos. El cuerpo se dibuja y la punta aterriza al final, orientada por la curva. */
 export const Flecha: React.FC<FlechaProps> = ({
@@ -115,8 +115,8 @@ export const Flecha: React.FC<FlechaProps> = ({
     x: a.x + Math.cos(rad(fin.rot + 180 + signo * 27)) * cabeza,
     y: a.y + Math.sin(rad(fin.rot + 180 + signo * 27)) * cabeza,
   });
-  const tPunta = inicio + cuerpo - 2;
-  const pPunta = arrive(frame, tPunta, 7, "overshoot");
+  const tPunta = inicio + cuerpo - 1;
+  const pPunta = arrive(frame, tPunta, 4, "overshoot");
   return (
     <>
       <Trazo

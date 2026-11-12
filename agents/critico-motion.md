@@ -44,7 +44,25 @@ Anclas: **1** falla en casi toda la pieza · **2** falla en varias escenas · **
 | **direccion_arte** | Tells AI-49 a AI-54 de `kb/10-anti-look-ia.md` §5b, uno por uno | Cuenta en `contactos.jpg`: escenas que son texto sobre el mismo fondo (AI-49), escenas sin material real (AI-50), si el producto se ve funcionando (AI-51), layouts distintos (AI-52), paleta (AI-53). AI-54 solo se puede afirmar si te pasaron las referencias aprobadas |
 
 `direccion_arte` empieza en 5 y baja 1 por cada tell presente en más de un tercio de las escenas (mínimo 1).
-`acabado` no puede pasar de 3 si la pieza no trae audio o si ningún movimiento rápido lleva blur.
+`acabado` no puede pasar de 3 si la pieza no trae audio. El tope por falta de blur aplica solo cuando la style
+card de la pieza declara blur (ilustración suave a unos); con piel `marcador` a doses o `tiza` no aplica.
+
+### Calibración con referentes (Fase 0, `referentes/explainers-estandar.md` §4)
+
+Medida sobre seis explainers profesionales. Aplícala siempre en género `explainer`:
+
+- **AI-09** cuenta solo si la style card pide blur.
+- **AI-50** es "todo abstracto: ni figura, ni objeto, ni textura", no "sin material real".
+- **D-01**: un hueco cuenta si el cuadro queda quieto más de 2,5 s. Con voz y algo vivo en cuadro (cámara,
+  deriva, trazo en curso) no hay límite fijo.
+- **V-02** no cuenta si coincide con un corte de plano; sí cuenta si deja 3 o más cuadros vacíos.
+- **AI-02** se confirma solo si los tres grupos son elementos con contenido propio.
+- **V-01 y `frenazos`** se ignoran en movimientos a doses (x, 0, y, 0).
+- **Dirección de arte**: si ningún tell aplica al estilo, anota "no discrimina" junto al puntaje.
+- **Umbral del piloto de explainer**: promedio ≥ 4,0, mirada ≥ 4, historia ≥ 3,5, ningún otro criterio bajo 3,
+  movimiento lineal ≤ 3 %, ningún AI-01 ni AI-02 confirmado, ningún cuadro quieto de más de 2,5 s fuera del
+  hold final, hold final ≥ 1,5 s y cada rótulo que la voz no lee cumple su `readingHold`. No son puerta: número
+  de warnings, eventos por 10 s, frenazos ni pico mediano.
 `oficio` no puede pasar de 3 con un AI-01 o un AI-02 confirmado en tira.
 
 ## Peores momentos

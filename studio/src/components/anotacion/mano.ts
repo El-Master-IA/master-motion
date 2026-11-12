@@ -1,7 +1,6 @@
 import { getLength, getPointAtLength } from "@remotion/paths";
 import { random } from "remotion";
 import type { Punto } from "../../lib/anclas";
-import { durationForDistance } from "../../lib/motion";
 
 /**
  * Generador de línea a mano. Toma un path limpio, lo muestrea y desplaza cada punto sobre su normal
@@ -88,9 +87,16 @@ export const aMano = (
   return r;
 };
 
-/** Cuánto tarda la mano en dibujar un trazo de ese largo: los cortos son un gesto, los largos frenan. */
+/**
+ * Cuánto tarda un gesto de énfasis (círculo, flecha, subrayado): 6–12 cuadros y casi no crece con
+ * el tamaño. Medido en referentes: flechas de 150–320 px en 6–12 f, círculo de 1.300 px en 9 f (kb/17 §2).
+ */
 export const durTrazo = (d: string) =>
-  Math.min(26, Math.max(6, durationForDistance(getLength(d)) - 4));
+  Math.min(12, Math.max(6, Math.round(5 + 0.2 * Math.sqrt(getLength(d)))));
+
+/** Cuánto tarda un trazo de construcción (ruta, contorno de diagrama): unos 9 px por cuadro (kb/17 §2). */
+export const durRuta = (d: string) =>
+  Math.min(100, Math.max(18, Math.round(getLength(d) / 9)));
 
 /** Caja que contiene un path, con margen (para el área de los filtros SVG). */
 export const cajaDe = (d: string, margen = 24) => {

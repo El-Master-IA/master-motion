@@ -26,7 +26,7 @@ export type TrazoProps = {
 };
 
 /**
- * Trazo que se dibuja como lo hace una mano: sale rápido y frena al llegar, con el pulso y el
+ * Trazo que se dibuja como lo hace una mano: arranca, acelera y frena (a doses en la piel marcador), con el pulso y el
  * grosor de la piel activa. Es la base de todo el kit de anotación. Se coloca dentro de un
  * `<Plano>` o una `<Capa>` y usa sus mismas coordenadas, así queda pegado a lo que señala.
  */
@@ -40,7 +40,7 @@ export const Trazo: React.FC<TrazoProps> = ({
   semilla = "trazo",
   sonido = false,
   anclar = true,
-  curva = "arriveSoft",
+  curva = "move",
   opacidad = 1,
   punteado,
 }) => {
@@ -49,8 +49,11 @@ export const Trazo: React.FC<TrazoProps> = ({
   const { cfg, color: tinta, mudo } = usePiel(piel, color);
   const duracion = dur ?? durTrazo(d);
   if (sonido && !mudo) sfx(frame, sonido, inicio);
+  // La mano no dibuja a 30 por segundo: el trazo avanza cada `paso` cuadros, contados desde su inicio.
+  const cuadro =
+    inicio + Math.floor((frame - inicio) / cfg.paso) * cfg.paso;
   const pasadas = Array.from({ length: cfg.pasadas }, (_, i) =>
-    arrive(frame, inicio + i * 2, duracion, curva),
+    arrive(cuadro, inicio + i * 2, duracion, curva),
   );
   if (pasadas[0] <= 0) return null;
   const vivo = cfg.hierve > 0 ? semillaViva(frame, cfg.hierve, 3) : 0;
