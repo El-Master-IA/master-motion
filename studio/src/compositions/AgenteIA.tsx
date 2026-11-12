@@ -300,7 +300,7 @@ const Escena: React.FC = () => {
     <Mundo camara={{ ...camara, foco: 0 }} mano={2} semilla="agente-ia">
       <Plano z={0}>
         {/* La pizarra del taller y, encima, la hoja de papel. */}
-        <Mosaico src="texturas/papel-grafito.jpg" x0={-1536} y0={BORDE - 400} columnas={3} filas={4} />
+        <Mosaico src="texturas/papel-grafito.jpg" x0={-1024} y0={BORDE - 400} columnas={2} filas={3} />
         <div
           style={{
             position: "absolute",
@@ -323,7 +323,7 @@ const Escena: React.FC = () => {
             boxShadow: "0 26px 50px -8px rgba(0,0,0,0.6)",
           }}
         >
-          <Mosaico src="texturas/papel-crema.jpg" x0={0} y0={0} columnas={3} filas={4} />
+          <Mosaico src="texturas/papel-crema.jpg" x0={512} y0={1024} columnas={2} filas={3} />
         </div>
 
         {/* Beat 1 · el chatbot responde con un texto y la tarea sigue pendiente. */}
@@ -503,7 +503,7 @@ export const AgenteIA: React.FC = () => {
     <AbsoluteFill style={{ background: PIZARRA }}>
       <Audio src={staticFile(voz.audio)} />
       <Look grain={0.06} vignette={0.32}>
-        <BlurCamara velocidad={Math.max(vCamara, vNota)} fondo={PIZARRA}>
+        <BlurCamara velocidad={Math.max(vCamara, vNota)} fondo={PIZARRA} maxMuestras={14}>
           <Escena />
         </BlurCamara>
       </Look>
