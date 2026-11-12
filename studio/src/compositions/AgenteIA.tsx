@@ -39,6 +39,7 @@ const en = (palabra: string, n = 1) => cue(words, palabra, n, FPS);
 const T = {
   chatbot: en("chatbot"),
   responde: en("responde"),
+  muy: en("muy"),
   ahi: en("ahí"),
   porque: en("porque"),
   solo: en("solo"),
@@ -257,7 +258,7 @@ const Hoja: React.FC<{ frame: number }> = ({ frame }) => (
           borderRadius: 4,
           marginBottom: 30,
           background: "#8F897C",
-          width: `${ancho * 100 * arrive(frame, T.responde + 16 + i * 3 + (i % 3), 9, "arriveGentle")}%`,
+          width: `${ancho * 100 * arrive(frame, (i < 4 ? T.responde + 16 : T.muy - 12) + i * 3 + (i % 3), 9, "arriveGentle")}%`,
         }}
       />
     ))}
@@ -354,8 +355,8 @@ const Escena: React.FC = () => {
           {/* Beat 2 · una pregunta, una respuesta: una sola vuelta. */}
           <Nodo {...NODO.modelo} texto="modelo" tam={42} inicio={T.solo - 4} semilla="n-modelo" />
           <Nodo {...NODO.pregunta} texto="pregunta" tam={42} inicio={T.pregunta - 12} semilla="n-pregunta" />
-          <Conector de={NODO.pregunta} a={NODO.modelo} inicio={T.pregunta + 4} semilla="c-entra" />
-          <Conector de={NODO.modelo} a={NODO.respuesta} inicio={T.respuesta - 16} semilla="c-sale" />
+          <Conector de={NODO.pregunta} a={NODO.modelo} inicio={T.pregunta + 4} semilla="c-entra" sonido={false} />
+          <Conector de={NODO.modelo} a={NODO.respuesta} inicio={T.respuesta - 16} semilla="c-sale" sonido={false} />
           <Nodo {...NODO.respuesta} texto="respuesta" tam={42} inicio={T.respuesta - 8} semilla="n-respuesta" />
           <Llave
             de={{ x: -500, y: 112 }}
@@ -383,7 +384,7 @@ const Escena: React.FC = () => {
           {HERRAMIENTAS.map((h) => {
             const t0 = T.herramientas - 6 + h.retraso;
             const p = arrive(frame, t0, 13, "arrive");
-            sfx(frame, "pop", t0);
+            if (h.retraso === 0 || h.retraso === 12) sfx(frame, "pop", t0);
             const uso = USOS.filter((u) => u.id === h.id).reduce(
               (suma, u) => suma + inertialBounce(frame - u.t, FPS, 1, 3.2, 7),
               0,
