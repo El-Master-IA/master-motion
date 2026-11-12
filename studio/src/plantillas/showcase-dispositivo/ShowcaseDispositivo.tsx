@@ -915,6 +915,8 @@ export const ShowcaseDispositivo: React.FC<Props> = (p) => {
 export const showcaseDispositivo = definir({
   id: "Plantilla-ShowcaseDispositivo",
   fuente: "showcase-dispositivo: DiH9Pek312c, tiktok-7693603336481803542",
+  resumen: "Pantallas que se suceden al golpe dentro de un teléfono o una laptop, con render 3D opcional.",
+  cuando: "Mostrar una app o una web dentro del dispositivo: recorrido de pantallas o anuncio de app.",
   schema,
   componente: ShowcaseDispositivo,
   defaultProps: {

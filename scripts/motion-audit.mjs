@@ -44,7 +44,7 @@ if (genre && !(genre in GENRE_GAP)) {
 const inputProps = { __motionAudit: true };
 const serveUrl = await empaquetar(bundle, join(studio, "src/index.ts"));
 const all = await getCompositions(serveUrl, { inputProps, logLevel: "error" });
-const targets = all.filter((c) => (only ? only.includes(c.id) : !c.id.startsWith("Test-")));
+const targets = all.filter((c) => (only ? only.includes(c.id) : !c.id.startsWith("Test-") && !c.id.startsWith("Interno-")));
 if (targets.length === 0) {
   console.error("No hay composiciones que coincidan.");
   process.exit(2);

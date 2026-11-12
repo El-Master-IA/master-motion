@@ -1,10 +1,23 @@
 {
   "name": "master-motion",
-  "version": "0.1.0-dev",
-  "description": "Master Motion: motion graphics con criterio de motion designer, dirigidos con Claude Code. Remotion, Blender, HyperFrames y After Effects, con KB, presets, linter y auditoría anti-look-IA.",
-  "author": { "name": "Alexander Cast", "email": "jacsolucionesgraficas@gmail.com", "url": "https://github.com/AlexanderKast" },
+  "version": "0.2.0",
+  "description": "Master Motion: motion graphics con criterio de motion designer, dirigidos con Claude Code. Plantillas de video con catálogo, director de piezas a medida, KB, presets, linter y crítico anti-look-IA. Remotion, Blender, HyperFrames y After Effects.",
+  "author": {
+    "name": "Alexander Cast",
+    "email": "jacsolucionesgraficas@gmail.com",
+    "url": "https://github.com/AlexanderKast"
+  },
   "homepage": "https://github.com/AlexanderKast/master-motion",
   "repository": "https://github.com/AlexanderKast/master-motion",
   "license": "MIT",
-  "keywords": ["remotion", "motion-graphics", "after-effects", "blender", "hyperframes", "video", "animation", "el-master-ia"]
+  "keywords": [
+    "remotion",
+    "motion-graphics",
+    "after-effects",
+    "blender",
+    "hyperframes",
+    "video",
+    "animation",
+    "el-master-ia"
+  ]
 }

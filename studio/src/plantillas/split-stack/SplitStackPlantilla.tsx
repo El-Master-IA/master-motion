@@ -387,6 +387,8 @@ const seg = tramosEntre(voz, [["Hoy"], ["secreto"], ["Hablas"], ["Así"], ["Pru�
 export const splitStack = definir({
   id: "Plantilla-SplitStack",
   fuente: "referentes/lote-2026-11-08.md · split-stack (7gMbZTdLlxs, tiktok-7697333991984221462, zlOCQxQYnYc)",
+  resumen: "Pantalla partida: gráficos o B-roll arriba, presentador abajo y el subtítulo en la costura con palabras clave en color.",
+  cuando: "Una grabación a cámara que necesita datos, titulares o B-roll visibles todo el tiempo.",
   schema,
   componente: SplitStackPlantilla,
   defaultProps: {

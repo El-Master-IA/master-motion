@@ -847,6 +847,8 @@ export const CollageImpacto: React.FC<Props> = ({ variante, beats, cierre, color
 export const collageImpacto = definir({
   id: "Plantilla-CollageImpacto",
   fuente: "tiktok-7600179656922385685, tiktok-7684823088906636562, C-yZlQXN3rQ",
+  resumen: "Tipografía condensada gigante sobre papel, con recortes que tocan las letras y caídas a negro al golpe.",
+  cuando: "Un mensaje fuerte y corto: manifiesto, apertura de campaña o gancho que tiene que frenar el scroll.",
   schema,
   componente: CollageImpacto,
   defaultProps: {

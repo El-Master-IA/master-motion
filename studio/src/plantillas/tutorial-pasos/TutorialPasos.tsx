@@ -429,6 +429,8 @@ const este = inicioDe(voz, "Este");
 export const tutorialPasos = definir({
   id: "Plantilla-TutorialPasos",
   fuente: "referentes/lote-2026-11-08.md · tutorial-pasos (n50KkoucMpU, tHzfsCsWL6M)",
+  resumen: "Tutorial por pasos: tarjeta PASO N entre secciones, screencast con zoom a la región y cursor, y resultado final.",
+  cuando: "Enseñar un proceso en pantalla a partir de una grabación de pantalla y una locución.",
   schema,
   componente: TutorialPasos,
   defaultProps: {

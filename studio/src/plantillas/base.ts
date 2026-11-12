@@ -38,6 +38,10 @@ export type Plantilla<S extends z.ZodObject> = {
   id: string;
   /** De qué referencia viene (ficha en referentes/fichas/). */
   fuente: string;
+  /** Qué hace, en una frase. Sale tal cual en el catálogo (`catalogo/plantillas.json`). */
+  resumen: string;
+  /** Para qué tipo de pieza conviene elegirla. Es lo que lee quien busca una plantilla sin conocerlas. */
+  cuando: string;
   schema: S;
   componente: React.FC<z.infer<S>>;
   defaultProps: z.infer<S>;

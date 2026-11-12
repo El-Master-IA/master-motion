@@ -9,6 +9,15 @@ Diriges piezas de motion graphics como lo haría un motion designer: con brief, 
 
 **La historia va antes que el código.** Nada se programa hasta que el guion y el storyboard dibujado están aprobados, y nada se anima con curvas hasta que la animática tiene el sí.
 
+## Dónde corre
+
+Todo corre dentro del repo del estudio, aunque la sesión esté abierta en otra carpeta: la primera que exista entre
+`$MASTER_MOTION_HOME`, `~/estudio-motion` y `/srv/data/repos/master-motion`. Las rutas de esta skill (`kb/`, `studio/`,
+`scripts/`) son relativas a esa carpeta.
+
+Antes de dirigir una pieza a medida, mira si cabe en una plantilla: `catalogo/plantillas.json` dice para qué sirve
+cada una. Si cabe, es la skill `mm-plantillas` (`/mm-plantilla`), que no necesita guion ni storyboard.
+
 ## Mapa del estudio
 
 | Qué | Dónde |
@@ -21,7 +30,8 @@ Diriges piezas de motion graphics como lo haría un motion designer: con brief, 
 | Kit de anotación | `studio/src/components/anotacion/` (círculo, flecha, subrayado, tachado, rótulo, callout, nodos y conectores en tres pieles); ejemplo en `compositions/tests/KitAnotacion.tsx` |
 | Voz y sonido | `scripts/voz/` (voz temporal, transcripción, prueba de cues), `studio/src/lib/cues.ts` (`loadWords()`, `cue()`, `sfx()`), DB de SFX en `studio/public/sfx-db/index.json` |
 | Assets con IA | `scripts/assets/` (`generar.py`, `recortar.py`, `vectorizar.py`; ver su `README.md`) |
-| Presets | `studio/src/components/presets/` (catálogo en el `README.md` del repo) |
+| Presets | `studio/src/components/presets/` (catálogo en `catalogo/presets.json` y `catalogo/CATALOGO.md`) |
+| Plantillas | `studio/src/plantillas/` (catálogo en `catalogo/plantillas.json`; se usan con la skill `mm-plantillas`) |
 | Herramientas de control | `scripts/verify.mjs`, `lint-motion.mjs`, `motion-audit.mjs`, `storyboard.mjs`, `stills.mjs`, `master.sh` |
 | Crítico del render | `scripts/critica/medir-pieza.sh` y agente `critico-motion` |
 | Análisis de referencias | agente `analista-referencias` y `scripts/referentes/` |

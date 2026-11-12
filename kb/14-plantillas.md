@@ -35,18 +35,24 @@
 
 ## 3. Catálogo
 
-| Plantilla | Fuente | Formatos | Qué replica | Props |
-| --- | --- | --- | --- | --- |
-| `Plantilla-Molde` | ninguna (molde base) | 9:16, 4:5, 1:1 | gancho letra a letra, cortes secos, punch-in a mitad de plano, rótulo por máscara abajo a la izquierda | beats (texto, segundos, media, punch), cierre, colores |
-| `Plantilla-EditorialRecorte` | 4 TikToks (familia `editorial-recorte`) | 9:16, 4:5 | un objeto recortado por idea sobre cartulina, titular grotesco con palabra de acento en serif itálica, tarjetas de color pleno | beats (objeto/tarjeta/lista/cifra, titular con `*acento*`, media), cierre, variante, colores |
-| `Plantilla-CollageImpacto` | 2 TikToks + 1 Short | 9:16, 4:5 | condensada gigante sobre papel con recortes que tocan las letras, caídas a negro al golpe | beats (impacto/frase/objeto/oscuro, texto en tres voces), cierre, variante, colores |
-| `Plantilla-ExplicadorObjetos` | 2 TikToks | 9:16, 4:5 | texto cinético sans + serif itálica alternando fondo claro/oscuro con objetos 3D flotando y pills | beats (objeto/lista/cifra, fondo, nota, pill), cierre, variante, colores |
-| `Plantilla-SaasUiCristal` | 2 Shorts + 3 TikToks | 9:16, 4:5, 1:1 | una toma continua donde cada idea sale de la anterior: tarjetas de cristal, contador, bento, morph, captura con cursor | escenas (gancho/tarjetas/contador/bento/morph/captura/lista), marca, frase, cta, variante, colores |
-| `Plantilla-AntesDespues` | 1 Short + 1 TikTok | 9:16, 4:5 | antes chico y después grande en perspectiva, recorriendo estilos con cortina, rasgado o barrido | antes, estados (estilo, texto, media, entrada), timeline, variante, colores |
-| `Plantilla-ShowcaseDispositivo` | 1 Short + 1 TikTok | 9:16, 4:5, 1:1 | pantallas que se suceden al golpe dentro de un teléfono o laptop, render 3D opcional | dispositivo, pantallas (8 tipos, cambio), render3d, marca, frase, variante, colores |
-| `Plantilla-TalkingHeadInsertos` | 4 TikToks | 9:16 | presentador con punch-in en golpes, subtítulo con chip de acento, pill fija, capturas y carrusel insertados | media, palabras (Whisper), claves, pill, golpes, insertos, variante, colores |
-| `Plantilla-SplitStack` | 1 Short + 1 TikTok + 1 Short | 9:16 | gráficos o B-roll arriba, host abajo, caption en la costura con keywords en color | media, palabras, beats (dato/titular/ui/broll), marcas, cta, variante, colores |
-| `Plantilla-TutorialPasos` | YouTube + 1 Short | 9:16, 16:9 | tarjeta PASO N entre secciones, screencast con zoom a región y cursor, resultado con zoom-out | título, pasos (zonas), resultado, voz, palabras, variante, colores |
+<!-- catalogo:plantillas -->
+| Plantilla | Para qué | Formatos | Qué hace |
+| --- | --- | --- | --- |
+| `Plantilla-Molde` | Un reel corto de frases sobre video o fotos, o como punto de partida para una plantilla nueva. | 9:16, 4:5, 1:1 | Texto con gancho letra a letra, cortes secos y punch-in sobre tu material, con rótulo abajo a la izquierda. |
+| `Plantilla-EditorialRecorte` | Explicar una idea en 3 a 6 pasos con objetos o productos recortados: consejos, listas y cifras con look editorial. | 9:16, 4:5 | Un objeto recortado por idea sobre cartulina, con titular grotesco y una palabra de acento en serif itálica. |
+| `Plantilla-CollageImpacto` | Un mensaje fuerte y corto: manifiesto, apertura de campaña o gancho que tiene que frenar el scroll. | 9:16, 4:5 | Tipografía condensada gigante sobre papel, con recortes que tocan las letras y caídas a negro al golpe. |
+| `Plantilla-ExplicadorObjetos` | Explicar un concepto abstracto con objetos como metáfora, sin persona en cámara. | 9:16, 4:5 | Texto cinético sans y serif itálica alternando fondo claro y oscuro, con objetos 3D flotando y pills. |
+| `Plantilla-SaasUiCristal` | Presentar un software o una función: anuncio de producto, lanzamiento o demo de interfaz. | 9:16, 4:5, 1:1 | Una toma continua donde cada idea sale de la anterior: tarjetas de cristal, contador, bento, morph y captura con cursor. |
+| `Plantilla-AntesDespues` | Mostrar transformaciones: rediseños, ediciones de foto, estilos generados con IA o resultados de un servicio. | 9:16, 4:5 | El antes chico y el después grande en perspectiva, recorriendo varios resultados con cortina, rasgado o barrido. |
+| `Plantilla-ShowcaseDispositivo` | Mostrar una app o una web dentro del dispositivo: recorrido de pantallas o anuncio de app. | 9:16, 4:5, 1:1 | Pantallas que se suceden al golpe dentro de un teléfono o una laptop, con render 3D opcional. |
+| `Plantilla-TalkingHeadInsertos` | Editar una grabación tuya hablando a cámara, con su transcripción por palabras, sin montarla a mano. | 9:16 | Presentador a cámara con punch-in en los golpes, subtítulo con chip de acento, pill fija y capturas insertadas. |
+| `Plantilla-SplitStack` | Una grabación a cámara que necesita datos, titulares o B-roll visibles todo el tiempo. | 9:16 | Pantalla partida: gráficos o B-roll arriba, presentador abajo y el subtítulo en la costura con palabras clave en color. |
+| `Plantilla-TutorialPasos` | Enseñar un proceso en pantalla a partir de una grabación de pantalla y una locución. | 9:16, 16:9 | Tutorial por pasos: tarjeta PASO N entre secciones, screencast con zoom a la región y cursor, y resultado final. |
+| `Plantilla-GlosarioHibrido` | Las piezas de glosario de El Master IA (formato A): un término, su definición y un ejemplo. | 9:16 | Glosario de un término con Alexander a cámara y tomas de Bambú, sobre la marca del Máster IA. |
+<!-- /catalogo:plantillas -->
+
+El detalle de cada plantilla (campos, ejemplo de props y miniatura) está en `catalogo/CATALOGO.md` y en
+`catalogo/index.html`; ambos, como esta tabla, los genera `node scripts/catalogo.mjs`.
 
 Cada plantilla trae `README.md` en su carpeta (`studio/src/plantillas/<familia>/`) con props, variantes y un ejemplo
 de props para render. Las fichas de los 27 videos de origen están en `referentes/fichas/` (índice en

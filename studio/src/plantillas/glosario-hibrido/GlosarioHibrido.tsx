@@ -254,6 +254,8 @@ const muestra: Props["palabras"] = [
 export const glosarioHibrido = definir({
   id: "Plantilla-GlosarioHibrido",
   fuente: "masterplan/formato.md (Formato A, D-014) y DESIGN.md · Componentes base de video",
+  resumen: "Glosario de un término con Alexander a cámara y tomas de Bambú, sobre la marca del Máster IA.",
+  cuando: "Las piezas de glosario de El Master IA (formato A): un término, su definición y un ejemplo.",
   schema,
   componente: GlosarioHibrido,
   // Valores de muestra solo para maquetar en Studio; en producción la marca llega por props desde config/marca.json.

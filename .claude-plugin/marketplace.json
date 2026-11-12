@@ -1,13 +1,18 @@
 {
   "name": "master-motion",
-  "owner": { "name": "Alexander Cast", "url": "https://github.com/AlexanderKast" },
-  "metadata": { "description": "Master Motion, de El Master IA: motion graphics con criterio de motion designer." },
+  "owner": {
+    "name": "Alexander Cast",
+    "url": "https://github.com/AlexanderKast"
+  },
+  "metadata": {
+    "description": "Master Motion, de El Master IA: motion graphics con criterio de motion designer."
+  },
   "plugins": [
     {
       "name": "master-motion",
       "source": "./",
-      "description": "Director de motion graphics: brief → storyboard → animación → mp4, con KB y verificación anti-look-IA.",
-      "version": "0.1.0-dev"
+      "description": "Director de motion graphics y catálogo de plantillas de video: /master-motion, /mm-plantilla, /mm-catalogo, /mm-render y /replicar.",
+      "version": "0.2.0"
     }
   ]
 }

@@ -23,15 +23,19 @@ Hecho por **Alexander Cast · El Master IA**. Licencia MIT (`LICENSE`). Crédito
 
 ## Presets (`studio/src/components/presets`)
 
+<!-- catalogo:presets -->
 | Grupo | Presets |
 |---|---|
-| Tipografía | MaskTitle · CharCascade · WordRotator · MarkerHighlight · ScrambleResolve · StretchRepeater · VariableAxisType |
-| Retención y captions | KaraokeCaption · WordWindowCaption · PunchIn · LowerThird · SpeedLines · ImpactFrame |
-| Datos | CountUp · BarRace · UnitGrid · MapTrace · LineDraw |
-| Texturas y estilos | Look · RisoLayer · BayerDither · BoilLine · PaperTear · GlitchHit · LottieLayer |
-| Forma, cámara y 3D | ShapeMorph · GooeyMerge · IsoScene · DepthCards · Parallax · CameraRig · PlanoInclinado · BlenderLayer · Terminal |
-| Transiciones | whip · zoomThrough · maskWipe · SplitReveal · noiseBlocks · clockWipeSpring · LightLeak |
-| Renders de servidor | DeviceOrbit y clay (`blender/estilo/`), datamosh real (`scripts/datamosh.py`) |
+| Tipografía | MaskTitle · CharCascade · WordRotator · MarkerHighlight · ScrambleResolve · StretchRepeater · VariableAxisType · TextOnPath · TextWarp · TextTunnel · MarqueeRows · BlurStack · TypeSandwich |
+| Datos | LineDraw · CountUp · MapTrace · BarRace · UnitGrid |
+| Retención y captions | LowerThird · KaraokeCaption · WordWindowCaption · PunchIn · SpeedLines · ImpactFrame · ChipCaption · Pill |
+| Forma, cámara y 3D | CameraRig · Parallax · DepthCards · LogoSting · BlenderLayer · ShapeMorph · GooeyMerge · IsoScene · CutoutObject |
+| Transiciones | SplitReveal · Whip · ZoomThrough · MaskWipe · NoiseBlocks · ClockWipe · LightLeak |
+| Texturas y estilos | GlitchHit · LottieLayer · Look · BoilLine · RisoLayer · BayerDither · PaperTear · SliceDisplace · GradientFlow |
+| Renders de servidor | DeviceOrbit · ClayRebote · Datamosh |
+| Interfaz y producto | Cursor · ScreenFrame · BentoGrid · CardMorph · CardCarousel · BeforeAfter · SplitStack |
+| Anotación | Trazo · Circulo · Recuadro · Flecha · Subrayado · Tachado · Callout · Nodo · AnilloPunteado · Llave · DatoCallout · PasoTracker · Lupa |
+<!-- /catalogo:presets -->
 
 Cada preset tiene su escena de muestra (`Preset-<Id>-horizontal`) y saca sus valores de `kb/` (los estilos de
 P1–P3 salen del catálogo `kb/13-estilos.md`). `MasterMotion-Catalogo` es el video que los muestra todos y explica
@@ -64,6 +68,52 @@ cd studio && npx remotion studio
 ```
 
 En Claude Code, dentro de la carpeta: `/master-motion un anuncio vertical de 20 s para ...`
+
+## Usarlo desde cualquier sesión
+
+El repo es también un plugin de Claude Code. Instalado, sus comandos funcionan en cualquier carpeta y el trabajo
+sigue corriendo aquí, en el estudio.
+
+```bash
+bash scripts/instalar.sh
+```
+
+El script revisa Node, ffmpeg y Python, instala las dependencias de `studio/` y muestra los dos pasos que quedan:
+la variable `MASTER_MOTION_HOME` (dónde está el estudio) y el alta del plugin dentro de Claude Code:
+
+```
+/plugin marketplace add <carpeta del repo>
+/plugin install master-motion@master-motion
+```
+
+| Comando | Para qué |
+|---|---|
+| `/mm-catalogo [filtro]` | Ver las plantillas y presets que hay y cómo invocar cada una |
+| `/mm-plantilla [id] [qué quieres]` | Hacer un video con una plantilla y tu contenido: valida las props, saca fotogramas de control y renderiza |
+| `/master-motion [idea]` | Dirigir una pieza a medida, con guion, storyboard y crítico |
+| `/mm-render <Pieza>-<formato> [--props archivo.json]` | Render y master de una pieza aprobada |
+| `/replicar <url>` | Convertir una referencia en una plantilla nueva |
+
+## Catálogo
+
+`catalogo/` se genera del código con `node scripts/catalogo.mjs` y no se edita a mano:
+
+- `catalogo/index.html`: página con miniaturas y buscador.
+- `catalogo/CATALOGO.md` y `catalogo/plantillas.json`: cada plantilla con para qué sirve, formatos, campos y su comando.
+- `catalogo/ejemplos/<id>.json`: props de ejemplo listas para copiar y cambiar.
+- `catalogo/presets.json`: los presets por grupo.
+
+Las descripciones viven junto al código: `resumen` y `cuando` en el `definir({...})` de cada plantilla, `.describe()`
+en los campos de su esquema, y `grupo` y `resumen` en `studio/src/compositions/presets.manifest.json`.
+`node scripts/verify.mjs` falla si el catálogo quedó viejo. Las miniaturas se renderizan en la máquina con GPU:
+`node scripts/catalogo.mjs --miniaturas`.
+
+Usar una plantilla sin Claude:
+
+```bash
+node scripts/plantilla.mjs TutorialPasos --props mis-props.json --stills   # valida y saca fotogramas
+node scripts/plantilla.mjs TutorialPasos --props mis-props.json --render   # renderiza studio/out/mis-props.mp4
+```
 
 ## Cómo se hace una pieza
 

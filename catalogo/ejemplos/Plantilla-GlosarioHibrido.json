@@ -1,0 +1,131 @@
+{
+  "marca": {
+    "fondo": "#050705",
+    "texto": "#FFFFFF",
+    "acento": "#A3E635",
+    "acentoClaro": "#ECFCCB",
+    "acentoProfundo": "#3F6212",
+    "sombraCalida": "#0B1406",
+    "fuentes": {
+      "titulo": "Space Grotesk",
+      "cuerpo": "Inter",
+      "mono": "JetBrains Mono"
+    }
+  },
+  "alexander": "",
+  "palabras": [
+    {
+      "word": "Bambú,",
+      "start": 0.4,
+      "end": 0.73,
+      "quien": "alexander"
+    },
+    {
+      "word": "¿qué",
+      "start": 0.78,
+      "end": 1.11,
+      "quien": "alexander"
+    },
+    {
+      "word": "es",
+      "start": 1.1600000000000001,
+      "end": 1.49,
+      "quien": "alexander"
+    },
+    {
+      "word": "un",
+      "start": 1.54,
+      "end": 1.8699999999999999,
+      "quien": "alexander"
+    },
+    {
+      "word": "MCP?",
+      "start": 1.92,
+      "end": 2.25,
+      "quien": "alexander"
+    },
+    {
+      "word": "Fácil,",
+      "start": 3.6,
+      "end": 3.93,
+      "quien": "bambu"
+    },
+    {
+      "word": "Máster.",
+      "start": 3.98,
+      "end": 4.3100000000000005,
+      "quien": "bambu"
+    },
+    {
+      "word": "Imagina",
+      "start": 4.36,
+      "end": 4.69,
+      "quien": "bambu"
+    },
+    {
+      "word": "un",
+      "start": 4.74,
+      "end": 5.07,
+      "quien": "bambu"
+    },
+    {
+      "word": "enchufe",
+      "start": 5.12,
+      "end": 5.45,
+      "quien": "bambu"
+    },
+    {
+      "word": "para",
+      "start": 5.5,
+      "end": 5.83,
+      "quien": "bambu"
+    },
+    {
+      "word": "la",
+      "start": 5.880000000000001,
+      "end": 6.210000000000001,
+      "quien": "bambu"
+    },
+    {
+      "word": "IA.",
+      "start": 6.26,
+      "end": 6.59,
+      "quien": "bambu"
+    },
+    {
+      "word": "Entonces",
+      "start": 9.2,
+      "end": 9.53,
+      "quien": "alexander"
+    },
+    {
+      "word": "conecta",
+      "start": 9.58,
+      "end": 9.91,
+      "quien": "alexander"
+    },
+    {
+      "word": "mis",
+      "start": 9.959999999999999,
+      "end": 10.29,
+      "quien": "alexander"
+    },
+    {
+      "word": "cosas.",
+      "start": 10.34,
+      "end": 10.67,
+      "quien": "alexander"
+    }
+  ],
+  "tomas": [
+    {
+      "gesto": "entra-saluda",
+      "video": "",
+      "imagen": "marca/panda.png",
+      "planB": true,
+      "inicio": 3.4,
+      "fin": 8.4
+    }
+  ],
+  "duracionS": 0
+}

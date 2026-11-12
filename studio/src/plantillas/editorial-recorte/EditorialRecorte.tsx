@@ -848,6 +848,8 @@ export const EditorialRecorte: React.FC<Props> = ({ variante, beats, cierre, col
 export const editorialRecorte = definir({
   id: "Plantilla-EditorialRecorte",
   fuente: "tiktok-7581551601349954824, tiktok-7622319703679110421, tiktok-7671829994292776200, tiktok-7545813836503289144",
+  resumen: "Un objeto recortado por idea sobre cartulina, con titular grotesco y una palabra de acento en serif itálica.",
+  cuando: "Explicar una idea en 3 a 6 pasos con objetos o productos recortados: consejos, listas y cifras con look editorial.",
   schema,
   componente: EditorialRecorte,
   defaultProps: {

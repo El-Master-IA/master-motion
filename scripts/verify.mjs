@@ -35,6 +35,7 @@ const steps = [
   ["Prueba del linter", node, [s("test-lint.mjs")]],
   ["KB con fuentes", node, [s("check-kb.mjs")]],
   ["DB de SFX y paleta", node, [s("sfx-db/check.mjs")]],
+  ["Catálogo al día", node, [s("catalogo.mjs"), "--check"]],
   ...(fast
     ? []
     : [
