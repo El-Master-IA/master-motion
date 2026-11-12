@@ -5,6 +5,7 @@ import { editorialRecorte } from "./editorial-recorte/EditorialRecorte";
 import { explicadorObjetos } from "./explicador-objetos-3d/ExplicadorObjetos";
 import { glosarioHibrido } from "./glosario-hibrido/GlosarioHibrido";
 import { molde } from "./molde/Molde";
+import { presentacionBambu } from "./presentacion-bambu/PresentacionBambu";
 import { recapEvento } from "./recap-evento/RecapEvento";
 import { saasUiCristal } from "./saas-ui-cristal/SaasUiCristal";
 import { showcaseDispositivo } from "./showcase-dispositivo/ShowcaseDispositivo";
@@ -33,4 +34,6 @@ export const plantillas: PlantillaRegistrada[] = [
   glosarioHibrido,
   // Recap de evento con voz en off (El Máster IA): clips, subtítulos por palabra, rótulo y cierre de marca.
   recapEvento,
+  // Presentación de Bambú para Instagram (D-044): caja héroe, planos de texto entre tomas, cuenta y cierre.
+  presentacionBambu,
 ];
