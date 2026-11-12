@@ -6,7 +6,7 @@
 Entrada:
   style.json   dirección de arte de la pieza (ver README.md): prompt de estilo, paleta, referencia opcional,
                negativo y modelo.
-  assets.json  lista de assets: id, descripcion, tipo (objeto | fondo | textura), tamano [ancho, alto] y
+  assets.json  lista de assets: id, descripcion, tipo (objeto | fondo | textura | boceto), tamano [ancho, alto] y
                semilla opcional. También puede venir dentro de style.json en la clave "assets".
 
 Salida: studio/public/assets/<pieza>/<id>.png y manifest.json (id, archivo, prompt, negativo, semilla, modelo,
@@ -53,6 +53,8 @@ ENCUADRE = {
     ),
     "fondo": "Full-frame background scene, no main subject in the center, calm areas left empty for overlays.",
     "textura": "Full-frame flat seamless surface texture, evenly lit, no objects, no perspective, no vignette.",
+    # Viñeta de storyboard: el cuadro completo con el sujeto donde lo pide la descripción (references/storyboard.md).
+    "boceto": "Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go.",
 }
 
 # Perfiles de los modelos que ya están en servidor-casa (flujos zimage_api.json y flux2klein_api.json del stack).
@@ -85,7 +87,7 @@ MODELOS = {
 def componer_prompt(estilo: dict, asset: dict) -> tuple[str, str]:
     tipo = asset.get("tipo", "objeto")
     if tipo not in ENCUADRE:
-        raise SystemExit(f"Asset {asset.get('id')}: tipo '{tipo}' no existe (objeto | fondo | textura)")
+        raise SystemExit(f"Asset {asset.get('id')}: tipo '{tipo}' no existe (objeto | fondo | textura | boceto)")
     paleta = ", ".join(c["nombre"] for c in estilo.get("paleta", []) if c.get("nombre"))
     partes = [
         asset["descripcion"].strip().rstrip(".") + ".",

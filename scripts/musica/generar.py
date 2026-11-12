@@ -5,7 +5,7 @@
       --opciones 3 --salida studio/out/musica/<pieza>
 
 Deja `opcion-1.flac`, `opcion-2.flac`... y `musica.json` con la descripción, BPM, tonalidad y semilla de cada una.
-La música se elige al final, entre las opciones, sin tocar la imagen (kb/07). Antes de una corrida grande conviene
+En un explainer la música se elige en la animática; en una pieza corta, al final, sin tocar la imagen (kb/07). Antes de una corrida grande conviene
 que ollama libere la GPU (`ollama stop <modelo>`): ACE-Step 2B turbo usa ~5 GB y el LM 1.7B unos 4 GB más.
 """
 import argparse

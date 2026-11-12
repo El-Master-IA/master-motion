@@ -8,7 +8,8 @@
  *                                                   stills en esos segundos + hoja de contactos
  *   node scripts/stills.mjs --storyboard <Id>       un still por escena de studio/storyboards/<Id>.json
  *                                                   ({"comp": "<Id>-vertical", "scenes": [{"name": "Gancho", "at": 1.2}, ...]})
- *                                                   + hoja de contactos: es la puerta de storyboard
+ *                                                   + hoja de contactos de la animática o de la pieza ya armada
+ *                                                   (la hoja de bocetos de la puerta 2 es scripts/storyboard.mjs)
  *   node scripts/stills.mjs --loop <Id>             compara el cuadro 0 con el último (SSIM ≥ 0.98): el bucle cierra
  *
  * Correr en servidor-casa para lotes grandes. Sale 1 si algo falla.
@@ -18,6 +19,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { sheet } from "./lib/hoja.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const studio = join(root, "studio");
@@ -44,19 +46,6 @@ const still = async (comp, frame, output) => {
   await renderStill({ composition: comp, serveUrl, output, frame: f, logLevel: "error" });
   return f;
 };
-// Hoja de contactos con ffmpeg: 4 columnas, cuadros a 480 px.
-const sheet = (files, output) => {
-  const n = files.length;
-  const cols = Math.min(4, n);
-  const inputs = files.flatMap((f) => ["-i", f]);
-  const scaled = files.map((_, i) => `[${i}]scale=480:-2[s${i}]`).join(";");
-  // Posición de cada celda: columna × ancho, fila × alto (todas miden lo mismo).
-  const cells = files.map((_, i) => `${i % cols ? Array(i % cols).fill("w0").join("+") : "0"}_${Math.floor(i / cols) ? Array(Math.floor(i / cols)).fill("h0").join("+") : "0"}`).join("|");
-  const filter = n === 1 ? `${scaled};[s0]copy[o]` : `${scaled};${files.map((_, i) => `[s${i}]`).join("")}xstack=inputs=${n}:layout=${cells}:fill=black[o]`;
-  const r = spawnSync("ffmpeg", ["-loglevel", "error", "-y", ...inputs, "-filter_complex", filter, "-map", "[o]", output], { stdio: "inherit" });
-  return r.status === 0;
-};
-
 let failed = 0;
 
 if (arg("loop")) {

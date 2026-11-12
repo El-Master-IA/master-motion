@@ -27,7 +27,8 @@ Nos apoyamos en el trabajo de otras personas, y lo reconocemos aquí.
 | [earshot](https://github.com/Leonxlnx/earshot) (Leon Lin) | MIT | Genera en código el banco de SFX de `studio/public/sfx-db` |
 | [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) | MIT | Música generada en servidor-casa; uso comercial permitido |
 | [@kumoproductions/mcp-aftereffects](https://github.com/kumoproductions/mcp-aftereffects) | MIT | Puente opcional con After Effects |
-| Whisper large-v3-turbo vía [speaches](https://github.com/speaches-ai/speaches) | MIT | Transcripción en servidor-casa |
+| Whisper large-v3-turbo vía [speaches](https://github.com/speaches-ai/speaches) | MIT | Transcripción en servidor-casa (`scripts/voz/transcribir.sh`) |
+| [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) vía speaches | Apache-2.0 | Voz temporal para la animática (`scripts/voz/temporal.sh`); no es voz de entrega |
 | [lottie-web](https://github.com/airbnb/lottie-web) | MIT | Dependencia npm |
 | [Caveat](https://fonts.google.com/specimen/Caveat) (Impallari Type) | OFL 1.1 | Letra manuscrita de las pieles marcador y tiza del kit de anotación (vía `@remotion/google-fonts`) |
 | [NumPy](https://numpy.org) y [SciPy](https://scipy.org) | BSD-3-Clause | Flujo óptico de `scripts/critica/` (Lucas-Kanade propio); ya estaban instalados en servidor-casa |
