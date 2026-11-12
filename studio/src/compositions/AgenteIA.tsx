@@ -76,7 +76,7 @@ const BORDE = 700; // y del mundo donde termina la hoja y empieza la pizarra
 // Encuadres: qué se quiere ver en cada beat.
 const VER = {
   pides: { x: 0, y: -900, ancho: 1000, alto: 1778 },
-  vuelta: { x: 0, y: 100, ancho: 1080, alto: 1920 },
+  vuelta: { x: 0, y: 140, ancho: 1080, alto: 1920 },
   taller: { x: 0, y: 1450, ancho: 1060, alto: 1884 },
   rueda: { x: 0, y: 1470, ancho: 980, alto: 1742 },
   todo: { x: 0, y: 1020, ancho: 1320, alto: 2347 },
@@ -108,10 +108,10 @@ const enRueda = (grados: number): Punto => ({
   y: RUEDA.y + RUEDA.r * Math.sin((grados * Math.PI) / 180),
 });
 const PARADAS = [-90, 30, 150]; // piensa, actúa, revisa
-/** Por dónde va la nota: 105 px por fuera de la rueda, para no tapar paradas ni rótulos. */
+/** Por dónde va la nota: 85 px por fuera de la rueda, para no tapar paradas ni rótulos. */
 const notaEn = (grados: number): Punto => {
   const c = enRueda(grados);
-  const k = (RUEDA.r + 105) / RUEDA.r;
+  const k = (RUEDA.r + 85) / RUEDA.r;
   return { x: RUEDA.x + (c.x - RUEDA.x) * k, y: RUEDA.y + (c.y - RUEDA.y) * k };
 };
 const SUBE = T.piensa + 8; // la nota llega a la primera parada
