@@ -21,6 +21,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
+import { empaquetar } from "./lib/empaquetar.mjs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { sheet } from "./lib/hoja.mjs";
@@ -41,7 +42,7 @@ mkdirSync(outDir, { recursive: true });
 const propsArg = arg("props");
 const inputProps = propsArg ? JSON.parse(existsSync(propsArg) ? readFileSync(propsArg, "utf8") : propsArg) : {};
 
-const serveUrl = await bundle({ entryPoint: join(studio, "src/index.ts"), onProgress: () => {} });
+const serveUrl = await empaquetar(bundle, join(studio, "src/index.ts"));
 const comps = await getCompositions(serveUrl, { logLevel: "error" });
 const findComp = (id) => {
   const c = comps.find((x) => x.id === id) ?? comps.find((x) => x.id.startsWith(`${id}-`));

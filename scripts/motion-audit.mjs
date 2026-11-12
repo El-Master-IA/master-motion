@@ -18,6 +18,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { empaquetar } from "./lib/empaquetar.mjs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -41,7 +42,7 @@ if (genre && !(genre in GENRE_GAP)) {
 }
 
 const inputProps = { __motionAudit: true };
-const serveUrl = await bundle({ entryPoint: join(studio, "src/index.ts"), onProgress: () => {} });
+const serveUrl = await empaquetar(bundle, join(studio, "src/index.ts"));
 const all = await getCompositions(serveUrl, { inputProps, logLevel: "error" });
 const targets = all.filter((c) => (only ? only.includes(c.id) : !c.id.startsWith("Test-")));
 if (targets.length === 0) {
