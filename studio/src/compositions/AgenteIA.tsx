@@ -459,15 +459,18 @@ const Escena: React.FC = () => {
           </Capa>
 
           {/* «permiso para repetir»: la rueda se insinúa punteada antes de dibujarse. */}
-          <Trazo
-            d={`M ${RUEDA.x} ${RUEDA.y - RUEDA.r} A ${RUEDA.r} ${RUEDA.r} 0 1 1 ${RUEDA.x - 1} ${RUEDA.y - RUEDA.r}`}
-            inicio={T.repetir - 12}
-            dur={30}
-            opacidad={0.3}
-            punteado={[14, 20]}
-            grosor={5}
-            semilla="rueda-guia"
-          />
+          {frame < T.vuelve + 24 ? (
+            <Trazo
+              d={`M ${RUEDA.x} ${RUEDA.y - RUEDA.r} A ${RUEDA.r} ${RUEDA.r} 0 1 1 ${RUEDA.x - 1} ${RUEDA.y - RUEDA.r}`}
+              inicio={T.repetir - 12}
+              dur={30}
+              piel="vector"
+              opacidad={0.3 * (1 - leave(frame, T.vuelve + 14, 8))}
+              punteado={[14, 20]}
+              grosor={5}
+              semilla="rueda-guia"
+            />
+          ) : null}
           {/* El bloc anota el plan cuando el agente piensa. */}
           <Trazo d="M 372 1158 L 452 1166" inicio={T.piensa + 14} dur={6} piel="marcador" color={TINTA} grosor={6} semilla="plan-1" sonido="tick" />
           <Trazo d="M 370 1192 L 430 1198" inicio={T.piensa + 21} dur={5} piel="marcador" color={TINTA} grosor={6} semilla="plan-2" />
@@ -563,7 +566,7 @@ export const AgenteIA: React.FC = () => {
     <AbsoluteFill style={{ background: PIZARRA }}>
       <Audio src={staticFile(voz.audio)} />
       <Look grain={0.06} vignette={0.32}>
-        <BlurCamara velocidad={vCamara} fondo={PIZARRA} obturador={90} maxMuestras={16}>
+        <BlurCamara velocidad={vCamara} fondo={PIZARRA} obturador={90} maxMuestras={12}>
           <Escena />
         </BlurCamara>
       </Look>
