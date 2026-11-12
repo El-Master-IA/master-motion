@@ -1,7 +1,7 @@
 """Arma la pista de sonido (cama) de una pieza a partir de sus cues (servidor-casa, venv de earshot).
 
   python scripts/sfx-db/cama.py studio/out/audit/<comp>.sfx-cues.json -o studio/out/<pieza>.cama.wav \
-      [--musica pista.wav [--musica-db -4]] [--paleta studio/src/marca/sonido.json]
+      [--musica pista.wav [--musica-db -4]] [--voz locucion.wav [--voz-db -3]] [--paleta studio/src/marca/sonido.json]
 
 Reglas (kb/12 §5, kb/07): el pico de cada sonido cae en el cuadro del gesto; cada rol tiene su nivel; la música
 baja ~5 dB de base bajo los efectos y entre 6 y 12 dB antes de cada hit; todo se mezcla a 48 kHz estéreo con margen,
@@ -23,6 +23,8 @@ p.add_argument("cues")
 p.add_argument("-o", "--salida", required=True)
 p.add_argument("--musica")
 p.add_argument("--musica-db", type=float, help="pico de la música en dBFS; por defecto musica_db de la paleta (−16, cama bajo voz). Sin voz, la música manda: −4.")
+p.add_argument("--voz", help="locución de la pieza: entra desde el cuadro 0 y manda sobre efectos y música (así master.sh --audio no la pierde)")
+p.add_argument("--voz-db", type=float, default=-3, help="pico de la voz en dBFS")
 p.add_argument("--paleta", default=str(raiz / "studio/src/marca/sonido.json"))
 a = p.parse_args()
 
@@ -76,9 +78,13 @@ if a.musica:
             env[t:fin] = np.minimum(env[t:fin], np.linspace(10 ** (-9 / 20), 1, fin - t))
     cama[: len(m)] += m * env[:, None]
 
+if a.voz:
+    v = cargar(Path(a.voz))[:largo]
+    cama[: len(v)] += v / (np.max(np.abs(v)) or 1) * 10 ** (a.voz_db / 20)
+
 pico_total = np.max(np.abs(cama)) or 1
 if pico_total > 0.89:  # margen de −1 dB antes del master
     cama *= 0.89 / pico_total
 sf.write(a.salida, cama.astype(np.float32), SR, subtype="PCM_24")
 print("\n".join(usados))
-print(f"cama: {a.salida} · {len(usados)} sonidos · {'con' if a.musica else 'sin'} música · {largo / SR:.2f} s")
+print(f"cama: {a.salida} · {len(usados)} sonidos · {'con' if a.musica else 'sin'} música · {'con' if a.voz else 'sin'} voz · {largo / SR:.2f} s")

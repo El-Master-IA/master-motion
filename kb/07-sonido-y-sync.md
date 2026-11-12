@@ -132,7 +132,8 @@ momento del pico, ataque, brillo, nota, pico en dBFS y licencia.
 - En la composición: `sfx(frame, "hit", cuadro, { keep: true })`; con `id` se elige un sonido concreto de la DB.
 - **Cama de sonido:** `motion-audit` escribe `studio/out/audit/<comp>.sfx-cues.json` y, en servidor-casa,
   `scripts/sfx-db/cama.py <cues> -o cama.wav [--musica pista.flac]` coloca el **pico** de cada sonido en el cuadro del
-  gesto, aplica los niveles de la paleta y baja la música 9 dB antes de cada hit. Después:
+  gesto, aplica los niveles de la paleta y baja la música 9 dB antes de cada hit. Con locución, `--voz <audio>` la
+  mezcla encima (pico −3 dBFS) para que el master no la pierda. Después:
   `scripts/master.sh pieza.mp4 --audio cama.wav`.
 - Reconstruir la DB (servidor, venv de earshot): `python scripts/sfx-db/build.py /srv/data/master-motion-sfx/db`.
 - Chequeo: `node scripts/sfx-db/check.mjs` (corre dentro de `verify`).
