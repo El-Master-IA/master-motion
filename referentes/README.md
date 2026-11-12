@@ -77,3 +77,20 @@ Reels, TikToks y Shorts medidos con `medir.py` y agrupados por técnica; propues
 | [CapCut | Smooth Zoom Out AND Tremor Strobe Tutorial 💀🔥 | #sh](fichas/tHzfsCsWL6M.md) | Orcyl Edits  | 58.61 s | `tutorial-pasos` | Tutorial de screen-recording de CapCut movil (keyframes + grafica de velocidad + efecto Tremor Strobe), con titulo con niebla/glow y resulta |
 | [Mockup 3D de teléfono que gira y empuja a pantalla completa ](fichas/DiH9Pek312c.md) | — | 15.232 s | `showcase-dispositivo` | Mockup 3D de teléfono que gira y empuja a pantalla completa mientras sus pantallas de app se suceden (inicio, bloqueo, cámara, mapa, splash) |
 | [Do you want a tutorial ?⬇️ #motion #motiongraphics #claude #](fichas/tiktok-7693603336481803542.md) | motionlovee | 14.4 s | `showcase-dispositivo` | Catalogo de micro-piezas de motion generadas por codigo dentro de la pantalla de un laptop con reflejo, cada una con su paleta, tipografia y |
+
+## Estándar de explainers 2026-11-11 (6 videos, 7 tramos)
+
+Explainers profesionales medidos para fijar los valores del kit de anotación, del guion y del crítico (Fase 0 del
+plan de explainers). Síntesis en `kb/15-narrativa-explainer.md`, `kb/16-composicion-y-mirada.md` y
+`kb/17-anotacion.md`; puntaje del crítico y umbral del piloto en [`explainers-estandar.md`](explainers-estandar.md).
+Lo crudo está en `/srv/data/master-motion-refs/_explainers-f0/` y en `referentes/_raw/explainers-f0/`.
+
+| Video (ficha) | Canal | Tramo medido | Estilo | Lo que aporta al estándar |
+|---|---|---|---|---|
+| [This photo triggered China's Cultural Revolution](fichas/kXByOrRrO7c.md) | Vox (Darkroom) | 114–192 s | documental, tinta roja a mano sobre archivo | Círculo 6–11 f y flecha 6–12 f a 30 fps sin importar el tamaño, a doses y sin blur; resalte en pantalla 1,8 s de mediana; anotación 0,08 s antes de la palabra. Crítico: 4,3 |
+| [The International Date Line, Explained](fichas/aBppb2quqkE.md) | Johnny Harris | 18–62 s y 150–228 s | mapas escaneados + diagrama que crece | Marca roja que persiste 42 s pegada al objeto; rutas a velocidad constante (22–26 f); zooms de 1 s con ease-in-out; rótulos que no salen |
+| [How Small Is An Atom? Spoiler: Very Small.](fichas/_lNF3_30lUE.md) | Kurzgesagt | 63–135 s | ilustración plana | 72 s sin cortes; etiqueta que abre en 6 f después de su objeto; único referente con motion blur (estela de 38–150 px) |
+| [What is net-zero?](fichas/QPmUAfuqM08.md) | TED · Giant Ant | completo, 70 s | ilustración plana en una toma | Arco completo con proporciones; metáfora que se transforma; un agente recurrente; la respuesta llega 0,42 s después de la palabra. Crítico: 3,7 |
+| [RSA ANIMATE: Drive](fichas/u6XAPnuFjJc.md) | Royal Society of Arts · Cognitive Media | 204–276 s | pizarra en lienzo continuo | Nada se borra; cámara quieta 87 % del tiempo y saltos de 0,56 s; énfasis con palabra en rojo (8,8 % de la tinta) |
+| [Minute Physics: What is Gravity?](fichas/p_o4aY7xkXg.md) | minutephysics | completo, 86 s | marcador sobre papel a 12 fps | 18 hojas con corte seco; el hold lo decide la voz; texto primero y contorno después. Crítico: 3,8 |
+
