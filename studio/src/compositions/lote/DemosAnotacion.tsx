@@ -173,8 +173,8 @@ const PIEZAS: Record<string, Pieza> = {
   Nodo: (_, t, i) => (
     <>
       <Nodo {...A} texto="causa" inicio={t} semilla={`na-${i}`} />
-      <Conector de={A} a={B} inicio={t + durNodo(A)} semilla={`con-${i}`} />
-      <Nodo {...B} texto="efecto" inicio={t + durNodo(A) + 12} semilla={`nb-${i}`} />
+      <Conector de={A} a={B} inicio={t + durNodo(A) + 4} semilla={`con-${i}`} />
+      <Nodo {...B} texto="efecto" inicio={t + durNodo(A) + 21} semilla={`nb-${i}`} />
     </>
   ),
   AnilloPunteado: (col, t, i) => (
