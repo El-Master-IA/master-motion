@@ -1,4 +1,5 @@
 import type { Formato } from "../lib/formatos";
+import { AGENTE_IA_DURACION, AgenteIA } from "./AgenteIA";
 import { EstiloCierre, EstiloEstudio, EstiloTrabajo, ESTILO_DURACION } from "./Estilo";
 import { Catalogo, CATALOGO_DURACION } from "./Catalogo";
 import { MasterMotion, MASTER_MOTION_DURACION } from "./MasterMotion";
@@ -27,6 +28,8 @@ export const composiciones: Pieza[] = [
   // Catálogo de presets en 16:9 (se adaptan a cualquier formato con useEscala).
   ...presetCompositions.map((p) => ({ id: p.id, componente: p.component, duracion: p.durationInFrames, formatos: ["horizontal"] as const })),
   // Escena de prueba del motor de explainers (lib/timeline, rig, mundo, anclas, trayecto, blur).
+  // Piloto del motor explainer (storyboards/AgenteIA.guion.md).
+  { id: "AgenteIA", componente: AgenteIA, duracion: AGENTE_IA_DURACION, formatos: ["vertical"] },
   { id: "Motor-Mundo", componente: MotorMundo, duracion: MOTOR_MUNDO_DURACION, formatos: ["horizontal"] },
   // Hoja de prueba del kit de anotación en sus tres pieles (components/anotacion).
   { id: "Kit-Anotacion", componente: KitAnotacion, duracion: KIT_ANOTACION_DURACION, formatos: ["horizontal"] },

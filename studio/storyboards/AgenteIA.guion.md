@@ -24,7 +24,7 @@ vacía que al final queda marcada.
 | 2 | Tensión | Porque un chatbot solo hace una cosa: recibe una pregunta y devuelve una respuesta. Una sola vuelta. | `porque` | Bajo el monitor se dibuja la línea: pregunta → modelo → respuesta | Tres nodos en fila | `Llave` «una vuelta» · bajo la fila · en *sola* | La fila completa |
 | 3 | Tensión | Un agente es el mismo modelo, pero con algo más: herramientas para actuar y permiso para repetir. | `agente` | La cámara baja a la pizarra; el nodo «modelo» y los recortes de herramientas que llegan a su alrededor | Modelo + 4 herramientas | `Callout` «herramientas» · sobre los recortes · en *herramientas* | Pizarra, mitad superior |
 | 4 | Revelación | Piensa, actúa, mira qué pasó y vuelve a empezar. Da vueltas hasta que la tarea queda hecha. | `piensa` | La rueda se dibuja alrededor del modelo con tres paradas; la nota la recorre y en la última vuelta se marca | Bucle completo; casilla marcada | `Circulo` de énfasis · la casilla marcada · en *hecha* | La rueda completa |
-| 5 | Cierre | Esa es la diferencia: el chatbot te dice cómo se hace. El agente lo hace. | `diferencia` | La cámara abre a las dos zonas: arriba la línea y la hoja; abajo la rueda y la nota hecha | Línea frente a rueda | `Subrayado` doble · «lo hace» · en *hace:2* | El más abierto de la pieza |
+| 5 | Cierre | Esa es la diferencia: el chatbot te dice cómo se hace. El agente lo hace. | `diferencia` | La cámara abre a las dos zonas: arriba la línea y la hoja; abajo la rueda y la nota hecha | Línea frente a rueda | `Subrayado` doble · «lo hace» · en *hace:3* | El más abierto de la pieza |
 
 ## Texto en pantalla
 - "chatbot" · "pregunta" · "modelo" · "respuesta" · "una vuelta"

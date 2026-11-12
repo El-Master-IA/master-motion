@@ -35,19 +35,32 @@ mkdir -p "$(dirname "$out")"
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-node -e '
-  const [, guion, model, voice, speed] = process.argv;
-  const input = require("node:fs").readFileSync(guion, "utf8").replace(/\s+/g, " ").trim();
-  process.stdout.write(JSON.stringify({ model, voice, input, response_format: "wav", speed: Number(speed) }));
-' "$guion" "$modelo" "$voz" "$vel" >"$tmp/pedido.json"
-
+# Una petición por línea del guion: Kokoro corta los textos largos (se comía la última frase).
 pedir="curl -sS --fail-with-body --max-time 600 '$url' -H 'Content-Type: application/json' --data-binary @-"
-if [ -n "$host" ]; then
-  ssh "$host" "$pedir" <"$tmp/pedido.json" >"$tmp/voz.wav"
-else
-  curl -sS --fail-with-body --max-time 600 "$url" -H 'Content-Type: application/json' --data-binary @- <"$tmp/pedido.json" >"$tmp/voz.wav"
-fi
-# Se pasa a 48 kHz mono, que es con lo que trabaja el resto del sonido del estudio.
+n=0
+: >"$tmp/lista.txt"
+while IFS= read -r linea || [ -n "$linea" ]; do
+  linea=$(printf '%s' "$linea" | tr -s '[:space:]' ' ' | sed 's/^ //; s/ $//')
+  [ -n "$linea" ] || continue
+  n=$((n + 1))
+  printf '%s' "$linea" >"$tmp/linea.txt"
+  node -e '
+    const [, archivo, model, voice, speed] = process.argv;
+    const input = require("node:fs").readFileSync(archivo, "utf8");
+    process.stdout.write(JSON.stringify({ model, voice, input, response_format: "wav", speed: Number(speed) }));
+  ' "$tmp/linea.txt" "$modelo" "$voz" "$vel" >"$tmp/pedido.json"
+  if [ -n "$host" ]; then
+    ssh "$host" "$pedir" <"$tmp/pedido.json" >"$tmp/parte-$n.wav"
+  else
+    curl -sS --fail-with-body --max-time 600 "$url" -H 'Content-Type: application/json' --data-binary @- <"$tmp/pedido.json" >"$tmp/parte-$n.wav"
+  fi
+  # Cada frase a 48 kHz mono con 0,3 s de aire al final, para que el empalme respire.
+  ffmpeg -loglevel error -y -i "$tmp/parte-$n.wav" -af "apad=pad_dur=0.3" -ac 1 -ar 48000 "$tmp/p-$n.wav"
+  echo "file 'p-$n.wav'" >>"$tmp/lista.txt"
+done <"$guion"
+[ "$n" -gt 0 ] || { echo "el guion está vacío" >&2; exit 2; }
+(cd "$tmp" && ffmpeg -loglevel error -y -f concat -safe 0 -i lista.txt -c:a pcm_s16le voz.wav)
+# Queda a 48 kHz mono, que es con lo que trabaja el resto del sonido del estudio.
 ffmpeg -loglevel error -y -i "$tmp/voz.wav" -ac 1 -ar 48000 "$out"
 dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$out")
 echo "voz temporal ($voz) → $out · ${dur} s"
