@@ -31,7 +31,7 @@ Lee `$MM/catalogo/plantillas.json`: por plantilla trae `resumen`, `cuando` (para
 - Si describió lo que quiere, propón **las 2 o 3 que encajan** comparando su pedido con `cuando`, con una línea
   cada una y tu recomendación primero. Si ninguna encaja, dilo y ofrece `/master-motion` (pieza a medida) o
   `/replicar <url>` (plantilla nueva a partir de una referencia). No fuerces una plantilla.
-- Para ver el catálogo completo: `$MM/catalogo/index.html` (página con miniaturas) o `$MM/catalogo/CATALOGO.md`.
+- Para ver el catálogo completo: `$MM/catalogo/index.html` (página con el ejemplo en video de cada una) o `$MM/catalogo/CATALOGO.md`.
 
 ## 2. Reunir el contenido
 
@@ -86,5 +86,5 @@ libre del servidor (`df -h /`) antes de reintentar.
 - Una plantilla se usa cambiando props. Si lo que piden exige tocar el código de la plantilla, ya no es este
   flujo: es `master-motion` o una variante nueva de la plantilla, y se dice.
 - El catálogo se genera del código. Si creas o cambias una plantilla: `node scripts/catalogo.mjs` (y
-  `--miniaturas <id>` en el servidor). `node scripts/verify.mjs` falla si el catálogo quedó viejo.
+  `--miniaturas <id> --videos <id>` en el servidor). `node scripts/verify.mjs` falla si el catálogo quedó viejo.
 - No se usa footage, música, logos ni textos de terceros sin licencia.
