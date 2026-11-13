@@ -7,6 +7,8 @@
  *   node scripts/catalogo.mjs --check         no escribe: sale 1 si lo que hay en disco quedó viejo
  *   node scripts/catalogo.mjs --miniaturas    además renderiza catalogo/miniaturas/<id>.jpg (en servidor-casa)
  *   node scripts/catalogo.mjs --miniaturas Plantilla-Molde,MaskTitle     solo esas
+ *   node scripts/catalogo.mjs --videos        además renderiza catalogo/videos/<id>.mp4, el ejemplo en movimiento
+ *                                             de cada plantilla y preset (en servidor-casa; acepta la misma lista)
  *
  * La fuente es lo que cada plantilla declara en `studio/src/plantillas/<id>/` (resumen, cuándo usarla, formatos y
  * esquema zod) y `studio/src/compositions/presets.manifest.json`. Nada del catálogo se escribe a mano: para
@@ -22,13 +24,16 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const studio = join(root, "studio");
 const require = createRequire(join(studio, "package.json"));
 const { bundle } = require("@remotion/bundler");
-const { getCompositions, renderStill } = require("@remotion/renderer");
+const { getCompositions, renderMedia, renderStill } = require("@remotion/renderer");
 
 const argv = process.argv.slice(2);
 const check = argv.includes("--check");
 const conMiniaturas = argv.includes("--miniaturas");
 const soloMini = conMiniaturas ? (argv[argv.indexOf("--miniaturas") + 1] ?? "") : "";
 const filtroMini = soloMini && !soloMini.startsWith("--") ? soloMini.split(",") : null;
+const conVideos = argv.includes("--videos");
+const soloVideo = conVideos ? (argv[argv.indexOf("--videos") + 1] ?? "") : "";
+const filtroVideo = soloVideo && !soloVideo.startsWith("--") ? soloVideo.split(",") : null;
 
 const PROPORCION = { vertical: "9:16", retrato: "4:5", cuadrado: "1:1", horizontal: "16:9" };
 
@@ -88,6 +93,7 @@ const plantillas = interno.defaultProps.plantillas.map((p) => ({
   campos: camposDe(p.esquema),
   ejemplo: `catalogo/ejemplos/${p.id}.json`,
   miniatura: `catalogo/miniaturas/${p.id}.jpg`,
+  video: `catalogo/videos/${p.id}.mp4`,
   invocar: `/mm-plantilla ${p.id}`,
 }));
 const presets = manifest.map((m) => ({
@@ -97,6 +103,7 @@ const presets = manifest.map((m) => ({
   composicion: `Preset-${m.id}-horizontal`,
   segundos: Math.round((m.duration / 30) * 10) / 10,
   miniatura: `catalogo/miniaturas/Preset-${m.id}.jpg`,
+  video: `catalogo/videos/Preset-${m.id}.mp4`,
 }));
 const grupos = [...new Set(presets.map((p) => p.grupo))];
 
@@ -151,9 +158,12 @@ const md = [
 ].join("\n");
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// El ejemplo en movimiento: la miniatura hace de póster y el video se carga al pasar el cursor o al tocar.
+const muestra = (nombre, etiqueta) =>
+  `<video class="muestra" muted loop playsinline preload="none" poster="miniaturas/${nombre}.jpg" src="videos/${nombre}.mp4" aria-label="${esc(etiqueta)}" tabindex="0"></video>`;
 const tarjetaPlantilla = (p) => `
       <article class="tarjeta" data-texto="${esc(`${p.id} ${p.resumen} ${p.cuando}`.toLowerCase())}">
-        <img loading="lazy" src="miniaturas/${p.id}.jpg" alt="" onerror="this.remove()">
+        ${muestra(p.id, `Ejemplo de ${p.id.replace("Plantilla-", "")}`)}
         <div class="cuerpo">
           <h3>${esc(p.id.replace("Plantilla-", ""))}</h3>
           <p>${esc(p.resumen)}</p>
@@ -190,7 +200,8 @@ const html = `<!doctype html>
   input { width: 100%; max-width: 420px; padding: 10px 12px; border: 1px solid var(--linea); border-radius: 8px; background: var(--panel); color: inherit; font: inherit; }
   .rejilla { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
   .tarjeta { background: var(--panel); border: 1px solid var(--linea); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-  .tarjeta img { width: 100%; aspect-ratio: 9 / 16; max-height: 320px; object-fit: cover; background: var(--linea); }
+  .muestra { display: block; width: 100%; background: #0b0d09; cursor: zoom-in; }
+  .tarjeta .muestra { aspect-ratio: 9 / 16; max-height: 420px; object-fit: contain; }
   .cuerpo { padding: 14px; } .cuerpo p { margin: 0 0 8px; font-size: 14px; }
   .cuando, .meta { color: var(--suave); } .meta { font-size: 13px; }
   code { font: 13px ui-monospace, monospace; color: var(--acento); overflow-wrap: anywhere; }
@@ -198,7 +209,11 @@ const html = `<!doctype html>
   details ul { padding-left: 18px; margin: 6px 0; } details span { color: var(--suave); } details em { color: var(--suave); }
   .presets { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
   .preset { background: var(--panel); border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; font-size: 13px; }
-  .preset img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--linea); display: block; }
+  .preset .muestra { aspect-ratio: 16 / 9; object-fit: cover; }
+  dialog { border: 0; padding: 0; background: #0b0d09; border-radius: 12px; max-width: 94vw; max-height: 94vh; overflow: hidden; }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.78); }
+  dialog video { display: block; max-width: 94vw; max-height: 94vh; }
+  .ayuda { font-size: 14px; }
   .preset div { padding: 8px 10px; } .preset strong { display: block; } .preset span { color: var(--suave); }
   [hidden] { display: none !important; }
 </style>
@@ -207,6 +222,7 @@ const html = `<!doctype html>
 <header>
   <h1>Catálogo Master Motion</h1>
   <p>${plantillas.length} plantillas y ${presets.length} presets. Generado desde el código con <code>node scripts/catalogo.mjs</code>.</p>
+  <p class="ayuda">Pasa el cursor sobre un ejemplo para verlo en movimiento. Clic para verlo grande.</p>
   <input id="buscar" type="search" placeholder="Buscar: tutorial, producto, antes y después…" aria-label="Buscar en el catálogo">
 </header>
 <main>
@@ -220,19 +236,35 @@ ${grupos
     .filter((p) => p.grupo === g)
     .map(
       (p) => `
-    <div class="preset" data-texto="${esc(`${p.id} ${p.resumen} ${g}`.toLowerCase())}"><img loading="lazy" src="miniaturas/Preset-${p.id}.jpg" alt="" onerror="this.remove()"><div><strong>${esc(p.id)}</strong><span>${esc(p.resumen)}</span></div></div>`,
+    <div class="preset" data-texto="${esc(`${p.id} ${p.resumen} ${g}`.toLowerCase())}">${muestra(`Preset-${p.id}`, `Ejemplo de ${p.id}`)}<div><strong>${esc(p.id)}</strong><span>${esc(p.resumen)}</span></div></div>`,
     )
     .join("")}
   </div>`,
   )
   .join("\n")}
 </main>
+<dialog id="grande" aria-label="Ejemplo ampliado"><video controls loop muted playsinline></video></dialog>
 <script>
   const buscar = document.getElementById("buscar");
   buscar.addEventListener("input", () => {
     const q = buscar.value.trim().toLowerCase();
     for (const el of document.querySelectorAll("[data-texto]")) el.hidden = q !== "" && !el.dataset.texto.includes(q);
   });
+  const grande = document.getElementById("grande");
+  const videoGrande = grande.querySelector("video");
+  for (const v of document.querySelectorAll("video.muestra")) {
+    const tocar = () => v.play().catch(() => {});
+    const parar = () => { v.pause(); v.currentTime = 0; };
+    v.addEventListener("mouseenter", tocar);
+    v.addEventListener("focus", tocar);
+    v.addEventListener("mouseleave", parar);
+    v.addEventListener("blur", parar);
+    const abrir = () => { videoGrande.src = v.currentSrc || v.src; grande.showModal(); videoGrande.play().catch(() => {}); };
+    v.addEventListener("click", abrir);
+    v.addEventListener("keydown", (e) => { if (e.key === "Enter") abrir(); });
+  }
+  grande.addEventListener("click", (e) => { if (e.target === grande) grande.close(); });
+  grande.addEventListener("close", () => { videoGrande.pause(); videoGrande.removeAttribute("src"); videoGrande.load(); });
 </script>
 </body>
 </html>
@@ -317,6 +349,47 @@ if (conMiniaturas) {
     }
   }
   console.log(`miniaturas: ${trabajos.length - fallas} de ${trabajos.length} en catalogo/miniaturas/`);
+  if (fallas || !conVideos) process.exit(fallas ? 1 : 0);
+}
+
+// ── Videos de ejemplo (render: servidor-casa) ────────────────────────────────────────────────────
+if (conVideos) {
+  const dir = join(root, "catalogo/videos");
+  mkdirSync(dir, { recursive: true });
+  const trabajos = [
+    ...plantillas.map((p) => ({ nombre: p.id, comp: p.composiciones[0] })),
+    ...manifest.map((m) => ({ nombre: `Preset-${m.id}`, comp: `Preset-${m.id}-horizontal` })),
+  ].filter((t) => !filtroVideo || filtroVideo.includes(t.nombre) || filtroVideo.includes(t.nombre.replace("Preset-", "")));
+  let fallas = 0;
+  for (const t of trabajos) {
+    const composition = comps.find((c) => c.id === t.comp);
+    if (!composition) {
+      console.error(`FALLA ${t.nombre}: no existe ${t.comp}`);
+      fallas++;
+      continue;
+    }
+    try {
+      // Un tercio del tamaño (1080 → 360) y sin audio: es una vista previa para la página, no un entregable.
+      await renderMedia({
+        composition,
+        serveUrl,
+        outputLocation: join(dir, `${t.nombre}.mp4`),
+        codec: "h264",
+        crf: 30,
+        scale: 1 / 3,
+        muted: true,
+        pixelFormat: "yuv420p",
+        concurrency: 4,
+        timeoutInMilliseconds: 180000,
+        logLevel: "error",
+      });
+      console.log(`ok    ${t.nombre} · ${(composition.durationInFrames / composition.fps).toFixed(1)} s`);
+    } catch (e) {
+      console.error(`FALLA ${t.nombre}: ${String(e).split("\n")[0]}`);
+      fallas++;
+    }
+  }
+  console.log(`videos: ${trabajos.length - fallas} de ${trabajos.length} en catalogo/videos/`);
   process.exit(fallas ? 1 : 0);
 }
 process.exit(0);

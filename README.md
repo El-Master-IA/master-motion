@@ -109,7 +109,7 @@ en PowerShell ni en bash a secas: ahí van con `claude` delante.
 
 `catalogo/` se genera del código con `node scripts/catalogo.mjs` y no se edita a mano:
 
-- `catalogo/index.html`: página con miniaturas y buscador.
+- `catalogo/index.html`: página con buscador y el ejemplo en video de cada plantilla y preset (se reproduce al pasar el cursor; clic para verlo grande).
 - `catalogo/CATALOGO.md` y `catalogo/plantillas.json`: cada plantilla con para qué sirve, formatos, campos y su comando.
 - `catalogo/ejemplos/<id>.json`: props de ejemplo listas para copiar y cambiar.
 - `catalogo/presets.json`: los presets por grupo.
@@ -117,7 +117,7 @@ en PowerShell ni en bash a secas: ahí van con `claude` delante.
 Las descripciones viven junto al código: `resumen` y `cuando` en el `definir({...})` de cada plantilla, `.describe()`
 en los campos de su esquema, y `grupo` y `resumen` en `studio/src/compositions/presets.manifest.json`.
 `node scripts/verify.mjs` falla si el catálogo quedó viejo. Las miniaturas se renderizan en la máquina con GPU:
-`node scripts/catalogo.mjs --miniaturas`.
+`node scripts/catalogo.mjs --miniaturas --videos` (acepta una lista de ids para rehacer solo algunos).
 
 Usar una plantilla sin Claude:
 

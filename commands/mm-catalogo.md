@@ -15,8 +15,9 @@ Muestra el catálogo de Master Motion. Filtro pedido: $ARGUMENTS
      solo las que coinciden por `resumen` o `cuando`; si ninguna coincide, dilo y lista las más cercanas.
    - **Presets:** solo los grupos con la cantidad de cada uno, salvo que el filtro apunte a presets; entonces lista los
      que coinciden con su `resumen`.
-   - La ruta de la página con miniaturas (`catalogo/index.html`) y la de `catalogo/CATALOGO.md`.
-4. Si la persona quiere ver las miniaturas, abre `catalogo/index.html` en el navegador. Si faltan miniaturas, se
-   generan en servidor-casa con `node scripts/catalogo.mjs --miniaturas`.
+   - La ruta de la página con los ejemplos en video (`catalogo/index.html`) y la de `catalogo/CATALOGO.md`.
+4. Si la persona quiere ver los ejemplos, abre `catalogo/index.html` en el navegador: cada tarjeta reproduce su video
+   al pasar el cursor. Si faltan miniaturas o videos, se generan en servidor-casa con
+   `node scripts/catalogo.mjs --miniaturas --videos`.
 
 No renderices nada desde este comando: para usar una plantilla es `/mm-plantilla`.
