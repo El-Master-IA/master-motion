@@ -1,6 +1,6 @@
 {
   "name": "master-motion",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Master Motion: motion graphics con criterio de motion designer, dirigidos con Claude Code. Plantillas de video con catálogo, director de piezas a medida, KB, presets, linter y crítico anti-look-IA. Remotion, Blender, HyperFrames y After Effects.",
   "author": {
     "name": "Alexander Cast",
