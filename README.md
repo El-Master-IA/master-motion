@@ -93,8 +93,18 @@ en PowerShell ni en bash a secas: ahí van con `claude` delante.
 - **No uses la carpeta del repo como origen.** Claude Code copia la carpeta entera, con `node_modules` y las copias
   de trabajo de `.claude/worktrees/`, y en Windows falla con `EPERM ... symlink`. Desde GitHub solo llega lo que
   está en git.
-- **El plugin se actualiza desde `main` en GitHub**, no desde tu carpeta. Después de cambiar un comando o una skill:
-  `git push` y `claude plugin marketplace update master-motion`. Las sesiones abiertas lo ven al reiniciarse.
+- **El plugin se actualiza desde `main` en GitHub**, no desde tu carpeta. Después de cambiar un comando, una skill o
+  un agente:
+  1. Sube el número de `version` en `.claude-plugin/plugin.json` y en `.claude-plugin/marketplace.json` (los dos
+     iguales). Sin eso la actualización responde "ya está al día" y no trae nada: Claude Code no vuelve a copiar
+     una versión que ya tiene.
+  2. `git push` a `main`.
+  3. En cada máquina: `claude plugin marketplace update master-motion` y
+     `claude plugin update master-motion@master-motion`.
+  4. Reinicia las sesiones abiertas.
+
+  Los cambios a plantillas, presets, scripts o al catálogo no necesitan nada de esto: viven en el estudio, no en el
+  plugin.
 - El repo es privado: la máquina necesita credenciales de git para clonarlo.
 
 | Comando | Para qué |

@@ -66,8 +66,11 @@ Para usarlo desde cualquier sesión de Claude Code faltan dos pasos, una sola ve
    No uses esta carpeta como origen: Claude Code la copia entera, con node_modules y .claude/worktrees,
    y en Windows falla con "EPERM ... symlink".
 
-   El plugin se actualiza desde main en GitHub. Después de cambiar un comando o una skill:
-     git push   y   claude plugin marketplace update master-motion
+   El plugin se actualiza desde main en GitHub. Después de cambiar un comando, una skill o un agente:
+     1. sube "version" en .claude-plugin/plugin.json y marketplace.json (sin eso dice "ya está al día")
+     2. git push
+     3. claude plugin marketplace update master-motion
+        claude plugin update master-motion@master-motion
 
 Después, en una sesión nueva y en cualquier carpeta: /mm-catalogo  ·  /mm-plantilla  ·  /master-motion
 FIN
