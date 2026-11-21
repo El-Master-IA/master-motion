@@ -1600,5 +1600,135 @@
     "miniatura": "catalogo/miniaturas/Plantilla-GlosarioHibrido.jpg",
     "video": "catalogo/videos/Plantilla-GlosarioHibrido.mp4",
     "invocar": "/mm-plantilla Plantilla-GlosarioHibrido"
+  },
+  {
+    "id": "NotaVertical",
+    "resumen": "Nota noticiosa vertical de un medio: titular, escenas con cifras y locución, sobre la marca del medio.",
+    "cuando": "Videos noticiosos verticales de los medios (EcomNoticias y demás) que se arman desde un storyboard con scripts/render-brief.mjs.",
+    "fuente": "agents/audiovisual-noticias.md",
+    "formatos": [
+      "vertical"
+    ],
+    "composiciones": [
+      "NotaVertical-vertical"
+    ],
+    "segundos": 22.4,
+    "campos": [
+      {
+        "nombre": "storyboard",
+        "tipo": "objeto",
+        "obligatorio": true,
+        "campos": [
+          {
+            "nombre": "version",
+            "tipo": "1",
+            "obligatorio": true
+          },
+          {
+            "nombre": "id",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "medio",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "genero",
+            "tipo": "\"anuncio\" | \"explainer\"",
+            "obligatorio": true
+          },
+          {
+            "nombre": "formato",
+            "tipo": "\"datos-tipografico\" | \"foto-protagonista\" | \"recorte\" | \"collage\" | \"grafico-animado\"",
+            "obligatorio": true
+          },
+          {
+            "nombre": "alternativas",
+            "tipo": "lista de objetos",
+            "obligatorio": false,
+            "defecto": "[]"
+          },
+          {
+            "nombre": "fuente",
+            "tipo": "objeto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "medios",
+            "tipo": "lista de cualquiera",
+            "obligatorio": false,
+            "defecto": "[]"
+          },
+          {
+            "nombre": "voz",
+            "tipo": "objeto o null",
+            "obligatorio": false,
+            "defecto": "null"
+          },
+          {
+            "nombre": "paleta_sfx",
+            "tipo": "\"seca\" | \"cinetica\" | \"suave\"",
+            "obligatorio": true
+          },
+          {
+            "nombre": "variante",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "musica",
+            "tipo": "texto o null",
+            "obligatorio": true
+          },
+          {
+            "nombre": "escenas",
+            "tipo": "lista de cualquiera",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "sitio",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\""
+      },
+      {
+        "nombre": "logo",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\""
+      },
+      {
+        "nombre": "locucion",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "escena",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "palabras",
+            "tipo": "lista de objetos",
+            "obligatorio": true
+          },
+          {
+            "nombre": "enfasis",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"\""
+          }
+        ]
+      }
+    ],
+    "ejemplo": "catalogo/ejemplos/NotaVertical.json",
+    "miniatura": "catalogo/miniaturas/NotaVertical.jpg",
+    "video": "catalogo/videos/NotaVertical.mp4",
+    "invocar": "/mm-plantilla NotaVertical"
   }
 ]

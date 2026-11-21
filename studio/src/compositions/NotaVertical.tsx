@@ -533,7 +533,8 @@ export const notaVertical = definir({
   cuando: "Videos noticiosos verticales de los medios (EcomNoticias y demás) que se arman desde un storyboard con scripts/render-brief.mjs.",
   schema: zPropsNota,
   componente: NotaVertical,
-  defaultProps: { storyboard: ejemplo as unknown as Storyboard, logo: "", sitio: "ecomnoticias.com", locucion: [] },
+  // Se pasa por el esquema para que los valores por defecto (prefijo, sufijo...) existan también en la auditoría y el catálogo.
+  defaultProps: zPropsNota.parse({ storyboard: ejemplo, logo: "", sitio: "ecomnoticias.com", locucion: [] }),
   duracion: (p: PropsNota) => p.storyboard.escenas.reduce((n, e) => n + e.duracion_f, 0),
   formatos: ["vertical"],
 });
