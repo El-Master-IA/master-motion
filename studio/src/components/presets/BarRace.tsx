@@ -16,6 +16,10 @@ type Props = {
   unidad?: string;
   /** Máximo del eje. Por defecto, el mayor valor de todos los cortes (escala real, fija: no se reescala). */
   max?: number;
+  /** Oculta el eje: útil en vertical, donde cada barra ya lleva su número. */
+  sinEje?: boolean;
+  /** Multiplica el tamaño de nombres y valores para leerlos en un teléfono. */
+  escalaTexto?: number;
 };
 
 /**
@@ -24,7 +28,7 @@ type Props = {
  * tabulares, una sola serie en acento. La primera vez las barras crecen desde la base (1–2 s) y después
  * sostienen (2–3 s por corte en el storyboard).
  */
-export const BarRace: React.FC<Props> = ({ cortes, destacar, dur = 24, ancho = 1300, alto = 560, unidad = "", max }) => {
+export const BarRace: React.FC<Props> = ({ cortes, destacar, dur = 24, ancho = 1300, alto = 560, unidad = "", max, sinEje = false, escalaTexto = 1 }) => {
   const frame = useCurrentFrame();
   const { u } = useEscala();
   const nombres = Object.keys(cortes[0].valores);
@@ -56,7 +60,7 @@ export const BarRace: React.FC<Props> = ({ cortes, destacar, dur = 24, ancho = 1
       <div style={{ position: "absolute", right: 0, top: -10 * u, fontFamily: marca.fuenteMono, fontSize: 64 * u, color: marca.colores.suave, fontWeight: 600 }}>
         {label}
       </div>
-      {[0, 0.25, 0.5, 0.75, 1].map((k) => (
+      {(sinEje ? [] : [0, 0.25, 0.5, 0.75, 1]).map((k) => (
         <div key={k} style={{ position: "absolute", left: (etiqueta + barra * k) * u, top: 70 * u, height: alto * u, width: 1.5 * u, background: marca.colores.linea }}>
           <div style={{ position: "absolute", top: alto * u + 10 * u, transform: "translateX(-50%)", fontFamily: marca.fuenteMono, fontSize: 22 * u, color: marca.colores.suave }}>
             {Math.round(tope * k).toLocaleString("es-CO")}
@@ -68,11 +72,11 @@ export const BarRace: React.FC<Props> = ({ cortes, destacar, dur = 24, ancho = 1
         const w = (val[n] / tope) * barra * crecer;
         return (
           <div key={n} style={{ position: "absolute", left: 0, top: (70 + pos[n] * fila) * u, height: fila * 0.72 * u, display: "flex", alignItems: "center" }}>
-            <div style={{ width: (etiqueta - 24) * u, textAlign: "right", paddingRight: 24 * u, fontFamily: marca.fuenteTexto, fontWeight: 600, fontSize: 30 * u, color: on ? marca.colores.texto : marca.colores.suave }}>
+            <div style={{ width: (etiqueta - 24) * u, textAlign: "right", paddingRight: 24 * u, fontFamily: marca.fuenteTexto, fontWeight: 600, fontSize: 30 * escalaTexto * u, color: on ? marca.colores.texto : marca.colores.suave }}>
               {n}
             </div>
             <div style={{ width: w * u, height: "100%", background: on ? marca.colores.acento : marca.colores.linea, borderRadius: `0 ${6 * u}px ${6 * u}px 0` }} />
-            <div style={{ marginLeft: 16 * u, fontFamily: marca.fuenteMono, fontSize: 28 * u, color: on ? marca.colores.acento : marca.colores.suave, fontWeight: 600 }}>
+            <div style={{ marginLeft: 16 * u, fontFamily: marca.fuenteMono, fontSize: 28 * escalaTexto * u, color: on ? marca.colores.acento : marca.colores.suave, fontWeight: 600 }}>
               {Math.round(val[n] * crecer).toLocaleString("es-CO")}
               {unidad}
             </div>

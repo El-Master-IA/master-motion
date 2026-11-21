@@ -36,6 +36,8 @@ const steps = [
   ["KB con fuentes", node, [s("check-kb.mjs")]],
   ["DB de SFX y paleta", node, [s("sfx-db/check.mjs")]],
   ["Catálogo al día", node, [s("catalogo.mjs"), "--check"]],
+  ["Contrato de NotaVertical", node, [s("test-nota.mjs")]],
+  ["Esquemas de NotaVertical", node, [s("esquemas-nota.mjs"), "--check"]],
   ...(fast
     ? []
     : [

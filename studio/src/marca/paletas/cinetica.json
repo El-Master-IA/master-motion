@@ -1,0 +1,18 @@
+{
+  "nombre": "Paleta cinética: golpes secos con cuerpo y whoosh con aire (más energía, para formatos con ritmo)",
+  "roles": {
+    "pop": "earshot/pro_pop_in/deep",
+    "land": "earshot/pro_impact/short",
+    "click": "earshot/pro_click/mouse",
+    "tick": "earshot/pro_click/soft",
+    "snap": "earshot/shutter/quick",
+    "bell": "earshot/fit/bell/small_bell",
+    "hit": "earshot/impact/classic",
+    "whoosh.short": "earshot/swish/zing",
+    "whoosh.long": "earshot/whoosh_big/thump",
+    "riser": "earshot/reverse_swell/short",
+    "glitch": "earshot/glitch/data"
+  },
+  "niveles_db": { "pop": -11, "land": -8, "click": -13, "tick": -15, "snap": -10, "bell": -12, "hit": -5, "whoosh.short": -9, "whoosh.long": -9, "riser": -8, "glitch": -11 },
+  "musica_db": -16
+}

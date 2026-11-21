@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "id": "grafico-animado",
+  "medio": "ecn",
+  "genero": "anuncio",
+  "formato": "grafico-animado",
+  "alternativas": [],
+  "fuente": {
+    "url": "https://ecomnoticias.com/applovin-factura-mas-que-cinco-rivales-de-adtech-juntas-en-el-tercer-trimestre-mientras-criteo-taboola-y-teads-ven-caer-sus-ingresos/",
+    "titulo": "AppLovin factura más que cinco rivales de adtech juntas en el tercer trimestre, mientras Criteo, Taboola y Teads ven caer sus ingresos",
+    "extracto": "AppLovin creció 55% interanual y reportó ingresos de $2,185 millones, más que las otras cinco adtech cotizadas que analizó Digiday.",
+    "cuerpo": "AppLovin anunció el 4 de noviembre de 2026 su mejor tercer trimestre: ingresos de $2,185 millones, un 55% más que los $1,405 millones del mismo periodo de 2025, según su comunicado de resultados. Según Digiday, la compañía dijo a analistas que sus ingresos del trimestre superaron los de las otras cinco empresas juntas, que suman cerca de $1.940 millones. Unity, rival móvil con quien AppLovin tiene una disputa legal recién presentada, creció 32% y alcanzó $622 millones. Magnite ingresó $204,2 millones (+14%). Criteo, antes conocida por el retargeting, facturó $416 millones, un 11% menos. Taboola ingresó $462,3 millones (-6,9%) por menos impresiones. Teads sufrió la mayor caída, de 26%, hasta $235,1 millones."
+  },
+  "medios": [],
+  "voz": {
+    "voz": "kokoro-alex",
+    "estilo": "urgente",
+    "guion": [
+      {
+        "escena": 0,
+        "texto": "AppLovin dijo a analistas que sus ingresos superaron los de las otras cinco empresas juntas.",
+        "cita": "sus ingresos del trimestre superaron los de las otras cinco empresas juntas",
+        "enfasis": ""
+      },
+      {
+        "escena": 2,
+        "texto": "Sus ingresos crecieron un 55% frente al mismo periodo de 2025.",
+        "cita": "un 55% más que los $1,405 millones del mismo periodo de 2025",
+        "enfasis": ""
+      }
+    ]
+  },
+  "musica": "noticia-sobria-100",
+  "paleta_sfx": "seca",
+  "variante": "grafico-animado|kokoro-alex|noticia-sobria-100|seca|barrace",
+  "escenas": [
+    {
+      "tipo": "titular",
+      "duracion_f": 90,
+      "transicion": "corte",
+      "sfx": "hit",
+      "cita": "AppLovin factura más que cinco rivales de adtech juntas",
+      "antetitulo": "Tercer trimestre",
+      "lineas": [
+        "AppLovin supera",
+        "a cinco rivales",
+        "juntas"
+      ],
+      "resaltar": [
+        "cinco"
+      ]
+    },
+    {
+      "tipo": "grafico",
+      "duracion_f": 180,
+      "transicion": "barrido",
+      "sfx": "land",
+      "cita": "ingresos de $2,185 millones",
+      "titulo": [
+        "Ingresos,",
+        "en millones"
+      ],
+      "series": [
+        {
+          "nombre": "AppLovin",
+          "valor": 2185
+        },
+        {
+          "nombre": "Unity",
+          "valor": 622
+        },
+        {
+          "nombre": "Taboola",
+          "valor": 462.3
+        },
+        {
+          "nombre": "Criteo",
+          "valor": 416
+        },
+        {
+          "nombre": "Teads",
+          "valor": 235.1
+        },
+        {
+          "nombre": "Magnite",
+          "valor": 204.2
+        }
+      ],
+      "destacar": "AppLovin"
+    },
+    {
+      "tipo": "cifra",
+      "duracion_f": 114,
+      "transicion": "corte",
+      "sfx": "land",
+      "cita": "un 55% más que los $1,405 millones del mismo periodo de 2025",
+      "lado": "arriba",
+      "etiqueta": "Crecimiento frente al mismo periodo de 2025",
+      "valor": 55,
+      "sufijo": "%"
+    },
+    {
+      "tipo": "cierre",
+      "duracion_f": 96,
+      "transicion": "barrido",
+      "sfx": "hit",
+      "cita": "AppLovin factura más que cinco rivales de adtech juntas",
+      "llamado": "La nota completa en"
+    }
+  ]
+}

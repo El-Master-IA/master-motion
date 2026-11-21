@@ -1,3 +1,4 @@
+import { notaVertical } from "../compositions/NotaVertical";
 import { antesDespues } from "./antes-despues/AntesDespues";
 import type { PlantillaRegistrada } from "./base";
 import { collageImpacto } from "./collage-impacto/CollageImpacto";
@@ -30,4 +31,6 @@ export const plantillas: PlantillaRegistrada[] = [
   tutorialPasos,
   // Master del Máster IA (elmaster-contenido T14): glosario con Alexander + Bambú.
   glosarioHibrido,
+  // Video noticioso vertical (agents/audiovisual-noticias.md): su storyboard lo renderiza scripts/render-brief.mjs.
+  notaVertical,
 ];
