@@ -1,0 +1,5 @@
+{
+ "version": 1,
+ "nota": "Banco de musica de noticiero (MM-04). Entradas: banco.py --agregar. Revisar: banco.py --verificar [--completo]. Pesos no comerciales no entran.",
+ "entradas": []
+}

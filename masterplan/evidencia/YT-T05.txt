@@ -1,0 +1,49 @@
+# YT-T05 · evidencia (casa-dev, 2026-11-21T22:34:23-05:00)
+
+$ python3 -m unittest discover -s scripts/musica -p "test_*.py" -v
+test_MM04_completo_exige_4_a_6_camas_y_3_a_4_cortinas (test_banco.TestCli.test_MM04_completo_exige_4_a_6_camas_y_3_a_4_cortinas) ... ok
+test_MM04_verificar_sale_0_con_cama_buena (test_banco.TestCli.test_MM04_verificar_sale_0_con_cama_buena) ... ok
+test_MM04_verificar_sale_1_con_cama_con_clic (test_banco.TestCli.test_MM04_verificar_sale_1_con_cama_con_clic) ... ok
+test_MM04_verificar_sale_1_con_pesos_no_comerciales (test_banco.TestCli.test_MM04_verificar_sale_1_con_pesos_no_comerciales) ... ok
+test_MM04_cama_buena_pasa (test_banco.TestEntrada.test_MM04_cama_buena_pasa) ... ok
+test_MM04_cortina_corta_pasa_y_larga_no (test_banco.TestEntrada.test_MM04_cortina_corta_pasa_y_larga_no) ... ok
+test_MM04_rechaza_archivo_inexistente (test_banco.TestEntrada.test_MM04_rechaza_archivo_inexistente) ... ok
+test_MM04_rechaza_cama_con_clic (test_banco.TestEntrada.test_MM04_rechaza_cama_con_clic) ... ok
+test_MM04_rechaza_cama_fuera_de_90_a_120_s (test_banco.TestEntrada.test_MM04_rechaza_cama_fuera_de_90_a_120_s) ... ok
+test_MM04_rechaza_empalme_de_mas_de_1_db (test_banco.TestEntrada.test_MM04_rechaza_empalme_de_mas_de_1_db) ... ok
+test_MM04_rechaza_licencia_de_pesos_no_comercial (test_banco.TestEntrada.test_MM04_rechaza_licencia_de_pesos_no_comercial) ... ok
+test_MM04_rechaza_sin_semilla_fecha_o_licencias (test_banco.TestEntrada.test_MM04_rechaza_sin_semilla_fecha_o_licencias) ... ok
+test_MM04_pesos_comerciales_entran (test_banco.TestLicencias.test_MM04_pesos_comerciales_entran) ... ok
+test_MM04_pesos_no_comerciales_no_entran (test_banco.TestLicencias.test_MM04_pesos_no_comerciales_no_entran) ... ok
+test_MM04_detecta_clic_en_el_empalme (test_banco.TestMedicion.test_MM04_detecta_clic_en_el_empalme) ... ok
+test_MM04_detecta_empalme_de_mas_de_1_db (test_banco.TestMedicion.test_MM04_detecta_empalme_de_mas_de_1_db) ... ok
+test_MM04_empalme_limpio_sin_clic_y_menos_de_1_db (test_banco.TestMedicion.test_MM04_empalme_limpio_sin_clic_y_menos_de_1_db) ... ok
+test_MM04_hacer_loop_quita_el_clic (test_banco.TestMedicion.test_MM04_hacer_loop_quita_el_clic) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 11.576s
+
+OK
+
+$ python3 scripts/musica/banco.py --verificar
+banco: 0 camas · 0 cortinas · OK
+exit 0
+
+$ python3 scripts/musica/banco.py --verificar --completo   (esperado: falla; no hay camas porque ACE-Step no es accesible para el usuario dev)
+FALTA el banco completo: 0 camas, se piden 4-6
+FALTA el banco completo: 0 cortinas, se piden 3-4
+banco: 0 camas · 0 cortinas · FALLA
+exit 1
+
+$ node scripts/verify.mjs   (pasos 1-5 en verde; "Catalogo al dia" falla por Chrome/loopback de casa-dev, igual en 4a5ef5a sin cambios)
+ok    Tipos (tsc)               14.6 s  ok
+ok    Linter anti-look-IA        1.5 s  motion-lint: 115 archivos · 0 errores · 0 warnings · 0 info
+ok    Prueba del linter          0.6 s  test-lint: OK (14 reglas detectadas)
+ok    KB con fuentes             0.1 s  check-kb: 19 archivos · 0 con problemas
+ok    DB de SFX y paleta         0.1 s  sfx-db: 512 sonidos · 3 paletas (33 roles) · OK
+FALLA Catálogo al día (41.7 s)
+...
+exit 1
+
+$ node scripts/test-nota.mjs -> OK · node scripts/esquemas-nota.mjs --check -> 2 esquemas al dia
+$ node scripts/test-audit.mjs en 4a5ef5a sin cambios -> test-audit: FALLA (No detecto AI-02...), el mismo fallo previo
