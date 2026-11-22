@@ -63,7 +63,7 @@ const comunRecurso = {
 const zRecursoReal = z.strictObject({
   origen: z.literal("real"),
   ...comunRecurso,
-  credito: texto(120),
+  credito: z.string().trim().min(3).max(120),
   licencia: z.enum(LICENCIAS),
   /** `oficial` y `permiso-escrito` la exigen: página de origen o del permiso. */
   url_origen: z.url().optional(),
@@ -76,7 +76,7 @@ const zRecursoIa = z.strictObject({
   origen: z.literal("ia"),
   ...comunRecurso,
   /** Herramienta que la generó. */
-  credito: texto(120),
+  credito: z.string().trim().min(3).max(120),
   representa: z.enum(["concepto", "objeto", "lugar-generico", "escena-ilustrativa"]),
   sin_personas_reales: z.literal(true),
   sin_logos_ajenos: z.literal(true),
@@ -327,6 +327,67 @@ export const lecturasCifras = (s: string): Set<number> => {
   return new Set(salida);
 };
 
+/** Escalas que multiplican la cifra que va antes. La «M» y la «k» solo cuentan pegadas a una cifra. */
+const ESCALA_NUM: Record<string, number> = { "mil millones": 1e9, millones: 1e6, millón: 1e6, millon: 1e6, mil: 1e3, M: 1e6, k: 1e3 };
+const CIFRA = /(US\$|\$)?\s*(\d(?:[\d.,]*\d)?)(?:\s*(%|por ciento|mil millones|millones|mill[oó]n|mil|M|k)(?![\p{L}\d]))?/gu;
+/** Números escritos con palabras: no se pueden verificar contra una fuente, así que se escriben en cifras. */
+const NUMERO_EN_PALABRAS =
+  /(?<![\p{L}])(?:once|doce|trece|catorce|quince|dieci\p{L}+|veinte|veinti\p{L}+|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\p{L}*cient[oa]s|mil|(?:un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)\s+(?:por\s+ciento|de\s+cada|mill[oó]n|millones|bill[oó]n|billones)|de\s+cada\s+(?:uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez))(?![\p{L}])/iu;
+
+/**
+ * Problemas de las cifras de un texto que sale en pantalla o en la voz. Solo se exime el entero suelto de 0 a 10: sin «%», sin
+ * escala ni moneda, sin comas de miles y sin «de cada». Todo lo demás tiene que estar en una fuente con su escala («9 millones»
+ * es 9000000, no 9). Una cifra que no se puede leer se rechaza, no se descarta; y un número escrito con palabras también.
+ */
+export const problemasDeCifras = (t: string, validas: Set<number>): string[] => {
+  const salida: string[] = [];
+  const texto = t.replace(/\b(Mil|Millones|Millón|Millon)\b/g, (x) => x.toLowerCase());
+  for (const m of texto.matchAll(CIFRA)) {
+    const crudo = m[0].trim();
+    const raw = m[2]!;
+    const escala = m[3];
+    const comasMiles = /^\d{1,3}(,\d{3})+$/.test(raw);
+    const base = comasMiles ? Number(raw.replace(/,/g, "")) : valorCifra(raw);
+    if (!Number.isFinite(base)) {
+      salida.push(`«${crudo}» no se puede leer como cifra`);
+      continue;
+    }
+    const k = !escala || escala === "%" || escala === "por ciento" ? 1 : ESCALA_NUM[escala]!;
+    const v = Math.round(base * k * 100) / 100;
+    const fin = (m.index ?? 0) + m[0].length;
+    const antes = texto.slice(Math.max(0, (m.index ?? 0) - 10), m.index ?? 0).toLowerCase();
+    const despues = texto.slice(fin, fin + 12).toLowerCase();
+    const suelto = !m[1] && !escala && !comasMiles && /^\d{1,2}$/.test(raw) && v <= LIMITES.enteroLibreMax && !/^\s+de\s+cada/.test(despues) && !/de\s+cada\s+$/.test(antes);
+    if (!suelto && !validas.has(v)) salida.push(`la cifra «${crudo}» (${v}) no está en ninguna fuente declarada`);
+  }
+  const palabra = texto.replace(CIFRA, " ").match(NUMERO_EN_PALABRAS);
+  if (palabra) salida.push(`número escrito con palabras («${palabra[0]}»): escríbelo en cifras para poder verificarlo`);
+  return salida;
+};
+
+/** La escala o el signo de un sufijo («M», «mil», «%») tiene que estar dicho en la fuente. */
+const SUFIJO_EN_FUENTE: [RegExp, RegExp][] = [
+  [/^%$/, /%|por ciento/],
+  [/^(M|MM|millones|millón|millon)$/, /mill[oó]n/],
+  [/^(mil|k|K)$/, /(?<![\p{L}])mil(?![\p{L}])/u],
+  [/^(B|bn|mil millones)$/, /mil millones|bill[oó]n/],
+];
+export const sufijoEnFuente = (sufijo: string, textoFuente: string) => {
+  const s = sufijo.trim();
+  const regla = SUFIJO_EN_FUENTE.find(([r]) => r.test(s));
+  return !regla || regla[1].test(textoFuente);
+};
+
+/** La aguja aparece en el pajar con las palabras completas (no dentro de otra palabra). */
+const contieneCompleta = (pajar: string, aguja: string) => {
+  for (let i = pajar.indexOf(aguja); i >= 0; i = pajar.indexOf(aguja, i + 1)) {
+    const a = pajar[i - 1];
+    const d = pajar[i + aguja.length];
+    if (!(a && /[\p{L}\p{N}]/u.test(a)) && !(d && /[\p{L}\p{N}]/u.test(d))) return true;
+  }
+  return false;
+};
+
 // ── El control ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
 /** Criterio verificable del noticiero, en una lista: si no sale vacía, no se renderiza. */
@@ -356,12 +417,9 @@ export const validar = (s: Storyboard): Hallazgo[] => {
     const f = fuenteDe(id, que, bloque);
     if (f && !lecturas.get(f)!.has(valor)) add("F-02", `${que}: la cifra ${valor} no está en la fuente «${f}».`, bloque);
   };
-  /** Cifras escritas en un texto libre (locución, rótulo, zócalo, etiqueta): tienen que estar en alguna fuente. */
+  /** Cifras y números en un texto que sale en pantalla o en la voz: tienen que estar en alguna fuente (ver `problemasDeCifras`). */
   const cifrasLibres = (t: string, que: string, bloque: string) => {
-    for (const c of cifrasDe(t)) {
-      if (Number.isInteger(c) && c <= LIMITES.enteroLibreMax) continue;
-      if (!todas.has(c)) add("F-04", `${que}: la cifra ${c} no está en ninguna fuente declarada.`, bloque);
-    }
+    for (const msg of problemasDeCifras(t, todas)) add("F-04", `${que}: ${msg}.`, bloque);
   };
 
   // Recursos: todo material real trae crédito y una licencia del catálogo D-036 (el esquema ya lo exige).
@@ -376,6 +434,12 @@ export const validar = (s: Storyboard): Hallazgo[] => {
       }
     } else if (r.tipo !== "foto") add("R-06", `El recurso de IA «${r.id}» tiene que ser una foto, no ${r.tipo}.`);
   }
+  for (const r of s.recursos) {
+    const ok = r.tipo === "video" ? /\.(mp4|webm)$/.test(r.archivo) : /\.(jpe?g|png|webp)$/.test(r.archivo);
+    if (!ok) add("R-08", `El recurso «${r.id}» es ${r.tipo} y su archivo ${r.archivo} no tiene una extensión que le corresponda.`);
+  }
+  const hayCierre = s.bloques.some((b) => b.planos.some((p) => p.tipo === "rotulo" && p.estilo === "cierre"));
+  if (!hayCierre && s.recursos.some((r) => r.origen === "real" && r.licencia === "cc-by")) add("R-07", "Hay recursos cc-by, que exigen atribución, y ningún plano rotulo de cierre que muestre los créditos.");
   const usados = new Set<string>();
   const recursoDe = (id: string, tipo: "video" | "foto" | "captura", que: string, bloque: string) => {
     const r = recursos.get(id);
@@ -388,15 +452,17 @@ export const validar = (s: Storyboard): Hallazgo[] => {
   for (const b of s.bloques) {
     const dondeB = `Bloque «${b.id}»`;
     const palabras = b.palabras;
-    const finVoz = palabras[palabras.length - 1]!.fin;
+    const finVoz = Math.max(...palabras.map((p) => p.fin));
 
     // Tiempos de la locución.
     palabras.forEach((p, i) => {
       if (p.fin < p.ini) add("T-03", `${dondeB}: la palabra «${p.texto}» termina antes de empezar.`, b.id);
       if (i > 0 && p.ini < palabras[i - 1]!.ini) add("T-03", `${dondeB}: «${p.texto}» empieza antes que la palabra anterior.`, b.id);
+      else if (i > 0 && p.ini < Math.max(...palabras.slice(0, i).map((q) => q.fin)) - 0.05) add("T-03", `${dondeB}: «${p.texto}» se solapa con la palabra anterior.`, b.id);
     });
     if (b.duracion_s + 1e-6 < finVoz) add("T-03", `${dondeB} dura ${b.duracion_s} s y la voz termina en ${finVoz} s.`, b.id);
     cifrasLibres(palabras.map((p) => p.texto).join(" "), `${dondeB}, locución`, b.id);
+    cifrasLibres(b.titulo, `${dondeB}, título`, b.id);
 
     const ancla = (a: { indice: number; palabra: string }, que: string) => {
       const p = palabras[a.indice];
@@ -434,17 +500,23 @@ export const validar = (s: Storyboard): Hallazgo[] => {
         case "cifra":
           cifraEnFuente(p.valor, p.fuente, que, b.id);
           cifrasLibres(p.etiqueta, `${que}, etiqueta`, b.id);
+          cifrasLibres(`${p.prefijo} ${p.sufijo}`, `${que}, prefijo y sufijo`, b.id);
+          if (fuentes.has(p.fuente) && !sufijoEnFuente(p.sufijo, textoFuente.get(p.fuente)!)) add("F-04", `${que}: el sufijo «${p.sufijo.trim()}» dice una escala que no está en la fuente «${p.fuente}».`, b.id);
+          if ((String(p.valor).split(".")[1] ?? "").length > p.decimales) add("F-06", `${que}: el valor ${p.valor} tiene más decimales que los ${p.decimales} que se muestran.`, b.id);
           break;
         case "grafico":
           for (const pt of p.serie) cifraEnFuente(pt.y, p.fuente, `${que} («${pt.x}»)`, b.id);
+          cifrasLibres(`${p.titulo}. ${p.unidad}. ${p.serie.map((pt) => pt.x).join(". ")}`, `${que}, textos`, b.id);
           break;
         case "mapa":
           fuenteDe(p.fuente, que, b.id);
+          cifrasLibres(`${p.titulo}. ${p.regiones.map((r) => r.nombre).join(". ")}`, `${que}, textos`, b.id);
           for (const r of p.regiones) if (r.valor !== undefined) cifraEnFuente(r.valor, p.fuente, `${que} («${r.nombre}»)`, b.id);
           break;
         case "frase": {
           const f = fuenteDe(p.fuente, que, b.id);
-          if (f && !textoFuente.get(f)!.includes(plano(p.texto))) add("F-03", `${que}: la cita «${p.texto.slice(0, 60)}» no aparece literal en la fuente «${f}».`, b.id);
+          if (palabrasDe(p.texto) < 3) add("F-03", `${que}: una cita necesita 3 palabras o más.`, b.id);
+          else if (f && !contieneCompleta(textoFuente.get(f)!, plano(p.texto))) add("F-03", `${que}: la cita «${p.texto.slice(0, 60)}» no aparece literal, con palabras completas, en la fuente «${f}».`, b.id);
           if (p.clave && !plano(p.texto).includes(plano(p.clave))) add("F-03", `${que}: la palabra clave «${p.clave}» no está en la cita.`, b.id);
           break;
         }
@@ -462,8 +534,11 @@ export const validar = (s: Storyboard): Hallazgo[] => {
       cifrasLibres(`${b.zocalo.texto} ${b.zocalo.detalle}`, `${dondeB}, zócalo`, b.id);
     }
 
-    // Más de 1,5 s sin ningún plano bajo la voz: desde el inicio del bloque hasta que la voz termina.
+    // Más de 1,5 s sin ningún plano: desde el inicio del bloque hasta su final (no solo hasta que la voz termina).
     tramos.sort((x, y) => x[0] - y[0]);
+    tramos.forEach(([ini], i) => {
+      if (i > 0 && ini < Math.max(...tramos.slice(0, i).map((q) => q[1])) - 0.05) add("T-04", `${dondeB}: dos planos se solapan hacia los ${ini.toFixed(2)} s.`, b.id);
+    });
     let cubierto = 0;
     let hueco: [number, number] | null = null;
     const cerrar = (hasta: number) => {
@@ -473,7 +548,7 @@ export const validar = (s: Storyboard): Hallazgo[] => {
       if (ini > cubierto) cerrar(ini);
       cubierto = Math.max(cubierto, fin);
     }
-    cerrar(finVoz);
+    cerrar(b.duracion_s);
     if (hueco) {
       const [x, y] = hueco as [number, number];
       add("T-01", `${dondeB}: ${(y - x).toFixed(2)} s sin ningún plano bajo la voz (de ${x.toFixed(2)} a ${y.toFixed(2)} s); máximo ${LIMITES.huecoMax_s} s.`, b.id);

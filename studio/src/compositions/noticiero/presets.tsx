@@ -514,6 +514,8 @@ export const TituloEpisodio: React.FC<TituloEpisodioProps> = ({ kicker, titulo, 
 // ── CierreCreditos ───────────────────────────────────────────────────────────────────────────────────────────────────
 
 type CierreCreditosProps = {
+  /** Nombre del medio; si falta, el de la marca activa. */
+  nombre?: string;
   /** Llamado a suscribirse, de 6 palabras o menos. */
   llamado: string;
   /** Una línea por recurso: «Foto: Pexels · pexels». */
@@ -527,20 +529,23 @@ type CierreCreditosProps = {
  * «presiona» una vez y los créditos suben escalonados. Todo queda quieto después: el hold final dura lo que dure el plano
  * (AI-44 pide 1,5 s o más).
  */
-export const CierreCreditos: React.FC<CierreCreditosProps> = ({ llamado, creditos, sitio = "", delay = 0 }) => {
+export const CierreCreditos: React.FC<CierreCreditosProps> = ({ nombre = marca.nombre, llamado, creditos, sitio = "", delay = 0 }) => {
   const frame = useCurrentFrame();
   const { u } = useEscala();
-  const nombre = arrive(frame, delay, 20, "arriveSoft");
+  const entraNombre = arrive(frame, delay, 20, "arriveSoft");
   const llama = arrive(frame, delay + 7, 16);
   const boton = arrive(frame, delay + 15, 14, "arriveSoft");
   const pulsa = tween(frame, delay + 40, 5, "leave");
   const suelta = arrive(frame, delay + 45, 9);
   const escala = 1 - 0.05 * pulsa * (1 - suelta);
-  const visibles = creditos.slice(0, 8);
+  // Todos los créditos se muestran: con más de 8 la letra baja y se reparten en columnas.
+  const visibles = creditos;
+  const columnas = visibles.length > 18 ? 3 : visibles.length > 8 ? 2 : 1;
+  const letra = visibles.length > 18 ? 20 : visibles.length > 8 ? 24 : 30;
   return (
     <AbsoluteFill style={{ ...FONDO(u), flexDirection: "row", alignItems: "center", gap: 120 * u }}>
       <div style={{ flex: 1.15 }}>
-        <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 120 * u, lineHeight: 0.95, letterSpacing: "-0.04em", color: marca.colores.texto, clipPath: `inset(0 0 ${(1 - nombre) * 100}% 0)`, transform: `translateY(${(1 - nombre) * 40 * u}px)` }}>{marca.nombre}</div>
+        <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 120 * u, lineHeight: 0.95, letterSpacing: "-0.04em", color: marca.colores.texto, clipPath: `inset(0 0 ${(1 - entraNombre) * 100}% 0)`, transform: `translateY(${(1 - entraNombre) * 40 * u}px)` }}>{nombre}</div>
         <div style={{ marginTop: 34 * u, fontFamily: marca.fuenteTexto, fontWeight: 500, fontSize: 52 * u, lineHeight: 1.15, color: marca.colores.suave, ...enterStyle(llama, 20 * u) }}>{llamado}</div>
         <div style={{ marginTop: 56 * u, display: "inline-flex", alignItems: "center", gap: 18 * u, padding: `${22 * u}px ${46 * u}px`, borderRadius: 999, background: marca.colores.acento, color: marca.colores.fondo, fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 46 * u, opacity: Math.min(1, boton / 0.6), transform: `translateY(${(1 - boton) * 30 * u}px) scale(${escala})` }}>
           Suscribirse
@@ -549,14 +554,16 @@ export const CierreCreditos: React.FC<CierreCreditosProps> = ({ llamado, credito
       </div>
       <div style={{ flex: 0.85, borderLeft: `${2 * u}px solid ${marca.colores.linea}`, paddingLeft: 56 * u }}>
         <div style={{ fontFamily: marca.fuenteTexto, fontWeight: 600, fontSize: 28 * u, letterSpacing: "0.18em", textTransform: "uppercase", color: marca.colores.acento, marginBottom: 26 * u }}>Créditos</div>
+        <div style={{ columnCount: columnas, columnGap: 40 * u }}>
         {visibles.map((c, i) => {
           const a = arrive(frame, delay + 20 + staggerDelay(i, visibles.length, 22), 12 + (i % 3) * 3);
           return (
-            <div key={c + i} style={{ fontFamily: marca.fuenteTexto, fontSize: 30 * u, lineHeight: 1.35, color: marca.colores.suave, marginBottom: 10 * u, opacity: Math.min(1, a / 0.6), transform: `translateY(${(1 - a) * 18 * u}px)` }}>
+            <div key={c + i} style={{ fontFamily: marca.fuenteTexto, fontSize: letra * u, lineHeight: 1.35, color: marca.colores.suave, marginBottom: 10 * u, breakInside: "avoid", opacity: Math.min(1, a / 0.6), transform: `translateY(${(1 - a) * 18 * u}px)` }}>
               {c}
             </div>
           );
         })}
+        </div>
       </div>
     </AbsoluteFill>
   );

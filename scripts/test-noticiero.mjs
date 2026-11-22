@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LICENCIAS, LIMITES, controlar, recorteBroll, resolver, zStoryboard } from "../studio/src/compositions/noticiero/esquema.ts";
+import { LICENCIAS, LIMITES, controlar, problemasDeCifras, recorteBroll, resolver, zStoryboard } from "../studio/src/compositions/noticiero/esquema.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const carpeta = join(root, "studio/src/compositions/noticiero");
@@ -83,6 +83,7 @@ prueba("MM-02 · volumen del broll de 0,9 se rechaza", con((s) => {
 }).includes("A-01"));
 prueba("MM-02 · broll con hasta antes que desde se rechaza", con((s) => (plano(s, "apertura", "broll_video").hasta = 0.5)).includes("V-01"));
 prueba("MM-02 · broll con un tramo más corto que el plano se rechaza", con((s) => (plano(s, "apertura", "broll_video").hasta = plano(s, "apertura", "broll_video").desde + 0.5)).includes("V-01"));
+const presets = readFileSync(join(carpeta, "presets.tsx"), "utf8");
 const fuenteComp = readFileSync(join(carpeta, "Noticiero.tsx"), "utf8");
 prueba("MM-02 · la composición recorta con recorteBroll y no deja sonar el audio entero", fuenteComp.includes("recorteBroll(") && /trimBefore/.test(fuenteComp) && /trimAfter/.test(fuenteComp) && /volume=\{/.test(fuenteComp));
 
@@ -167,12 +168,84 @@ prueba("MM-02 · el storyboard no admite campos de más (colores, rutas)", !zSto
 prueba("MM-02 · el id con ruta se rechaza", con((s) => (s.id = "../fuera")).includes("ESQ"));
 prueba("MM-02 · el archivo de un recurso no puede salir de su carpeta", con((s) => (s.recursos[0].archivo = "../../etc/passwd")).includes("ESQ"));
 
+// Cifras inventadas: solo se exime el entero suelto de 0 a 10; todo lo demás se verifica con su escala (revisión de c53f7ba).
+const rotulo = (texto) => con((s) => (plano(s, "apertura", "rotulo").texto = texto));
+for (const falso of ["9 millones", "10 mil millones", "Cae 8%", "9 de cada 10", "Son 1,000", "Son 5,000", "Son 9,000,000", "Cifra 1.2.3.4", "US$ 99 millones", "cien millones", "quince por ciento", "nueve de cada diez", "nueve millones"]) {
+  prueba(`MM-02 · «${falso}» se rechaza como cifra inventada`, rotulo(falso).includes("F-04"));
+}
+for (const bueno of ["Las 3 claves", "Cae 12,4%", "US$ 1.530", "Menor valor desde abril de 2024", "10.750 millones", "448 millones"]) {
+  prueba(`MM-02 · «${bueno}» sí está en la fuente o es un entero suelto`, !rotulo(bueno).includes("F-04"));
+}
+prueba("MM-02 · problemasDeCifras no filtra en silencio lo que no se puede leer", problemasDeCifras("1.2.3.4", new Set()).length === 1 && problemasDeCifras("9,000,000", new Set()).length === 1);
+prueba("MM-02 · «9 millones» se compara como 9000000, no como 9", problemasDeCifras("9 millones", new Set([9])).length === 1 && problemasDeCifras("9 millones", new Set([9e6])).length === 0);
+prueba("MM-02 · el título del bloque verifica sus cifras", con((s) => (s.bloques[0].titulo = "Cae 77%")).includes("F-04"));
+prueba("MM-02 · el título, la unidad y las etiquetas de un gráfico verifican sus cifras", ["titulo", "unidad"].every((k) => con((s) => (plano(s, "resultados", "grafico")[k] = "Subió 99 millones")).includes("F-04")) && con((s) => (plano(s, "resultados", "grafico").serie[0].x = "2031")).includes("F-04"));
+prueba("MM-02 · el prefijo de una cifra verifica sus cifras", con((s) => (plano(s, "apertura", "cifra").prefijo = "US$99")).includes("F-04"));
+prueba("MM-02 · un sufijo con una escala que no está en la fuente se rechaza", con((s) => (plano(s, "apertura", "cifra").sufijo = " mil")).includes("F-04"));
+prueba("MM-02 · el sufijo «M» pasa si la fuente dice millones", !con((s) => (plano(s, "resultados", "cifra").sufijo = " M")).includes("F-04"));
+prueba("MM-02 · una cifra con más decimales que los que muestra se rechaza", con((s) => (plano(s, "apertura", "cifra").decimales = 0)).includes("F-06"));
+
+const mapa = (fn) =>
+  con((s) => {
+    const b = s.bloques[2];
+    const m = { tipo: "mapa", ancla: { indice: 0, palabra: b.palabras[0].texto }, dura_s: 1, titulo: "Resultados", caja: { oeste: 0, este: 2, sur: 0, norte: 2 }, regiones: [{ nombre: "Norte", poligono: [[0, 0], [1, 0], [1, 1]], destacar: true, valor: 448 }], fuente: "nota-ecn" };
+    fn(m);
+    b.planos.push(m);
+  });
+prueba("MM-02 · un mapa con un valor que está en la fuente pasa las reglas de fuente", !mapa(() => {}).some((i) => i.startsWith("F-")));
+prueba("MM-02 · el valor de una región que no está en la fuente se rechaza (F-02)", mapa((m) => (m.regiones[0].valor = 999)).includes("F-02"));
+prueba("MM-02 · un mapa con una fuente no declarada se rechaza", mapa((m) => (m.fuente = "otra")).includes("F-01"));
+prueba("MM-02 · el nombre de una región verifica sus cifras", mapa((m) => (m.regiones[0].nombre = "Zona 55")).includes("F-04"));
+prueba("MM-02 · el título de un mapa verifica sus cifras", mapa((m) => (m.titulo = "Cae 77%")).includes("F-04"));
+
+// El hueco se mide hasta el final del bloque.
+prueba("MM-02 · voz de 3 s, bloque de 120 s y un plano de 3 s se rechaza", con((s) => {
+  const b = s.bloques[0];
+  b.palabras = b.palabras.slice(0, 6);
+  b.planos = [b.planos[0]];
+  b.planos[0].dura_s = 3;
+  b.zocalo = null;
+  b.duracion_s = 120;
+}).includes("T-01"));
+prueba("MM-02 · dos planos que se solapan se rechazan (T-04)", con((s) => (s.bloques[0].planos[0].dura_s += 2)).includes("T-04"));
+prueba("MM-02 · la voz termina donde termina su palabra más tardía", con((s) => (s.bloques[0].palabras[2].fin = s.bloques[0].duracion_s + 5)).includes("T-03"));
+prueba("MM-02 · palabras solapadas avisan", con((s) => (s.bloques[0].palabras[3].ini = s.bloques[0].palabras[2].fin - 0.5)).includes("T-03"));
+
+// Citas, recursos y créditos.
+prueba("MM-02 · una cita de menos de 3 palabras se rechaza", con((s) => (plano(s, "contexto", "frase").texto = "Mercado Libre")).includes("F-03"));
+prueba("MM-02 · una cita que empieza a mitad de palabra se rechaza", con((s) => (plano(s, "contexto", "frase").texto = "ercado Libre cedió margen operativo")).includes("F-03"));
+prueba("MM-02 · un video con extensión de imagen se rechaza (R-08)", con((s) => (s.recursos[0].archivo = "noticiero-ejemplo/bolsa-generico.jpg")).includes("R-08"));
+prueba("MM-02 · una foto con extensión de video se rechaza (R-08)", con((s) => (s.recursos[1].archivo = "noticiero-ejemplo/oficinas-generico.mp4")).includes("R-08"));
+prueba("MM-02 · un crédito de menos de 3 letras se rechaza", con((s) => (s.recursos[0].credito = "ab")).includes("R-01"));
+prueba("MM-02 · recursos con el id repetido se rechazan (R-04)", con((s) => s.recursos.push({ ...s.recursos[0] })).includes("R-04"));
+prueba("MM-02 · un recurso declarado y sin usar se rechaza (R-05)", con((s) => s.recursos.push({ ...s.recursos[1], id: "sobra" })).includes("R-05"));
+prueba("MM-02 · un recurso cc-by sin rótulo de cierre se rechaza (R-07)", con((s) => {
+  s.recursos[1].licencia = "cc-by";
+  s.bloques[4].planos = s.bloques[4].planos.filter((p) => p.estilo !== "cierre");
+}).includes("R-07"));
+prueba("MM-02 · un recurso cc-by con rótulo de cierre pasa", !con((s) => (s.recursos[1].licencia = "cc-by")).includes("R-07"));
+prueba("MM-02 · una imagen de IA con sus tres confirmaciones pasa el control", (() => {
+  const s = base();
+  s.recursos[1] = { origen: "ia", id: "oficinas-generico", tipo: "foto", archivo: "noticiero-ejemplo/oficinas-generico.jpg", descripcion: "Concepto de oficinas", credito: "Magnific", representa: "concepto", sin_personas_reales: true, sin_logos_ajenos: true, no_presenta_el_hecho: true };
+  return controlar(s).length === 0;
+})());
+prueba("MM-02 · una imagen de IA que es un video se rechaza (R-06)", con((s) => {
+  s.recursos[0] = { origen: "ia", id: "bolsa-generico", tipo: "video", archivo: "noticiero-ejemplo/bolsa-generico.mp4", descripcion: "x", credito: "Magnific", representa: "concepto", sin_personas_reales: true, sin_logos_ajenos: true, no_presenta_el_hecho: true };
+}).includes("R-06"));
+
+// La composición: un storyboard que falla no cae al ejemplo, la mosca es la del medio y los créditos no se recortan.
+prueba("MM-02 · un storyboard que falla el control lanza el error y no cae al ejemplo", /if \(!props\.storyboard\) return zStoryboard\.parse\(ejemplo\)/.test(fuenteComp) && fuenteComp.includes("El storyboard no pasa el control") && !/catch[^}]*return zStoryboard\.parse\(ejemplo\)/.test(fuenteComp));
+const moscaTexto = fuenteComp.slice(fuenteComp.indexOf("const Mosca"), fuenteComp.indexOf("const BloquePlanos"));
+const nombreEcn = leer(join(root, "studio/src/marca/medios/ecn.json")).nombre;
+prueba(`MM-02 · la mosca usa el nombre del medio del storyboard (${nombreEcn}), no el de la marca por defecto`, nombreEcn === "EcomNoticias" && fuenteComp.includes("marca/medios/ecn.json") && fuenteComp.includes("NOMBRES_MEDIO[sb.medio]") && !moscaTexto.includes("marca.nombre"));
+prueba("MM-05 · CierreCreditos muestra todos los créditos, sin recortar a 8", !/creditos\.slice\(/.test(presets) && presets.includes("columnCount"));
+prueba("MM-02 · verify.mjs corre este control («Contrato de NoticieroYouTube»)", readFileSync(join(root, "scripts/verify.mjs"), "utf8").includes('"Contrato de NoticieroYouTube"'));
+
 // Esquema publicado y registro.
 prueba("MM-02 · schemas/storyboard-noticiero.schema.json está al día", existsSync(rutaEsquema) && readFileSync(rutaEsquema, "utf8") === esquemaJson);
 const indice = readFileSync(join(root, "studio/src/compositions/index.ts"), "utf8");
 prueba("MM-02 · NoticieroYouTube está registrado en horizontal", /id: "NoticieroYouTube"[^}]*formatos: \["horizontal"\]/.test(indice));
 const PRESETS = ["EtiquetaBarra", "PanelFuente", "ResaltadoCaptura", "TarjetaCita", "GraficaLinea", "MapaRegiones", "TituloEpisodio", "CierreCreditos"];
-const presets = readFileSync(join(carpeta, "presets.tsx"), "utf8");
 const demos = readFileSync(join(carpeta, "demos.tsx"), "utf8");
 for (const p of PRESETS) {
   prueba(`MM-05 · ${p} existe como preset`, new RegExp(`export const ${p}\\b`).test(presets));

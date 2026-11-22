@@ -96,7 +96,7 @@
               },
               "credito": {
                 "type": "string",
-                "minLength": 1,
+                "minLength": 3,
                 "maxLength": 120
               },
               "licencia": {
@@ -162,7 +162,7 @@
               },
               "credito": {
                 "type": "string",
-                "minLength": 1,
+                "minLength": 3,
                 "maxLength": 120
               },
               "representa": {

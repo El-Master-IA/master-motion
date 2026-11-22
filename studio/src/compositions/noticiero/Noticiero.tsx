@@ -6,8 +6,9 @@ import { MaskTitle } from "../../components/presets/MaskTitle";
 import { useEscala } from "../../lib/escala";
 import { mix, tween } from "../../lib/motion";
 import { marca } from "../../marca/marca";
+import ecn from "../../marca/medios/ecn.json";
 import ejemplo from "./ejemplo-60s.json";
-import { type BloqueResuelto, type Fuente, type Palabra, type Plano, type Recurso, type Storyboard, recorteBroll, resolver, zStoryboard } from "./esquema";
+import { type BloqueResuelto, type Fuente, type Palabra, type Plano, type Recurso, type Storyboard, recorteBroll, resolver, validar, zStoryboard } from "./esquema";
 import { CierreCreditos, EtiquetaBarra, GraficaLinea, MapaRegiones, PanelFuente, ResaltadoCaptura, TarjetaCita, TituloEpisodio } from "./presets";
 
 /**
@@ -19,14 +20,25 @@ import { CierreCreditos, EtiquetaBarra, GraficaLinea, MapaRegiones, PanelFuente,
  * suena el original de un broll, en silencio o bajo (`recorteBroll`).
  */
 
+/** Nombre de cada medio, de `marca/medios/<id>.json`. Un medio nuevo se agrega aquí con su archivo. */
+const NOMBRES_MEDIO: Record<string, string> = { [ecn.id]: ecn.nombre };
+
+/**
+ * Con `storyboard` en las input props se usa ese y, si no pasa el esquema o el control, se relanza el error: nunca se cae al
+ * ejemplo en silencio. Solo sin storyboard (Studio, auditoría) se muestra el ejemplo.
+ */
 const cargar = (): Storyboard => {
+  let props: { storyboard?: unknown } = {};
   try {
-    const props = getInputProps() as { storyboard?: unknown };
-    if (props.storyboard) return zStoryboard.parse(props.storyboard);
+    props = getInputProps() as { storyboard?: unknown };
   } catch {
     // Sin input props (Studio): se usa el ejemplo.
   }
-  return zStoryboard.parse(ejemplo);
+  if (!props.storyboard) return zStoryboard.parse(ejemplo);
+  const sb = zStoryboard.parse(props.storyboard);
+  const hallazgos = validar(sb);
+  if (hallazgos.length) throw new Error(`El storyboard no pasa el control: ${hallazgos.map((h) => `${h.id} ${h.msg}`).join(" | ")}`);
+  return sb;
 };
 
 let cache: Storyboard | null = null;
@@ -45,7 +57,7 @@ const Empuje: React.FC<{ dura: number; hasta?: number; children: React.ReactNode
   return <AbsoluteFill style={{ transform: `scale(${mix(p, 1, hasta)})` }}>{children}</AbsoluteFill>;
 };
 
-type Contexto = { fuentes: Map<string, Fuente>; recursos: Map<string, Recurso>; creditos: string[] };
+type Contexto = { fuentes: Map<string, Fuente>; recursos: Map<string, Recurso>; creditos: string[]; nombre: string };
 
 const KenBurns: React.FC<{ plano: Extract<Plano, { tipo: "foto_kenburns" }>; src: string; dura: number }> = ({ plano, src, dura }) => {
   const frame = useCurrentFrame();
@@ -107,8 +119,8 @@ const PlanoVista: React.FC<{ plano: Plano; dura: number; ctx: Contexto }> = ({ p
     case "frase":
       return <TarjetaCita texto={plano.texto} clave={plano.clave} fuente={ctx.fuentes.get(plano.fuente)!.medio} />;
     case "rotulo":
-      if (plano.estilo === "titulo_episodio") return <TituloEpisodio kicker={marca.nombre} titulo={plano.texto} exitAt={Math.max(12, dura - 10)} />;
-      if (plano.estilo === "cierre") return <CierreCreditos llamado={plano.texto} creditos={ctx.creditos} />;
+      if (plano.estilo === "titulo_episodio") return <TituloEpisodio kicker={ctx.nombre} titulo={plano.texto} exitAt={Math.max(12, dura - 10)} />;
+      if (plano.estilo === "cierre") return <CierreCreditos nombre={ctx.nombre} llamado={plano.texto} creditos={ctx.creditos} />;
       return <RotuloTexto texto={plano.texto} grande={plano.estilo === "frase"} />;
   }
 };
@@ -151,7 +163,7 @@ const Subtitulos: React.FC<{ palabras: Palabra[] }> = ({ palabras }) => {
 };
 
 /** Mosca del medio: marca fija en una esquina, sin animación. */
-const Mosca: React.FC<{ posicion: "arriba-derecha" | "arriba-izquierda" }> = ({ posicion }) => {
+const Mosca: React.FC<{ posicion: "arriba-derecha" | "arriba-izquierda"; nombre: string }> = ({ posicion, nombre }) => {
   const { u } = useEscala();
   return (
     <div
@@ -173,7 +185,7 @@ const Mosca: React.FC<{ posicion: "arriba-derecha" | "arriba-izquierda" }> = ({ 
       }}
     >
       <span style={{ width: 14 * u, height: 14 * u, borderRadius: "50%", background: marca.colores.acento }} />
-      {marca.nombre}
+      {nombre}
     </div>
   );
 };
@@ -214,7 +226,7 @@ export const NoticieroYouTube: React.FC = () => {
     const recursos = new Map(sb.recursos.map((r) => [r.id, r]));
     const usados = new Set(bloques.flatMap((b) => b.planos.flatMap((p) => ("recurso" in p.plano ? [p.plano.recurso] : []))));
     const creditos = [...new Set([...usados].map((id) => recursos.get(id)).filter((r): r is Recurso => !!r).map((r) => (r.origen === "real" ? `${r.credito} · ${r.licencia}` : `${r.credito} · IA`)))];
-    return { fuentes: new Map(sb.fuentes.map((f) => [f.id, f])), recursos, creditos };
+    return { fuentes: new Map(sb.fuentes.map((f) => [f.id, f])), recursos, creditos, nombre: NOMBRES_MEDIO[sb.medio] ?? marca.nombre };
   }, [sb, bloques]);
   return (
     <AbsoluteFill style={{ backgroundColor: marca.colores.fondo }}>
@@ -229,7 +241,7 @@ export const NoticieroYouTube: React.FC = () => {
           <BloqueCapas r={r} sb={sb} />
         </Sequence>
       ))}
-      {sb.capas.mosca.activa ? <Mosca posicion={sb.capas.mosca.posicion} /> : null}
+      {sb.capas.mosca.activa ? <Mosca posicion={sb.capas.mosca.posicion} nombre={ctx.nombre} /> : null}
     </AbsoluteFill>
   );
 };
