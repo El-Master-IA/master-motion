@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "id": "collage",
+  "medio": "ecn",
+  "genero": "anuncio",
+  "formato": "collage",
+  "alternativas": [],
+  "fuente": {
+    "url": "https://ecomnoticias.com/mercado-libre-cae-124-en-wall-street-tras-su-balance-del-tercer-trimestre-ingresos-record-pero-una-ganancia-menor-a-la-esperada/",
+    "titulo": "Mercado Libre cae 12,4% en Wall Street tras su balance del tercer trimestre: ingresos récord, pero una ganancia menor a la esperada",
+    "extracto": "La acción de la mayor empresa de comercio electrónico de la región cerró cerca de US$ 1.530, su nivel más bajo desde abril de 2024.",
+    "cuerpo": "Infobae atribuye la diferencia a una decisión deliberada: Mercado Libre cedió margen operativo para ganar escala frente a Amazon y a las plataformas asiáticas. Eso implica más gasto en logística (fulfillment, es decir, almacenar y despachar los pedidos), más envío gratis, con fuertes incentivos en Brasil y México, y más inversión en inteligencia artificial. En el segundo trimestre, según Ámbito, el margen operativo bajó de 12,2% a 6,7% y la acción ya había retrocedido cerca de 7% tras el reporte."
+  },
+  "medios": [
+    {
+      "origen": "ia",
+      "credito": "EcomNoticias",
+      "fuente": "Banco de imágenes de ECN",
+      "recortado": true,
+      "encuadre_x": 0.5,
+      "sin_personas_reales": true,
+      "sin_logos_ajenos": true,
+      "no_presenta_el_hecho": true,
+      "id": "caja",
+      "archivo": "muestras/caja.png",
+      "descripcion": "Caja de cartón genérica para envíos",
+      "representa": "objeto"
+    },
+    {
+      "origen": "ia",
+      "credito": "EcomNoticias",
+      "fuente": "Banco de imágenes de ECN",
+      "recortado": true,
+      "encuadre_x": 0.5,
+      "sin_personas_reales": true,
+      "sin_logos_ajenos": true,
+      "no_presenta_el_hecho": true,
+      "id": "ropa",
+      "archivo": "muestras/ropa.png",
+      "descripcion": "Pila de ropa doblada sobre una mesa",
+      "representa": "objeto"
+    },
+    {
+      "origen": "ia",
+      "credito": "EcomNoticias",
+      "fuente": "Banco de imágenes de ECN",
+      "recortado": true,
+      "encuadre_x": 0.5,
+      "sin_personas_reales": true,
+      "sin_logos_ajenos": true,
+      "no_presenta_el_hecho": true,
+      "id": "cajas",
+      "archivo": "muestras/cajas.png",
+      "descripcion": "Cajas de cartón apiladas para envíos",
+      "representa": "objeto"
+    }
+  ],
+  "voz": null,
+  "musica": "noticia-sobria-100",
+  "paleta_sfx": "cinetica",
+  "variante": "collage|sin-voz|noticia-sobria-100|cinetica|cutout-ritmo",
+  "escenas": [
+    {
+      "tipo": "collage",
+      "duracion_f": 96,
+      "transicion": "corte",
+      "sfx": "hit",
+      "cita": "más envío gratis",
+      "piezas": [
+        "caja",
+        "ropa",
+        "cajas"
+      ],
+      "lineas": [
+        "Más envío gratis"
+      ],
+      "resaltar": [
+        "gratis"
+      ]
+    },
+    {
+      "tipo": "cifra",
+      "duracion_f": 114,
+      "transicion": "barrido",
+      "sfx": "land",
+      "cita": "el margen operativo bajó de 12,2% a 6,7%",
+      "lado": "arriba",
+      "etiqueta": "Margen operativo en el segundo trimestre",
+      "previo": "Bajó a",
+      "valor": 6.7,
+      "decimales": 1,
+      "sufijo": "%"
+    },
+    {
+      "tipo": "collage",
+      "duracion_f": 126,
+      "transicion": "corte",
+      "sfx": "snap",
+      "cita": "más gasto en logística",
+      "piezas": [
+        "cajas",
+        "caja"
+      ],
+      "lineas": [
+        "Más gasto",
+        "en logística"
+      ],
+      "resaltar": [
+        "logística"
+      ]
+    },
+    {
+      "tipo": "frase",
+      "duracion_f": 120,
+      "transicion": "barrido",
+      "sfx": "ninguno",
+      "cita": "Mercado Libre cedió margen operativo para ganar escala frente a Amazon",
+      "texto": "Cedió margen operativo para ganar escala frente a Amazon",
+      "atribucion": "Según Infobae"
+    },
+    {
+      "tipo": "cierre",
+      "duracion_f": 90,
+      "transicion": "barrido",
+      "sfx": "hit",
+      "cita": "Mercado Libre cae 12,4% en Wall Street",
+      "llamado": "La nota completa en"
+    }
+  ]
+}

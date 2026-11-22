@@ -36,7 +36,7 @@
 <body>
 <header>
   <h1>Catálogo Master Motion</h1>
-  <p>11 plantillas y 74 presets. Generado desde el código con <code>node scripts/catalogo.mjs</code>.</p>
+  <p>12 plantillas y 74 presets. Generado desde el código con <code>node scripts/catalogo.mjs</code>.</p>
   <p class="ayuda">Pasa el cursor sobre un ejemplo para verlo en movimiento. Clic para verlo grande.</p>
   <input id="buscar" type="search" placeholder="Buscar: tutorial, producto, antes y después…" aria-label="Buscar en el catálogo">
 </header>
@@ -194,6 +194,20 @@
           <details>
             <summary>Campos (5)</summary>
             <ul><li><code>marca</code> <span>objeto</span><ul><li><code>fondo</code> <span>texto</span></li><li><code>texto</code> <span>texto</span></li><li><code>acento</code> <span>texto</span></li><li><code>acentoClaro</code> <span>texto</span></li><li><code>acentoProfundo</code> <span>texto</span></li><li><code>sombraCalida</code> <span>texto</span></li><li><code>fuentes</code> <span>objeto</span></li></ul></li><li><code>alexander</code> <span>texto</span> <em>video de Alexander (9:16 ya recortado) en public/ o URL; vacío = fondo liso</em></li><li><code>palabras</code> <span>lista de objetos</span> <em>palabras con tiempos en segundos y quién las dice</em><ul><li><code>word</code> <span>texto</span></li><li><code>start</code> <span>número</span></li><li><code>end</code> <span>número</span></li><li><code>quien</code> <span>&quot;alexander&quot; | &quot;bambu&quot;</span></li></ul></li><li><code>tomas</code> <span>lista de objetos</span><ul><li><code>gesto</code> <span>texto</span></li><li><code>video</code> <span>texto</span></li><li><code>imagen</code> <span>texto</span></li><li><code>planB</code> <span>sí/no</span></li><li><code>inicio</code> <span>número</span></li><li><code>fin</code> <span>número</span></li></ul></li><li><code>duracionS</code> <span>número</span> <em>0 = hasta la última palabra o toma, más 0,4 s</em></li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="tarjeta" data-texto="notavertical nota noticiosa vertical de un medio: titular, escenas con cifras y locución, sobre la marca del medio. videos noticiosos verticales de los medios (ecomnoticias y demás) que se arman desde un storyboard con scripts/render-brief.mjs.">
+        <video class="muestra" muted loop playsinline preload="none" poster="miniaturas/NotaVertical.jpg" src="videos/NotaVertical.mp4" aria-label="Ejemplo de NotaVertical" tabindex="0"></video>
+        <div class="cuerpo">
+          <h3>NotaVertical</h3>
+          <p>Nota noticiosa vertical de un medio: titular, escenas con cifras y locución, sobre la marca del medio.</p>
+          <p class="cuando"><strong>Úsala para:</strong> Videos noticiosos verticales de los medios (EcomNoticias y demás) que se arman desde un storyboard con scripts/render-brief.mjs.</p>
+          <p class="meta">9:16 · muestra de 22.4 s</p>
+          <code>/mm-plantilla NotaVertical</code>
+          <details>
+            <summary>Campos (4)</summary>
+            <ul><li><code>storyboard</code> <span>objeto</span><ul><li><code>version</code> <span>1</span></li><li><code>id</code> <span>texto</span></li><li><code>medio</code> <span>texto</span></li><li><code>genero</code> <span>&quot;anuncio&quot; | &quot;explainer&quot;</span></li><li><code>formato</code> <span>&quot;datos-tipografico&quot; | &quot;foto-protagonista&quot; | &quot;recorte&quot; | &quot;collage&quot; | &quot;grafico-animado&quot;</span></li><li><code>alternativas</code> <span>lista de objetos</span></li><li><code>fuente</code> <span>objeto</span></li><li><code>medios</code> <span>lista de cualquiera</span></li><li><code>voz</code> <span>objeto o null</span></li><li><code>paleta_sfx</code> <span>&quot;seca&quot; | &quot;cinetica&quot; | &quot;suave&quot;</span></li><li><code>variante</code> <span>texto</span></li><li><code>musica</code> <span>texto o null</span></li><li><code>escenas</code> <span>lista de cualquiera</span></li></ul></li><li><code>sitio</code> <span>texto</span></li><li><code>logo</code> <span>texto</span></li><li><code>locucion</code> <span>lista de objetos</span><ul><li><code>escena</code> <span>número</span></li><li><code>palabras</code> <span>lista de objetos</span></li><li><code>enfasis</code> <span>texto</span></li></ul></li></ul>
           </details>
         </div>
       </article>

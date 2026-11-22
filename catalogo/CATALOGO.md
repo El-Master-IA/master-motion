@@ -2,7 +2,7 @@
 
 Generado por `node scripts/catalogo.mjs`. No lo edites a mano: cambia la plantilla o el manifiesto y vuelve a generarlo.
 
-## Plantillas (11)
+## Plantillas (12)
 
 Una plantilla es una pieza completa a la que se le cambia el contenido por props. Se invoca con
 `/mm-plantilla <id>` o con `node scripts/plantilla.mjs <id> --props archivo.json`.
@@ -20,6 +20,7 @@ Una plantilla es una pieza completa a la que se le cambia el contenido por props
 | `Plantilla-SplitStack` | Una grabación a cámara que necesita datos, titulares o B-roll visibles todo el tiempo. | 9:16 | 27.7 s |
 | `Plantilla-TutorialPasos` | Enseñar un proceso en pantalla a partir de una grabación de pantalla y una locución. | 9:16, 16:9 | 34.3 s |
 | `Plantilla-GlosarioHibrido` | Las piezas de glosario de El Master IA (formato A): un término, su definición y un ejemplo. | 9:16 | 11.1 s |
+| `NotaVertical` | Videos noticiosos verticales de los medios (EcomNoticias y demás) que se arman desde un storyboard con scripts/render-brief.mjs. | 9:16 | 22.4 s |
 
 ### Plantilla-Molde
 
@@ -370,6 +371,38 @@ Campos:
   - `inicio` · número · obligatorio · segundos
   - `fin` · número · obligatorio · segundos
 - `duracionS` · número · por defecto 0 · 0 = hasta la última palabra o toma, más 0,4 s
+
+### NotaVertical
+
+Nota noticiosa vertical de un medio: titular, escenas con cifras y locución, sobre la marca del medio.
+
+- **Cuándo usarla:** Videos noticiosos verticales de los medios (EcomNoticias y demás) que se arman desde un storyboard con scripts/render-brief.mjs.
+- **Formatos:** 9:16 (`NotaVertical-vertical`)
+- **Ejemplo de props:** `catalogo/ejemplos/NotaVertical.json`
+- **Origen:** agents/audiovisual-noticias.md
+
+Campos:
+
+- `storyboard` · objeto · obligatorio
+  - `version` · 1 · obligatorio
+  - `id` · texto · obligatorio
+  - `medio` · texto · obligatorio
+  - `genero` · "anuncio" | "explainer" · obligatorio
+  - `formato` · "datos-tipografico" | "foto-protagonista" | "recorte" | "collage" | "grafico-animado" · obligatorio
+  - `alternativas` · lista de objetos · por defecto []
+  - `fuente` · objeto · obligatorio
+  - `medios` · lista de cualquiera · por defecto []
+  - `voz` · objeto o null · por defecto null
+  - `paleta_sfx` · "seca" | "cinetica" | "suave" · obligatorio
+  - `variante` · texto · obligatorio
+  - `musica` · texto o null · obligatorio
+  - `escenas` · lista de cualquiera · obligatorio
+- `sitio` · texto · por defecto ""
+- `logo` · texto · por defecto ""
+- `locucion` · lista de objetos · por defecto []
+  - `escena` · número · obligatorio
+  - `palabras` · lista de objetos · obligatorio
+  - `enfasis` · texto · por defecto ""
 
 ## Presets (74)
 

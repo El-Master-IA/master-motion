@@ -49,6 +49,7 @@
 | `Plantilla-SplitStack` | Una grabación a cámara que necesita datos, titulares o B-roll visibles todo el tiempo. | 9:16 | Pantalla partida: gráficos o B-roll arriba, presentador abajo y el subtítulo en la costura con palabras clave en color. |
 | `Plantilla-TutorialPasos` | Enseñar un proceso en pantalla a partir de una grabación de pantalla y una locución. | 9:16, 16:9 | Tutorial por pasos: tarjeta PASO N entre secciones, screencast con zoom a la región y cursor, y resultado final. |
 | `Plantilla-GlosarioHibrido` | Las piezas de glosario de El Master IA (formato A): un término, su definición y un ejemplo. | 9:16 | Glosario de un término con Alexander a cámara y tomas de Bambú, sobre la marca del Máster IA. |
+| `NotaVertical` | Videos noticiosos verticales de los medios (EcomNoticias y demás) que se arman desde un storyboard con scripts/render-brief.mjs. | 9:16 | Nota noticiosa vertical de un medio: titular, escenas con cifras y locución, sobre la marca del medio. |
 <!-- /catalogo:plantillas -->
 
 El detalle de cada plantilla (campos, ejemplo de props y miniatura) está en `catalogo/CATALOGO.md` y en
