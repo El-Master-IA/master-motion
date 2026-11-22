@@ -142,7 +142,7 @@ momento del pico, ataque, brillo, nota, pico en dBFS y licencia.
 `/srv/data/ace-step/ACE-Step-1.5`, modelo DiT 2B turbo con el LM de 1,7B (recomendado para 16 GB de VRAM):
 
 ```bash
-/srv/data/ace-step/ACE-Step-1.5/.venv/bin/python scripts/musica/generar.py   --descripcion "minimal electronic, warm analog synths, confident, tight drums" --bpm 112 --duracion 22   --opciones 3 --salida studio/out/musica/<pieza>
+/srv/data/ace-step/ACE-Step-1.5/.venv/bin/python scripts/musica/generar.py   --descripcion "minimal electronic, warm analog synths, confident, tight drums" --bpm 112 --duracion 22   --opciones 3 --licencia-pesos MIT --salida studio/out/musica/<pieza>
 ```
 
 Deja 3 opciones en FLAC con su tonalidad y semilla. Se elige una al final sin tocar la imagen. La descripción va en

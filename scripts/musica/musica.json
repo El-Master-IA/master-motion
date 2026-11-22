@@ -1,0 +1,162 @@
+{
+ "version": 1,
+ "nota": "Banco de musica de noticiero (MM-04). Entradas: banco.py --agregar. Revisar: banco.py --verificar [--completo]. Pesos no comerciales no entran.",
+ "entradas": [
+  {
+   "id": "cama-ecn-2-01",
+   "tipo": "cama",
+   "archivo": "cama-ecn-2-01.mp3",
+   "descripcion": "instrumental breaking news underscore, deep sub bass, ticking hi-hats, cinematic strings stabs, urgent, no vocals",
+   "bpm": 128,
+   "tonalidad": null,
+   "semilla": 1711329600,
+   "fecha": "2026-11-21",
+   "modelo": "ACE-Step 1.5 turbo + acestep-5Hz-lm-1.7B",
+   "licencia_codigo": "MIT",
+   "licencia_pesos": "MIT",
+   "medicion": {
+    "duracion_s": 108.0,
+    "lufs": -16.3,
+    "pico": 0.728,
+    "empalme_db": 0.57,
+    "salto": 0.00351,
+    "clic": false
+   }
+  },
+  {
+   "id": "cama-ecn-2-02",
+   "tipo": "cama",
+   "archivo": "cama-ecn-2-02.mp3",
+   "descripcion": "instrumental breaking news underscore, deep sub bass, ticking hi-hats, cinematic strings stabs, urgent, no vocals",
+   "bpm": 128,
+   "tonalidad": null,
+   "semilla": 1011680840,
+   "fecha": "2026-11-21",
+   "modelo": "ACE-Step 1.5 turbo + acestep-5Hz-lm-1.7B",
+   "licencia_codigo": "MIT",
+   "licencia_pesos": "MIT",
+   "medicion": {
+    "duracion_s": 108.0,
+    "lufs": -16.2,
+    "pico": 0.688,
+    "empalme_db": 0.34,
+    "salto": 0.0491,
+    "clic": false
+   }
+  },
+  {
+   "id": "cama-ecn-3-01",
+   "tipo": "cama",
+   "archivo": "cama-ecn-3-01.mp3",
+   "descripcion": "instrumental business news bed, upbeat corporate electronic, clean plucks, confident groove, no vocals",
+   "bpm": 110,
+   "tonalidad": null,
+   "semilla": 3042212610,
+   "fecha": "2026-11-21",
+   "modelo": "ACE-Step 1.5 turbo + acestep-5Hz-lm-1.7B",
+   "licencia_codigo": "MIT",
+   "licencia_pesos": "MIT",
+   "medicion": {
+    "duracion_s": 108.0,
+    "lufs": -17.2,
+    "pico": 0.866,
+    "empalme_db": 0.17,
+    "salto": 0.00385,
+    "clic": false
+   }
+  },
+  {
+   "id": "cama-ecn-4-01",
+   "tipo": "cama",
+   "archivo": "cama-ecn-4-01.mp3",
+   "descripcion": "instrumental tech news bed, glitchy electronic, bright synths, energetic four on the floor, no vocals",
+   "bpm": 124,
+   "tonalidad": null,
+   "semilla": 1958642187,
+   "fecha": "2026-11-21",
+   "modelo": "ACE-Step 1.5 turbo + acestep-5Hz-lm-1.7B",
+   "licencia_codigo": "MIT",
+   "licencia_pesos": "MIT",
+   "medicion": {
+    "duracion_s": 108.0,
+    "lufs": -16.3,
+    "pico": 0.725,
+    "empalme_db": 0.77,
+    "salto": 0.00066,
+    "clic": false
+   }
+  },
+  {
+   "id": "cortina-ecn-1-01",
+   "tipo": "cortina",
+   "archivo": "cortina-ecn-1-01.mp3",
+   "descripcion": "instrumental news sting, short dramatic brass and timpani hit with whoosh, no vocals",
+   "bpm": 120,
+   "tonalidad": null,
+   "semilla": 3773260374,
+   "fecha": "2026-11-21",
+   "modelo": "ACE-Step 1.5 turbo + acestep-5Hz-lm-1.7B",
+   "licencia_codigo": "MIT",
+   "licencia_pesos": "MIT",
+   "medicion": {
+    "duracion_s": 6.0,
+    "lufs": -16.3,
+    "pico": 0.669
+   }
+  },
+  {
+   "id": "cortina-ecn-2-01",
+   "tipo": "cortina",
+   "archivo": "cortina-ecn-2-01.mp3",
+   "descripcion": "instrumental news transition sting, rising synth swell into impact, no vocals",
+   "bpm": 120,
+   "tonalidad": null,
+   "semilla": 1661015048,
+   "fecha": "2026-11-21",
+   "modelo": "ACE-Step 1.5 turbo + acestep-5Hz-lm-1.7B",
+   "licencia_codigo": "MIT",
+   "licencia_pesos": "MIT",
+   "medicion": {
+    "duracion_s": 5.12,
+    "lufs": -17.2,
+    "pico": 0.841
+   }
+  },
+  {
+   "id": "cortina-ecn-3-01",
+   "tipo": "cortina",
+   "archivo": "cortina-ecn-3-01.mp3",
+   "descripcion": "instrumental section bumper, short electronic logo jingle, bright, no vocals",
+   "bpm": 120,
+   "tonalidad": null,
+   "semilla": 3772598471,
+   "fecha": "2026-11-21",
+   "modelo": "ACE-Step 1.5 turbo + acestep-5Hz-lm-1.7B",
+   "licencia_codigo": "MIT",
+   "licencia_pesos": "MIT",
+   "medicion": {
+    "duracion_s": 5.12,
+    "lufs": -17.4,
+    "pico": 0.908
+   }
+  },
+  {
+   "id": "cortina-ecn-4-01",
+   "tipo": "cortina",
+   "archivo": "cortina-ecn-4-01.mp3",
+   "descripcion": "instrumental tense news stinger, low boom with riser, no vocals",
+   "bpm": 100,
+   "tonalidad": null,
+   "semilla": 119474044,
+   "fecha": "2026-11-21",
+   "modelo": "ACE-Step 1.5 turbo + acestep-5Hz-lm-1.7B",
+   "licencia_codigo": "MIT",
+   "licencia_pesos": "MIT",
+   "medicion": {
+    "duracion_s": 6.0,
+    "lufs": -16.4,
+    "pico": 0.869
+   }
+  }
+ ]
+}
