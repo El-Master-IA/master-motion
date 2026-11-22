@@ -664,7 +664,32 @@
                     "sufijo": {
                       "default": "",
                       "type": "string",
-                      "maxLength": 6
+                      "enum": [
+                        "",
+                        "%",
+                        " pp",
+                        " puntos",
+                        " US$",
+                        " COP",
+                        " €",
+                        " veces",
+                        " mil",
+                        " millones",
+                        " mil millones",
+                        " billones",
+                        " M",
+                        " MM",
+                        " K",
+                        " millones de US$",
+                        " millones de COP",
+                        " millones de €",
+                        " mil millones de US$",
+                        " mil millones de COP",
+                        " mil millones de €",
+                        " billones de US$",
+                        " billones de COP",
+                        " billones de €"
+                      ]
                     },
                     "etiqueta": {
                       "type": "string",
@@ -726,7 +751,29 @@
                     "unidad": {
                       "default": "",
                       "type": "string",
-                      "maxLength": 20
+                      "enum": [
+                        "",
+                        "%",
+                        "pp",
+                        "puntos",
+                        "US$",
+                        "COP",
+                        "€",
+                        "veces",
+                        "mil",
+                        "millones",
+                        "mil millones",
+                        "billones",
+                        "US$ millones",
+                        "COP millones",
+                        "€ millones",
+                        "US$ mil millones",
+                        "COP mil millones",
+                        "€ mil millones",
+                        "US$ billones",
+                        "COP billones",
+                        "€ billones"
+                      ]
                     },
                     "serie": {
                       "minItems": 2,

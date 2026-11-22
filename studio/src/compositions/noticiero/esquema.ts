@@ -36,6 +36,51 @@ export const TIPOS_BLOQUE = ["apertura", "nota", "contexto", "resumen", "cierre"
 export const TIPOS_PLANO = ["broll_video", "foto_kenburns", "captura", "cifra", "grafico", "mapa", "frase", "rotulo"] as const;
 export const ESTILOS_ROTULO = ["nombre", "frase", "titulo_episodio", "cierre"] as const;
 
+/**
+ * Lista cerrada de sufijos de cifra y unidades de gráfico. Cada una dice su factor, si es porcentaje y qué tiene que decir la
+ * fuente para que se pueda usar. Todo lo que no esté en la lista se rechaza en el esquema: no se cuelan «M€» ni «% anual».
+ */
+type UnidadCifra = { factor: number; porciento: boolean; dice: RegExp[] };
+const MIL = /(?<![\p{L}])mil(?![\p{L}])/u;
+const ESCALA_FUENTE: Record<string, [number, RegExp]> = {
+  mil: [1e3, MIL],
+  millones: [1e6, /mill[oó]n/],
+  "mil millones": [1e9, /mil millones|miles de millones|bill[oó]n/],
+  billones: [1e12, /bill[oó]n/],
+};
+const MONEDA_FUENTE: Record<string, RegExp> = { "US$": /us\$|d[oó]lar/, COP: /(?<![\p{L}])cop(?![\p{L}])|peso/u, "€": /€|euro/ };
+const llano = (factor: number, ...dice: RegExp[]): UnidadCifra => ({ factor, porciento: false, dice });
+const combos = (formato: (escala: string, moneda: string) => string) =>
+  Object.fromEntries(
+    Object.entries(ESCALA_FUENTE)
+      .filter(([e]) => e !== "mil")
+      .flatMap(([e, [f, re]]) => Object.entries(MONEDA_FUENTE).map(([m, rm]) => [formato(e, m), llano(f, re, rm)])),
+  );
+const BASE_UNIDADES: Record<string, UnidadCifra> = {
+  "": llano(1),
+  "%": { factor: 1, porciento: true, dice: [/%|por ciento/] },
+  pp: llano(1, /pp|puntos? porcentuales?/),
+  puntos: llano(1, /puntos?/),
+  "US$": llano(1, MONEDA_FUENTE["US$"]!),
+  COP: llano(1, MONEDA_FUENTE.COP!),
+  "€": llano(1, MONEDA_FUENTE["€"]!),
+  veces: llano(1, /veces/),
+  mil: llano(1e3, MIL),
+  millones: llano(1e6, ESCALA_FUENTE.millones![1]),
+  "mil millones": llano(1e9, ESCALA_FUENTE["mil millones"]![1]),
+  billones: llano(1e12, ESCALA_FUENTE.billones![1]),
+};
+/** Sufijos de una cifra: texto pegado al valor, con su espacio inicial. */
+export const SUFIJOS: Record<string, UnidadCifra> = {
+  ...Object.fromEntries(Object.entries(BASE_UNIDADES).map(([k, v]) => [k === "" || k === "%" ? k : ` ${k}`, v])),
+  " M": llano(1e6, /mill[oó]n/),
+  " MM": llano(1e6, /mill[oó]n/),
+  " K": llano(1e3, MIL),
+  ...combos((e, m) => ` ${e} de ${m}`),
+};
+/** Unidades del eje de un gráfico: la moneda va antes de la escala («US$ millones»). */
+export const UNIDADES: Record<string, UnidadCifra> = { ...BASE_UNIDADES, ...combos((e, m) => `${m} ${e}`) };
+
 const texto = (max: number) => z.string().trim().min(1).max(max);
 const idSeguro = z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/);
 const zArchivo = z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+\.(mp4|webm|jpg|jpeg|png|webp)$/);
@@ -148,7 +193,8 @@ const zCifra = z.strictObject({
   valor: z.number().min(0).max(1e12),
   decimales: z.number().int().min(0).max(2).default(0),
   prefijo: z.string().max(6).default(""),
-  sufijo: z.string().max(6).default(""),
+  /** De una lista cerrada (`SUFIJOS`): lo que no esté en ella se rechaza. */
+  sufijo: z.enum(Object.keys(SUFIJOS) as [string, ...string[]]).default(""),
   etiqueta: texto(70),
   /** Toda cifra declara su fuente, y el valor tiene que estar en ella. */
   fuente: idSeguro,
@@ -158,7 +204,8 @@ const zGrafico = z.strictObject({
   tipo: z.literal("grafico"),
   ...comunPlano,
   titulo: texto(70),
-  unidad: z.string().trim().max(20).default(""),
+  /** De una lista cerrada (`UNIDADES`): lo que no esté en ella se rechaza. */
+  unidad: z.enum(Object.keys(UNIDADES) as [string, ...string[]]).default(""),
   serie: z.array(z.strictObject({ x: texto(16), y: z.number() })).min(2).max(12),
   fuente: idSeguro,
 });
@@ -285,6 +332,10 @@ export const recorteBroll = (p: Extract<Plano, { tipo: "broll_video" }>) => ({
   volumen: p.audio === "silencio" ? 0 : Math.min(p.volumen, LIMITES.volumenBrollMax),
 });
 
+/** Créditos que muestra el cierre: una línea por crédito y licencia distintos, solo de los recursos usados. */
+export const CREDITOS_MAX = 33;
+export const creditosDe = (recursos: Recurso[]): string[] => [...new Set(recursos.map((r) => (r.origen === "real" ? `${r.credito} · ${r.licencia}` : `${r.credito} · IA`)))];
+
 // ── Texto y cifras ───────────────────────────────────────────────────────────────────────────────────────────────────
 
 const plano = (s: string) =>
@@ -310,15 +361,24 @@ export const valorCifra = (s: string) => {
 export const cifrasDe = (s: string) => (s.match(/\d[\d.,]*/g) ?? []).map(valorCifra).filter((n) => Number.isFinite(n));
 
 /**
- * Escalas de una cifra pegada a su palabra o sigla. «Billón» es 10^12 (uso colombiano); «bn» y «B» son mil millones (inglés);
- * «MM» son millones. Cualquier otra palabra de escala que siga a una cifra se rechaza en vez de eximirla.
+ * Escala que dice la palabra o sigla pegada a una cifra. «Billón» es 10^12 (uso colombiano); «bn» es mil millones. Las siglas
+ * «M», «MM» y «K» valen solo en mayúscula y las minúsculas «m», «mm», «b» y «k» son unidades (metros, milímetros) y no cuentan;
+ * «B» vale solo con moneda delante («US$ 9 B»). Devuelve null si lo pegado no es una escala.
  */
-const FACTORES: Record<string, number> = { "miles de millones": 1e9, "mil millones": 1e9, billones: 1e12, billon: 1e12, millones: 1e6, millon: 1e6, miles: 1e3, mil: 1e3, mm: 1e6, bn: 1e9, b: 1e9, k: 1e3, m: 1e6 };
-const claveEscala = (e: string) => e.toLowerCase().replace(/ó/g, "o").replace(/\s+/g, " ").trim();
-const factorEscala = (e: string | undefined) => (!e || e === "%" || /^por ciento$/i.test(e) ? 1 : (FACTORES[claveEscala(e)] ?? NaN));
+const PALABRAS_ESCALA: Record<string, number> = { "miles de millones": 1e9, "mil millones": 1e9, billones: 1e12, billon: 1e12, millones: 1e6, millon: 1e6, miles: 1e3, mil: 1e3, bn: 1e9 };
+const leerEscala = (e: string | undefined, moneda: boolean): { k: number; nombre: string; porciento: boolean } | null => {
+  if (!e) return null;
+  if (e === "%" || /^por ciento$/i.test(e)) return { k: 1, nombre: e, porciento: true };
+  const palabra = e.toLowerCase().replace(/ó/g, "o").replace(/\s+/g, " ").trim();
+  if (palabra in PALABRAS_ESCALA) return { k: PALABRAS_ESCALA[palabra]!, nombre: palabra, porciento: false };
+  if (e === "M" || e === "MM") return { k: 1e6, nombre: e, porciento: false };
+  if (e === "K") return { k: 1e3, nombre: e, porciento: false };
+  if (e === "B" && moneda) return { k: 1e9, nombre: e, porciento: false };
+  return null;
+};
 const redondea = (n: number) => Math.round(n * 100) / 100;
 
-const CIFRA = /(US\$|\$)?\s*(\d(?:[\d.,]*\d)?)(?:\s*(%|por ciento|mil millones|miles de millones|billones|bill[oó]n|millones|mill[oó]n|miles|mil|mm|bn|b|k|m)(?![\p{L}\d]))?/giu;
+const CIFRA = /(US\$|\$)?\s*(\d(?:[\d.,]*\d)?)(?:\s*(%|por ciento|(?:mil millones|miles de millones|billones|bill[oó]n|millones|mill[oó]n|miles|mil|mm|bn|b|k|m)(?![\p{L}\d-])))?/giu;
 /** Palabras de escala que no se reconocen: pegadas a una cifra, se rechazan. */
 const ESCALA_DESCONOCIDA = /^\s*(trill\p{L}*|cuatrill\p{L}*|millardos?|centenas?|decenas?|docenas?)(?![\p{L}])/iu;
 /** Números escritos con palabras: no se pueden verificar contra una fuente, así que se escriben en cifras. */
@@ -342,8 +402,7 @@ const basesDe = (raw: string, enFuente: boolean): number[] => {
 export const lecturasCifras = (s: string): Set<number> => {
   const salida = new Set<number>();
   for (const m of s.matchAll(CIFRA)) {
-    const k = factorEscala(m[3]);
-    if (!Number.isFinite(k)) continue;
+    const k = leerEscala(m[3], !!m[1])?.k ?? 1;
     for (const b of basesDe(m[2]!, true)) if (Number.isFinite(b)) salida.add(redondea(b * k));
   }
   // Sin cifra delante: «un millón», «mil millones», «mil».
@@ -369,7 +428,8 @@ export const problemasDeCifras = (t: string, validas: Set<number>, porcentajes: 
   for (const m of t.matchAll(CIFRA)) {
     const crudo = m[0].trim();
     const raw = m[2]!;
-    const escala = m[3];
+    const sc = leerEscala(m[3], !!m[1]);
+    const escala = sc ? m[3] : undefined;
     const comasMiles = /^\d{1,3}(,\d{3})+$/.test(raw);
     const base = basesDe(raw, false)[0]!;
     const fin = (m.index ?? 0) + m[0].length;
@@ -383,39 +443,15 @@ export const problemasDeCifras = (t: string, validas: Set<number>, porcentajes: 
       salida.push(`«${crudo}» va seguida de una escala que no se reconoce`);
       continue;
     }
-    const v = redondea(base * factorEscala(escala));
-    const porciento = escala === "%" || /^por ciento$/i.test(escala ?? "");
+    const v = redondea(base * (sc?.k ?? 1));
+    const porciento = !!sc?.porciento;
     const suelto = !m[1] && !escala && !comasMiles && /^\d{1,2}$/.test(raw) && v <= LIMITES.enteroLibreMax && !/^\s+de\s+cada/.test(despues) && !/de\s+cada\s+$/.test(antes);
     if (suelto) continue;
-    if (porciento ? !porcentajes.has(v) : !validas.has(v)) salida.push(`${porciento ? "el porcentaje" : "la cifra"} «${crudo}» (${v}) no está en ninguna fuente declarada`);
+    if (porciento ? !porcentajes.has(v) : !validas.has(v)) salida.push(`${porciento ? "el porcentaje" : "la cifra"} «${crudo}» (${sc && !porciento ? `leída como ${base} × ${sc.nombre} = ${v}` : v}) no está en ninguna fuente declarada`);
   }
   const palabra = t.replace(CIFRA, " ").match(NUMERO_EN_PALABRAS);
   if (palabra) salida.push(`número escrito con palabras («${palabra[0]}»): escríbelo en cifras para poder verificarlo`);
   return salida;
-};
-
-/** La escala o el signo de un sufijo («M», «mil», «%») tiene que estar dicho en la fuente. */
-const SUFIJO_EN_FUENTE: [RegExp, RegExp][] = [
-  [/^%$/, /%|por ciento/],
-  [/^(m|mm|millones|millón|millon)$/i, /mill[oó]n/],
-  [/^(mil|miles|k)$/i, /(?<![\p{L}])mil(?![\p{L}])/u],
-  [/^(b|bn|mil millones|miles de millones)$/i, /mil millones|miles de millones|bill[oó]n/],
-  [/^(billones|billón|billon)$/i, /bill[oó]n/],
-];
-export const sufijoEnFuente = (sufijo: string, textoFuente: string) => {
-  const s = sufijo.trim();
-  const regla = SUFIJO_EN_FUENTE.find(([r]) => r.test(s));
-  return !regla || regla[1].test(textoFuente);
-};
-/** Factor que un sufijo o una unidad («M», «US$ millones») aplica al valor que se muestra; 1 si no trae escala. */
-const factorSufijo = (s: string) => {
-  const m = s.trim().match(/(?<![\p{L}])(mil millones|miles de millones|billones|bill[oó]n|millones|mill[oó]n|miles|mil|mm|bn|k|m|b)$/iu);
-  const k = m ? factorEscala(m[1]) : 1;
-  return Number.isFinite(k) ? k : 1;
-};
-const factorUnidad = (u: string) => {
-  const m = u.match(/(mil millones|miles de millones|billones|bill[oó]n|millones|mill[oó]n|miles)(?![\p{L}])/iu);
-  return m ? factorEscala(m[1]) : 1;
 };
 
 /** La aguja aparece en el pajar con las palabras completas (no dentro de otra palabra). */
@@ -444,9 +480,9 @@ export const validar = (s: Storyboard): Hallazgo[] => {
   // Fuentes: lo único contra lo que se verifica.
   const fuentes = new Map(s.fuentes.map((f) => [f.id, f]));
   if (fuentes.size !== s.fuentes.length) add("F-01", "Hay fuentes con el id repetido.");
-  const lecturas = new Map(s.fuentes.map((f) => [f.id, lecturasCifras(plano(f.texto))]));
+  const lecturas = new Map(s.fuentes.map((f) => [f.id, lecturasCifras(f.texto.normalize("NFC"))]));
   const todas = new Set([...lecturas.values()].flatMap((l) => [...l]));
-  const porcentajes = new Set(s.fuentes.flatMap((f) => [...porcentajesDe(plano(f.texto))]));
+  const porcentajes = new Set(s.fuentes.flatMap((f) => [...porcentajesDe(f.texto.normalize("NFC"))]));
   const textoFuente = new Map(s.fuentes.map((f) => [f.id, plano(f.texto)]));
   const fuenteDe = (id: string, que: string, bloque: string) => {
     if (!fuentes.has(id)) {
@@ -540,18 +576,24 @@ export const validar = (s: Storyboard): Hallazgo[] => {
           fuenteDe(p.fuente, que, b.id);
           break;
         case "cifra":
-          cifraEnFuente(p.valor, p.fuente, que, b.id, factorSufijo(p.sufijo));
-          if (p.sufijo.trim() === "%" && !porcentajes.has(p.valor)) add("F-02", `${que}: el porcentaje ${p.valor} no está en las fuentes.`, b.id);
+          const u = SUFIJOS[p.sufijo]!;
+          cifraEnFuente(p.valor, p.fuente, que, b.id, u.factor);
+          if (u.porciento && !porcentajes.has(p.valor)) add("F-02", `${que}: el porcentaje ${p.valor} no está en las fuentes.`, b.id);
           cifrasLibres(p.etiqueta, `${que}, etiqueta`, b.id);
           cifrasLibres(p.prefijo, `${que}, prefijo`, b.id);
-          if (/\d/.test(p.sufijo)) cifrasLibres(p.sufijo, `${que}, sufijo`, b.id);
-          if (fuentes.has(p.fuente) && !sufijoEnFuente(p.sufijo, textoFuente.get(p.fuente)!)) add("F-04", `${que}: el sufijo «${p.sufijo.trim()}» dice una escala que no está en la fuente «${p.fuente}».`, b.id);
+          if (fuentes.has(p.fuente) && !u.dice.every((re) => re.test(textoFuente.get(p.fuente)!))) add("F-04", `${que}: el sufijo «${p.sufijo.trim()}» dice una escala, moneda o unidad que no está en la fuente «${p.fuente}».`, b.id);
           if ((String(p.valor).split(".")[1] ?? "").length > p.decimales) add("F-06", `${que}: el valor ${p.valor} tiene más decimales que los ${p.decimales} que se muestran.`, b.id);
           break;
         case "grafico":
-          for (const pt of p.serie) cifraEnFuente(pt.y, p.fuente, `${que} («${pt.x}»)`, b.id, factorUnidad(p.unidad));
+          const uni = UNIDADES[p.unidad]!;
+          for (const pt of p.serie) {
+            if (uni.porciento) {
+              if (fuenteDe(p.fuente, que, b.id) && !porcentajes.has(pt.y)) add("F-02", `${que} («${pt.x}»): el porcentaje ${pt.y} no está en las fuentes.`, b.id);
+            } else cifraEnFuente(pt.y, p.fuente, `${que} («${pt.x}»)`, b.id, uni.factor);
+          }
+          if (fuentes.has(p.fuente) && !uni.dice.every((re) => re.test(textoFuente.get(p.fuente)!))) add("F-04", `${que}: la unidad «${p.unidad}» dice una escala, moneda o unidad que no está en la fuente «${p.fuente}».`, b.id);
           // De las etiquetas del eje x solo se verifican los años de 4 dígitos.
-          cifrasLibres(`${p.titulo}. ${p.unidad}. ${p.serie.map((pt) => pt.x.match(/\b\d{4}\b/)?.[0] ?? "").join(" ")}`, `${que}, textos`, b.id);
+          cifrasLibres(`${p.titulo}. ${p.serie.flatMap((pt) => [...pt.x.matchAll(/\b\d{4}\b/g)].map((y) => y[0])).join(" ")}`, `${que}, textos`, b.id);
           break;
         case "mapa":
           fuenteDe(p.fuente, que, b.id);
@@ -600,6 +642,8 @@ export const validar = (s: Storyboard): Hallazgo[] => {
     }
   }
 
+  const lineas = creditosDe(s.recursos.filter((r) => usados.has(r.id)));
+  if (lineas.length > CREDITOS_MAX) add("C-01", `Hay ${lineas.length} créditos distintos y el cierre solo muestra ${CREDITOS_MAX}: no caben.`);
   for (const r of s.recursos) if (!usados.has(r.id)) add("R-05", `El recurso «${r.id}» está declarado y no se usa.`);
   return h;
 };
@@ -611,7 +655,7 @@ export const controlar = (crudo: unknown): Hallazgo[] => {
     return r.error.issues.map((i) => {
       const ruta = i.path.map(String);
       const ultima = ruta[ruta.length - 1] ?? "";
-      const id = ultima === "credito" ? "R-01" : ultima === "licencia" ? "R-02" : ultima === "volumen" || ultima === "audio" ? "A-01" : ultima === "fuente" ? "F-01" : "ESQ";
+      const id = ultima === "credito" ? "R-01" : ultima === "licencia" ? "R-02" : ultima === "sufijo" || ultima === "unidad" ? "F-05" : ultima === "volumen" || ultima === "audio" ? "A-01" : ultima === "fuente" ? "F-01" : "ESQ";
       return { id, msg: `${ruta.join(".")}: ${i.message}` };
     });
   }

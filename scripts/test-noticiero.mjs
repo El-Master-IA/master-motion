@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LICENCIAS, LIMITES, MEDIOS_REGISTRADOS, cargarStoryboard, controlar, lecturasCifras, problemasDeCifras, recorteBroll, resolver, zStoryboard } from "../studio/src/compositions/noticiero/esquema.ts";
+import { LICENCIAS, LIMITES, MEDIOS_REGISTRADOS, SUFIJOS, UNIDADES, CREDITOS_MAX, cargarStoryboard, controlar, lecturasCifras, problemasDeCifras, recorteBroll, resolver, zStoryboard } from "../studio/src/compositions/noticiero/esquema.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const carpeta = join(root, "studio/src/compositions/noticiero");
@@ -180,7 +180,7 @@ for (const bueno of ["Las 3 claves", "Cae 12,4%", "US$ 1.530", "Menor valor desd
 prueba("MM-02 · problemasDeCifras no filtra en silencio lo que no se puede leer", problemasDeCifras("1.2.3.4", new Set()).length === 1 && problemasDeCifras("9,000,000", new Set()).length === 1);
 prueba("MM-02 · «9 millones» se compara como 9000000, no como 9", problemasDeCifras("9 millones", new Set([9])).length === 1 && problemasDeCifras("9 millones", new Set([9e6])).length === 0);
 prueba("MM-02 · el título del bloque verifica sus cifras", con((s) => (s.bloques[0].titulo = "Cae 77%")).includes("F-04"));
-prueba("MM-02 · el título, la unidad y las etiquetas de un gráfico verifican sus cifras", ["titulo", "unidad"].every((k) => con((s) => (plano(s, "resultados", "grafico")[k] = "Subió 99 millones")).includes("F-04")) && con((s) => (plano(s, "resultados", "grafico").serie[0].x = "2031")).includes("F-04"));
+prueba("MM-02 · el título y las etiquetas de año de un gráfico verifican sus cifras", con((s) => (plano(s, "resultados", "grafico").titulo = "Subió 99 millones")).includes("F-04") && con((s) => (plano(s, "resultados", "grafico").serie[0].x = "2031")).includes("F-04") && con((s) => (plano(s, "resultados", "grafico").unidad = "Subió 99 millones")).includes("F-05"));
 prueba("MM-02 · el prefijo de una cifra verifica sus cifras", con((s) => (plano(s, "apertura", "cifra").prefijo = "US$99")).includes("F-04"));
 prueba("MM-02 · un sufijo con una escala que no está en la fuente se rechaza", con((s) => (plano(s, "apertura", "cifra").sufijo = " mil")).includes("F-04"));
 prueba("MM-02 · el sufijo «M» pasa si la fuente dice millones", !con((s) => (plano(s, "resultados", "cifra").sufijo = " M")).includes("F-04"));
@@ -262,7 +262,7 @@ prueba("MM-02 · verify.mjs corre este control («Contrato de NoticieroYouTube»
 
 
 // Segunda revisión: escalas, sufijos y porcentajes.
-for (const falso of ["9 billones", "9 MILLONES", "9 miles", "5K", "9 MM", "9 bn", "9 B", "9 trillones", "9 decenas", "quinientos", "9 miles de millones"]) {
+for (const falso of ["9 billones", "9 MILLONES", "9 miles", "5K", "9 MM", "9 bn", "US$ 9 B", "9 trillones", "9 decenas", "quinientos", "9 miles de millones"]) {
   prueba(`MM-02 · «${falso}» no se exime como entero suelto`, rotulo(falso).includes("F-04"));
 }
 prueba("MM-02 · «12 billones» no se valida contra una fuente que dice «12 millones»", (() => {
@@ -286,7 +286,7 @@ const conSufijo = (sufijo, fn = () => {}) =>
   );
 prueba("MM-02 · el sufijo « mil» con la fuente «448 mil» pasa", !conSufijo(" mil", (s) => (s.fuentes[0].texto += " Emitió bonos por 448 mil dólares.")).some((h) => h.id === "F-04" || h.id === "F-02"));
 prueba("MM-02 · el sufijo « mil» sin «mil» en la fuente se rechaza por sufijoEnFuente", conSufijo(" mil").some((h) => h.id === "F-04" && /sufijo/.test(h.msg)));
-prueba("MM-02 · el sufijo « km» no se confunde con la escala «m»", !conSufijo(" km").some((h) => /sufijo/.test(h.msg)));
+prueba("MM-02 · el sufijo « km» no está en la lista y se rechaza", conSufijo(" km").some((h) => h.id === "F-05"));
 
 prueba("MM-02 · «8%» con la fuente «8 empleados» se rechaza", (() => {
   const s = base();
@@ -307,6 +307,59 @@ prueba("MM-02 · la cifra con sufijo % se verifica contra los porcentajes", con(
 }).includes("F-02"));
 prueba("MM-02 · del eje x de un gráfico solo se verifican los años de 4 dígitos", !con((s) => (plano(s, "resultados", "grafico").serie[0].x = "Q3 abril")).includes("F-04") && con((s) => (plano(s, "resultados", "grafico").serie[0].x = "2031")).includes("F-04"));
 prueba("MM-05 · hay una demo de CierreCreditos con 30 créditos y un alto tope", demos.includes("CierreCreditosLargo") && demos.includes("length: 30") && presets.includes("TOPE") && presets.includes("maxHeight: TOPE"));
+
+
+// Tercera revisión: sufijos y unidades de lista cerrada, escalas con mayúscula y créditos.
+const hallazgosSufijo = (sufijo) => conSufijo(sufijo, (s) => (s.fuentes[0].texto += " Emitió bonos por 448 mil dólares y 448 millones de pesos, 448 puntos y 448 veces, 448 pp, 448 euros, 448 K, 448 MM, 448 mil millones, 448 billones."));
+for (const malo of [" M€", "% anual", "% a/a", "M€", " millones de dólares", " MILLONES", " k", " m", " bn"]) {
+  prueba(`MM-02 · el sufijo «${malo}» fuera de la lista se rechaza (F-05)`, hallazgosSufijo(malo).some((h) => h.id === "F-05"));
+}
+prueba("MM-02 · la lista de sufijos tiene los 15 básicos más las combinaciones de moneda con escala", ["", "%", " mil", " millones", " mil millones", " billones", " M", " MM", " K", " pp", " puntos", " US$", " COP", " €", " veces", " millones de US$", " mil millones de COP", " billones de €"].every((s) => s in SUFIJOS) && Object.keys(UNIDADES).includes("US$ millones"));
+prueba("MM-02 · cada sufijo de la lista pasa el esquema", Object.keys(SUFIJOS).every((s) => !hallazgosSufijo(s).some((h) => h.id === "F-05")));
+prueba("MM-02 · un sufijo de moneda dice que la fuente tiene que nombrarla", (() => {
+  const s = base();
+  const p = plano(s, "apertura", "cifra");
+  p.sufijo = " millones de COP";
+  p.valor = 448;
+  return controlar(s).some((h) => h.id === "F-04" && /sufijo/.test(h.msg));
+})());
+prueba("MM-02 · el sufijo % exige el porcentaje en las fuentes", con((s) => {
+  s.fuentes[0].texto += " La planta tiene 8 empleados.";
+  const p = plano(s, "apertura", "cifra");
+  p.valor = 8;
+  p.sufijo = "%";
+}).includes("F-02"));
+const graficoEn = (unidad, ys, extra = "") =>
+  con((s) => {
+    s.fuentes[0].texto += ` La planta tiene 8 empleados.${extra}`;
+    const g = plano(s, "resultados", "grafico");
+    g.unidad = unidad;
+    g.serie = ys.map((y, i) => ({ x: `P${i}`, y }));
+  });
+prueba("MM-02 · un gráfico en % contra la fuente «8 empleados» se rechaza", graficoEn("%", [8, 8]).includes("F-02"));
+prueba("MM-02 · un gráfico en % con porcentajes de la fuente pasa", !graficoEn("%", [8, 12.4], " Bajó 8 por ciento.").some((i) => i.startsWith("F-")));
+prueba("MM-02 · una unidad de gráfico fuera de la lista se rechaza", ["% anual", "M€", "millones de dólares", "u$s"].every((u) => graficoEn(u, [8, 9]).includes("F-05")));
+
+const sinEscala = (t, validas) => problemasDeCifras(t, new Set(validas));
+prueba("MM-02 · «Top 10 K-pop» no se lee como escala", sinEscala("Top 10 K-pop", []).length === 0);
+prueba("MM-02 · «100 m» no se lee como cien millones", sinEscala("100 m", [100]).length === 0 && sinEscala("100 m", [1e8]).length === 1);
+prueba("MM-02 · «250 mm» no se lee como 250 millones", sinEscala("250 mm", [250]).length === 0 && sinEscala("250 mm", [2.5e8]).length === 1);
+prueba("MM-02 · «Vitamina 12 B» no se lee como 12 mil millones", sinEscala("Vitamina 12 B", [12]).length === 0 && sinEscala("Vitamina 12 B", [1.2e10]).length === 1);
+prueba("MM-02 · «US$ 9 B» con moneda sí es mil millones", sinEscala("US$ 9 B", [9e9]).length === 0 && sinEscala("US$ 9 B", [9]).length === 1);
+prueba("MM-02 · las siglas M, MM, K y bn en mayúscula sí son escala", sinEscala("2 M, 3 MM, 4 K, 5 bn", [2e6, 3e6, 4e3, 5e9]).length === 0 && sinEscala("2 M", [2]).length === 1 && sinEscala("4 K", [4]).length === 1);
+prueba("MM-02 · el mensaje dice qué escala leyó", /leída como 9 × millones = 9000000/.test(sinEscala("9 millones", [9])[0] ?? "") && /leída como 5 × K = 5000/.test(sinEscala("5 K", [5])[0] ?? ""));
+
+const conCreditos = (extras) =>
+  con((s) => {
+    const b = s.bloques[2];
+    for (let i = 0; i < extras; i++) {
+      s.recursos.push({ origen: "real", id: `extra-${i}`, tipo: "foto", archivo: `noticiero-ejemplo/extra-${i}.jpg`, descripcion: "x", credito: `Autor ${i}`, licencia: "cc0" });
+      b.planos.push({ tipo: "foto_kenburns", ancla: { indice: 0, palabra: b.palabras[0].texto }, dura_s: 1, recurso: `extra-${i}`, movimiento: "acercar", escala_final: 1.08 });
+    }
+  });
+prueba(`MM-02 · hasta ${CREDITOS_MAX} créditos distintos caben`, !conCreditos(CREDITOS_MAX - 2).includes("C-01"));
+prueba(`MM-02 · más de ${CREDITOS_MAX} créditos distintos se rechazan (C-01)`, conCreditos(CREDITOS_MAX - 1).includes("C-01"));
+prueba("MM-02 · los archivos del contrato llevan fin de línea LF", [join(carpeta, "esquema.ts"), join(carpeta, "presets.tsx"), join(carpeta, "Noticiero.tsx"), join(carpeta, "demos.tsx"), join(root, "scripts/test-noticiero.mjs"), rutaEsquema].every((f) => !readFileSync(f, "utf8").includes("\r")));
 
 // Esquema publicado y registro.
 prueba("MM-02 · schemas/storyboard-noticiero.schema.json está al día", existsSync(rutaEsquema) && readFileSync(rutaEsquema, "utf8") === esquemaJson);

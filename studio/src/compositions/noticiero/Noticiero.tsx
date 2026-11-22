@@ -8,7 +8,7 @@ import { mix, tween } from "../../lib/motion";
 import { marca } from "../../marca/marca";
 import ecn from "../../marca/medios/ecn.json";
 import ejemplo from "./ejemplo-60s.json";
-import { type BloqueResuelto, type Fuente, type Palabra, type Plano, type Recurso, type Storyboard, cargarStoryboard, recorteBroll, resolver, zStoryboard } from "./esquema";
+import { type BloqueResuelto, type Fuente, type Palabra, type Plano, type Recurso, type Storyboard, cargarStoryboard, creditosDe, recorteBroll, resolver, zStoryboard } from "./esquema";
 import { CierreCreditos, EtiquetaBarra, GraficaLinea, MapaRegiones, PanelFuente, ResaltadoCaptura, TarjetaCita, TituloEpisodio } from "./presets";
 
 /**
@@ -217,7 +217,7 @@ export const NoticieroYouTube: React.FC = () => {
   const ctx = useMemo<Contexto>(() => {
     const recursos = new Map(sb.recursos.map((r) => [r.id, r]));
     const usados = new Set(bloques.flatMap((b) => b.planos.flatMap((p) => ("recurso" in p.plano ? [p.plano.recurso] : []))));
-    const creditos = [...new Set([...usados].map((id) => recursos.get(id)).filter((r): r is Recurso => !!r).map((r) => (r.origen === "real" ? `${r.credito} · ${r.licencia}` : `${r.credito} · IA`)))];
+    const creditos = creditosDe([...usados].map((id) => recursos.get(id)).filter((r): r is Recurso => !!r));
     return { fuentes: new Map(sb.fuentes.map((f) => [f.id, f])), recursos, creditos, nombre: NOMBRES_MEDIO[sb.medio]! };
   }, [sb, bloques]);
   return (
