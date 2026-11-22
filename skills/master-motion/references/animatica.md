@@ -171,7 +171,7 @@ La persona ve la animática completa con la voz, no stills. Se pregunta por:
 - **Encuadres:** ¿se sabe dónde mirar en cada uno? ¿El objeto que persiste se reconoce al cambiar de plano?
 - **Historia:** con el audio apagado, ¿se sigue?
 
-**La música se elige aquí**, no al final: tres opciones (de la persona o `scripts/musica/generar.py` en el
+**La música se elige aquí**, no al final: tres opciones (de la persona o `scripts/musica/generar.py --licencia-pesos MIT` en el
 servidor) probadas debajo de la voz en la animática. La elegida queda en `studio/public/musica/<pieza>.mp3`.
 
 Las notas se dan en números y sobre el guion: «el beat 3 arranca en *cuando*, no en *cada*», «el encuadre 4 más

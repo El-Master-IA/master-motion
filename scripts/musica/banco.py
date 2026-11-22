@@ -14,6 +14,7 @@
 """
 import argparse
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -35,6 +36,20 @@ LUFS_OBJETIVO = -16
 
 def leer_banco(ruta):
     return json.loads(Path(ruta).read_text()) if Path(ruta).exists() else {"version": 1, "entradas": []}
+
+
+def escribir_banco(ruta, datos):
+    """Escritura atómica: archivo temporal en la misma carpeta y rename, para no dejar un musica.json a medias."""
+    ruta = Path(ruta)
+    tmp = ruta.with_name(f".{ruta.name}.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n")
+    os.replace(tmp, ruta)
+
+
+def licencias_ok(meta):
+    """Código y pesos con uso comercial. Un musica.json sin licencia de pesos (anterior a MM-04) no pasa."""
+    codigo = meta.get("licencia_codigo") or meta.get("licencia")
+    return v.licencia_comercial(codigo) and v.licencia_comercial(meta.get("licencia_pesos"))
 
 
 def verificar(banco, carpeta, completo):
@@ -82,59 +97,76 @@ def normalizar(y, lufs_actual, objetivo=LUFS_OBJETIVO):
 
 
 def agregar(origen, tipo, prefijo, banco, carpeta):
+    """Suma al banco cada opción de `generar.py` que pase las reglas. Idempotente: misma semilla y mismo modelo = ya está."""
     origen = Path(origen)
     meta = json.loads((origen / "musica.json").read_text())
     datos = leer_banco(banco)
-    existentes = {e["id"] for e in datos["entradas"]}
+    maximo = CAMAS[1] if tipo == "cama" else CORTINAS[1]
     Path(carpeta).mkdir(parents=True, exist_ok=True)
-    nuevas = 0
+    problemas = 0
     for op in meta["opciones"]:
-        pesos = op.get("licencia_pesos") or meta.get("licencia_pesos")
-        codigo = op.get("licencia_codigo") or meta.get("licencia_codigo")
-        n = 1
-        while f"{prefijo}-{n:02d}" in existentes:
-            n += 1
-        id_ = f"{prefijo}-{n:02d}"
-        e = {
-            "id": id_, "tipo": tipo, "archivo": f"{id_}.mp3", "descripcion": meta["descripcion"], "bpm": op.get("bpm") or meta.get("bpm"),
-            "tonalidad": op.get("tonalidad"), "semilla": op.get("semilla"), "fecha": op.get("fecha") or meta.get("fecha"),
-            "modelo": meta["modelo"], "licencia_codigo": codigo, "licencia_pesos": pesos,
-        }
-        if not v.licencia_comercial(pesos) or not v.licencia_comercial(codigo):
-            print(f"DESCARTADA {op['archivo']}: licencia no comercial (código {codigo}, pesos {pesos})")
-            continue
-        y = v.decodificar(origen / op["archivo"])
-        if tipo == "cama":
-            y = v.hacer_loop(y, cruce_s=2.0)
-        with tempfile.TemporaryDirectory() as tmp:
-            previo = Path(tmp) / "previo.wav"
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(v.SR), "-ac", "2", "-i", "-", str(previo)],
-                           input=np.asarray(y, dtype="<f4").tobytes(), check=True)
-            lufs = v.lufs_integrado(previo)
-        y = normalizar(y, lufs if lufs is not None else LUFS_OBJETIVO)
-        destino = Path(carpeta) / e["archivo"]
-        a_mp3(y, destino)
-        errs, med = v.verificar_entrada(e, Path(carpeta))
-        if errs:
-            destino.unlink(missing_ok=True)
-            print(f"DESCARTADA {op['archivo']}: {'; '.join(errs)}")
-            continue
-        e["medicion"] = med
-        datos["entradas"].append(e)
-        existentes.add(id_)
-        nuevas += 1
-        print(f"agregada {id_} · {med}")
-    Path(banco).write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n")
-    return 0 if nuevas else 1
+        try:
+            if op.get("semilla") is not None and any(
+                x.get("semilla") == op["semilla"] and x.get("modelo") == meta["modelo"] for x in datos["entradas"]
+            ):
+                print(f"ya está {op['archivo']} (semilla {op['semilla']}, {meta['modelo']})")
+                continue
+            if sum(1 for x in datos["entradas"] if x.get("tipo") == tipo) >= maximo:
+                print(f"AVISO: ya hay {maximo} {tipo}s (máx), no se agrega {op['archivo']}")
+                continue
+            pesos = op.get("licencia_pesos") or meta.get("licencia_pesos")
+            codigo = op.get("licencia_codigo") or meta.get("licencia_codigo")
+            if not v.licencia_comercial(pesos) or not v.licencia_comercial(codigo):
+                print(f"DESCARTADA {op['archivo']}: licencia no comercial (código {codigo}, pesos {pesos})")
+                problemas += 1
+                continue
+            existentes = {x["id"] for x in datos["entradas"]}
+            n = 1
+            while f"{prefijo}-{n:02d}" in existentes:
+                n += 1
+            id_ = f"{prefijo}-{n:02d}"
+            e = {
+                "id": id_, "tipo": tipo, "archivo": f"{id_}.mp3", "descripcion": meta["descripcion"],
+                "bpm": op.get("bpm") or meta.get("bpm"), "tonalidad": op.get("tonalidad"), "semilla": op.get("semilla"),
+                "fecha": op.get("fecha") or meta.get("fecha"), "modelo": meta["modelo"],
+                "licencia_codigo": codigo, "licencia_pesos": pesos,
+            }
+            y = v.decodificar(origen / op["archivo"])
+            if tipo == "cama":
+                y = v.hacer_loop(y, cruce_s=2.0)
+            with tempfile.TemporaryDirectory() as tmp:
+                previo = Path(tmp) / "previo.wav"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(v.SR), "-ac", "2", "-i", "-", str(previo)],
+                               input=np.asarray(y, dtype="<f4").tobytes(), check=True)
+                lufs = v.lufs_integrado(previo)
+            y = normalizar(y, lufs if lufs is not None else LUFS_OBJETIVO)
+            destino = Path(carpeta) / e["archivo"]
+            a_mp3(y, destino)
+            errs, med = v.verificar_entrada(e, Path(carpeta))  # se mide el mp3 ya escrito, no el wav previo
+            if errs:
+                destino.unlink(missing_ok=True)
+                print(f"DESCARTADA {op['archivo']}: {'; '.join(errs)}")
+                problemas += 1
+                continue
+            e["medicion"] = med
+            datos["entradas"].append(e)
+            escribir_banco(banco, datos)
+            print(f"agregada {id_} · {med}")
+        except Exception as ex:  # una opción rota no tumba las demás
+            print(f"ERROR {op.get('archivo', '?')}: {type(ex).__name__}: {ex}")
+            problemas += 1
+    return 1 if problemas else 0
 
 
 def promover_para_render(a):
     """Uso anterior: pasa una pista de generar.py al banco de render-brief."""
+    origen = Path(a.carpeta)
+    meta = json.loads((origen / "musica.json").read_text())
+    if not licencias_ok(meta):
+        sys.exit("licencia de código o de pesos sin uso comercial (o falta licencia_pesos: regenera con generar.py --licencia-pesos): no entra al banco")
     import librosa
     import soundfile as sf
 
-    origen = Path(a.carpeta)
-    meta = json.loads((origen / "musica.json").read_text())
     medidas = []
     for op in meta["opciones"]:
         y, sr = librosa.load(origen / op["archivo"], sr=None, mono=True)

@@ -136,7 +136,7 @@ Cómo se arma y un esqueleto que compila en `references/animatica.md`. En `studi
 - los tiempos de cada beat por `cue()` y la voz encima con `<Audio>`;
 - las anotaciones como marcas fijas; sin curvas, sin blur, sin sonido.
 
-La persona la ve completa con la voz y aprueba **ritmo, lectura y encuadres**. **La música se elige aquí**: tres opciones debajo de la voz (de la persona o `scripts/musica/generar.py` en el servidor, `kb/07` §8); la elegida va a `studio/public/musica/<pieza>.mp3`. Guarda la animática aprobada con un commit propio.
+La persona la ve completa con la voz y aprueba **ritmo, lectura y encuadres**. **La música se elige aquí**: tres opciones debajo de la voz (de la persona o `scripts/musica/generar.py --licencia-pesos MIT` en el servidor, `kb/07` §8); la elegida va a `studio/public/musica/<pieza>.mp3`. Guarda la animática aprobada con un commit propio.
 
 ### 7. Animación
 Sobre el mismo archivo, sin rehacer la escena ni tocar los tiempos (tabla de conversión en `references/animatica.md`): los cortes pasan a viajes de cámara, las poses a movimiento con anticipación y asiento, las marcas a piezas del kit de anotación con su `inicio` en la palabra, y las formas de relleno a los assets.

@@ -14,7 +14,8 @@ CORTINA_MIN_S, CORTINA_MAX_S = 0.5, 10.0
 EMPALME_MAX_DB = 1.0
 VENTANA_EMPALME_S = 0.5
 PISO_CLIC = 0.003  # salto mínimo (muestras de -1 a 1) que se considera audible
-FACTOR_CLIC = 3.0  # el salto del empalme no puede pasar de 3 veces el paso máximo de su entorno
+FACTOR_CLIC = 5.0  # el salto del empalme no puede pasar de 5 veces el paso típico (mediana) de su entorno
+PISO_NIVEL_DB = -50.0  # una ventana del empalme por debajo de esto es silencio, no un loop
 
 # Licencias que permiten uso comercial. Cualquier otra (NC, research, propietaria, vacía) deja la pista fuera del banco.
 LICENCIAS_COMERCIALES = {"MIT", "APACHE-2.0", "CC0", "CC0-1.0", "CC-BY-4.0", "BSD-3-CLAUSE", "UNLICENSE"}
@@ -52,25 +53,28 @@ def medir_loop(y, sr=SR):
 
     empalme_db: diferencia de nivel RMS entre los últimos y los primeros 0,5 s.
     salto: |último - primero| (máximo entre canales) y clic: el salto pasa de 3 veces el paso máximo
-    de las muestras vecinas al empalme (±10 ms), o de un piso audible.
+    de las muestras vecinas al empalme (±10 ms), o de un piso audible. Se usa la mediana y no el máximo: un hi-hat
+    pegado al empalme subiría el máximo y taparía un salto real. silencio: alguna de las dos ventanas está bajo -50 dBFS.
     """
     y = np.asarray(y, dtype=np.float64)
     if y.ndim == 1:
         y = y[:, None]
     v = max(1, int(VENTANA_EMPALME_S * sr))
-    empalme = abs(_rms_db(y[-v:]) - _rms_db(y[:v]))
+    nivel_fin, nivel_ini = _rms_db(y[-v:]), _rms_db(y[:v])
+    empalme = abs(nivel_fin - nivel_ini)
     salto, clic = 0.0, False
     cerca = int(0.01 * sr)
     for c in range(y.shape[1]):
         s = abs(y[0, c] - y[-1, c])
-        # paso máximo entre muestras vecinas a cada lado del empalme, sin contar el propio salto
-        local = max(np.abs(np.diff(y[-cerca:, c])).max(initial=0.0), np.abs(np.diff(y[:cerca, c])).max(initial=0.0))
+        # paso típico (mediana) entre muestras vecinas a cada lado del empalme, sin contar el propio salto
+        local = float(np.median(np.abs(np.concatenate([np.diff(y[-cerca:, c]), np.diff(y[:cerca, c])]))))
         salto = max(salto, s)
         clic = clic or s > max(PISO_CLIC, FACTOR_CLIC * local)
     return {
         "empalme_db": round(float(empalme), 2),
         "salto": round(float(salto), 5),
         "clic": bool(clic),
+        "silencio": bool(min(nivel_fin, nivel_ini) < PISO_NIVEL_DB),
     }
 
 
@@ -105,7 +109,7 @@ def verificar_entrada(e, carpeta):
     for c in CAMPOS:
         if e.get(c) in (None, ""):
             errs.append(f"falta {c}")
-    if "semilla" in e and not isinstance(e["semilla"], int):
+    if "semilla" in e and type(e["semilla"]) is not int:
         errs.append("semilla debe ser un entero")
     if e.get("fecha") and not _fecha_valida(e["fecha"]):
         errs.append("fecha debe ser AAAA-MM-DD")
@@ -142,6 +146,8 @@ def verificar_entrada(e, carpeta):
         med.update(lp)
         if lp["empalme_db"] >= EMPALME_MAX_DB:
             errs.append(f"empalme del loop con {lp['empalme_db']} dB de diferencia (máx. {EMPALME_MAX_DB})")
+        if lp["silencio"]:
+            errs.append(f"silencio en el empalme (ventana bajo {PISO_NIVEL_DB:g} dBFS)")
         if lp["clic"]:
             errs.append(f"clic en el empalme del loop (salto de {lp['salto']})")
     return errs, med
