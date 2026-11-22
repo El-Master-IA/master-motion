@@ -538,10 +538,19 @@ export const CierreCreditos: React.FC<CierreCreditosProps> = ({ nombre = marca.n
   const pulsa = tween(frame, delay + 40, 5, "leave");
   const suelta = arrive(frame, delay + 45, 9);
   const escala = 1 - 0.05 * pulsa * (1 - suelta);
-  // Todos los créditos se muestran: con más de 8 la letra baja y se reparten en columnas.
+  // Todos los créditos se muestran dentro de un alto tope: la letra baja y las columnas suben hasta que caben (una línea de
+  // crédito puede partirse en dos cuando la columna es angosta, por eso el costo crece con las columnas).
   const visibles = creditos;
-  const columnas = visibles.length > 18 ? 3 : visibles.length > 8 ? 2 : 1;
-  const letra = visibles.length > 18 ? 20 : visibles.length > 8 ? 24 : 30;
+  const TOPE = 640;
+  const { letra, columnas } = (() => {
+    for (const l of [30, 26, 24, 22, 20, 18, 16]) {
+      for (const c of [1, 2, 3]) {
+        const alto = Math.ceil(visibles.length / c) * (l * 1.35 * (c === 1 ? 1.25 : c === 2 ? 1.7 : 2.2) + 10);
+        if (alto <= TOPE) return { letra: l, columnas: c };
+      }
+    }
+    return { letra: 16, columnas: 3 };
+  })();
   return (
     <AbsoluteFill style={{ ...FONDO(u), flexDirection: "row", alignItems: "center", gap: 120 * u }}>
       <div style={{ flex: 1.15 }}>
@@ -552,9 +561,9 @@ export const CierreCreditos: React.FC<CierreCreditosProps> = ({ nombre = marca.n
         </div>
         {sitio ? <div style={{ marginTop: 40 * u, fontFamily: marca.fuenteTexto, fontSize: 32 * u, color: marca.colores.suave, opacity: Math.min(1, boton / 0.6) }}>{sitio}</div> : null}
       </div>
-      <div style={{ flex: 0.85, borderLeft: `${2 * u}px solid ${marca.colores.linea}`, paddingLeft: 56 * u }}>
+      <div style={{ flex: columnas === 1 ? 0.85 : columnas === 2 ? 1.1 : 1.5, borderLeft: `${2 * u}px solid ${marca.colores.linea}`, paddingLeft: 56 * u }}>
         <div style={{ fontFamily: marca.fuenteTexto, fontWeight: 600, fontSize: 28 * u, letterSpacing: "0.18em", textTransform: "uppercase", color: marca.colores.acento, marginBottom: 26 * u }}>Créditos</div>
-        <div style={{ columnCount: columnas, columnGap: 40 * u }}>
+        <div style={{ columnCount: columnas, columnGap: 40 * u, maxHeight: TOPE * u, overflow: "hidden" }}>
         {visibles.map((c, i) => {
           const a = arrive(frame, delay + 20 + staggerDelay(i, visibles.length, 22), 12 + (i % 3) * 3);
           return (

@@ -8,7 +8,7 @@ import { mix, tween } from "../../lib/motion";
 import { marca } from "../../marca/marca";
 import ecn from "../../marca/medios/ecn.json";
 import ejemplo from "./ejemplo-60s.json";
-import { type BloqueResuelto, type Fuente, type Palabra, type Plano, type Recurso, type Storyboard, recorteBroll, resolver, validar, zStoryboard } from "./esquema";
+import { type BloqueResuelto, type Fuente, type Palabra, type Plano, type Recurso, type Storyboard, cargarStoryboard, recorteBroll, resolver, zStoryboard } from "./esquema";
 import { CierreCreditos, EtiquetaBarra, GraficaLinea, MapaRegiones, PanelFuente, ResaltadoCaptura, TarjetaCita, TituloEpisodio } from "./presets";
 
 /**
@@ -23,10 +23,6 @@ import { CierreCreditos, EtiquetaBarra, GraficaLinea, MapaRegiones, PanelFuente,
 /** Nombre de cada medio, de `marca/medios/<id>.json`. Un medio nuevo se agrega aquí con su archivo. */
 const NOMBRES_MEDIO: Record<string, string> = { [ecn.id]: ecn.nombre };
 
-/**
- * Con `storyboard` en las input props se usa ese y, si no pasa el esquema o el control, se relanza el error: nunca se cae al
- * ejemplo en silencio. Solo sin storyboard (Studio, auditoría) se muestra el ejemplo.
- */
 const cargar = (): Storyboard => {
   let props: { storyboard?: unknown } = {};
   try {
@@ -34,11 +30,7 @@ const cargar = (): Storyboard => {
   } catch {
     // Sin input props (Studio): se usa el ejemplo.
   }
-  if (!props.storyboard) return zStoryboard.parse(ejemplo);
-  const sb = zStoryboard.parse(props.storyboard);
-  const hallazgos = validar(sb);
-  if (hallazgos.length) throw new Error(`El storyboard no pasa el control: ${hallazgos.map((h) => `${h.id} ${h.msg}`).join(" | ")}`);
-  return sb;
+  return cargarStoryboard(props.storyboard, ejemplo);
 };
 
 let cache: Storyboard | null = null;
@@ -226,7 +218,7 @@ export const NoticieroYouTube: React.FC = () => {
     const recursos = new Map(sb.recursos.map((r) => [r.id, r]));
     const usados = new Set(bloques.flatMap((b) => b.planos.flatMap((p) => ("recurso" in p.plano ? [p.plano.recurso] : []))));
     const creditos = [...new Set([...usados].map((id) => recursos.get(id)).filter((r): r is Recurso => !!r).map((r) => (r.origen === "real" ? `${r.credito} · ${r.licencia}` : `${r.credito} · IA`)))];
-    return { fuentes: new Map(sb.fuentes.map((f) => [f.id, f])), recursos, creditos, nombre: NOMBRES_MEDIO[sb.medio] ?? marca.nombre };
+    return { fuentes: new Map(sb.fuentes.map((f) => [f.id, f])), recursos, creditos, nombre: NOMBRES_MEDIO[sb.medio]! };
   }, [sb, bloques]);
   return (
     <AbsoluteFill style={{ backgroundColor: marca.colores.fondo }}>

@@ -87,4 +87,10 @@ export const demosNoticiero: { id: string; componente: React.FC; duracion: numbe
     componente: Demo(<CierreCreditos llamado="Suscríbete para seguir cada día la noticia" creditos={["Video: Autor de ejemplo · pexels", "Foto: Autora de ejemplo · unsplash", "Música: banco de Master Motion · MIT"]} sitio="ejemplo.com" delay={4} />),
     duracion: 150,
   },
+  // 30 créditos: la letra baja y se reparten en columnas dentro del alto tope.
+  {
+    id: "CierreCreditosLargo",
+    componente: Demo(<CierreCreditos llamado="Suscríbete para seguir cada día la noticia" creditos={Array.from({ length: 30 }, (_, i) => `Foto ${i + 1}: Autor de ejemplo ${i + 1} · pexels`)} sitio="ejemplo.com" delay={4} />),
+    duracion: 150,
+  },
 ];

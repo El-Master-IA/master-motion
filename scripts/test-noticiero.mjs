@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LICENCIAS, LIMITES, controlar, problemasDeCifras, recorteBroll, resolver, zStoryboard } from "../studio/src/compositions/noticiero/esquema.ts";
+import { LICENCIAS, LIMITES, MEDIOS_REGISTRADOS, cargarStoryboard, controlar, lecturasCifras, problemasDeCifras, recorteBroll, resolver, zStoryboard } from "../studio/src/compositions/noticiero/esquema.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const carpeta = join(root, "studio/src/compositions/noticiero");
@@ -84,6 +84,7 @@ prueba("MM-02 · volumen del broll de 0,9 se rechaza", con((s) => {
 prueba("MM-02 · broll con hasta antes que desde se rechaza", con((s) => (plano(s, "apertura", "broll_video").hasta = 0.5)).includes("V-01"));
 prueba("MM-02 · broll con un tramo más corto que el plano se rechaza", con((s) => (plano(s, "apertura", "broll_video").hasta = plano(s, "apertura", "broll_video").desde + 0.5)).includes("V-01"));
 const presets = readFileSync(join(carpeta, "presets.tsx"), "utf8");
+const demos = readFileSync(join(carpeta, "demos.tsx"), "utf8");
 const fuenteComp = readFileSync(join(carpeta, "Noticiero.tsx"), "utf8");
 prueba("MM-02 · la composición recorta con recorteBroll y no deja sonar el audio entero", fuenteComp.includes("recorteBroll(") && /trimBefore/.test(fuenteComp) && /trimAfter/.test(fuenteComp) && /volume=\{/.test(fuenteComp));
 
@@ -188,11 +189,11 @@ prueba("MM-02 · una cifra con más decimales que los que muestra se rechaza", c
 const mapa = (fn) =>
   con((s) => {
     const b = s.bloques[2];
-    const m = { tipo: "mapa", ancla: { indice: 0, palabra: b.palabras[0].texto }, dura_s: 1, titulo: "Resultados", caja: { oeste: 0, este: 2, sur: 0, norte: 2 }, regiones: [{ nombre: "Norte", poligono: [[0, 0], [1, 0], [1, 1]], destacar: true, valor: 448 }], fuente: "nota-ecn" };
+    const m = { tipo: "mapa", ancla: { indice: 0, palabra: b.palabras[0].texto }, dura_s: 1, titulo: "Resultados", caja: { oeste: 0, este: 2, sur: 0, norte: 2 }, regiones: [{ nombre: "Norte", poligono: [[0, 0], [1, 0], [1, 1]], destacar: true, valor: 12.4 }], fuente: "nota-ecn" };
     fn(m);
     b.planos.push(m);
   });
-prueba("MM-02 · un mapa con un valor que está en la fuente pasa las reglas de fuente", !mapa(() => {}).some((i) => i.startsWith("F-")));
+prueba("MM-02 · un mapa con un valor que está en la fuente pasa las reglas de fuente", !mapa((m) => (m.regiones[0].valor = 12.4)).some((i) => i.startsWith("F-")));
 prueba("MM-02 · el valor de una región que no está en la fuente se rechaza (F-02)", mapa((m) => (m.regiones[0].valor = 999)).includes("F-02"));
 prueba("MM-02 · un mapa con una fuente no declarada se rechaza", mapa((m) => (m.fuente = "otra")).includes("F-01"));
 prueba("MM-02 · el nombre de una región verifica sus cifras", mapa((m) => (m.regiones[0].nombre = "Zona 55")).includes("F-04"));
@@ -234,19 +235,84 @@ prueba("MM-02 · una imagen de IA que es un video se rechaza (R-06)", con((s) =>
 }).includes("R-06"));
 
 // La composición: un storyboard que falla no cae al ejemplo, la mosca es la del medio y los créditos no se recortan.
-prueba("MM-02 · un storyboard que falla el control lanza el error y no cae al ejemplo", /if \(!props\.storyboard\) return zStoryboard\.parse\(ejemplo\)/.test(fuenteComp) && fuenteComp.includes("El storyboard no pasa el control") && !/catch[^}]*return zStoryboard\.parse\(ejemplo\)/.test(fuenteComp));
+prueba("MM-02 · la composición carga el storyboard con cargarStoryboard", fuenteComp.includes("cargarStoryboard(props.storyboard, ejemplo)"));
+prueba("MM-02 · un storyboard inválido lanza error y no cae al ejemplo", (() => {
+  const malo = base();
+  malo.bloques[0].titulo = "Cae 77%";
+  let lanza = false;
+  try {
+    cargarStoryboard(malo, base());
+  } catch (e) {
+    lanza = /no pasa el control/.test(String(e));
+  }
+  let lanzaEsquema = false;
+  try {
+    cargarStoryboard({ version: 1 }, base());
+  } catch {
+    lanzaEsquema = true;
+  }
+  return lanza && lanzaEsquema && cargarStoryboard(base(), base()).id === base().id && cargarStoryboard(undefined, base()).id === base().id;
+})());
+prueba("MM-02 · un medio sin marca registrada se rechaza", con((s) => (s.medio = "otro")).includes("M-01") && MEDIOS_REGISTRADOS.every((m) => existsSync(join(root, `studio/src/marca/medios/${m}.json`)) && fuenteComp.includes(`marca/medios/${m}.json`)));
 const moscaTexto = fuenteComp.slice(fuenteComp.indexOf("const Mosca"), fuenteComp.indexOf("const BloquePlanos"));
 const nombreEcn = leer(join(root, "studio/src/marca/medios/ecn.json")).nombre;
 prueba(`MM-02 · la mosca usa el nombre del medio del storyboard (${nombreEcn}), no el de la marca por defecto`, nombreEcn === "EcomNoticias" && fuenteComp.includes("marca/medios/ecn.json") && fuenteComp.includes("NOMBRES_MEDIO[sb.medio]") && !moscaTexto.includes("marca.nombre"));
 prueba("MM-05 · CierreCreditos muestra todos los créditos, sin recortar a 8", !/creditos\.slice\(/.test(presets) && presets.includes("columnCount"));
 prueba("MM-02 · verify.mjs corre este control («Contrato de NoticieroYouTube»)", readFileSync(join(root, "scripts/verify.mjs"), "utf8").includes('"Contrato de NoticieroYouTube"'));
 
+
+// Segunda revisión: escalas, sufijos y porcentajes.
+for (const falso of ["9 billones", "9 MILLONES", "9 miles", "5K", "9 MM", "9 bn", "9 B", "9 trillones", "9 decenas", "quinientos", "9 miles de millones"]) {
+  prueba(`MM-02 · «${falso}» no se exime como entero suelto`, rotulo(falso).includes("F-04"));
+}
+prueba("MM-02 · «12 billones» no se valida contra una fuente que dice «12 millones»", (() => {
+  const l = lecturasCifras("la empresa vale 12 millones");
+  return l.has(12e6) && !l.has(12) && problemasDeCifras("12 billones", l).length === 1 && problemasDeCifras("12 millones", l).length === 0;
+})());
+prueba("MM-02 · las escalas billón, miles, MM, bn y K se leen con su valor", problemasDeCifras("2 billones, 3 miles, 4 MM, 5 bn, 6 K", new Set([2e12, 3e3, 4e6, 5e9, 6e3])).length === 0);
+prueba("MM-02 · «de cada uno» no es un número escrito con palabras", !rotulo("Lo mejor de cada uno").includes("F-04") && !rotulo("Un caso de cada una").includes("F-04"));
+
+const conSufijo = (sufijo, fn = () => {}) =>
+  controlar(
+    (() => {
+      const s = base();
+      const p = plano(s, "apertura", "cifra");
+      p.valor = 448;
+      p.decimales = 0;
+      p.sufijo = sufijo;
+      fn(s);
+      return s;
+    })(),
+  );
+prueba("MM-02 · el sufijo « mil» con la fuente «448 mil» pasa", !conSufijo(" mil", (s) => (s.fuentes[0].texto += " Emitió bonos por 448 mil dólares.")).some((h) => h.id === "F-04" || h.id === "F-02"));
+prueba("MM-02 · el sufijo « mil» sin «mil» en la fuente se rechaza por sufijoEnFuente", conSufijo(" mil").some((h) => h.id === "F-04" && /sufijo/.test(h.msg)));
+prueba("MM-02 · el sufijo « km» no se confunde con la escala «m»", !conSufijo(" km").some((h) => /sufijo/.test(h.msg)));
+
+prueba("MM-02 · «8%» con la fuente «8 empleados» se rechaza", (() => {
+  const s = base();
+  s.fuentes[0].texto += " La planta tiene 8 empleados.";
+  plano(s, "apertura", "rotulo").texto = "Cae 8%";
+  return ids(s).includes("F-04");
+})());
+prueba("MM-02 · un porcentaje que sí dice la fuente pasa", (() => {
+  const s = base();
+  s.fuentes[0].texto += " El desempleo bajó 8 por ciento.";
+  plano(s, "apertura", "rotulo").texto = "Cae 8%";
+  return !ids(s).includes("F-04");
+})());
+prueba("MM-02 · la cifra con sufijo % se verifica contra los porcentajes", con((s) => {
+  const p = plano(s, "apertura", "cifra");
+  p.valor = 1530;
+  p.sufijo = "%";
+}).includes("F-02"));
+prueba("MM-02 · del eje x de un gráfico solo se verifican los años de 4 dígitos", !con((s) => (plano(s, "resultados", "grafico").serie[0].x = "Q3 abril")).includes("F-04") && con((s) => (plano(s, "resultados", "grafico").serie[0].x = "2031")).includes("F-04"));
+prueba("MM-05 · hay una demo de CierreCreditos con 30 créditos y un alto tope", demos.includes("CierreCreditosLargo") && demos.includes("length: 30") && presets.includes("TOPE") && presets.includes("maxHeight: TOPE"));
+
 // Esquema publicado y registro.
 prueba("MM-02 · schemas/storyboard-noticiero.schema.json está al día", existsSync(rutaEsquema) && readFileSync(rutaEsquema, "utf8") === esquemaJson);
 const indice = readFileSync(join(root, "studio/src/compositions/index.ts"), "utf8");
 prueba("MM-02 · NoticieroYouTube está registrado en horizontal", /id: "NoticieroYouTube"[^}]*formatos: \["horizontal"\]/.test(indice));
 const PRESETS = ["EtiquetaBarra", "PanelFuente", "ResaltadoCaptura", "TarjetaCita", "GraficaLinea", "MapaRegiones", "TituloEpisodio", "CierreCreditos"];
-const demos = readFileSync(join(carpeta, "demos.tsx"), "utf8");
 for (const p of PRESETS) {
   prueba(`MM-05 · ${p} existe como preset`, new RegExp(`export const ${p}\\b`).test(presets));
   prueba(`MM-05 · ${p} tiene su demo registrada`, demos.includes(`id: "${p}"`) && indice.includes("demosNoticiero"));
