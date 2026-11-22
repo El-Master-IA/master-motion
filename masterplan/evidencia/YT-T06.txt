@@ -1,0 +1,22 @@
+# YT-T06 · evidencia (casa-dev, 2026-11-22)
+# verify corrido en podman (localhost/mm-render:1 = node:24-bookworm + libs de Chrome + ffmpeg): en el host Chrome no conecta por el loopback de casa-dev.
+$ ~/mm-podman.sh node scripts/verify.mjs
+ok    Tipos (tsc)               14.7 s  ok
+ok    Linter anti-look-IA        1.7 s  motion-lint: 120 archivos · 0 errores · 0 warnings · 0 info
+ok    Prueba del linter          0.6 s  test-lint: OK (14 reglas detectadas)
+ok    KB con fuentes             0.1 s  check-kb: 19 archivos · 0 con problemas
+ok    DB de SFX y paleta         0.1 s  sfx-db: 512 sonidos · 3 paletas (33 roles) · OK
+ok    Catálogo al día          106.7 s  catalogo: al día · 12 plantillas · 74 presets
+ok    Contrato de NotaVertical   1.5 s  test-nota: OK
+ok    Esquemas de NotaVertical   0.5 s  esquemas-nota: 2 esquemas al día
+ok    Prueba de la auditoría    16.1 s  test-audit: OK (8 reglas detectadas)
+ok    Auditoría dinámica       2395.7 s  motion-audit: 120 composiciones · 0 warnings/errores · 0 info
+
+verify: todo en verde
+exit 0
+
+$ node scripts/test-noticiero.mjs
+test-noticiero: OK (78 pruebas)
+exit 0
+
+Still 1920x1080: /srv/data/dev/mm-t06/studio/out/noticiero/NoticieroYouTube-horizontal-00045.png

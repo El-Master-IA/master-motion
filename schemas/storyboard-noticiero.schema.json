@@ -1,0 +1,1135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "medio": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "fuentes": {
+      "minItems": 1,
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+          },
+          "medio": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "titulo": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40000
+          }
+        },
+        "required": [
+          "id",
+          "medio",
+          "titulo",
+          "url",
+          "texto"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "recursos": {
+      "default": [],
+      "maxItems": 120,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "origen": {
+                "type": "string",
+                "const": "real"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+              },
+              "tipo": {
+                "type": "string",
+                "enum": [
+                  "video",
+                  "foto",
+                  "captura"
+                ]
+              },
+              "archivo": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+\\/[a-z0-9-]+\\.(mp4|webm|jpg|jpeg|png|webp)$"
+              },
+              "descripcion": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "credito": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "licencia": {
+                "type": "string",
+                "enum": [
+                  "nota-ecn",
+                  "oficial",
+                  "pexels",
+                  "unsplash",
+                  "magnific-stock",
+                  "cc0",
+                  "cc-by",
+                  "permiso-escrito"
+                ]
+              },
+              "url_origen": {
+                "type": "string",
+                "format": "uri"
+              },
+              "permiso": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+\\/[a-z0-9-]+\\.(pdf|png|jpg|txt)$"
+              }
+            },
+            "required": [
+              "origen",
+              "id",
+              "tipo",
+              "archivo",
+              "descripcion",
+              "credito",
+              "licencia"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "origen": {
+                "type": "string",
+                "const": "ia"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+              },
+              "tipo": {
+                "type": "string",
+                "enum": [
+                  "video",
+                  "foto",
+                  "captura"
+                ]
+              },
+              "archivo": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+\\/[a-z0-9-]+\\.(mp4|webm|jpg|jpeg|png|webp)$"
+              },
+              "descripcion": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "credito": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "representa": {
+                "type": "string",
+                "enum": [
+                  "concepto",
+                  "objeto",
+                  "lugar-generico",
+                  "escena-ilustrativa"
+                ]
+              },
+              "sin_personas_reales": {
+                "type": "boolean",
+                "const": true
+              },
+              "sin_logos_ajenos": {
+                "type": "boolean",
+                "const": true
+              },
+              "no_presenta_el_hecho": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "origen",
+              "id",
+              "tipo",
+              "archivo",
+              "descripcion",
+              "credito",
+              "representa",
+              "sin_personas_reales",
+              "sin_logos_ajenos",
+              "no_presenta_el_hecho"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "capas": {
+      "default": {
+        "zocalo": {
+          "activo": true
+        },
+        "mosca": {
+          "activa": true,
+          "posicion": "arriba-derecha"
+        },
+        "subtitulos": {
+          "activos": true
+        }
+      },
+      "type": "object",
+      "properties": {
+        "zocalo": {
+          "default": {
+            "activo": true
+          },
+          "type": "object",
+          "properties": {
+            "activo": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "mosca": {
+          "default": {
+            "activa": true,
+            "posicion": "arriba-derecha"
+          },
+          "type": "object",
+          "properties": {
+            "activa": {
+              "default": true,
+              "type": "boolean"
+            },
+            "posicion": {
+              "default": "arriba-derecha",
+              "type": "string",
+              "enum": [
+                "arriba-derecha",
+                "arriba-izquierda"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "subtitulos": {
+          "default": {
+            "activos": true
+          },
+          "type": "object",
+          "properties": {
+            "activos": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "bloques": {
+      "minItems": 2,
+      "maxItems": 40,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "apertura",
+              "nota",
+              "contexto",
+              "resumen",
+              "cierre"
+            ]
+          },
+          "titulo": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "locucion": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "proveedor": {
+                    "type": "string",
+                    "const": "elevenlabs"
+                  },
+                  "voz": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                  },
+                  "tiempos": {
+                    "default": "estimados",
+                    "type": "string",
+                    "enum": [
+                      "estimados",
+                      "medidos"
+                    ]
+                  }
+                },
+                "required": [
+                  "proveedor",
+                  "voz"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "proveedor": {
+                    "type": "string",
+                    "const": "pregrabada"
+                  },
+                  "wav": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]+\\/[a-z0-9-]+\\.wav$"
+                  },
+                  "tiempos": {
+                    "type": "string",
+                    "const": "medidos"
+                  }
+                },
+                "required": [
+                  "proveedor",
+                  "wav",
+                  "tiempos"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "palabras": {
+            "minItems": 1,
+            "maxItems": 1500,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "texto": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "ini": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3600
+                },
+                "fin": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3600
+                }
+              },
+              "required": [
+                "texto",
+                "ini",
+                "fin"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "duracion_s": {
+            "type": "number",
+            "minimum": 2,
+            "maximum": 300
+          },
+          "planos": {
+            "minItems": 1,
+            "maxItems": 150,
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "tipo": {
+                      "type": "string",
+                      "const": "broll_video"
+                    },
+                    "ancla": {
+                      "type": "object",
+                      "properties": {
+                        "indice": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "palabra": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        }
+                      },
+                      "required": [
+                        "indice",
+                        "palabra"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "dura_s": {
+                      "type": "number",
+                      "minimum": 0.4,
+                      "maximum": 30
+                    },
+                    "recurso": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                    },
+                    "desde": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 36000
+                    },
+                    "hasta": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 36000
+                    },
+                    "audio": {
+                      "default": "silencio",
+                      "type": "string",
+                      "enum": [
+                        "silencio",
+                        "bajo"
+                      ]
+                    },
+                    "volumen": {
+                      "default": 0.08,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 0.15
+                    }
+                  },
+                  "required": [
+                    "tipo",
+                    "ancla",
+                    "dura_s",
+                    "recurso",
+                    "desde",
+                    "hasta"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "tipo": {
+                      "type": "string",
+                      "const": "foto_kenburns"
+                    },
+                    "ancla": {
+                      "type": "object",
+                      "properties": {
+                        "indice": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "palabra": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        }
+                      },
+                      "required": [
+                        "indice",
+                        "palabra"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "dura_s": {
+                      "type": "number",
+                      "minimum": 0.4,
+                      "maximum": 30
+                    },
+                    "recurso": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                    },
+                    "movimiento": {
+                      "default": "acercar",
+                      "type": "string",
+                      "enum": [
+                        "acercar",
+                        "alejar",
+                        "izquierda",
+                        "derecha"
+                      ]
+                    },
+                    "escala_final": {
+                      "default": 1.08,
+                      "type": "number",
+                      "minimum": 1.03,
+                      "maximum": 1.2
+                    }
+                  },
+                  "required": [
+                    "tipo",
+                    "ancla",
+                    "dura_s",
+                    "recurso"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "tipo": {
+                      "type": "string",
+                      "const": "captura"
+                    },
+                    "ancla": {
+                      "type": "object",
+                      "properties": {
+                        "indice": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "palabra": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        }
+                      },
+                      "required": [
+                        "indice",
+                        "palabra"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "dura_s": {
+                      "type": "number",
+                      "minimum": 0.4,
+                      "maximum": 30
+                    },
+                    "recurso": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                    },
+                    "fuente": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                    },
+                    "resaltado": {
+                      "default": null,
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "ancho": {
+                              "type": "number",
+                              "minimum": 0.02,
+                              "maximum": 1
+                            },
+                            "alto": {
+                              "type": "number",
+                              "minimum": 0.02,
+                              "maximum": 1
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "ancho",
+                            "alto"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tipo",
+                    "ancla",
+                    "dura_s",
+                    "recurso",
+                    "fuente"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "tipo": {
+                      "type": "string",
+                      "const": "cifra"
+                    },
+                    "ancla": {
+                      "type": "object",
+                      "properties": {
+                        "indice": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "palabra": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        }
+                      },
+                      "required": [
+                        "indice",
+                        "palabra"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "dura_s": {
+                      "type": "number",
+                      "minimum": 0.4,
+                      "maximum": 30
+                    },
+                    "valor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "decimales": {
+                      "default": 0,
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2
+                    },
+                    "prefijo": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 6
+                    },
+                    "sufijo": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 6
+                    },
+                    "etiqueta": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 70
+                    },
+                    "fuente": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                    }
+                  },
+                  "required": [
+                    "tipo",
+                    "ancla",
+                    "dura_s",
+                    "valor",
+                    "etiqueta",
+                    "fuente"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "tipo": {
+                      "type": "string",
+                      "const": "grafico"
+                    },
+                    "ancla": {
+                      "type": "object",
+                      "properties": {
+                        "indice": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "palabra": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        }
+                      },
+                      "required": [
+                        "indice",
+                        "palabra"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "dura_s": {
+                      "type": "number",
+                      "minimum": 0.4,
+                      "maximum": 30
+                    },
+                    "titulo": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 70
+                    },
+                    "unidad": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 20
+                    },
+                    "serie": {
+                      "minItems": 2,
+                      "maxItems": 12,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 16
+                          },
+                          "y": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "fuente": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                    }
+                  },
+                  "required": [
+                    "tipo",
+                    "ancla",
+                    "dura_s",
+                    "titulo",
+                    "serie",
+                    "fuente"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "tipo": {
+                      "type": "string",
+                      "const": "mapa"
+                    },
+                    "ancla": {
+                      "type": "object",
+                      "properties": {
+                        "indice": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "palabra": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        }
+                      },
+                      "required": [
+                        "indice",
+                        "palabra"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "dura_s": {
+                      "type": "number",
+                      "minimum": 0.4,
+                      "maximum": 30
+                    },
+                    "titulo": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 70
+                    },
+                    "caja": {
+                      "type": "object",
+                      "properties": {
+                        "oeste": {
+                          "type": "number",
+                          "minimum": -180,
+                          "maximum": 180
+                        },
+                        "este": {
+                          "type": "number",
+                          "minimum": -180,
+                          "maximum": 180
+                        },
+                        "sur": {
+                          "type": "number",
+                          "minimum": -90,
+                          "maximum": 90
+                        },
+                        "norte": {
+                          "type": "number",
+                          "minimum": -90,
+                          "maximum": 90
+                        }
+                      },
+                      "required": [
+                        "oeste",
+                        "este",
+                        "sur",
+                        "norte"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "regiones": {
+                      "minItems": 1,
+                      "maxItems": 40,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "nombre": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 30
+                          },
+                          "poligono": {
+                            "minItems": 3,
+                            "maxItems": 120,
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number",
+                                  "minimum": -180,
+                                  "maximum": 180
+                                },
+                                {
+                                  "type": "number",
+                                  "minimum": -90,
+                                  "maximum": 90
+                                }
+                              ],
+                              "items": false,
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          },
+                          "destacar": {
+                            "default": false,
+                            "type": "boolean"
+                          },
+                          "valor": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "nombre",
+                          "poligono"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "fuente": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                    }
+                  },
+                  "required": [
+                    "tipo",
+                    "ancla",
+                    "dura_s",
+                    "titulo",
+                    "caja",
+                    "regiones",
+                    "fuente"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "tipo": {
+                      "type": "string",
+                      "const": "frase"
+                    },
+                    "ancla": {
+                      "type": "object",
+                      "properties": {
+                        "indice": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "palabra": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        }
+                      },
+                      "required": [
+                        "indice",
+                        "palabra"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "dura_s": {
+                      "type": "number",
+                      "minimum": 0.4,
+                      "maximum": 30
+                    },
+                    "texto": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "clave": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 40
+                    },
+                    "fuente": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                    }
+                  },
+                  "required": [
+                    "tipo",
+                    "ancla",
+                    "dura_s",
+                    "texto",
+                    "fuente"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "tipo": {
+                      "type": "string",
+                      "const": "rotulo"
+                    },
+                    "ancla": {
+                      "type": "object",
+                      "properties": {
+                        "indice": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "palabra": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        }
+                      },
+                      "required": [
+                        "indice",
+                        "palabra"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "dura_s": {
+                      "type": "number",
+                      "minimum": 0.4,
+                      "maximum": 30
+                    },
+                    "estilo": {
+                      "type": "string",
+                      "enum": [
+                        "nombre",
+                        "frase",
+                        "titulo_episodio",
+                        "cierre"
+                      ]
+                    },
+                    "texto": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "required": [
+                    "tipo",
+                    "ancla",
+                    "dura_s",
+                    "estilo",
+                    "texto"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "zocalo": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "texto": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  "detalle": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 70
+                  },
+                  "ancla": {
+                    "type": "object",
+                    "properties": {
+                      "indice": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "palabra": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 40
+                      }
+                    },
+                    "required": [
+                      "indice",
+                      "palabra"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "dura_s": {
+                    "type": "number",
+                    "minimum": 0.8,
+                    "maximum": 12
+                  }
+                },
+                "required": [
+                  "texto",
+                  "ancla",
+                  "dura_s"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "musica": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                  },
+                  "db_bajo_voz": {
+                    "default": 18,
+                    "type": "number",
+                    "minimum": 12,
+                    "maximum": 24
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cortina": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "tipo",
+          "titulo",
+          "locucion",
+          "palabras",
+          "duracion_s",
+          "planos"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "medio",
+    "titulo",
+    "fuentes",
+    "bloques"
+  ],
+  "additionalProperties": false
+}
