@@ -3,27 +3,6 @@
  "nota": "Banco de musica de noticiero (MM-04). Entradas: banco.py --agregar. Revisar: banco.py --verificar [--completo]. Pesos no comerciales no entran.",
  "entradas": [
   {
-   "id": "cama-ecn-1-01",
-   "tipo": "cama",
-   "archivo": "cama-ecn-1-01.mp3",
-   "descripcion": "instrumental TV news bed, driving pulse, synth arpeggio, punchy drums, tense and modern, no vocals",
-   "bpm": 120,
-   "tonalidad": null,
-   "semilla": 438096194,
-   "fecha": "2026-11-21",
-   "modelo": "ACE-Step 1.5 turbo + acestep-5Hz-lm-1.7B",
-   "licencia_codigo": "MIT",
-   "licencia_pesos": "MIT",
-   "medicion": {
-    "duracion_s": 108.0,
-    "lufs": -16.9,
-    "pico": 0.861,
-    "empalme_db": 0.77,
-    "salto": 0.00393,
-    "clic": false
-   }
-  },
-  {
    "id": "cama-ecn-2-01",
    "tipo": "cama",
    "archivo": "cama-ecn-2-01.mp3",
@@ -104,27 +83,6 @@
     "pico": 0.725,
     "empalme_db": 0.77,
     "salto": 0.00066,
-    "clic": false
-   }
-  },
-  {
-   "id": "cama-ecn-4-02",
-   "tipo": "cama",
-   "archivo": "cama-ecn-4-02.mp3",
-   "descripcion": "instrumental tech news bed, glitchy electronic, bright synths, energetic four on the floor, no vocals",
-   "bpm": 124,
-   "tonalidad": null,
-   "semilla": 3716514117,
-   "fecha": "2026-11-21",
-   "modelo": "ACE-Step 1.5 turbo + acestep-5Hz-lm-1.7B",
-   "licencia_codigo": "MIT",
-   "licencia_pesos": "MIT",
-   "medicion": {
-    "duracion_s": 108.0,
-    "lufs": -16.2,
-    "pico": 0.765,
-    "empalme_db": 0.45,
-    "salto": 0.00314,
     "clic": false
    }
   },

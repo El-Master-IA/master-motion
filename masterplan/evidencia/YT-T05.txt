@@ -55,3 +55,7 @@ Se generaron 16 opciones: 4 estilos de cama x 2 y 4 de cortina x 2.
 - Cortinas: se dejó una por estilo (la -01). Las 4 duran de 5,1 a 6,0 s.
 banco.py --verificar --completo: 6 camas · 4 cortinas · OK. Las 18 pruebas de test_banco.py pasan.
 Muestra de 30 s: studio/out/muestra-30s.mp3, fuera de git (cortina 1 + cama 3 + cortina 3).
+
+## Detector de clic más fino (0335ff1)
+Con el umbral nuevo (5 veces la mediana, piso 0,003), cama-ecn-1-01 y cama-ecn-4-02 marcan clic: saltos de 0,0039 y 0,0031 sobre un material muy suave.
+No se subió el umbral para que pasaran. Las dos salieron del banco, que queda con 4 camas y 4 cortinas, dentro de lo pedido (4-6 y 3-4).
