@@ -268,7 +268,7 @@
         }
       },
       "musica": {
-        "id": "noticia-sobria-100",
+        "id": "cama-ecn-2-01",
         "db_bajo_voz": 18
       },
       "cortina": null
@@ -546,7 +546,7 @@
         }
       },
       "musica": {
-        "id": "noticia-sobria-100",
+        "id": "cama-ecn-2-01",
         "db_bajo_voz": 18
       },
       "cortina": null
@@ -724,7 +724,7 @@
       ],
       "zocalo": null,
       "musica": {
-        "id": "noticia-sobria-100",
+        "id": "cama-ecn-3-01",
         "db_bajo_voz": 18
       },
       "cortina": null
@@ -888,7 +888,7 @@
       ],
       "zocalo": null,
       "musica": {
-        "id": "noticia-sobria-100",
+        "id": "cama-ecn-3-01",
         "db_bajo_voz": 18
       },
       "cortina": null
@@ -1015,10 +1015,10 @@
       ],
       "zocalo": null,
       "musica": {
-        "id": "noticia-sobria-100",
+        "id": "cama-ecn-3-01",
         "db_bajo_voz": 18
       },
-      "cortina": "cortina-cierre"
+      "cortina": "cortina-ecn-1-01"
     }
   ]
 }

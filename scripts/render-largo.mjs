@@ -6,7 +6,7 @@
  *
  * Opcionales: --medios <dir> (material de los recursos; por defecto `medios/` junto al storyboard y, si el archivo no está
  * ahí, el del estudio) · --voz-doble (o RENDER_LARGO_VOZ_DOBLE=1: la voz es un silencio del largo de la frase, sin llamar a
- * ElevenLabs) · --concurrencia N (páginas de Chrome, 3 por defecto) · --candado <ruta> (o RENDER_LARGO_CANDADO).
+ * ElevenLabs; solo con RENDER_LARGO_PRUEBA=1, fuera de pruebas sale con 3) · --concurrencia N (páginas de Chrome, 3 por defecto) · --candado <ruta> (o RENDER_LARGO_CANDADO).
  *
  * Qué hace, en orden:
  *   1. Control: `controlar` del contrato. Con hallazgos sale con 2 y no toca nada.
@@ -27,13 +27,17 @@
  * Salidas: 0 listo · 2 storyboard inválido · 3 falló la voz o un recurso · 4 falló el render o el control de calidad ·
  * 75 hay otro render en curso.
  *
- * Solo para las pruebas (test-render-largo.mjs): RENDER_LARGO_CUADROS_DOBLE=1 pinta cada bloque con ffmpeg en vez de Chrome;
+ * El candado guarda host, pid, hora y un token; el render lo refresca cada minuto (latido). Sin latido por más de 5 min, o con más
+ * de 4 h desde que se tomó, es huérfano y otro render lo retoma. La llave ELEVENLABS_API_KEY se saca del entorno al arrancar y solo
+ * la ve la locución.
+ *
+ * Solo para las pruebas (test-render-largo.mjs): RENDER_LARGO_PRUEBA=1 (admite la voz doble), RENDER_LARGO_LATIDO_MS, RENDER_LARGO_CUADROS_DOBLE=1 pinta cada bloque con ffmpeg en vez de Chrome;
  * RENDER_LARGO_FALLAR_EN=<bloque> corta el render justo antes de ese bloque.
  *
  * El audio se arma solo con ffmpeg (sin numpy ni soundfile): `cama.py` no corre en el contenedor de render.
  */
-import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
+import { spawn, spawnSync } from "node:child_process";
+import { createHash, randomUUID } from "node:crypto";
 import { closeSync, cpSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
@@ -46,13 +50,16 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const studio = join(root, "studio");
 const COMP = "NoticieroYouTube-horizontal";
 const FPS = 30;
-const LOCK_MAX_MS = 4 * 60 * 60 * 1000; // un candado más viejo que esto es de un proceso que murió colgado
+const LOCK_MAX_MS = 4 * 60 * 60 * 1000; // tope duro: un candado tomado hace más que esto es de un render que murió colgado
+const LOCK_ORFANO_MS = 5 * 60 * 1000; // sin latido en 5 min, el dueño ya no está
+const LATIDO_MS = Number(process.env.RENDER_LARGO_LATIDO_MS ?? 60 * 1000);
+const TOPE_ETAPA_MS = 30 * 60 * 1000; // ninguna llamada a ffmpeg, ffprobe o bash se queda colgada más que esto
 const RENDER_VERSION = 1; // súbela si cambia algo del render que no está en el código de la composición
 const LEAD_VOZ = 0.25; // la voz de cada bloque arranca 0,25 s después de su primer cuadro
 const COLA_MIN = 0.5; // y el bloque dura al menos 0,5 s más que la voz
 const CONTEXTO_VOZ = 250; // caracteres de los bloques vecinos que van como previous_text y next_text
 const ESTILO_VOZ = "sobrio";
-const USD_POR_CARACTER = Number(process.env.ELEVENLABS_USD_POR_CARACTER ?? 0.0003); // US$ 0,30 por 1000 caracteres
+const TARIFA_POR_DEFECTO = 0.0003; // US$ 0,30 por 1000 caracteres
 // Audio (youtube/estilo-ecn.yaml, sección audio).
 const VOZ_LUFS = -15; // la voz de cada bloque antes del master
 const CORTINA_DB_BAJO_VOZ = 6;
@@ -71,14 +78,19 @@ class Fallo extends Error {
 
 const args = process.argv.slice(2);
 const CON_VALOR = new Set(["salida", "medio", "medios", "concurrencia", "candado"]);
+// Un valor que empieza con `--` es otra flag, no un valor: `opcion` lo ignora y `validarEntrada` lo rechaza con 2.
 const opcion = (n) => {
   const i = args.indexOf(`--${n}`);
-  return i >= 0 ? args[i + 1] : undefined;
+  const v = i >= 0 ? args[i + 1] : undefined;
+  return v === undefined || v.startsWith("--") ? undefined : v;
 };
 const entrada = args.find((a, i) => !a.startsWith("--") && !(args[i - 1]?.startsWith("--") && CON_VALOR.has(args[i - 1].slice(2))));
 const vozDoble = args.includes("--voz-doble") || process.env.RENDER_LARGO_VOZ_DOBLE === "1";
 const cuadrosDoble = process.env.RENDER_LARGO_CUADROS_DOBLE === "1";
 const concurrencia = Number(opcion("concurrencia") ?? 3);
+// La llave sale del entorno ahora mismo: ningún hijo (Chrome, ffmpeg, lint) la hereda. Solo `locutar` la recibe.
+const CLAVE_ELEVENLABS = process.env.ELEVENLABS_API_KEY;
+delete process.env.ELEVENLABS_API_KEY;
 
 const log = (...m) => console.error(`[render-largo ${new Date().toISOString().slice(11, 19)}]`, ...m);
 const leerJson = (ruta) => JSON.parse(readFileSync(ruta, "utf8"));
@@ -88,41 +100,127 @@ const canon = (v) => (Array.isArray(v) ? `[${v.map(canon).join(",")}]` : v && ty
 const huella = (v) => createHash("sha256").update(canon(v)).digest("hex");
 
 const correr = (etapa, cmd, cmdArgs, { codigo = 4, env = {} } = {}) => {
-  const r = spawnSync(cmd, cmdArgs, { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024, env: { ...process.env, ...env } });
+  const r = spawnSync(cmd, cmdArgs, { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024, env: { ...process.env, ...env }, timeout: TOPE_ETAPA_MS, killSignal: "SIGKILL" });
   if (r.status !== 0) throw new Fallo(codigo, etapa, `${r.error?.message ?? ""}${r.stdout ?? ""}${r.stderr ?? ""}`.slice(-4000));
   return r;
 };
+
+// Latido del candado: cada `ms` toca el archivo si sigue siendo suyo (mismo token) y se apaga cuando el render muere.
+const CODIGO_LATIDO = `
+const fs = require("node:fs");
+const [ruta, padre, token, ms] = process.argv.slice(1);
+setInterval(() => {
+  try { process.kill(Number(padre), 0); } catch { process.exit(0); }
+  try {
+    if (JSON.parse(fs.readFileSync(ruta, "utf8")).token !== token) process.exit(0);
+    const ahora = new Date();
+    fs.utimesSync(ruta, ahora, ahora);
+  } catch { process.exit(0); }
+}, Number(ms));
+`;
 
 // ── Candado ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 const pidVivo = (pid) => {
   try {
     process.kill(pid, 0);
     return true;
-  } catch {
-    return false;
+  } catch (e) {
+    return e.code === "EPERM";
   }
 };
 
+/** El candado guarda host, pid, hora y un token propio; el dueño refresca su mtime (latido). */
+const leerCandado = (ruta) => {
+  let txt;
+  try {
+    txt = readFileSync(ruta, "utf8");
+  } catch (e) {
+    if (e.code === "ENOENT") return null;
+    throw e;
+  }
+  try {
+    const j = JSON.parse(txt);
+    if (j && typeof j === "object") return { txt, ...j };
+  } catch {
+    /* formato viejo (solo el pid) o archivo a medio escribir */
+  }
+  const pid = Number(txt);
+  return { txt, pid: Number.isFinite(pid) && pid > 0 ? pid : null, host: null, t: null };
+};
+
+/**
+ * Huérfano: pasó el tope de 4 h desde que se tomó, lleva más de 5 min sin latido, o es de este mismo host y su pid ya no existe.
+ * `kill(pid, 0)` no sirve entre contenedores: de otro host solo cuenta el latido.
+ */
+const esHuerfano = (info, mtimeMs) => {
+  const ahora = Date.now();
+  if (ahora - (info.t ?? mtimeMs) > LOCK_MAX_MS) return true;
+  if (ahora - mtimeMs > LOCK_ORFANO_MS) return true;
+  return info.host === os.hostname() && !!info.pid && !pidVivo(info.pid);
+};
+
 const tomarCandado = (ruta) => {
-  for (let i = 0; i < 2; i++) {
+  const mio = { host: os.hostname(), pid: process.pid, t: Date.now(), token: randomUUID() };
+  for (let i = 0; i < 6; i++) {
     try {
       const fd = openSync(ruta, "wx");
-      writeFileSync(fd, String(process.pid));
+      writeFileSync(fd, JSON.stringify(mio));
       closeSync(fd);
-      return;
+      return mio;
     } catch (e) {
       if (e.code !== "EEXIST") throw e;
-      const pid = Number(readFileSync(ruta, "utf8"));
-      const viejo = Date.now() - statSync(ruta).mtimeMs > LOCK_MAX_MS;
-      if (pidVivo(pid) && !viejo) throw new Fallo(75, "candado", `render en curso (pid ${pid})`);
-      rmSync(ruta, { force: true });
     }
+    const info = leerCandado(ruta);
+    if (!info) continue; // lo soltaron entre el intento y la lectura
+    let st;
+    try {
+      st = statSync(ruta);
+    } catch (e) {
+      if (e.code === "ENOENT") continue;
+      throw e;
+    }
+    if (!esHuerfano(info, st.mtimeMs)) throw new Fallo(75, "candado", `render en curso (${info.host ?? "?"}, pid ${info.pid ?? "?"})`);
+    // Robar un candado viejo: se aparta con un rename atómico y se comprueba que era el mismo que se juzgó huérfano.
+    const apartado = `${ruta}.robado.${process.pid}`;
+    try {
+      renameSync(ruta, apartado);
+    } catch (e) {
+      if (e.code === "ENOENT") continue;
+      throw e;
+    }
+    const leido = readFileSync(apartado, "utf8");
+    if (leido === info.txt) {
+      rmSync(apartado, { force: true });
+      continue;
+    }
+    try {
+      if (existsSync(ruta)) rmSync(apartado, { force: true });
+      else renameSync(apartado, ruta);
+    } catch {
+      /* si no se puede devolver, el otro render ya lo repuso */
+    }
+    throw new Fallo(75, "candado", "otro render tomó el candado mientras se revisaba");
   }
   throw new Fallo(75, "candado", "no se pudo tomar el candado");
 };
 
+/** Solo suelta el candado si sigue siendo el suyo. */
+const soltarCandado = (ruta, mio) => {
+  try {
+    const info = leerCandado(ruta);
+    if (info?.token === mio.token) rmSync(ruta, { force: true });
+  } catch {
+    /* nada que soltar */
+  }
+};
+
 // ── Control, recursos y música ──────────────────────────────────────────────────────────────────────────────────────
 const validarEntrada = () => {
+  for (const f of CON_VALOR) {
+    const i = args.indexOf(`--${f}`);
+    if (i >= 0 && (args[i + 1] === undefined || args[i + 1].startsWith("--"))) throw new Fallo(2, "argumentos", `--${f} necesita un valor y llegó ${args[i + 1] ?? "nada"}`);
+  }
+  if (!Number.isInteger(concurrencia) || concurrencia < 1 || concurrencia > 16) throw new Fallo(2, "argumentos", `--concurrencia tiene que ser un entero de 1 a 16 (llegó ${opcion("concurrencia")})`);
   if (!entrada) throw new Fallo(2, "entrada", "falta la ruta del storyboard");
   if (!opcion("salida")) throw new Fallo(2, "salida", "falta --salida <carpeta>");
   let crudo;
@@ -194,6 +292,18 @@ const resolverMusica = (sb) => {
 // ── Voz ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const textoDe = (b) => b.palabras.map((p) => p.texto).join(" ");
 
+/** El meta de una entrada de la caché, o null (cache miss) si falta, no se lee o no cuadra con las palabras del bloque. */
+const metaVozValido = (wav, meta, nPalabras) => {
+  try {
+    if (!existsSync(wav) || statSync(wav).size < 100) return null;
+    const m = leerJson(meta);
+    const ok = Array.isArray(m.palabras) && m.palabras.length === nPalabras && m.palabras.every((p) => Number.isFinite(p?.start) && Number.isFinite(p?.end)) && Number.isFinite(m.caracteres) && typeof m.proveedor === "string";
+    return ok ? m : null;
+  } catch {
+    return null;
+  }
+};
+
 /** Locución de cada bloque, con caché por huella. Devuelve por bloque: wav, palabras medidas y desde dónde salió. */
 const narrar = async (sb, marca, pregrabadas, cacheVoz) => {
   mkdirSync(cacheVoz, { recursive: true });
@@ -203,6 +313,7 @@ const narrar = async (sb, marca, pregrabadas, cacheVoz) => {
   const salida = new Map();
   let sintetizados = 0;
   let desdeCache = 0;
+  let caracteresReales = 0;
   for (const [i, b] of sb.bloques.entries()) {
     if (b.locucion.proveedor === "pregrabada") {
       salida.set(b.id, { wav: pregrabadas.get(b.id), medida: null, caracteres: 0, cache: false, proveedor: "pregrabada" });
@@ -210,15 +321,16 @@ const narrar = async (sb, marca, pregrabadas, cacheVoz) => {
     }
     if (!resolverVoz(b.locucion.voz, catalogo)) throw new Fallo(2, "voz", `voz fuera del catálogo del medio: ${b.locucion.voz}`);
     const texto = textoDe(b);
+    const ficha = resolverVoz(b.locucion.voz, catalogo);
     const { tokens } = normalizarLectura(texto);
     if (tokens.length !== b.palabras.length) throw new Fallo(2, "palabras", `el bloque «${b.id}» tiene palabras con espacios: no se puede tiempar la voz`);
     const previous_text = i > 0 ? hablados[i - 1].slice(-CONTEXTO_VOZ) : "";
     const next_text = i < sb.bloques.length - 1 ? hablados[i + 1].slice(0, CONTEXTO_VOZ) : "";
-    const h = huella({ texto: hablados[i], voz: b.locucion.voz, previous_text, next_text, proveedor: proveedorEfectivo, modelo: process.env.ELEVENLABS_MODELO ?? "eleven_multilingual_v2" });
+    const h = huella({ texto: hablados[i], voz: b.locucion.voz, voz_id: ficha.id, estilo: ESTILO_VOZ, previous_text, next_text, proveedor: proveedorEfectivo, modelo: process.env.ELEVENLABS_MODELO ?? "eleven_multilingual_v2" });
     const wav = join(cacheVoz, `${h}.wav`);
     const meta = join(cacheVoz, `${h}.json`);
-    if (existsSync(wav) && existsSync(meta)) {
-      const m = leerJson(meta);
+    const m = metaVozValido(wav, meta, tokens.length);
+    if (m) {
       salida.set(b.id, { wav, medida: m.palabras, caracteres: m.caracteres, cache: true, proveedor: m.proveedor, huella: h });
       desdeCache++;
       continue;
@@ -227,18 +339,21 @@ const narrar = async (sb, marca, pregrabadas, cacheVoz) => {
     const tmpWav = join(cacheVoz, `${h}.parcial.wav`);
     let r;
     try {
-      r = await locutar({ texto, voz: b.locucion.voz, estilo: ESTILO_VOZ, wav: tmpWav, catalogo, respaldo: null, opciones: { previous_text, next_text } });
+      r = await locutar({ texto, voz: b.locucion.voz, estilo: ESTILO_VOZ, wav: tmpWav, catalogo, respaldo: null, opciones: { previous_text, next_text, clave: CLAVE_ELEVENLABS } });
     } catch (e) {
       rmSync(tmpWav, { force: true });
       throw new Fallo(3, "voz", `bloque «${b.id}»: ${String(e.message ?? e).slice(0, 300)}`);
     }
     renameSync(tmpWav, wav);
     const palabras = r.palabras.map((p) => ({ word: p.word, start: p.start, end: p.end }));
-    writeFileSync(meta, JSON.stringify({ huella: h, bloque: b.id, caracteres: hablados[i].length, duracion: r.duracion, alineacion: r.alineacion, proveedor: r.proveedor, palabras }));
+    // El meta es lo que da por buena la entrada de la caché: se escribe completo (tmp + rename) y después del wav.
+    writeFileSync(`${meta}.tmp`, JSON.stringify({ huella: h, bloque: b.id, caracteres: hablados[i].length, duracion: r.duracion, alineacion: r.alineacion, proveedor: r.proveedor, palabras }));
+    renameSync(`${meta}.tmp`, meta);
     salida.set(b.id, { wav, medida: palabras, caracteres: hablados[i].length, cache: false, proveedor: r.proveedor, huella: h });
     sintetizados++;
+    if (r.proveedor === "elevenlabs") caracteresReales += hablados[i].length;
   }
-  return { porBloque: salida, resumen: { proveedor: proveedorEfectivo, sintetizados, desde_cache: desdeCache } };
+  return { porBloque: salida, resumen: { proveedor: proveedorEfectivo, sintetizados, desde_cache: desdeCache, caracteres_facturados: caracteresReales } };
 };
 
 /** Función creciente que lleva el tiempo del bloque con la voz estimada al del bloque con la voz medida, por tramos entre palabras. */
@@ -302,7 +417,7 @@ const retemparStoryboard = (sb, voz) => {
 // ── Cuadros y codificación ──────────────────────────────────────────────────────────────────────────────────────────
 const nvencDisponible = () => {
   if (process.env.RENDER_LARGO_CODIFICADOR) return process.env.RENDER_LARGO_CODIFICADOR === "h264_nvenc";
-  return spawnSync("ffmpeg", ["-loglevel", "error", "-f", "lavfi", "-i", "color=s=256x256:d=0.2", "-c:v", "h264_nvenc", "-f", "null", "-"]).status === 0;
+  return spawnSync("ffmpeg", ["-loglevel", "error", "-f", "lavfi", "-i", "color=s=256x256:d=0.2", "-c:v", "h264_nvenc", "-f", "null", "-"], { timeout: 60 * 1000, killSignal: "SIGKILL" }).status === 0;
 };
 
 /** Mismos parámetros que render-brief. Sin cuadros B: así los bloques se pegan con `-c copy` sin saltos de tiempo. */
@@ -450,7 +565,7 @@ const construirAudio = ({ tl, musica, eventos, tmp, destino }) => {
   correr("mezcla", "ffmpeg", ["-loglevel", "error", "-y", ...entradas.flat(), "-filter_complex_script", guion, "-map", "[mezcla]", "-t", T.toFixed(3), "-ar", "48000", "-c:a", "pcm_s24le", mezcla]);
 
   // master.sh sube la mezcla a −14 LUFS y, si le toca subir mucho, los golpes se pasan de pico: la mezcla llega ya en −14 y limitada.
-  const medicion = spawnSync("ffmpeg", ["-hide_banner", "-i", mezcla, "-af", "ebur128", "-f", "null", "-"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).stderr;
+  const medicion = spawnSync("ffmpeg", ["-hide_banner", "-i", mezcla, "-af", "ebur128", "-f", "null", "-"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: TOPE_ETAPA_MS, killSignal: "SIGKILL" }).stderr;
   const integrado = Number(medicion.slice(medicion.lastIndexOf("Summary:")).match(/I:\s+(-?[\d.]+) LUFS/)?.[1]);
   if (!Number.isFinite(integrado)) throw new Fallo(4, "limitador", "no se pudo medir la mezcla (¿todo en silencio?)");
   correr("limitador", "ffmpeg", ["-loglevel", "error", "-y", "-i", mezcla, "-af", `volume=${(-14 - integrado).toFixed(2)}dB,alimiter=limit=0.56:level=false:attack=3:release=60`, "-ar", "48000", "-c:a", "pcm_s24le", destino]);
@@ -460,11 +575,24 @@ const construirAudio = ({ tl, musica, eventos, tmp, destino }) => {
 // ── Principal ───────────────────────────────────────────────────────────────────────────────────────────────────────
 const principal = async () => {
   const { sb: sbEntrada, marca } = validarEntrada();
+  if (vozDoble && process.env.RENDER_LARGO_PRUEBA !== "1") throw new Fallo(3, "voz", "la voz doble solo se admite en pruebas (RENDER_LARGO_PRUEBA=1): un video de verdad lleva la voz del medio");
   const salida = resolve(opcion("salida"));
   mkdirSync(salida, { recursive: true });
   const candado = resolve(opcion("candado") ?? process.env.RENDER_LARGO_CANDADO ?? join(dirname(salida), ".render-largo.lock"));
   mkdirSync(dirname(candado), { recursive: true });
-  tomarCandado(candado);
+  const mioCandado = tomarCandado(candado);
+  // El dueño refresca el mtime del candado: sin latido por más de 5 min, otro render lo da por huérfano.
+  // Lo hace un proceso aparte: el render se queda minutos en llamadas síncronas (ffmpeg) y un setInterval propio no correría.
+  const latido = spawn(process.execPath, ["-e", CODIGO_LATIDO, candado, String(process.pid), mioCandado.token, String(LATIDO_MS)], { stdio: "ignore" });
+  latido.unref();
+  const alSenal = (senal, salidaCodigo) => process.once(senal, () => {
+    latido.kill();
+    soltarCandado(candado, mioCandado);
+    process.exit(salidaCodigo);
+  });
+  alSenal("SIGTERM", 143);
+  alSenal("SIGINT", 130);
+  try {
   try {
     os.setPriority(0, 15);
   } catch {
@@ -478,14 +606,19 @@ const principal = async () => {
   // Todo temporal (webpack, Chrome, mktemp de master.sh) al disco de datos: / está casi lleno.
   Object.assign(process.env, { TMPDIR: tmp, TMP: tmp, TEMP: tmp, XDG_CACHE_HOME: join(tmp, "cache"), XDG_CONFIG_HOME: join(tmp, "config") });
 
-  try {
+    const rutas = { video: join(salida, "video.mp4"), still: join(salida, "still.jpg"), hoja: join(salida, "hoja.jpg"), tiras: join(salida, "tiras"), informe_json: join(salida, "informe.json") };
+    const tarifaCruda = process.env.ELEVENLABS_USD_POR_CARACTER;
+    const tarifa = tarifaCruda === undefined ? TARIFA_POR_DEFECTO : tarifaCruda.trim() === "" ? NaN : Number(tarifaCruda);
+    if (!Number.isFinite(tarifa) || tarifa < 0) throw new Fallo(4, "costo", `ELEVENLABS_USD_POR_CARACTER tiene que ser un número de dólares por carácter, no «${tarifaCruda}»`);
     const rutaEstado = join(salida, "estado.json");
     let estado = null;
     try {
       estado = leerJson(rutaEstado);
     } catch {
-      /* sin estado: render nuevo */
+      estado = null; // sin estado o corrupto: render nuevo (la voz de cache-voz se aprovecha igual)
     }
+    const estadoSano = estado && typeof estado === "object" && estado.bloques && typeof estado.bloques === "object" && !Array.isArray(estado.bloques) && estado.tiempos_s && typeof estado.tiempos_s === "object";
+    if (!estadoSano) estado = null;
     const codificador = nvencDisponible() ? "h264_nvenc" : "libx264";
     const codigo = createHash("sha256")
       .update(readdirSync(join(studio, "src/compositions/noticiero")).sort().map((f) => readFileSync(join(studio, "src/compositions/noticiero", f))).join("\n"))
@@ -494,6 +627,7 @@ const principal = async () => {
     if (!estado || estado.version !== 1 || estado.id !== sbEntrada.id || estado.codificador !== codificador || estado.codigo !== codigo) {
       estado = { version: 1, id: sbEntrada.id, codificador, codigo, bloques: {}, tiempos_s: {}, terminado: false };
     }
+    const eraTerminado = estado.terminado === true;
     estado.terminado = false;
     const guardar = () => {
       writeFileSync(`${rutaEstado}.tmp`, JSON.stringify(estado, null, 2));
@@ -540,9 +674,21 @@ const principal = async () => {
         fuentes: parseado.fuentes.filter((f) => r.bloque.planos.some((p) => p.fuente === f.id)).map((f) => ({ id: f.id, medio: f.medio, titulo: f.titulo })),
       });
     };
-    const sello = huella({ bloques: tl.bloques.map((r) => huellaBloque(r)), voz: tl.bloques.map((r) => voz.porBloque.get(r.bloque.id)?.huella ?? null) });
+    const sellar = (f) => {
+      const st = statSync(f);
+      return `${st.size}:${Math.round(st.mtimeMs)}`;
+    };
+    // El sello cubre lo que entra al video sin pasar por los bloques: la voz (huella y archivo), las camas y las cortinas.
+    const sello = huella({
+      bloques: tl.bloques.map((r) => huellaBloque(r)),
+      voz: tl.bloques.map((r) => [voz.porBloque.get(r.bloque.id)?.huella ?? null, r.voz ? sellar(r.voz.wav) : null]),
+      musica: [...musica.entries()].sort().map(([id, e]) => [id, sellar(e.ruta)]),
+      cortinas: tl.bloques.map((r) => r.bloque.cortina),
+    });
     const caracteres = [...voz.porBloque.values()].reduce((n, v) => n + v.caracteres, 0);
-    const costo = redondea([...voz.porBloque.values()].filter((v) => v.proveedor === "elevenlabs").reduce((n, v) => n + v.caracteres * USD_POR_CARACTER, 0), 4);
+    const costoTotal = redondea([...voz.porBloque.values()].filter((v) => v.proveedor === "elevenlabs").reduce((n, v) => n + v.caracteres * tarifa, 0), 4);
+    const costo = redondea(voz.resumen.caracteres_facturados * tarifa, 4);
+    if (!Number.isFinite(costo) || !Number.isFinite(costoTotal)) throw new Fallo(4, "costo", "el costo de la voz no es un número");
 
     // Un render ya terminado y sin cambios no se rehace.
     if (estado.terminado_con === sello && existsSync(join(salida, "video.mp4")) && existsSync(join(salida, "informe.json"))) {
@@ -550,8 +696,10 @@ const principal = async () => {
       estado.terminado = true;
       guardar();
       rmSync(trabajo, { recursive: true, force: true });
-      return { ok: true, ...previo, voz: { ...previo.voz, ...voz.resumen }, bloques_reutilizados: tl.bloques.map((r) => r.bloque.id), bloques_renderizados: [] };
+      return { ok: true, ...rutas, ...previo, costo_usd: costo, voz: { ...previo.voz, ...voz.resumen }, voz_proveedor: voz.resumen.proveedor, bloques_reutilizados: tl.bloques.map((r) => r.bloque.id), bloques_renderizados: [] };
     }
+    // Un render nuevo sobre una carpeta ya terminada no hereda los tiempos del anterior.
+    if (eraTerminado) estado.tiempos_s = {};
 
     const pendientes = tl.bloques.filter((r) => {
       const e = estado.bloques[r.bloque.id];
@@ -574,7 +722,7 @@ const principal = async () => {
         const remotion = require("@remotion/renderer");
         renderFrames = remotion.renderFrames;
         await medir("lint", async () => {
-          const r = spawnSync(process.execPath, [join(root, "scripts/lint-motion.mjs")], { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+          const r = spawnSync(process.execPath, [join(root, "scripts/lint-motion.mjs")], { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 10 * 60 * 1000, killSignal: "SIGKILL" });
           if (r.status !== 0) throw new Fallo(4, "lint-motion", `${r.stdout}${r.stderr}`.slice(-4000));
         });
         serveUrl = await medir("bundle", () => bundle({ entryPoint: join(studio, "src/index.ts"), onProgress: () => {}, outDir: join(trabajo, "bundle") }));
@@ -704,9 +852,11 @@ const principal = async () => {
         duracion_s: redondea(r.dur_s, 2),
         caracteres_voz: voz.porBloque.get(r.bloque.id)?.caracteres ?? 0,
         voz_desde_cache: voz.porBloque.get(r.bloque.id)?.cache ?? false,
+        voz_huella: voz.porBloque.get(r.bloque.id)?.huella ?? null,
       })),
       caracteres_voz: caracteres,
-      costo_usd: costo,
+      costo_usd: costo, // lo gastado en esta corrida; el de toda la voz del video va aparte
+      costo_total_usd: costoTotal,
       render_s: renderS,
       minutos_render_por_minuto: redondea(renderS / duracion, 2),
       lufs,
@@ -720,6 +870,7 @@ const principal = async () => {
         audio: sondaCruda.streams.find((s) => s.codec_type === "audio")?.codec_name ?? null,
       },
       voz: voz.resumen,
+      voz_proveedor: voz.resumen.proveedor,
       audio: detalleAudio,
       tiempos_s: estado.tiempos_s,
       master: master.trim().split("\n"),
@@ -731,17 +882,14 @@ const principal = async () => {
     rmSync(trabajo, { recursive: true, force: true });
     return {
       ok: true,
-      video: join(salida, "video.mp4"),
-      still: join(salida, "still.jpg"),
-      hoja: join(salida, "hoja.jpg"),
-      tiras: join(salida, "tiras"),
-      informe_json: join(salida, "informe.json"),
+      ...rutas,
       ...informe,
       bloques_reutilizados: reutilizados,
       bloques_renderizados: renderizados,
     };
   } finally {
-    rmSync(candado, { force: true });
+    latido.kill();
+    soltarCandado(candado, mioCandado);
   }
 };
 
@@ -752,6 +900,6 @@ try {
   console.log(JSON.stringify(r));
 } catch (e) {
   const codigo = e instanceof Fallo ? e.codigo : 4;
-  console.log(JSON.stringify({ ok: false, codigo, etapa: e.etapa ?? "interno", detalle: e.detalle ?? String(e?.stack ?? e) }));
+  console.log(JSON.stringify({ ok: false, codigo, etapa: e.etapa ?? "interno", detalle: e.detalle ?? String(e?.stack ?? e), ...(vozDoble ? { voz_proveedor: "doble" } : {}) }));
   process.exit(codigo);
 }

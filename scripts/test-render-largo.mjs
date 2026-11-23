@@ -10,9 +10,9 @@
  *                                                         de video. Correr dentro de la imagen de render (podman).
  *                                                         [--dir <carpeta de trabajo>]  [--repeticiones <n>]
  */
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import os, { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PROVEEDORES } from "./voz/proveedor.mjs";
@@ -58,6 +58,7 @@ const armar = (repeticiones = 1) => {
 const ENV_LIMPIO = { ...process.env };
 delete ENV_LIMPIO.ELEVENLABS_API_KEY; // las pruebas no tienen llave: si algo intentara llamar al servicio real, fallaría
 delete ENV_LIMPIO.RENDER_LARGO_FALLAR_EN;
+ENV_LIMPIO.RENDER_LARGO_PRUEBA = "1"; // la voz doble solo se admite en pruebas
 const correr = (args, env = {}) => {
   const r = spawnSync(process.execPath, [script, ...args], { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024, env: { ...ENV_LIMPIO, ...env } });
   const ultima = r.stdout.trim().split("\n").pop() ?? "";
@@ -146,21 +147,55 @@ const CAJAS = ["apertura", "resultados", "contexto", "resumen", "cierre"];
   prueba("MM-03 · un --medio que no es el del storyboard sale con 2", otroMedio.codigo === 2, otroMedio.stdout + otroMedio.stderr);
 }
 
-// MM-03 · código 75: otro render en curso. El candado es de un proceso vivo (este) y reciente.
+// MM-03 · código 75: otro render en curso. El candado trae host, pid y hora, y el dueño lo refresca (latido).
 {
   const salida = join(trabajo, "s-candado");
   const candado = join(trabajo, ".render-largo.lock");
-  writeFileSync(candado, String(process.pid));
+  const dueno = (extra = {}) => JSON.stringify({ host: os.hostname(), pid: process.pid, t: Date.now(), token: "ajeno", ...extra });
+  const antes = (ms) => {
+    const d = new Date(Date.now() - ms);
+    utimesSync(candado, d, d);
+  };
+  writeFileSync(candado, dueno());
   const r = correr([ruta, "--salida", salida, "--voz-doble"], RAPIDO);
   prueba("MM-03 · con el candado tomado sale con 75", r.codigo === 75 && r.json?.codigo === 75, r.stdout + r.stderr);
-  prueba("MM-03 · el 75 no toca el candado del otro render", existsSync(candado) && readFileSync(candado, "utf8") === String(process.pid));
+  prueba("MM-03 · el 75 no toca el candado del otro render", existsSync(candado) && JSON.parse(readFileSync(candado, "utf8")).token === "ajeno");
   prueba("MM-03 · el 75 no empieza a renderizar", !existsSync(join(salida, "estado.json")));
-  // Un candado de más de 4 h es de un render que murió colgado: se retoma. Es también la corrida completa de las demás pruebas.
-  const viejo = new Date(Date.now() - 5 * 3600 * 1000);
-  utimesSync(candado, viejo, viejo);
+  // Otro contenedor: su pid no se puede mirar. Con latido reciente, está vivo aunque el pid no exista aquí.
+  writeFileSync(candado, dueno({ host: "otro-contenedor", pid: 999999 }));
+  const otroHost = correr([ruta, "--salida", salida, "--voz-doble"], RAPIDO);
+  prueba("MM-03 · el candado de otro contenedor con latido reciente sale con 75", otroHost.codigo === 75, otroHost.stdout + otroHost.stderr);
+  // Sin latido hace más de 5 min es huérfano; las 4 h son el tope aunque haya latido.
+  writeFileSync(candado, dueno({ host: "otro-contenedor", pid: 999999 }));
+  antes(6 * 60 * 1000);
+  const huerfano = correr([ruta, "--salida", join(trabajo, "s-huerfano"), "--voz-doble"], RAPIDO);
+  prueba("MM-03 · un candado sin latido hace más de 5 min es huérfano y se retoma", huerfano.codigo === 0, huerfano.stdout.slice(-800) + huerfano.stderr.slice(-800));
+  writeFileSync(candado, dueno({ t: Date.now() - 5 * 3600 * 1000 }));
   var corrida = correr([ruta, "--salida", salida, "--voz-doble"], RAPIDO);
-  prueba("MM-03 · un candado de más de 4 h se retoma y el render sale con 0", corrida.codigo === 0, corrida.stdout.slice(-1500) + corrida.stderr.slice(-1500));
+  prueba("MM-03 · un candado de más de 4 h se retoma aunque tenga latido, y el render sale con 0", corrida.codigo === 0, corrida.stdout.slice(-1500) + corrida.stderr.slice(-1500));
   prueba("MM-03 · al terminar suelta el candado", !existsSync(candado));
+  // Un candado de otro dueño no se borra al terminar (la carrera de «soltar»): el render suelta solo el suyo.
+  writeFileSync(candado, dueno({ host: "otro-contenedor", pid: 999999, t: Date.now() - 5 * 3600 * 1000 }));
+  const sinCarrera = correr([ruta, "--salida", join(trabajo, "s-huerfano"), "--voz-doble"], RAPIDO);
+  prueba("MM-03 · tras retomar un candado viejo, el render suelta solo el suyo", sinCarrera.codigo === 0 && !existsSync(candado), sinCarrera.stdout.slice(-500));
+  // Latido: mientras renderiza, el candado se refresca.
+  const hijo = spawn(process.execPath, [script, ruta, "--salida", join(trabajo, "s-latido"), "--voz-doble"], { cwd: root, env: { ...ENV_LIMPIO, ...RAPIDO, RENDER_LARGO_LATIDO_MS: "300" }, stdio: "ignore" });
+  const cerrado = new Promise((res) => hijo.on("close", res));
+  const marcas = new Set();
+  let vivo = true;
+  cerrado.then(() => (vivo = false));
+  while (vivo && marcas.size < 3) {
+    await new Promise((res) => setTimeout(res, 200));
+    try {
+      marcas.add(statSync(candado).mtimeMs);
+    } catch {
+      /* aún no existe o ya se soltó */
+    }
+  }
+  hijo.kill("SIGTERM");
+  await cerrado;
+  prueba("MM-03 · el candado se refresca mientras el render corre (latido)", marcas.size >= 2, [...marcas].join());
+  prueba("MM-03 · con SIGTERM el render suelta su candado", !existsSync(candado));
 }
 
 // MM-03 · salida completa.
@@ -226,6 +261,54 @@ if (corrida.codigo === 0) {
   // Un render ya terminado no se rehace.
   const igual = correr([ruta, "--salida", salida, "--voz-doble"], RAPIDO);
   prueba("MM-03 · correr de nuevo un render terminado sale con 0 sin renderizar nada", igual.codigo === 0 && igual.json?.bloques_renderizados?.length === 0, igual.stdout.slice(-800));
+  prueba(
+    "MM-03 · el render terminado y sin cambios devuelve las mismas rutas que uno nuevo",
+    igual.json?.video === video && igual.json?.still === join(salida, "still.jpg") && igual.json?.hoja === join(salida, "hoja.jpg") && igual.json?.tiras === join(salida, "tiras") && igual.json?.informe_json === join(salida, "informe.json") && existsSync(igual.json.video),
+    JSON.stringify(Object.keys(igual.json ?? {})),
+  );
+  prueba("MM-03 · la voz doble se declara en el primer nivel del JSON", igual.json?.voz_proveedor === "doble" && retoma.json?.voz_proveedor === "doble");
+}
+
+// MM-03 · estado.json corrupto y meta de voz corrupto: se tratan como si no hubiera nada, no como un fallo.
+if (corrida.codigo === 0) {
+  writeFileSync(join(salidaA, "estado.json"), "{ esto no es json");
+  const sinEstado = correr([ruta, "--salida", salidaA, "--voz-doble"], RAPIDO);
+  prueba("MM-03 · un estado.json corrupto no tumba el render: empieza de nuevo y sale con 0", sinEstado.codigo === 0 && sinEstado.json?.bloques_renderizados?.length === 5, sinEstado.stdout.slice(-800) + sinEstado.stderr.slice(-800));
+  const huellas = leer(join(salidaA, "informe.json")).bloques.map((b) => b.voz_huella);
+  writeFileSync(join(salidaA, "cache-voz", `${huellas[2]}.json`), "{ truncado");
+  writeFileSync(join(salidaA, "cache-voz", `${huellas[3]}.json`), JSON.stringify({ caracteres: 10, palabras: [] }));
+  const metaMala = correr([ruta, "--salida", salidaA, "--voz-doble"], RAPIDO);
+  prueba("MM-03 · un meta de voz corrupto o con otro número de palabras es un cache miss", metaMala.codigo === 0 && metaMala.json?.voz?.sintetizados === 2 && metaMala.json?.voz?.desde_cache === 3, JSON.stringify(metaMala.json?.voz) + metaMala.stderr.slice(-500));
+  prueba("MM-03 · el meta de voz se vuelve a escribir completo", leer(join(salidaA, "cache-voz", `${huellas[3]}.json`)).palabras.length > 5);
+}
+
+// MM-03 · la llave de ElevenLabs no llega a los hijos ni queda en ninguna salida.
+{
+  const llave = "sk-llave-secreta-de-prueba-123";
+  const salida = join(trabajo, "s-llave");
+  const r = correr([ruta, "--salida", salida, "--voz-doble"], { ...RAPIDO, ELEVENLABS_API_KEY: llave });
+  const archivos = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? archivos(join(d, e.name)) : [join(d, e.name)]));
+  const huecos = archivos(salida).filter((f) => readFileSync(f).includes(llave));
+  prueba("MM-03 · la llave no aparece en la salida, el estado, el informe ni en stdout o stderr", r.codigo === 0 && huecos.length === 0 && !r.stdout.includes(llave) && !r.stderr.includes(llave), `${r.codigo} ${huecos.join()}`);
+}
+
+// MM-03 · la voz doble solo se admite en pruebas; flags mal escritas y variables inválidas.
+{
+  const sinPrueba = correr([ruta, "--salida", join(trabajo, "s-sinprueba"), "--voz-doble"], { ...RAPIDO, RENDER_LARGO_PRUEBA: "" });
+  prueba("MM-03 · fuera de pruebas la voz doble sale con 3 y lo declara", sinPrueba.codigo === 3 && sinPrueba.json?.voz_proveedor === "doble", sinPrueba.stdout + sinPrueba.stderr);
+  const valorFlag = correr([ruta, "--salida", "--voz-doble"], RAPIDO);
+  prueba("MM-03 · un valor de flag que empieza con -- se rechaza con 2", valorFlag.codigo === 2, valorFlag.stdout + valorFlag.stderr);
+  const conc = correr([ruta, "--salida", join(trabajo, "s-conc"), "--voz-doble", "--concurrencia", "0"], RAPIDO);
+  prueba("MM-03 · una concurrencia inválida se rechaza con 2", conc.codigo === 2, conc.stdout + conc.stderr);
+  const tarifa = correr([ruta, "--salida", join(trabajo, "s-tarifa"), "--voz-doble"], { ...RAPIDO, ELEVENLABS_USD_POR_CARACTER: "mucho" });
+  prueba("MM-03 · una tarifa que no es número se rechaza y el costo nunca sale NaN", tarifa.codigo === 4 && tarifa.json?.etapa === "costo", tarifa.stdout + tarifa.stderr);
+}
+
+// YT-T07 · el ejemplo de 60 s usa música que existe en el banco.
+{
+  const banco = new Map(leer(join(root, "scripts/musica/musica.json")).entradas.map((e) => [e.id, e.tipo]));
+  const sb = ejemplo();
+  prueba("MM-03 · el ejemplo de 60 s usa camas y cortinas del banco real", sb.bloques.every((b) => (!b.musica || banco.get(b.musica.id) === "cama") && (!b.cortina || banco.get(b.cortina) === "cortina")));
 }
 
 // MM-03 · el cuerpo que va a ElevenLabs lleva previous_text y next_text. Sin red: un fetch de mentira.
