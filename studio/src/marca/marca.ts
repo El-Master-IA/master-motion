@@ -24,7 +24,8 @@ const medio = (() => {
 })();
 
 const FUENTES_MEDIO: Record<string, () => string> = {
-  Archivo: () => cargarArchivo("normal", { weights: ["500", "700", "800"], subsets: ["latin", "latin-ext"] }).fontFamily,
+  // Todos los pesos que usan los presets: si falta uno, el navegador sintetiza otro y la medida de los textos ya no calza.
+  Archivo: () => cargarArchivo("normal", { weights: ["400", "500", "600", "700", "800"], subsets: ["latin", "latin-ext"] }).fontFamily,
 };
 
 export const marca = {

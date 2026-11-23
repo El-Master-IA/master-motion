@@ -1,8 +1,9 @@
 import { z } from "zod";
+import { CAJAS, FUENTES_ESTUDIO, FUENTES_POR_MEDIO, ajustarA, anchoEjeGrafico, formatoCifra, unidadAparte } from "./medida.ts";
 
 /**
  * Contrato de `NoticieroYouTube`: el video noticioso 1920x1080 a 30 fps por bloques (D-035, MM-02).
- * Sin imports relativos a propósito: `scripts/test-noticiero.mjs` y el ejecutor lo cargan directo con Node, y
+ * El único import relativo es `medida.ts`, con su extensión: `scripts/test-noticiero.mjs` y el ejecutor lo cargan directo con Node, y
  * `schemas/storyboard-noticiero.schema.json` sale de aquí (`node scripts/test-noticiero.mjs --escribir-esquema`).
  *
  * Un video son bloques (apertura, nota, contexto, resumen, cierre). Cada bloque trae su locución con el tiempo de
@@ -35,6 +36,16 @@ export const MEDIOS_REGISTRADOS = ["ecn"] as const;
 export const TIPOS_BLOQUE = ["apertura", "nota", "contexto", "resumen", "cierre"] as const;
 export const TIPOS_PLANO = ["broll_video", "foto_kenburns", "captura", "cifra", "grafico", "mapa", "frase", "rotulo"] as const;
 export const ESTILOS_ROTULO = ["nombre", "frase", "titulo_episodio", "cierre"] as const;
+/**
+ * Cómo entra un plano sobre el anterior. `auto` elige por el bloque y la posición del plano (la mayoría corte, algunos
+ * empuje o máscara, nunca dos iguales seguidos que no sean corte): variado y sobrio, y siempre el mismo para el mismo storyboard.
+ */
+export const TRANSICIONES = ["auto", "corte", "empuje", "mascara"] as const;
+/**
+ * Cómo se encuadra una foto. `contener` la muestra entera con margen sobre una copia desenfocada de sí misma (logos, imágenes
+ * de fondo plano, verticales); `cubrir` llena el cuadro. `auto` lo decide el ejecutor mirando la imagen (ver render-largo).
+ */
+export const ENCUADRES = ["auto", "cubrir", "contener"] as const;
 
 /**
  * Lista cerrada de prefijos y sufijos de cifra y de unidades de gráfico. Cada una dice su factor, si es porcentaje, qué tiene
@@ -114,6 +125,7 @@ const comunRecurso = {
   archivo: zArchivo,
   /** Qué muestra, en palabras simples. */
   descripcion: texto(200),
+  encuadre: z.enum(ENCUADRES).default("auto"),
 };
 
 /** Un recurso real no entra sin crédito ni licencia del catálogo D-036. */
@@ -165,6 +177,7 @@ export const zLocucion = z.discriminatedUnion("proveedor", [
 const comunPlano = {
   ancla: zAncla,
   dura_s: z.number().min(0.4).max(30),
+  transicion: z.enum(TRANSICIONES).default("auto"),
 };
 
 const zBroll = z.strictObject({
@@ -183,7 +196,7 @@ const zFotoKenburns = z.strictObject({
   tipo: z.literal("foto_kenburns"),
   ...comunPlano,
   recurso: idSeguro,
-  movimiento: z.enum(["acercar", "alejar", "izquierda", "derecha"]).default("acercar"),
+  movimiento: z.enum(["acercar", "alejar", "izquierda", "derecha", "subir", "bajar"]).default("acercar"),
   escala_final: z.number().min(1.03).max(1.2).default(1.08),
 });
 
@@ -289,6 +302,8 @@ export const zCapas = z.strictObject({
   zocalo: z.strictObject({ activo: z.boolean().default(true) }).default({ activo: true }),
   mosca: z.strictObject({ activa: z.boolean().default(true), posicion: z.enum(["arriba-derecha", "arriba-izquierda"]).default("arriba-derecha") }).default({ activa: true, posicion: "arriba-derecha" }),
   subtitulos: z.strictObject({ activos: z.boolean().default(true) }).default({ activos: true }),
+  /** Cortina de marca entre bloques (un barrido del acento con su whoosh). */
+  cortinas: z.strictObject({ activas: z.boolean().default(true) }).default({ activas: true }),
 });
 
 export const zStoryboard = z.strictObject({
@@ -298,7 +313,7 @@ export const zStoryboard = z.strictObject({
   titulo: texto(120),
   fuentes: z.array(zFuente).min(1).max(30),
   recursos: z.array(zRecurso).max(120).default([]),
-  capas: zCapas.default({ zocalo: { activo: true }, mosca: { activa: true, posicion: "arriba-derecha" }, subtitulos: { activos: true } }),
+  capas: zCapas.default({ zocalo: { activo: true }, mosca: { activa: true, posicion: "arriba-derecha" }, subtitulos: { activos: true }, cortinas: { activas: true } }),
   bloques: z.array(zBloque).min(2).max(40),
 });
 
@@ -332,6 +347,93 @@ export const resolver = (s: Storyboard): { bloques: BloqueResuelto[]; total_f: n
     return r;
   });
   return { bloques, total_f: cursor };
+};
+
+/** Duración de un empuje o una máscara entre dos planos, en cuadros. */
+export const TRANSICION_F = 10;
+export type Transicion = Exclude<(typeof TRANSICIONES)[number], "auto">;
+
+const hash = (t: string) => {
+  let h = 2166136261;
+  for (const ch of t) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  // Mezcla final (fmix32 de Murmur3): sin ella, «bloque#1» y «bloque#2» caen casi en el mismo valor.
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+};
+
+/** Transición con que entra el plano `k` del bloque (ver `TRANSICIONES`). */
+export const transicionDe = (bloque: string, k: number, plano: Plano, previa: Transicion): Transicion => {
+  if (plano.transicion !== "auto") return plano.transicion;
+  if (k === 0) return "corte";
+  const x = hash(`${bloque}#${k}`);
+  const elegida: Transicion = x < 0.56 ? "corte" : x < 0.8 ? "empuje" : "mascara";
+  return elegida !== "corte" && elegida === previa ? "corte" : elegida;
+};
+
+/**
+ * Lo que se ve de cada plano. El control admite huecos cortos entre planos (T-01, hasta `huecoMax_s`), pero en pantalla
+ * nunca queda un cuadro vacío: el primer plano arranca con el bloque, cada plano sigue hasta que entra el siguiente y el
+ * último llega al final del bloque. Si el siguiente entra con empuje o máscara, el plano sigue `sale_f` cuadros debajo.
+ */
+export type TramoVisible = PlanoResuelto & { vis_ini_f: number; vis_dur_f: number; entrada: Transicion; entrada_f: number; sale_f: number };
+export const tramosVisibles = (r: BloqueResuelto): TramoVisible[] => {
+  const orden = [...r.planos].sort((a, b) => a.ini_f - b.ini_f);
+  let previa: Transicion = "corte";
+  const tramos = orden.map((p, k) => {
+    const ini = k === 0 ? 0 : p.ini_f;
+    const fin = k === orden.length - 1 ? r.dur_f : orden[k + 1]!.ini_f;
+    const vis_dur_f = Math.max(1, fin - ini);
+    const entrada = transicionDe(r.bloque.id, k, p.plano, previa);
+    previa = entrada;
+    const entrada_f = entrada === "corte" ? 0 : Math.min(TRANSICION_F, Math.floor(vis_dur_f / 2));
+    return { ...p, vis_ini_f: ini, vis_dur_f, entrada: entrada_f ? entrada : ("corte" as Transicion), entrada_f, sale_f: 0 };
+  });
+  tramos.forEach((t, k) => {
+    const sig = tramos[k + 1];
+    if (sig) t.sale_f = sig.entrada_f;
+  });
+  return tramos;
+};
+
+/** Subtítulos por frases de hasta 7 palabras (o hasta un signo de cierre). Lo usan la composición y el control (P-02). */
+export const trozosSubtitulo = (palabras: { texto: string }[]) => {
+  const salida: { desde: number; hasta: number }[] = [];
+  let desde = 0;
+  palabras.forEach((p, i) => {
+    if (i - desde + 1 >= 7 || /[.:;?!]$/.test(p.texto) || i === palabras.length - 1) {
+      salida.push({ desde, hasta: i });
+      desde = i + 1;
+    }
+  });
+  return salida;
+};
+
+/** Textos con caja de un plano, para el control P-02: [caja, texto, ancho propio]. */
+const textosDePlano = (p: Plano, fuentes: Map<string, Fuente>): [keyof typeof CAJAS, string, number?][] => {
+  const conFuente = (id: string): [keyof typeof CAJAS, string][] => (fuentes.has(id) ? [["fuente", `Fuente: ${fuentes.get(id)!.medio}`]] : []);
+  switch (p.tipo) {
+    case "cifra": {
+      const aparte = unidadAparte(p.sufijo);
+      const numero = `${p.prefijo}${formatoCifra(p.valor, p.decimales)}${aparte ? "" : p.sufijo}`;
+      return [["cifraNumero", numero], ...(aparte ? [["cifraUnidad", p.sufijo.trim()] as [keyof typeof CAJAS, string]] : []), ["cifraEtiqueta", p.etiqueta], ...conFuente(p.fuente)];
+    }
+    case "grafico":
+      return [["graficoTitulo", p.titulo], ...p.serie.map((pt) => ["graficoEje", pt.x, anchoEjeGrafico(p.serie.length)] as [keyof typeof CAJAS, string, number]), ...conFuente(p.fuente)];
+    case "mapa":
+      return [["mapaTitulo", p.titulo], ...conFuente(p.fuente)];
+    case "frase":
+      return [["cita", p.texto], ...conFuente(p.fuente)];
+    case "captura":
+      return [];
+    case "rotulo":
+      return [[p.estilo === "nombre" ? "rotuloNombre" : p.estilo === "frase" ? "rotuloFrase" : p.estilo === "titulo_episodio" ? "tituloEpisodio" : "cierreLlamado", p.texto]];
+    default:
+      return [];
+  }
 };
 
 /**
@@ -679,6 +781,25 @@ export const validar = (s: Storyboard): Hallazgo[] => {
     if (b.zocalo) {
       ancla(b.zocalo.ancla, `${dondeB}, zócalo`);
       cifrasLibres(`${b.zocalo.texto} ${b.zocalo.detalle}`, `${dondeB}, zócalo`, b.id);
+    }
+
+    // P-02: todo texto con caja cabe en su caja (y en la zona segura) con un tamaño de letra entre el de diseño y el mínimo.
+    const letras = FUENTES_POR_MEDIO[s.medio] ?? FUENTES_ESTUDIO;
+    const revisarTexto = (caja: keyof typeof CAJAS, t: string, que: string, ancho?: number) => {
+      if (!t.trim()) return;
+      if (!ajustarA(caja, t, letras, ancho).cabe) add("P-02", `${que}: «${t.slice(0, 60)}» no cabe en su caja (${caja}) ni con letra de ${CAJAS[caja].minimo} px; acórtalo.`, b.id);
+    };
+    b.planos.forEach((p, i) => {
+      for (const [caja, t, ancho] of textosDePlano(p, fuentes)) revisarTexto(caja, t, `${dondeB}, plano ${i + 1} (${p.tipo})`, ancho);
+    });
+    if (b.zocalo) {
+      revisarTexto("zocaloTexto", b.zocalo.texto, `${dondeB}, zócalo`);
+      revisarTexto("zocaloDetalle", b.zocalo.detalle, `${dondeB}, zócalo (detalle)`);
+    }
+    if (s.capas.subtitulos.activos) {
+      for (const g of trozosSubtitulo(palabras)) {
+        revisarTexto("subtitulo", palabras.slice(g.desde, g.hasta + 1).map((p) => p.texto).join(" "), `${dondeB}, subtítulo`);
+      }
     }
 
     // Más de 1,5 s sin ningún plano: desde el inicio del bloque hasta su final (no solo hasta que la voz termina).

@@ -55,7 +55,7 @@ const LOCK_MAX_MS = 4 * 60 * 60 * 1000; // tope duro: un candado tomado hace má
 const LOCK_ORFANO_MS = 5 * 60 * 1000; // sin latido en 5 min, el dueño ya no está
 const LATIDO_MS = Number(process.env.RENDER_LARGO_LATIDO_MS ?? 60 * 1000);
 const TOPE_ETAPA_MS = 30 * 60 * 1000; // ninguna llamada a ffmpeg, ffprobe o bash se queda colgada más que esto
-const RENDER_VERSION = 1; // súbela si cambia algo del render que no está en el código de la composición
+const RENDER_VERSION = 2; // súbela si cambia algo del render que no está en el código de la composición
 const CONTEXTO_VOZ = 250; // caracteres de los bloques vecinos que van como previous_text y next_text
 const ESTILO_VOZ = "sobrio";
 const TARIFA_POR_DEFECTO = 0.0003; // US$ 0,30 por 1000 caracteres
@@ -63,7 +63,11 @@ const TARIFA_POR_DEFECTO = 0.0003; // US$ 0,30 por 1000 caracteres
 const VOZ_LUFS = -15; // la voz de cada bloque antes del master
 const CORTINA_DB_BAJO_VOZ = 6;
 const EMPALME_S = 1.5; // crossfade entre dos camas distintas
-const SFX_MAX_POR_MIN = 3; // sfx_por_min.max
+// Efectos por minuto. La hoja de estilo medida pedía 3; Alexander pidió más efectos (2026-11-23): sutiles, uno por gesto
+// (cifra, zócalo, transición, gráfico, cortina, cierre). Si en un minuto hay más, quedan los de más peso.
+const SFX_MAX_POR_MIN = 12;
+// Ducking de los efectos contra la voz: más suave que el de la cama, para que el golpe se oiga pero no tape una palabra.
+const SFX_DUCK = "sidechaincompress=threshold=0.04:ratio=3:attack=5:release=180";
 const PRIORIDAD_SFX = ["hit", "riser", "whoosh.long", "bell", "whoosh.short", "glitch", "snap", "land", "pop", "click", "tick"];
 
 class Fallo extends Error {
@@ -264,6 +268,29 @@ const resolverRecursos = (sb) => {
   return { recursos, pregrabadas };
 };
 
+/**
+ * Encuadre de una foto en `auto`. `contener` (se ve entera, como tarjeta) si es un logo o una imagen de fondo plano (el
+ * borde, reducido a 32x18, es de un solo color) o si es vertical o casi cuadrada (al llenar el cuadro se cortaría la
+ * cabeza o el texto); si no, `cubrir`. Si no se puede leer la imagen, `cubrir`.
+ */
+const encuadreAuto = (ruta) => {
+  const sonda = spawnSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", ruta], { encoding: "utf8", timeout: 60 * 1000, killSignal: "SIGKILL" });
+  const [w, h] = (sonda.stdout ?? "").trim().split(",").map(Number);
+  if (sonda.status !== 0 || !(w > 0 && h > 0)) return "cubrir";
+  if (w / h < 1.3) return "contener";
+  const W = 32;
+  const H = 18;
+  const r = spawnSync("ffmpeg", ["-loglevel", "error", "-i", ruta, "-frames:v", "1", "-vf", `scale=${W}:${H}:flags=area,format=rgb24`, "-f", "rawvideo", "-"], { maxBuffer: 1 << 20, timeout: 60 * 1000, killSignal: "SIGKILL" });
+  if (r.status !== 0 || r.stdout.length < W * H * 3) return "cubrir";
+  const px = (x, y) => [0, 1, 2].map((c) => r.stdout[(y * W + x) * 3 + c]);
+  const borde = [];
+  for (let x = 0; x < W; x++) borde.push(px(x, 0), px(x, H - 1));
+  for (let y = 1; y < H - 1; y++) borde.push(px(0, y), px(W - 1, y));
+  const media = [0, 1, 2].map((c) => borde.reduce((n, p) => n + p[c], 0) / borde.length);
+  const desvio = Math.sqrt(borde.reduce((n, p) => n + [0, 1, 2].reduce((m, c) => m + (p[c] - media[c]) ** 2, 0) / 3, 0) / borde.length);
+  return desvio < 6 ? "contener" : "cubrir";
+};
+
 const bancoMusica = () => {
   const m = leerJson(join(root, "scripts/musica/musica.json"));
   return new Map(m.entradas.map((e) => [e.id, e]));
@@ -404,7 +431,7 @@ const cues = (eventosPorBloque) => {
     for (const e of eventos.filter((x) => x.kind === "sfx")) {
       const id = e.sound || paleta.roles[e.role];
       if (!id || !db.has(id)) continue;
-      todos.push({ role: e.role, t: e.start / FPS, s: db.get(id), nivel: (paleta.niveles_db[e.role] ?? -12) + (e.gain ?? 0) });
+      todos.push({ role: e.role, id, t: e.start / FPS, s: db.get(id), nivel: (paleta.niveles_db[e.role] ?? -12) + (e.gain ?? 0) });
     }
   }
   // sfx_por_min: como mucho 3 por minuto, los de más peso primero.
@@ -476,15 +503,17 @@ const construirAudio = ({ tl, musica, eventos, tmp, destino }) => {
     bus.push(`[m${bus.length}]`);
   }
 
+  const efectos = cues(eventos);
+  // La voz se reparte: una va a la mezcla y las otras manejan el ducking de la cama y el de los efectos.
+  const ramas = ["[voz]", ...(bus.length ? ["[vozsc]"] : []), ...(efectos.length ? ["[vozsfx]"] : [])];
+  nodos.push(ramas.length > 1 ? `[voz0]asplit=${ramas.length}${ramas.join("")}` : "[voz0]anull[voz]");
   const finales = ["[voz]"];
   if (bus.length) {
-    nodos.push("[voz0]asplit=2[voz][vozsc]");
     nodos.push(`${bus.join("")}amix=inputs=${bus.length}:normalize=0:duration=longest[mus]`);
     nodos.push("[mus][vozsc]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=320[fondo]");
     finales.push("[fondo]");
-  } else nodos.push("[voz0]anull[voz]");
+  }
 
-  const efectos = cues(eventos);
   const sfx = [];
   for (const c of efectos) {
     const i = entrada(join(studio, "public", c.s.file));
@@ -495,7 +524,8 @@ const construirAudio = ({ tl, musica, eventos, tmp, destino }) => {
     sfx.push(`[s${sfx.length}]`);
   }
   if (sfx.length) {
-    nodos.push(`${sfx.join("")}amix=inputs=${sfx.length}:normalize=0:duration=longest[sfx]`);
+    nodos.push(`${sfx.join("")}amix=inputs=${sfx.length}:normalize=0:duration=longest[sfx0]`);
+    nodos.push(`[sfx0][vozsfx]${SFX_DUCK}[sfx]`);
     finales.push("[sfx]");
   }
   nodos.push(`${finales.join("")}amix=inputs=${finales.length}:normalize=0:duration=longest,apad=whole_dur=${T.toFixed(3)},atrim=0:${T.toFixed(3)},asetpts=PTS-STARTPTS[mezcla]`);
@@ -510,7 +540,10 @@ const construirAudio = ({ tl, musica, eventos, tmp, destino }) => {
   const integrado = Number(medicion.slice(medicion.lastIndexOf("Summary:")).match(/I:\s+(-?[\d.]+) LUFS/)?.[1]);
   if (!Number.isFinite(integrado)) throw new Fallo(4, "limitador", "no se pudo medir la mezcla (¿todo en silencio?)");
   correr("limitador", "ffmpeg", ["-loglevel", "error", "-y", "-i", mezcla, "-af", `volume=${(-14 - integrado).toFixed(2)}dB,alimiter=limit=0.56:level=false:attack=3:release=60`, "-ar", "48000", "-c:a", "pcm_s24le", destino]);
-  return { sonidos: efectos.length, camas: pasadas.length, cortinas: tl.bloques.filter((r) => r.bloque.cortina).length };
+  // Cada efecto con su origen y su licencia (vienen de public/sfx-db/index.json): quedan en el informe del render.
+  const usados = new Map();
+  for (const c of efectos) usados.set(c.id, { id: c.id, rol: c.role, veces: (usados.get(c.id)?.veces ?? 0) + 1, licencia: c.s.license, origen: c.s.source });
+  return { sonidos: efectos.length, efectos: [...usados.values()], camas: pasadas.length, cortinas: tl.bloques.filter((r) => r.bloque.cortina).length };
 };
 
 // ── Principal ───────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -583,6 +616,7 @@ const principal = async () => {
       }
     };
     const { recursos, pregrabadas } = resolverRecursos(sbEntrada);
+    for (const r of sbEntrada.recursos) if (r.tipo === "foto" && r.encuadre === "auto") r.encuadre = encuadreAuto(recursos.get(r.id).origen);
     const musica = resolverMusica(sbEntrada);
 
     // Voz: todo el video antes de renderizar, para que una falla de voz no cueste un render.
@@ -673,7 +707,8 @@ const principal = async () => {
           mkdirSync(dirname(destino), { recursive: true });
           cpSync(f.origen, destino);
         }
-        inputProps = { storyboard: parseado, __motionAudit: true };
+        // La marca del medio (colores y fuentes de marca/medios/<medio>.json): sin esto el noticiero salía con la del estudio.
+        inputProps = { storyboard: parseado, marcaMedio: { nombre: marca.nombre, colores: marca.colores, fuentes: marca.fuentes }, __motionAudit: true };
         const seleccionada = await remotion.selectComposition({ serveUrl, id: COMP, inputProps, logLevel: "error" });
         composition = { ...seleccionada, durationInFrames: total_f };
       }

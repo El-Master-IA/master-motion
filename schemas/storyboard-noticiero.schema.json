@@ -94,6 +94,15 @@
                 "minLength": 1,
                 "maxLength": 200
               },
+              "encuadre": {
+                "default": "auto",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "cubrir",
+                  "contener"
+                ]
+              },
               "credito": {
                 "type": "string",
                 "minLength": 3,
@@ -160,6 +169,15 @@
                 "minLength": 1,
                 "maxLength": 200
               },
+              "encuadre": {
+                "default": "auto",
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "cubrir",
+                  "contener"
+                ]
+              },
               "credito": {
                 "type": "string",
                 "minLength": 3,
@@ -215,6 +233,9 @@
         },
         "subtitulos": {
           "activos": true
+        },
+        "cortinas": {
+          "activas": true
         }
       },
       "type": "object",
@@ -261,6 +282,19 @@
           "type": "object",
           "properties": {
             "activos": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "cortinas": {
+          "default": {
+            "activas": true
+          },
+          "type": "object",
+          "properties": {
+            "activas": {
               "default": true,
               "type": "boolean"
             }
@@ -423,6 +457,16 @@
                       "minimum": 0.4,
                       "maximum": 30
                     },
+                    "transicion": {
+                      "default": "auto",
+                      "type": "string",
+                      "enum": [
+                        "auto",
+                        "corte",
+                        "empuje",
+                        "mascara"
+                      ]
+                    },
                     "recurso": {
                       "type": "string",
                       "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
@@ -494,6 +538,16 @@
                       "minimum": 0.4,
                       "maximum": 30
                     },
+                    "transicion": {
+                      "default": "auto",
+                      "type": "string",
+                      "enum": [
+                        "auto",
+                        "corte",
+                        "empuje",
+                        "mascara"
+                      ]
+                    },
                     "recurso": {
                       "type": "string",
                       "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
@@ -505,7 +559,9 @@
                         "acercar",
                         "alejar",
                         "izquierda",
-                        "derecha"
+                        "derecha",
+                        "subir",
+                        "bajar"
                       ]
                     },
                     "escala_final": {
@@ -554,6 +610,16 @@
                       "type": "number",
                       "minimum": 0.4,
                       "maximum": 30
+                    },
+                    "transicion": {
+                      "default": "auto",
+                      "type": "string",
+                      "enum": [
+                        "auto",
+                        "corte",
+                        "empuje",
+                        "mascara"
+                      ]
                     },
                     "recurso": {
                       "type": "string",
@@ -644,6 +710,16 @@
                       "type": "number",
                       "minimum": 0.4,
                       "maximum": 30
+                    },
+                    "transicion": {
+                      "default": "auto",
+                      "type": "string",
+                      "enum": [
+                        "auto",
+                        "corte",
+                        "empuje",
+                        "mascara"
+                      ]
                     },
                     "valor": {
                       "type": "number",
@@ -749,6 +825,16 @@
                       "minimum": 0.4,
                       "maximum": 30
                     },
+                    "transicion": {
+                      "default": "auto",
+                      "type": "string",
+                      "enum": [
+                        "auto",
+                        "corte",
+                        "empuje",
+                        "mascara"
+                      ]
+                    },
                     "titulo": {
                       "type": "string",
                       "minLength": 1,
@@ -850,6 +936,16 @@
                       "type": "number",
                       "minimum": 0.4,
                       "maximum": 30
+                    },
+                    "transicion": {
+                      "default": "auto",
+                      "type": "string",
+                      "enum": [
+                        "auto",
+                        "corte",
+                        "empuje",
+                        "mascara"
+                      ]
                     },
                     "titulo": {
                       "type": "string",
@@ -986,6 +1082,16 @@
                       "minimum": 0.4,
                       "maximum": 30
                     },
+                    "transicion": {
+                      "default": "auto",
+                      "type": "string",
+                      "enum": [
+                        "auto",
+                        "corte",
+                        "empuje",
+                        "mascara"
+                      ]
+                    },
                     "texto": {
                       "type": "string",
                       "minLength": 1,
@@ -1041,6 +1147,16 @@
                       "type": "number",
                       "minimum": 0.4,
                       "maximum": 30
+                    },
+                    "transicion": {
+                      "default": "auto",
+                      "type": "string",
+                      "enum": [
+                        "auto",
+                        "corte",
+                        "empuje",
+                        "mascara"
+                      ]
                     },
                     "estilo": {
                       "type": "string",

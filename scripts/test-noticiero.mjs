@@ -11,7 +11,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LICENCIAS, LIMITES, MEDIOS_REGISTRADOS, PREFIJOS, valoresConUnidad, SUFIJOS, UNIDADES, CREDITOS_MAX, cargarStoryboard, controlar, lecturasCifras, problemasDeCifras, recorteBroll, resolver, zStoryboard } from "../studio/src/compositions/noticiero/esquema.ts";
+import { LICENCIAS, LIMITES, MEDIOS_REGISTRADOS, PREFIJOS, valoresConUnidad, SUFIJOS, UNIDADES, CREDITOS_MAX, cargarStoryboard, controlar, lecturasCifras, problemasDeCifras, recorteBroll, resolver, tramosVisibles, trozosSubtitulo, zStoryboard } from "../studio/src/compositions/noticiero/esquema.ts";
+import { CAJAS, FUENTES_ESTUDIO, FUENTES_POR_MEDIO, ZONA, ajustarA, anchoEjeGrafico, anchoTexto, formatoCifra, letraDe, unidadAparte } from "../studio/src/compositions/noticiero/medida.ts";
+import { SFX_NOTICIERO } from "../studio/src/compositions/noticiero/sonido-noticiero.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const carpeta = join(root, "studio/src/compositions/noticiero");
@@ -405,6 +407,92 @@ prueba("MM-02 · un gráfico con unidad de moneda exige la moneda pegada a cada 
 prueba("MM-02 · « mil millones» no se valida con «billón» en la fuente", !SUFIJOS[" mil millones"].dice.some((re) => re.test("un billón de pesos")) && SUFIJOS[" billones"].dice.some((re) => re.test("un billón de pesos")));
 prueba("MM-02 · la «B» es mil millones con moneda antes o después", ["€ 9 B", "COP 9 B", "US$ 9 B", "9 B €", "9 B COP", "9 B de dólares", "9 B de pesos"].every((x) => sinEscala(x, [9e9]).length === 0 && sinEscala(x, [9]).length === 1) && sinEscala("Vitamina 12 B", [12]).length === 0);
 prueba("MM-02 · la fuente «US$ 9 B» y «9 B €» da 9 mil millones", lecturasCifras("US$ 9 B").has(9e9) && lecturasCifras("9 B €").has(9e9) && !lecturasCifras("Vitamina 12 B").has(1.2e10));
+
+
+// ── Textos dentro de su caja y de la zona segura (P-02) ─────────────────────────────────────────────────────────────
+prueba("P-02 · toda caja de texto queda dentro de la zona segura de 1920x1080", Object.entries(CAJAS).every(([, c]) => c.x >= ZONA.lados && c.x + c.ancho <= ZONA.ancho - ZONA.lados && c.lineas * c.tamano * c.altoLinea <= c.alto + 1 && c.alto <= ZONA.alto - ZONA.arriba - ZONA.abajo));
+prueba("P-02 · las fuentes de ecn en la medida son las de marca/medios/ecn.json", JSON.stringify(FUENTES_POR_MEDIO.ecn) === JSON.stringify({ titulo: leer(join(root, "studio/src/marca/medios/ecn.json")).fuentes.titulo, texto: leer(join(root, "studio/src/marca/medios/ecn.json")).fuentes.texto }));
+const textosFixture = (sb) => {
+  const salida = [];
+  const fuentes = new Map(sb.fuentes.map((f) => [f.id, f]));
+  for (const b of sb.bloques) {
+    for (const p of b.planos) {
+      if (fuentes.has(p.fuente)) salida.push(["fuente", `Fuente: ${fuentes.get(p.fuente).medio}`]);
+      if (p.tipo === "cifra") {
+        const aparte = unidadAparte(p.sufijo);
+        salida.push(["cifraNumero", `${p.prefijo}${formatoCifra(p.valor, p.decimales)}${aparte ? "" : p.sufijo}`], ["cifraEtiqueta", p.etiqueta]);
+        if (aparte) salida.push(["cifraUnidad", p.sufijo.trim()]);
+      }
+      if (p.tipo === "grafico") salida.push(["graficoTitulo", p.titulo], ...p.serie.map((pt) => ["graficoEje", pt.x, anchoEjeGrafico(p.serie.length)]));
+      if (p.tipo === "mapa") salida.push(["mapaTitulo", p.titulo]);
+      if (p.tipo === "frase") salida.push(["cita", p.texto]);
+      if (p.tipo === "rotulo") salida.push([p.estilo === "nombre" ? "rotuloNombre" : p.estilo === "frase" ? "rotuloFrase" : p.estilo === "titulo_episodio" ? "tituloEpisodio" : "cierreLlamado", p.texto]);
+    }
+    if (b.zocalo) salida.push(["zocaloTexto", b.zocalo.texto], ["zocaloDetalle", b.zocalo.detalle]);
+    for (const g of trozosSubtitulo(b.palabras)) salida.push(["subtitulo", b.palabras.slice(g.desde, g.hasta + 1).map((w) => w.texto).join(" ")]);
+  }
+  return salida.filter(([, t]) => t && t.trim());
+};
+/** Cada línea ajustada mide menos que el ancho de su caja y el bloque de líneas cabe en su alto. */
+const fueraDeCaja = (sb, fuentes) =>
+  textosFixture(sb).filter(([nombre, t, ancho]) => {
+    const c = CAJAS[nombre];
+    const a = ajustarA(nombre, t, fuentes, ancho);
+    const letra = letraDe(c, fuentes);
+    return !a.cabe || a.lineas.length > c.lineas || a.lineas.some((l) => anchoTexto(l, letra, a.tamano) > (ancho ?? c.ancho) + 0.5) || a.lineas.length * a.tamano * c.altoLinea > c.alto + 1;
+  });
+const fixtureEcn = leer(join(root, "scripts/fixtures/storyboard-ecn8153.json"));
+for (const [nombre, sb] of [["el ejemplo de 60 s", base()], ["la muestra ecn8153", fixtureEcn]]) {
+  for (const [marca_, fuentes] of [["ecn", FUENTES_POR_MEDIO.ecn], ["el estudio", FUENTES_ESTUDIO]]) {
+    const fuera = fueraDeCaja(sb, fuentes);
+    prueba(`P-02 · ningún texto de ${nombre} se sale de su caja con las fuentes de ${marca_}${fuera.length ? ` (${fuera.map(([n, t]) => `${n}: ${t}`).join(" | ")})` : ""}`, fuera.length === 0);
+  }
+}
+const cifras5200 = fixtureEcn.bloques.flatMap((b) => b.planos).filter((p) => p.tipo === "cifra" && p.valor >= 1000);
+prueba("P-02 · «5.200 millones de US$»: la unidad va en su línea y el número no baja de 200 px", cifras5200.length > 0 && cifras5200.every((p) => unidadAparte(p.sufijo) && ajustarA("cifraNumero", formatoCifra(p.valor, p.decimales), FUENTES_POR_MEDIO.ecn).tamano >= 200));
+prueba("P-02 · una etiqueta en dos líneas no deja una palabra sola abajo", (() => {
+  const a = ajustarA("cifraEtiqueta", "Países de la región con ChatGPT Ads desde el 21 de octubre", FUENTES_POR_MEDIO.ecn, 900);
+  return a.cabe && a.lineas.length === 2 && a.lineas[1].split(" ").length >= 3;
+})());
+prueba("P-02 · un zócalo demasiado largo se rechaza", con((s) => {
+  s.bloques.find((b) => b.zocalo).zocalo.texto = "Comunicado oficial completo de la compañía sobre resultados";
+}).includes("P-02"));
+prueba("P-02 · etiquetas de eje largas en un gráfico de muchos puntos se rechazan", (() => {
+  const s = base();
+  const g = plano(s, "resultados", "grafico");
+  const y = g.serie[0].y;
+  g.serie = Array.from({ length: 12 }, (_, i) => ({ x: `Trimestre largo ${i % 10}`.slice(0, 16), y }));
+  return controlar(s).some((h) => h.id === "P-02" && /graficoEje/.test(h.msg));
+})());
+prueba("P-02 · el ejemplo de 60 s y la muestra ecn8153 pasan P-02", !controlar(base()).some((h) => h.id === "P-02") && !controlar(fixtureEcn).some((h) => h.id === "P-02"));
+
+// ── Sin cuadros vacíos y transiciones ───────────────────────────────────────────────────────────────────────────────
+const cubreTodo = (sb) =>
+  resolver(zStoryboard.parse(sb)).bloques.every((r) => {
+    const t = tramosVisibles(r);
+    return t[0].vis_ini_f === 0 && t.every((x, k) => (k === t.length - 1 ? x.vis_ini_f + x.vis_dur_f === r.dur_f : x.vis_ini_f + x.vis_dur_f === t[k + 1].vis_ini_f));
+  });
+prueba("T-05 · los planos visibles cubren cada bloque de punta a punta (el ejemplo y la muestra)", cubreTodo(base()) && cubreTodo(fixtureEcn));
+prueba("T-05 · un hueco de 1,4 s entre planos no deja la pantalla vacía", (() => {
+  const s = base();
+  const b = s.bloques.find((x) => x.planos.length >= 2);
+  b.planos[0].dura_s = Math.max(0.4, b.planos[0].dura_s - 1.4);
+  return cubreTodo(s);
+})());
+const transiciones = resolver(zStoryboard.parse(fixtureEcn)).bloques.flatMap((r) => tramosVisibles(r).map((t) => t.entrada));
+prueba("T-06 · las transiciones auto mezclan corte, empuje y máscara, con mayoría de cortes", transiciones.filter((t) => t === "corte").length > transiciones.length / 2 && transiciones.includes("empuje") && transiciones.includes("mascara"));
+prueba("T-06 · nunca dos empujes o dos máscaras seguidos en un bloque", resolver(zStoryboard.parse(fixtureEcn)).bloques.every((r) => tramosVisibles(r).every((t, k, a) => k === 0 || t.entrada === "corte" || t.entrada !== a[k - 1].entrada)));
+prueba("T-06 · la transición pedida en el plano manda sobre auto", (() => {
+  const s = base();
+  s.bloques[1].planos[1].transicion = "mascara";
+  return tramosVisibles(resolver(zStoryboard.parse(s)).bloques[1])[1].entrada === "mascara";
+})());
+prueba("T-06 · una transición o un encuadre fuera de la lista se rechaza", con((s) => (s.bloques[1].planos[0].transicion = "giro")).includes("ESQ") && con((s) => (s.recursos[0].encuadre = "estirar")).includes("ESQ"));
+
+// ── Efectos de sonido ───────────────────────────────────────────────────────────────────────────────────────────────
+const bancoSfx = new Map(leer(join(root, "studio/public/sfx-db/index.json")).sounds.map((x) => [x.id, x]));
+prueba("S-04 · cada efecto del noticiero está en el banco, con archivo y licencia libre registrada", Object.values(SFX_NOTICIERO).every((e) => bancoSfx.has(e.id) && existsSync(join(root, "studio/public", bancoSfx.get(e.id).file)) && ["MIT", "CC0"].includes(bancoSfx.get(e.id).license) && bancoSfx.get(e.id).source));
+prueba("S-04 · los presets marcan efectos en cifra, zócalo, gráfico, cita, cortina y cierre", ["cifraEntra", "cifraLlega", "zocalo", "graficoPunto", "cita", "cortina", "cierre"].every((k) => presets.includes(`"${k}"`)) && fuenteComp.includes('"transicion"'));
 
 // Esquema publicado y registro.
 prueba("MM-02 · schemas/storyboard-noticiero.schema.json está al día", existsSync(rutaEsquema) && readFileSync(rutaEsquema, "utf8") === esquemaJson);
