@@ -7,7 +7,7 @@ import { marca } from "../../marca/marca";
 import ecn from "../../marca/medios/ecn.json";
 import ejemplo from "./ejemplo-60s.json";
 import { type BloqueResuelto, type Fuente, type Palabra, type Plano, type Recurso, type Storyboard, type TramoVisible, type Transicion, cargarStoryboard, creditosDe, recorteBroll, resolver, tramosVisibles, trozosSubtitulo, zStoryboard } from "./esquema";
-import { CAJAS } from "./medida.ts";
+import { ALFA_PILDORA, CAJAS, colorLegible, fondoPildora } from "./medida.ts";
 import { CORTINA_F, CierreCreditos, CortinaMarca, EtiquetaBarra, GraficaLinea, MapaRegiones, PanelFuente, ResaltadoCaptura, RotuloGrande, TarjetaCita, TituloEpisodio, ZocaloNoticia, caja, sonar } from "./presets";
 
 /**
@@ -199,13 +199,24 @@ const Subtitulos: React.FC<{ palabras: Palabra[] }> = ({ palabras }) => {
     k += n;
     return fila;
   });
+  // La palabra que suena va en el acento si se lee (contraste ≥ 4,5 contra la píldora en el peor caso); si no, en una
+  // variante más clara del acento, subrayada con el acento de la marca.
+  const resalte = colorLegible(marca.colores.acento, fondoPildora(marca.colores.fondo));
+  const alfa = Math.round(ALFA_PILDORA * 255).toString(16).padStart(2, "0");
   return (
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 64 * u }}>
-      <div style={{ padding: `${12 * u}px ${28 * u}px`, borderRadius: 14 * u, background: `${marca.colores.fondo}cc`, fontFamily: marca.fuenteTexto, fontWeight: CAJAS.subtitulo.peso, fontSize: a.tamano * u, lineHeight: CAJAS.subtitulo.altoLinea, color: marca.colores.texto, textAlign: "center" }}>
+      <div style={{ padding: `${12 * u}px ${28 * u}px`, borderRadius: 14 * u, background: `${marca.colores.fondo}${alfa}`, fontFamily: marca.fuenteTexto, fontWeight: CAJAS.subtitulo.peso, fontSize: a.tamano * u, lineHeight: CAJAS.subtitulo.altoLinea, color: marca.colores.texto, textAlign: "center" }}>
         {lineas.map((fila, f) => (
           <div key={f} style={{ whiteSpace: "nowrap" }}>
             {fila.map(({ p, i }, j) => (
-              <span key={i} style={{ color: i === actual ? marca.colores.acento : marca.colores.texto }}>
+              <span
+                key={i}
+                style={
+                  i === actual
+                    ? { color: resalte.color, ...(resalte.subrayado ? { textDecoration: `underline ${marca.colores.acento}`, textDecorationThickness: 5 * u, textUnderlineOffset: 8 * u } : {}) }
+                    : { color: marca.colores.texto }
+                }
+              >
                 {j > 0 ? " " : ""}
                 {p.texto}
               </span>

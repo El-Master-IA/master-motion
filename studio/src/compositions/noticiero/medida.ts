@@ -188,3 +188,55 @@ export const unidadAparte = (sufijo: string) => /\s/.test(sufijo.trim()) || sufi
 
 /** Ancho de las etiquetas del eje x de un gráfico de `n` puntos: lo que hay entre dos puntos, con aire. */
 export const anchoEjeGrafico = (n: number) => (n <= 1 ? 1320 : Math.min(400, (1320 / (n - 1)) * 0.92));
+
+// ── Contraste ───────────────────────────────────────────────────────────────────────────────────────────────────────
+
+const canales = (hex: string): [number, number, number] => {
+  const h = hex.replace("#", "").slice(0, 6);
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
+};
+const aHex = (c: number[]) => `#${c.map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, "0")).join("")}`;
+
+/** Mezcla `a` con `b` en proporción `t` (0 = a, 1 = b). */
+export const mezclar = (a: string, b: string, t: number) => {
+  const x = canales(a);
+  const y = canales(b);
+  return aHex(x.map((v, i) => v + (y[i]! - v) * t));
+};
+
+/** Luminancia relativa (WCAG 2). */
+export const luminancia = (hex: string) => {
+  const [r, g, b] = canales(hex).map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+};
+
+/** Contraste WCAG entre dos colores (de 1 a 21). */
+export const contraste = (a: string, b: string) => {
+  const [x, y] = [luminancia(a), luminancia(b)].sort((m, n) => n - m);
+  return (x! + 0.05) / (y! + 0.05);
+};
+
+/** Opacidad de la píldora de los subtítulos (canal alfa del color de fondo). */
+export const ALFA_PILDORA = 0.9;
+
+/**
+ * Fondo de la píldora en el peor caso: el color del fondo de la marca con `ALFA_PILDORA`, encima de un cuadro blanco.
+ * Contra eso se calcula el resaltado: si se lee ahí, se lee sobre cualquier plano.
+ */
+export const fondoPildora = (fondo: string) => mezclar("#ffffff", fondo, ALFA_PILDORA);
+
+/**
+ * Color legible sobre `fondo` con contraste de al menos `minimo`. Si el color de marca no llega, se aclara hacia el blanco
+ * en pasos de 5 %; `subrayado` dice que hubo que aclararlo (la composición subraya entonces con el color de marca, para que
+ * el resaltado siga siendo de la marca).
+ */
+export const colorLegible = (color: string, fondo: string, minimo = 4.5): { color: string; subrayado: boolean } => {
+  for (let t = 0; t <= 1.0001; t += 0.05) {
+    const c = mezclar(color, "#ffffff", t);
+    if (contraste(c, fondo) >= minimo) return { color: c, subrayado: t > 0 };
+  }
+  return { color: "#ffffff", subrayado: true };
+};

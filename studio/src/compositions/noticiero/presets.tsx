@@ -145,7 +145,8 @@ export const EtiquetaBarra: React.FC<EtiquetaBarraProps> = ({ valor, decimales =
   const asienta = frame >= llega ? 1 - arrive(frame, llega, 14, "arrive") : 0;
   const brillo = arrive(frame, llega, 18, "arriveGentle");
   const destello = tween(frame, llega + 2, 26, "move");
-  const uni = arrive(frame, llega - 6, 16, "arriveSoft");
+  // La unidad entra mientras la cifra corre: ningún cuadro muestra el número sin su unidad («1.888» a medio contar).
+  const uni = arrive(frame, delay + 12, 16, "arriveSoft");
   const mostrado = formatoCifra(mix(cuenta, 0, valor), decimales);
   return (
     <AbsoluteFill style={{ ...FONDO(u), justifyContent: "center" }}>

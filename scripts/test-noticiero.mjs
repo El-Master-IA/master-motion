@@ -12,7 +12,7 @@ import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LICENCIAS, LIMITES, MEDIOS_REGISTRADOS, PREFIJOS, valoresConUnidad, SUFIJOS, UNIDADES, CREDITOS_MAX, cargarStoryboard, controlar, lecturasCifras, problemasDeCifras, recorteBroll, resolver, tramosVisibles, trozosSubtitulo, zStoryboard } from "../studio/src/compositions/noticiero/esquema.ts";
-import { CAJAS, FUENTES_ESTUDIO, FUENTES_POR_MEDIO, ZONA, ajustarA, anchoEjeGrafico, anchoTexto, formatoCifra, letraDe, unidadAparte } from "../studio/src/compositions/noticiero/medida.ts";
+import { CAJAS, FUENTES_ESTUDIO, FUENTES_POR_MEDIO, ZONA, ajustarA, colorLegible, contraste, fondoPildora, anchoEjeGrafico, anchoTexto, formatoCifra, letraDe, unidadAparte } from "../studio/src/compositions/noticiero/medida.ts";
 import { SFX_NOTICIERO } from "../studio/src/compositions/noticiero/sonido-noticiero.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -465,6 +465,24 @@ prueba("P-02 · etiquetas de eje largas en un gráfico de muchos puntos se recha
   return controlar(s).some((h) => h.id === "P-02" && /graficoEje/.test(h.msg));
 })());
 prueba("P-02 · el ejemplo de 60 s y la muestra ecn8153 pasan P-02", !controlar(base()).some((h) => h.id === "P-02") && !controlar(fixtureEcn).some((h) => h.id === "P-02"));
+
+// ── Contraste del resaltado de los subtítulos ───────────────────────────────────────────────────────────────────────
+const marcas = [["ecn", leer(join(root, "studio/src/marca/medios/ecn.json")).colores], ["el estudio", leer(join(root, "studio/src/marca/marca.json")).colores]];
+for (const [nombre, c] of marcas) {
+  const r = colorLegible(c.acento, fondoPildora(c.fondo));
+  prueba(`A-02 · el resaltado del subtítulo con ${nombre} tiene contraste ≥ 4,5 contra la píldora en el peor caso (${contraste(r.color, fondoPildora(c.fondo)).toFixed(2)}:1)`, contraste(r.color, fondoPildora(c.fondo)) >= 4.5);
+  prueba(`A-02 · el texto normal del subtítulo con ${nombre} tiene contraste ≥ 4,5`, contraste(c.texto, fondoPildora(c.fondo)) >= 4.5);
+}
+prueba("A-02 · el rojo de ECN no llega solo: se aclara y se subraya con el rojo de marca", (() => {
+  const c = leer(join(root, "studio/src/marca/medios/ecn.json")).colores;
+  const r = colorLegible(c.acento, fondoPildora(c.fondo));
+  return contraste(c.acento, fondoPildora(c.fondo)) < 4.5 && r.subrayado && r.color.toLowerCase() !== c.acento.toLowerCase();
+})());
+prueba("A-02 · un acento que ya se lee no se toca", (() => {
+  const r = colorLegible("#A3E635", fondoPildora("#050705"));
+  return !r.subrayado && r.color.toLowerCase() === "#a3e635";
+})());
+prueba("A-02 · los subtítulos usan colorLegible y no el acento a secas", fuenteComp.includes("colorLegible(marca.colores.acento, fondoPildora(marca.colores.fondo))") && !/i === actual \? marca\.colores\.acento/.test(fuenteComp));
 
 // ── Sin cuadros vacíos y transiciones ───────────────────────────────────────────────────────────────────────────────
 const cubreTodo = (sb) =>
