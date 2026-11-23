@@ -1,22 +1,24 @@
 import { useMemo } from "react";
-import { AbsoluteFill, getInputProps, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, getInputProps, Img, OffthreadVideo, random, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Look } from "../../components/presets/Look";
-import { LowerThird } from "../../components/presets/LowerThird";
-import { MaskTitle } from "../../components/presets/MaskTitle";
 import { useEscala } from "../../lib/escala";
-import { mix, tween } from "../../lib/motion";
+import { type CurveName, mix, tween } from "../../lib/motion";
 import { marca } from "../../marca/marca";
 import ecn from "../../marca/medios/ecn.json";
 import ejemplo from "./ejemplo-60s.json";
-import { type BloqueResuelto, type Fuente, type Palabra, type Plano, type Recurso, type Storyboard, cargarStoryboard, creditosDe, recorteBroll, resolver, zStoryboard } from "./esquema";
-import { CierreCreditos, EtiquetaBarra, GraficaLinea, MapaRegiones, PanelFuente, ResaltadoCaptura, TarjetaCita, TituloEpisodio } from "./presets";
+import { type BloqueResuelto, type Fuente, type Palabra, type Plano, type Recurso, type Storyboard, type TramoVisible, type Transicion, cargarStoryboard, creditosDe, recorteBroll, resolver, tramosVisibles, trozosSubtitulo, zStoryboard } from "./esquema";
+import { ALFA_PILDORA, CAJAS, colorLegible, fondoPildora } from "./medida.ts";
+import { CORTINA_F, CierreCreditos, CortinaMarca, EtiquetaBarra, GraficaLinea, MapaRegiones, PanelFuente, ResaltadoCaptura, RotuloGrande, TarjetaCita, TituloEpisodio, ZocaloNoticia, caja, sonar } from "./presets";
 
 /**
  * NoticieroYouTube-horizontal (D-035, MM-02): video noticioso 1920x1080 a 30 fps por bloques. Lee el storyboard de la input
  * prop `storyboard` (lo pasa el ejecutor ya controlado con `validar`); sin ella muestra el ejemplo de 60 s.
  *
- * Capas, de abajo arriba: planos de cada bloque → grano y viñeta → zócalo → subtítulos → mosca.
- * La música, la locución y las cortinas no suenan aquí: las mezcla el ejecutor con ducking y `master.sh`. De audio solo
+ * Capas, de abajo arriba: planos de cada bloque → grano y viñeta → zócalo → subtítulos → cortinas entre bloques → mosca.
+ * Los planos cubren todo el bloque (`tramosVisibles`): nunca queda un cuadro vacío entre dos planos. Entran con corte,
+ * empuje o máscara (`transicionDe`).
+ * La música, la locución y los efectos no suenan aquí: los efectos se marcan con `sfx` en el cuadro del gesto (ver
+ * `sonido-noticiero.ts`) y el ejecutor los mezcla con la voz, la cama y el ducking antes de `master.sh`. De audio solo
  * suena el original de un broll, en silencio o bajo (`recorteBroll`).
  */
 
@@ -51,34 +53,67 @@ const Empuje: React.FC<{ dura: number; hasta?: number; children: React.ReactNode
 
 type Contexto = { fuentes: Map<string, Fuente>; recursos: Map<string, Recurso>; creditos: string[]; nombre: string };
 
-const KenBurns: React.FC<{ plano: Extract<Plano, { tipo: "foto_kenburns" }>; src: string; dura: number }> = ({ plano, src, dura }) => {
+/** Puntos hacia los que se acerca o se aleja una foto: no siempre el centro. */
+const FOCOS: [number, number][] = [
+  [50, 50],
+  [38, 42],
+  [62, 42],
+  [50, 36],
+  [42, 58],
+  [58, 56],
+];
+
+/**
+ * Foto con movimiento de cámara. El movimiento lo pide el storyboard; la intensidad (de 0,75 a 1,35 veces la escala
+ * pedida), el foco, un giro leve y la curva (glide o easy ease) varían por plano con una semilla fija: dos fotos seguidas
+ * nunca se mueven igual y el mismo storyboard da siempre el mismo video. Si el recurso va en `contener` (logo, fondo plano,
+ * vertical) se ve entero, como una tarjeta sobre una copia desenfocada y oscurecida de sí mismo.
+ */
+const KenBurns: React.FC<{ plano: Extract<Plano, { tipo: "foto_kenburns" }>; recurso: Recurso; dura: number; semilla: string }> = ({ plano, recurso, dura, semilla }) => {
   const frame = useCurrentFrame();
-  const { ancho } = useEscala();
-  const p = tween(frame, 0, Math.max(dura, 12), "glide");
-  const e = plano.escala_final;
-  const deriva = ((e - 1) * ancho) / 2;
-  const [escala, x] =
-    plano.movimiento === "acercar" ? [mix(p, 1, e), 0] : plano.movimiento === "alejar" ? [mix(p, e, 1), 0] : plano.movimiento === "izquierda" ? [e, mix(p, deriva, -deriva)] : [e, mix(p, -deriva, deriva)];
+  const { ancho, alto, u } = useEscala();
+  const r = (k: string) => random(`${semilla}-${k}`);
+  const curva: CurveName = r("c") < 0.5 ? "glide" : "aeEasy";
+  const p = tween(frame, 0, Math.max(dura, 12), curva);
+  const e = 1 + (plano.escala_final - 1) * (0.75 + 0.6 * r("e"));
+  const [fx, fy] = FOCOS[Math.floor(r("f") * FOCOS.length)]!;
+  const giro = mix(p, 0, (r("g") - 0.5) * 1.4);
+  const dx = ((e - 1) * ancho) / 2;
+  const dy = ((e - 1) * alto) / 2;
+  const m = plano.movimiento;
+  const escala = m === "acercar" ? mix(p, 1, e) : m === "alejar" ? mix(p, e, 1) : e;
+  const x = m === "izquierda" ? mix(p, dx, -dx) : m === "derecha" ? mix(p, -dx, dx) : 0;
+  const y = m === "subir" ? mix(p, dy, -dy) : m === "bajar" ? mix(p, -dy, dy) : 0;
+  const origen = m === "acercar" || m === "alejar" ? `${fx}% ${fy}%` : "50% 50%";
+  const src = urlDe(recurso);
+  if (recurso.encuadre === "contener") {
+    return (
+      <AbsoluteFill style={{ background: marca.colores.fondo }}>
+        <Img src={src} style={{ ...cubrir, filter: `blur(${44 * u}px) brightness(0.42) saturate(1.15)`, transform: `scale(${1.3 + 0.05 * p})` }} />
+        <AbsoluteFill style={{ padding: `${120 * u}px ${220 * u}px ${210 * u}px`, justifyContent: "center", alignItems: "center" }}>
+          <Img
+            src={src}
+            style={{
+              maxWidth: "100%",
+              maxHeight: "100%",
+              objectFit: "contain",
+              borderRadius: 18 * u,
+              boxShadow: `0 ${30 * u}px ${80 * u}px ${marca.colores.fondo}cc`,
+              transform: `translate(${x * 0.25}px, ${y * 0.25}px) scale(${mix(p, 1, 1 + (e - 1) * 0.5)}) rotate(${giro * 0.5}deg)`,
+            }}
+          />
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ background: marca.colores.fondo }}>
-      <Img src={src} style={{ ...cubrir, transform: `translateX(${x}px) scale(${escala})` }} />
+      <Img src={src} style={{ ...cubrir, transformOrigin: origen, transform: `translate(${x}px, ${y}px) scale(${escala}) rotate(${giro}deg)` }} />
     </AbsoluteFill>
   );
 };
 
-/** Rótulo de nombre o de frase: titular con máscara sobre el fondo de la marca. */
-const RotuloTexto: React.FC<{ texto: string; grande: boolean }> = ({ texto, grande }) => {
-  const { u } = useEscala();
-  const palabras = texto.split(/\s+/);
-  const partido = palabras.length > 3 ? [palabras.slice(0, Math.ceil(palabras.length / 2)).join(" "), palabras.slice(Math.ceil(palabras.length / 2)).join(" ")] : [texto];
-  return (
-    <AbsoluteFill style={{ backgroundColor: marca.colores.fondo, justifyContent: "center", padding: `0 ${160 * u}px` }}>
-      <MaskTitle lines={partido} size={grande ? 150 : 112} delay={4} />
-    </AbsoluteFill>
-  );
-};
-
-const PlanoVista: React.FC<{ plano: Plano; dura: number; ctx: Contexto }> = ({ plano, dura, ctx }) => {
+const PlanoVista: React.FC<{ plano: Plano; dura: number; ctx: Contexto; semilla: string }> = ({ plano, dura, ctx, semilla }) => {
   switch (plano.tipo) {
     case "broll_video": {
       const rec = ctx.recursos.get(plano.recurso)!;
@@ -90,7 +125,7 @@ const PlanoVista: React.FC<{ plano: Plano; dura: number; ctx: Contexto }> = ({ p
       );
     }
     case "foto_kenburns":
-      return <KenBurns plano={plano} src={urlDe(ctx.recursos.get(plano.recurso)!)} dura={dura} />;
+      return <KenBurns plano={plano} recurso={ctx.recursos.get(plano.recurso)!} dura={dura} semilla={semilla} />;
     case "captura": {
       const rec = ctx.recursos.get(plano.recurso)!;
       const fuente = ctx.fuentes.get(plano.fuente)!;
@@ -113,41 +148,80 @@ const PlanoVista: React.FC<{ plano: Plano; dura: number; ctx: Contexto }> = ({ p
     case "rotulo":
       if (plano.estilo === "titulo_episodio") return <TituloEpisodio kicker={ctx.nombre} titulo={plano.texto} exitAt={Math.max(12, dura - 10)} />;
       if (plano.estilo === "cierre") return <CierreCreditos nombre={ctx.nombre} llamado={plano.texto} creditos={ctx.creditos} />;
-      return <RotuloTexto texto={plano.texto} grande={plano.estilo === "frase"} />;
+      return <RotuloGrande texto={plano.texto} grande={plano.estilo === "frase"} />;
   }
 };
 
-/** Subtítulos por frases de hasta 7 palabras; la palabra que suena va en acento. Cambian de golpe: son lectura, no adorno. */
-const trozos = (palabras: Palabra[]) => {
-  const salida: { desde: number; hasta: number }[] = [];
-  let desde = 0;
-  palabras.forEach((p, i) => {
-    const largo = i - desde + 1;
-    if (largo >= 7 || /[.:;?!]$/.test(p.texto) || i === palabras.length - 1) {
-      salida.push({ desde, hasta: i });
-      desde = i + 1;
-    }
-  });
-  return salida;
+/**
+ * Entrada y salida de un plano. Empuje: el plano nuevo entra desde la derecha y el anterior se corre un tercio y se
+ * oscurece. Máscara: el nuevo se destapa de izquierda a derecha con un filo del acento y el anterior se queda quieto debajo.
+ * Curva snap, `TRANSICION_F` cuadros, con un whoosh corto.
+ */
+const ConTransicion: React.FC<{ t: TramoVisible; siguiente: Transicion | null; children: React.ReactNode }> = ({ t, siguiente, children }) => {
+  const frame = useCurrentFrame();
+  const { u } = useEscala();
+  if (t.entrada !== "corte") sonar(frame, "transicion", 0);
+  const entra = t.entrada_f ? tween(frame, 0, t.entrada_f, "snap") : 1;
+  const sale = t.sale_f ? tween(frame, t.vis_dur_f, t.sale_f, "snap") : 0;
+  const estilo: React.CSSProperties = {};
+  if (t.entrada === "empuje") estilo.transform = `translateX(${(1 - entra) * 100}%)`;
+  if (t.entrada === "mascara") estilo.clipPath = `inset(0 0 0 ${(1 - entra) * 100}%)`;
+  if (siguiente === "empuje" && sale > 0) {
+    estilo.transform = `translateX(${-sale * 33}%)`;
+    estilo.filter = `brightness(${1 - 0.45 * sale})`;
+  }
+  if (siguiente === "mascara" && sale > 0) estilo.filter = `brightness(${1 - 0.3 * sale})`;
+  return (
+    <AbsoluteFill style={estilo}>
+      {children}
+      {t.entrada === "mascara" && entra > 0 && entra < 1 ? <div style={{ position: "absolute", top: 0, bottom: 0, left: `${(1 - entra) * 100}%`, width: 10 * u, background: marca.colores.acento }} /> : null}
+    </AbsoluteFill>
+  );
 };
 
+/** Subtítulos por frases de hasta 7 palabras (`trozosSubtitulo`); la palabra que suena va en acento. Cambian de golpe: son lectura, no adorno. */
 const Subtitulos: React.FC<{ palabras: Palabra[] }> = ({ palabras }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { u } = useEscala();
-  const grupos = useMemo(() => trozos(palabras), [palabras]);
+  const grupos = useMemo(() => trozosSubtitulo(palabras), [palabras]);
   const t = frame / fps;
   const actual = palabras.findIndex((p, i) => t >= p.ini && (i === palabras.length - 1 || t < palabras[i + 1]!.ini));
   if (actual < 0) return null;
   const g = grupos.find((x) => actual >= x.desde && actual <= x.hasta)!;
+  const del = palabras.slice(g.desde, g.hasta + 1);
+  const a = caja("subtitulo", del.map((p) => p.texto).join(" "));
+  // Reparte las palabras del grupo en las líneas que eligió la medida.
+  let k = 0;
+  const lineas = a.lineas.map((l) => {
+    const n = l.split(/\s+/).filter(Boolean).length;
+    const fila = del.slice(k, k + n).map((p, j) => ({ p, i: g.desde + k + j }));
+    k += n;
+    return fila;
+  });
+  // La palabra que suena va en el acento si se lee (contraste ≥ 4,5 contra la píldora en el peor caso); si no, en una
+  // variante más clara del acento, subrayada con el acento de la marca.
+  const resalte = colorLegible(marca.colores.acento, fondoPildora(marca.colores.fondo));
+  const alfa = Math.round(ALFA_PILDORA * 255).toString(16).padStart(2, "0");
   return (
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 64 * u }}>
-      <div style={{ maxWidth: 1500 * u, padding: `${12 * u}px ${28 * u}px`, borderRadius: 14 * u, background: `${marca.colores.fondo}cc`, fontFamily: marca.fuenteTexto, fontWeight: 600, fontSize: 46 * u, lineHeight: 1.25, color: marca.colores.texto, textAlign: "center" }}>
-        {palabras.slice(g.desde, g.hasta + 1).map((p, k) => (
-          <span key={g.desde + k} style={{ color: g.desde + k === actual ? marca.colores.acento : marca.colores.texto }}>
-            {k > 0 ? " " : ""}
-            {p.texto}
-          </span>
+      <div style={{ padding: `${12 * u}px ${28 * u}px`, borderRadius: 14 * u, background: `${marca.colores.fondo}${alfa}`, fontFamily: marca.fuenteTexto, fontWeight: CAJAS.subtitulo.peso, fontSize: a.tamano * u, lineHeight: CAJAS.subtitulo.altoLinea, color: marca.colores.texto, textAlign: "center" }}>
+        {lineas.map((fila, f) => (
+          <div key={f} style={{ whiteSpace: "nowrap" }}>
+            {fila.map(({ p, i }, j) => (
+              <span
+                key={i}
+                style={
+                  i === actual
+                    ? { color: resalte.color, ...(resalte.subrayado ? { textDecoration: `underline ${marca.colores.acento}`, textDecorationThickness: 5 * u, textUnderlineOffset: 8 * u } : {}) }
+                    : { color: marca.colores.texto }
+                }
+              >
+                {j > 0 ? " " : ""}
+                {p.texto}
+              </span>
+            ))}
+          </div>
         ))}
       </div>
     </AbsoluteFill>
@@ -182,15 +256,20 @@ const Mosca: React.FC<{ posicion: "arriba-derecha" | "arriba-izquierda"; nombre:
   );
 };
 
-const BloquePlanos: React.FC<{ r: BloqueResuelto; ctx: Contexto }> = ({ r, ctx }) => (
-  <AbsoluteFill>
-    {r.planos.map((pr, i) => (
-      <Sequence key={i} from={pr.ini_f} durationInFrames={pr.dur_f} layout="none">
-        <PlanoVista plano={pr.plano} dura={pr.dur_f} ctx={ctx} />
-      </Sequence>
-    ))}
-  </AbsoluteFill>
-);
+const BloquePlanos: React.FC<{ r: BloqueResuelto; ctx: Contexto }> = ({ r, ctx }) => {
+  const tramos = useMemo(() => tramosVisibles(r), [r]);
+  return (
+    <AbsoluteFill>
+      {tramos.map((t, k) => (
+        <Sequence key={k} from={t.vis_ini_f} durationInFrames={t.vis_dur_f + t.sale_f} layout="none">
+          <ConTransicion t={t} siguiente={tramos[k + 1]?.entrada ?? null}>
+            <PlanoVista plano={t.plano} dura={t.vis_dur_f + t.sale_f} ctx={ctx} semilla={`${r.bloque.id}-${k}`} />
+          </ConTransicion>
+        </Sequence>
+      ))}
+    </AbsoluteFill>
+  );
+};
 
 const BloqueCapas: React.FC<{ r: BloqueResuelto; sb: Storyboard }> = ({ r, sb }) => {
   const { u } = useEscala();
@@ -202,7 +281,7 @@ const BloqueCapas: React.FC<{ r: BloqueResuelto; sb: Storyboard }> = ({ r, sb })
       {sb.capas.zocalo.activo && z ? (
         <Sequence from={ini} durationInFrames={dura} layout="none">
           <div style={{ position: "absolute", left: 120 * u, bottom: 190 * u }}>
-            <LowerThird name={z.texto} role={z.detalle} delay={4} exitAt={Math.max(18, dura - 12)} />
+            <ZocaloNoticia texto={z.texto} detalle={z.detalle} delay={2} exitAt={Math.max(18, dura - 12)} />
           </div>
         </Sequence>
       ) : null}
@@ -233,6 +312,13 @@ export const NoticieroYouTube: React.FC = () => {
           <BloqueCapas r={r} sb={sb} />
         </Sequence>
       ))}
+      {sb.capas.cortinas.activas
+        ? bloques.slice(1).map((r) => (
+            <Sequence key={`cortina-${r.bloque.id}`} from={r.ini_f - CORTINA_F / 2} durationInFrames={CORTINA_F} layout="none">
+              <CortinaMarca nombre={ctx.nombre} />
+            </Sequence>
+          ))
+        : null}
       {sb.capas.mosca.activa ? <Mosca posicion={sb.capas.mosca.posicion} nombre={ctx.nombre} /> : null}
     </AbsoluteFill>
   );
