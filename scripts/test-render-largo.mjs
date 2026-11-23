@@ -15,6 +15,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import os, { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { controlar, validar, zStoryboard } from "../studio/src/compositions/noticiero/esquema.ts";
+import { HUECO_MAX_S, retemparStoryboard } from "./lib/retiempo.mjs";
 import { PROVEEDORES } from "./voz/proveedor.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -324,6 +326,81 @@ if (corrida.codigo === 0) {
   await PROVEEDORES.elevenlabs.sintetizar({ hablado: "hola", id: "voz-x", velocidad: 1, wav, fetchImpl, clave: "llave-de-prueba" });
   prueba("MM-03 · ElevenLabs recibe previous_text y next_text", cuerpos[0].cuerpo.previous_text === "lo anterior" && cuerpos[0].cuerpo.next_text === "lo siguiente" && cuerpos[0].url.includes("/with-timestamps"), JSON.stringify(cuerpos[0]));
   prueba("MM-03 · sin vecinos no manda previous_text ni next_text", !("previous_text" in cuerpos[1].cuerpo) && !("next_text" in cuerpos[1].cuerpo));
+}
+
+// MM-03 · re-tiempar con la voz medida: los planos seguidos no se pisan y no quedan huecos de más.
+{
+  /** Voz medida de un bloque: la estimada escalada por `factor` (0,8 = 20 % más rápida), con un poco de variación por palabra. */
+  const vozMedida = (sb, factor) =>
+    new Map(
+      sb.bloques.map((b) => {
+        let t = 0;
+        let previoFin = b.palabras[0].ini;
+        const medida = b.palabras.map((p, i) => {
+          const start = t + Math.max(0, p.ini - previoFin) * factor;
+          const end = start + (p.fin - p.ini) * factor * (1 + 0.08 * Math.sin(i * 1.3));
+          t = end;
+          previoFin = p.fin;
+          return { start, end };
+        });
+        return [b.id, { medida }];
+      }),
+    );
+  /** Solapes y huecos de un bloque ya re-tiempado, medidos a mano (no con el control). */
+  const medirBloque = (b) => {
+    const tramos = b.planos.map((p) => [b.palabras[p.ancla.indice].ini, b.palabras[p.ancla.indice].ini + p.dura_s]).sort((x, y) => x[0] - y[0]);
+    let cubierto = 0;
+    let finPrevio = -Infinity;
+    let peorSolape = 0;
+    let peorHueco = 0;
+    for (const [ini, fin] of tramos) {
+      peorSolape = Math.max(peorSolape, finPrevio - ini);
+      peorHueco = Math.max(peorHueco, ini - cubierto);
+      cubierto = Math.max(cubierto, fin);
+      finPrevio = Math.max(finPrevio, fin);
+    }
+    peorHueco = Math.max(peorHueco, b.duracion_s - cubierto);
+    return { peorSolape, peorHueco };
+  };
+  const real = leer(join(root, "scripts/fixtures/storyboard-ecn8153.json"));
+  const casos = [
+    ["el storyboard real de la fábrica (planos seguidos sin margen)", real],
+    ["el ejemplo de 60 s", armar(1)],
+  ];
+  for (const [nombre, sbBase] of casos) {
+    prueba(`MM-03 · ${nombre} pasa el control antes de re-tiempar`, controlar(sbBase).length === 0, JSON.stringify(controlar(sbBase).slice(0, 3)));
+    for (const [etiqueta, factor] of [["20 % más rápida", 0.8], ["20 % más lenta", 1.2], ["igual", 1]]) {
+      const r = retemparStoryboard(sbBase, vozMedida(sbBase, factor));
+      const medidas = r.bloques.map(medirBloque);
+      const solape = Math.max(...medidas.map((m) => m.peorSolape));
+      const hueco = Math.max(...medidas.map((m) => m.peorHueco));
+      prueba(`MM-03 · ${nombre}, voz ${etiqueta}: 0 solapes (peor ${solape.toFixed(3)} s)`, solape <= 0.05, JSON.stringify(medidas.map((m, i) => [r.bloques[i].id, +m.peorSolape.toFixed(2)]).filter(([, x]) => x > 0.05)));
+      prueba(`MM-03 · ${nombre}, voz ${etiqueta}: 0 huecos de más de ${HUECO_MAX_S} s (peor ${hueco.toFixed(3)} s)`, hueco <= HUECO_MAX_S, JSON.stringify(medidas.map((m, i) => [r.bloques[i].id, +m.peorHueco.toFixed(2)]).filter(([, x]) => x > HUECO_MAX_S)));
+      const hallazgos = validar(zStoryboard.parse(r));
+      prueba(`MM-03 · ${nombre}, voz ${etiqueta}: el control con la voz medida no da hallazgos`, hallazgos.length === 0, hallazgos.map((h) => `${h.id} ${h.msg}`).join("\n"));
+      if (factor === 0.8) {
+        const conserva = r.bloques.every((b, k) => b.planos.every((p, j) => p.ancla.indice === sbBase.bloques[k].planos[j].ancla.indice && p.ancla.palabra === sbBase.bloques[k].planos[j].ancla.palabra && p.dura_s >= 0.4));
+        prueba(`MM-03 · ${nombre}: cifras, citas y rótulos siguen atados a su palabra`, conserva);
+        const ultimo = r.bloques.every((b) => {
+          const fines = b.planos.map((p) => b.palabras[p.ancla.indice].ini + p.dura_s);
+          return Math.max(...fines) >= Math.max(...b.palabras.map((w) => w.fin)) - 0.05;
+        });
+        prueba(`MM-03 · ${nombre}: el último plano de cada bloque llega hasta el final de la voz`, ultimo);
+      }
+    }
+  }
+  // Un storyboard con planos contiguos, de punta a punta por la CLI: antes salía con 4 en control-con-voz (T-04).
+  const contiguo = armar(1);
+  for (const b of contiguo.bloques) {
+    const orden = b.planos.map((p, i) => ({ p, i, ini: b.palabras[p.ancla.indice].ini })).sort((x, y) => x.ini - y.ini);
+    orden.forEach((o, k) => {
+      if (k < orden.length - 1) o.p.dura_s = Math.max(0.4, +(orden[k + 1].ini - o.ini - 0.01).toFixed(2));
+      if (o.p.tipo === "broll_video") o.p.hasta = +(o.p.desde + o.p.dura_s).toFixed(2);
+    });
+  }
+  prueba("MM-03 · el storyboard de planos contiguos pasa el control de entrada", controlar(contiguo).length === 0, JSON.stringify(controlar(contiguo).slice(0, 3)));
+  const rc = correr([escribir("contiguo.json", contiguo), "--salida", join(trabajo, "s-contiguo"), "--voz-doble"], RAPIDO);
+  prueba("MM-03 · un storyboard con planos contiguos ya no da T-04 en control-con-voz y sale con 0", rc.codigo === 0, rc.stdout.slice(-1500));
 }
 
 if (!opt("dir")) rmSync(trabajo, { recursive: true, force: true });
