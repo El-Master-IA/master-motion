@@ -1,0 +1,1024 @@
+{
+  "version": 1,
+  "id": "ejemplo-mercado-libre",
+  "medio": "ecn",
+  "titulo": "Mercado Libre cae 12,4% en Wall Street: ingresos récord, ganancia menor",
+  "fuentes": [
+    {
+      "id": "nota-ecn",
+      "medio": "EcomNoticias",
+      "titulo": "Mercado Libre cae 12,4% en Wall Street tras su balance del tercer trimestre: ingresos récord, pero una ganancia menor a la esperada",
+      "url": "https://ecomnoticias.com/mercado-libre-cae-124-en-wall-street-tras-su-balance-del-tercer-trimestre-ingresos-record-pero-una-ganancia-menor-a-la-esperada/",
+      "texto": "La acción de la mayor empresa de comercio electrónico de la región cerró cerca de US$ 1.530, su nivel más bajo desde abril de 2024. Las acciones de Mercado Libre cayeron 12,4% el jueves 5 de noviembre de 2026 en Wall Street, después de que la compañía presentara sus resultados del tercer trimestre. El papel quedó apenas por encima de US$ 1.530, su menor valor desde abril de 2024, según Infobae. La empresa reportó ingresos récord de más de US$ 10.750 millones, un alza de 45% interanual según Finviz. Sin embargo, su ganancia neta fue de US$ 448 millones, frente a los US$ 473 millones que proyectaban los analistas de Wall Street. Infobae atribuye la diferencia a una decisión deliberada: Mercado Libre cedió margen operativo para ganar escala frente a Amazon y a las plataformas asiáticas."
+    }
+  ],
+  "recursos": [
+    {
+      "origen": "real",
+      "id": "bolsa-generico",
+      "tipo": "video",
+      "archivo": "noticiero-ejemplo/bolsa-generico.mp4",
+      "descripcion": "Plano genérico de bolsa; marcador generado para el ejemplo, sin personas ni empresas concretas",
+      "credito": "Master Motion (generado con ffmpeg)",
+      "licencia": "cc0"
+    },
+    {
+      "origen": "real",
+      "id": "oficinas-generico",
+      "tipo": "foto",
+      "archivo": "noticiero-ejemplo/oficinas-generico.jpg",
+      "descripcion": "Foto genérica de oficinas; marcador generado para el ejemplo",
+      "credito": "Master Motion (generado con ffmpeg)",
+      "licencia": "cc0"
+    },
+    {
+      "origen": "real",
+      "id": "captura-nota",
+      "tipo": "captura",
+      "archivo": "noticiero-ejemplo/captura-nota.png",
+      "descripcion": "Marcador de la captura de la nota de ECN; el ejecutor pone la captura real",
+      "credito": "EcomNoticias",
+      "licencia": "nota-ecn"
+    }
+  ],
+  "capas": {
+    "zocalo": {
+      "activo": true
+    },
+    "mosca": {
+      "activa": true,
+      "posicion": "arriba-derecha"
+    },
+    "subtitulos": {
+      "activos": true
+    }
+  },
+  "bloques": [
+    {
+      "id": "apertura",
+      "tipo": "apertura",
+      "titulo": "Mercado Libre cae 12,4% en Wall Street",
+      "locucion": {
+        "proveedor": "elevenlabs",
+        "voz": "eleven-f1",
+        "tiempos": "estimados"
+      },
+      "palabras": [
+        {
+          "texto": "Las",
+          "ini": 0.25,
+          "fin": 0.54
+        },
+        {
+          "texto": "acciones",
+          "ini": 0.58,
+          "fin": 1.07
+        },
+        {
+          "texto": "de",
+          "ini": 1.11,
+          "fin": 1.36
+        },
+        {
+          "texto": "Mercado",
+          "ini": 1.4,
+          "fin": 1.85
+        },
+        {
+          "texto": "Libre",
+          "ini": 1.89,
+          "fin": 2.26
+        },
+        {
+          "texto": "cayeron",
+          "ini": 2.3,
+          "fin": 2.75
+        },
+        {
+          "texto": "12,4%",
+          "ini": 2.79,
+          "fin": 3.16
+        },
+        {
+          "texto": "el",
+          "ini": 3.2,
+          "fin": 3.45
+        },
+        {
+          "texto": "jueves",
+          "ini": 3.49,
+          "fin": 3.9
+        },
+        {
+          "texto": "en",
+          "ini": 3.94,
+          "fin": 4.18
+        },
+        {
+          "texto": "Wall",
+          "ini": 4.22,
+          "fin": 4.55
+        },
+        {
+          "texto": "Street.",
+          "ini": 4.59,
+          "fin": 5.05
+        },
+        {
+          "texto": "El",
+          "ini": 5.47,
+          "fin": 5.71
+        },
+        {
+          "texto": "papel",
+          "ini": 5.75,
+          "fin": 6.12
+        },
+        {
+          "texto": "quedó",
+          "ini": 6.16,
+          "fin": 6.53
+        },
+        {
+          "texto": "apenas",
+          "ini": 6.57,
+          "fin": 6.98
+        },
+        {
+          "texto": "por",
+          "ini": 7.02,
+          "fin": 7.31
+        },
+        {
+          "texto": "encima",
+          "ini": 7.35,
+          "fin": 7.76
+        },
+        {
+          "texto": "de",
+          "ini": 7.8,
+          "fin": 8.04
+        },
+        {
+          "texto": "1.530",
+          "ini": 8.08,
+          "fin": 8.45
+        },
+        {
+          "texto": "dólares,",
+          "ini": 8.49,
+          "fin": 8.99
+        },
+        {
+          "texto": "su",
+          "ini": 9.21,
+          "fin": 9.45
+        },
+        {
+          "texto": "menor",
+          "ini": 9.49,
+          "fin": 9.86
+        },
+        {
+          "texto": "valor",
+          "ini": 9.9,
+          "fin": 10.27
+        },
+        {
+          "texto": "desde",
+          "ini": 10.31,
+          "fin": 10.68
+        },
+        {
+          "texto": "abril",
+          "ini": 10.72,
+          "fin": 11.09
+        },
+        {
+          "texto": "de",
+          "ini": 11.13,
+          "fin": 11.38
+        },
+        {
+          "texto": "2024.",
+          "ini": 11.42,
+          "fin": 11.79
+        }
+      ],
+      "duracion_s": 12.49,
+      "planos": [
+        {
+          "ancla": {
+            "indice": 0,
+            "palabra": "Las"
+          },
+          "dura_s": 3.97,
+          "tipo": "cifra",
+          "valor": -12.4,
+          "decimales": 1,
+          "prefijo": "",
+          "sufijo": "%",
+          "etiqueta": "Caída de la acción en Wall Street",
+          "fuente": "nota-ecn"
+        },
+        {
+          "ancla": {
+            "indice": 10,
+            "palabra": "Wall"
+          },
+          "dura_s": 1.25,
+          "tipo": "broll_video",
+          "recurso": "bolsa-generico",
+          "desde": 1,
+          "audio": "silencio",
+          "hasta": 2.45
+        },
+        {
+          "ancla": {
+            "indice": 12,
+            "palabra": "El"
+          },
+          "dura_s": 4.02,
+          "tipo": "cifra",
+          "valor": 1530,
+          "decimales": 0,
+          "prefijo": "US$ ",
+          "sufijo": "",
+          "etiqueta": "Cierre de la acción",
+          "fuente": "nota-ecn"
+        },
+        {
+          "ancla": {
+            "indice": 22,
+            "palabra": "menor"
+          },
+          "dura_s": 3,
+          "tipo": "rotulo",
+          "estilo": "frase",
+          "texto": "Menor valor desde abril de 2024"
+        }
+      ],
+      "zocalo": {
+        "texto": "Mercado Libre",
+        "detalle": "Resultados del tercer trimestre",
+        "dura_s": 4.5,
+        "ancla": {
+          "indice": 0,
+          "palabra": "Las"
+        }
+      },
+      "musica": {
+        "id": "noticia-sobria-100",
+        "db_bajo_voz": 18
+      },
+      "cortina": null
+    },
+    {
+      "id": "resultados",
+      "tipo": "nota",
+      "titulo": "Ingresos récord, ganancia menor",
+      "locucion": {
+        "proveedor": "elevenlabs",
+        "voz": "eleven-f1",
+        "tiempos": "estimados"
+      },
+      "palabras": [
+        {
+          "texto": "La",
+          "ini": 0.25,
+          "fin": 0.49
+        },
+        {
+          "texto": "empresa",
+          "ini": 0.53,
+          "fin": 0.99
+        },
+        {
+          "texto": "reportó",
+          "ini": 1.03,
+          "fin": 1.48
+        },
+        {
+          "texto": "ingresos",
+          "ini": 1.52,
+          "fin": 2.02
+        },
+        {
+          "texto": "récord",
+          "ini": 2.06,
+          "fin": 2.47
+        },
+        {
+          "texto": "de",
+          "ini": 2.51,
+          "fin": 2.75
+        },
+        {
+          "texto": "más",
+          "ini": 2.79,
+          "fin": 3.08
+        },
+        {
+          "texto": "de",
+          "ini": 3.12,
+          "fin": 3.36
+        },
+        {
+          "texto": "10.750",
+          "ini": 3.4,
+          "fin": 3.82
+        },
+        {
+          "texto": "millones",
+          "ini": 3.86,
+          "fin": 4.35
+        },
+        {
+          "texto": "de",
+          "ini": 4.39,
+          "fin": 4.64
+        },
+        {
+          "texto": "dólares,",
+          "ini": 4.68,
+          "fin": 5.17
+        },
+        {
+          "texto": "un",
+          "ini": 5.39,
+          "fin": 5.64
+        },
+        {
+          "texto": "alza",
+          "ini": 5.68,
+          "fin": 6
+        },
+        {
+          "texto": "de",
+          "ini": 6.04,
+          "fin": 6.29
+        },
+        {
+          "texto": "45%",
+          "ini": 6.33,
+          "fin": 6.61
+        },
+        {
+          "texto": "interanual.",
+          "ini": 6.65,
+          "fin": 7.28
+        },
+        {
+          "texto": "Sin",
+          "ini": 7.7,
+          "fin": 7.98
+        },
+        {
+          "texto": "embargo,",
+          "ini": 8.02,
+          "fin": 8.52
+        },
+        {
+          "texto": "su",
+          "ini": 8.74,
+          "fin": 8.98
+        },
+        {
+          "texto": "ganancia",
+          "ini": 9.02,
+          "fin": 9.52
+        },
+        {
+          "texto": "neta",
+          "ini": 9.56,
+          "fin": 9.89
+        },
+        {
+          "texto": "fue",
+          "ini": 9.93,
+          "fin": 10.21
+        },
+        {
+          "texto": "de",
+          "ini": 10.25,
+          "fin": 10.5
+        },
+        {
+          "texto": "448",
+          "ini": 10.54,
+          "fin": 10.82
+        },
+        {
+          "texto": "millones,",
+          "ini": 10.86,
+          "fin": 11.4
+        },
+        {
+          "texto": "frente",
+          "ini": 11.62,
+          "fin": 12.03
+        },
+        {
+          "texto": "a",
+          "ini": 12.07,
+          "fin": 12.27
+        },
+        {
+          "texto": "los",
+          "ini": 12.31,
+          "fin": 12.6
+        },
+        {
+          "texto": "473",
+          "ini": 12.64,
+          "fin": 12.93
+        },
+        {
+          "texto": "millones",
+          "ini": 12.97,
+          "fin": 13.46
+        },
+        {
+          "texto": "que",
+          "ini": 13.5,
+          "fin": 13.79
+        },
+        {
+          "texto": "proyectaban",
+          "ini": 13.83,
+          "fin": 14.45
+        },
+        {
+          "texto": "los",
+          "ini": 14.49,
+          "fin": 14.78
+        },
+        {
+          "texto": "analistas",
+          "ini": 14.82,
+          "fin": 15.35
+        },
+        {
+          "texto": "de",
+          "ini": 15.39,
+          "fin": 15.64
+        },
+        {
+          "texto": "Wall",
+          "ini": 15.68,
+          "fin": 16.01
+        },
+        {
+          "texto": "Street.",
+          "ini": 16.05,
+          "fin": 16.5
+        }
+      ],
+      "duracion_s": 17.2,
+      "planos": [
+        {
+          "ancla": {
+            "indice": 0,
+            "palabra": "La"
+          },
+          "dura_s": 3.15,
+          "tipo": "foto_kenburns",
+          "recurso": "oficinas-generico",
+          "movimiento": "acercar",
+          "escala_final": 1.08
+        },
+        {
+          "ancla": {
+            "indice": 8,
+            "palabra": "10.750"
+          },
+          "dura_s": 4.3,
+          "tipo": "cifra",
+          "valor": 10750,
+          "decimales": 0,
+          "prefijo": "US$ ",
+          "sufijo": " M",
+          "etiqueta": "Ingresos récord del trimestre",
+          "fuente": "nota-ecn"
+        },
+        {
+          "ancla": {
+            "indice": 17,
+            "palabra": "Sin"
+          },
+          "dura_s": 1.32,
+          "tipo": "broll_video",
+          "recurso": "bolsa-generico",
+          "desde": 4,
+          "audio": "bajo",
+          "volumen": 0.06,
+          "hasta": 5.52
+        },
+        {
+          "ancla": {
+            "indice": 20,
+            "palabra": "ganancia"
+          },
+          "dura_s": 8.18,
+          "tipo": "grafico",
+          "titulo": "Ganancia neta del trimestre",
+          "unidad": "US$ millones",
+          "serie": [
+            {
+              "x": "Proyectada",
+              "y": 473
+            },
+            {
+              "x": "Reportada",
+              "y": 448
+            }
+          ],
+          "fuente": "nota-ecn"
+        }
+      ],
+      "zocalo": {
+        "texto": "Ingresos vs. ganancia",
+        "detalle": "Tercer trimestre de 2026",
+        "dura_s": 4,
+        "ancla": {
+          "indice": 0,
+          "palabra": "La"
+        }
+      },
+      "musica": {
+        "id": "noticia-sobria-100",
+        "db_bajo_voz": 18
+      },
+      "cortina": null
+    },
+    {
+      "id": "contexto",
+      "tipo": "contexto",
+      "titulo": "Por qué cedió margen",
+      "locucion": {
+        "proveedor": "elevenlabs",
+        "voz": "eleven-f1",
+        "tiempos": "estimados"
+      },
+      "palabras": [
+        {
+          "texto": "Infobae",
+          "ini": 0.25,
+          "fin": 0.7
+        },
+        {
+          "texto": "atribuye",
+          "ini": 0.74,
+          "fin": 1.24
+        },
+        {
+          "texto": "la",
+          "ini": 1.28,
+          "fin": 1.52
+        },
+        {
+          "texto": "diferencia",
+          "ini": 1.56,
+          "fin": 2.14
+        },
+        {
+          "texto": "a",
+          "ini": 2.18,
+          "fin": 2.39
+        },
+        {
+          "texto": "una",
+          "ini": 2.43,
+          "fin": 2.71
+        },
+        {
+          "texto": "decisión",
+          "ini": 2.75,
+          "fin": 3.25
+        },
+        {
+          "texto": "deliberada:",
+          "ini": 3.29,
+          "fin": 3.91
+        },
+        {
+          "texto": "Mercado",
+          "ini": 4.33,
+          "fin": 4.78
+        },
+        {
+          "texto": "Libre",
+          "ini": 4.82,
+          "fin": 5.19
+        },
+        {
+          "texto": "cedió",
+          "ini": 5.23,
+          "fin": 5.6
+        },
+        {
+          "texto": "margen",
+          "ini": 5.64,
+          "fin": 6.06
+        },
+        {
+          "texto": "operativo",
+          "ini": 6.1,
+          "fin": 6.63
+        },
+        {
+          "texto": "para",
+          "ini": 6.67,
+          "fin": 7
+        },
+        {
+          "texto": "ganar",
+          "ini": 7.04,
+          "fin": 7.41
+        },
+        {
+          "texto": "escala",
+          "ini": 7.45,
+          "fin": 7.86
+        },
+        {
+          "texto": "frente",
+          "ini": 7.9,
+          "fin": 8.32
+        },
+        {
+          "texto": "a",
+          "ini": 8.36,
+          "fin": 8.56
+        },
+        {
+          "texto": "Amazon",
+          "ini": 8.6,
+          "fin": 9.01
+        },
+        {
+          "texto": "y",
+          "ini": 9.05,
+          "fin": 9.25
+        },
+        {
+          "texto": "a",
+          "ini": 9.29,
+          "fin": 9.49
+        },
+        {
+          "texto": "las",
+          "ini": 9.53,
+          "fin": 9.82
+        },
+        {
+          "texto": "plataformas",
+          "ini": 9.86,
+          "fin": 10.48
+        },
+        {
+          "texto": "asiáticas.",
+          "ini": 10.52,
+          "fin": 11.1
+        }
+      ],
+      "duracion_s": 11.8,
+      "planos": [
+        {
+          "ancla": {
+            "indice": 0,
+            "palabra": "Infobae"
+          },
+          "dura_s": 4.08,
+          "tipo": "captura",
+          "recurso": "captura-nota",
+          "fuente": "nota-ecn",
+          "resaltado": {
+            "x": 0.08,
+            "y": 0.55,
+            "ancho": 0.84,
+            "alto": 0.2
+          }
+        },
+        {
+          "ancla": {
+            "indice": 8,
+            "palabra": "Mercado"
+          },
+          "dura_s": 4.27,
+          "tipo": "frase",
+          "texto": "Mercado Libre cedió margen operativo para ganar escala frente a Amazon y a las plataformas asiáticas",
+          "clave": "escala",
+          "fuente": "nota-ecn"
+        },
+        {
+          "ancla": {
+            "indice": 18,
+            "palabra": "Amazon"
+          },
+          "dura_s": 3.2,
+          "tipo": "rotulo",
+          "estilo": "nombre",
+          "texto": "Amazon y plataformas asiáticas"
+        }
+      ],
+      "zocalo": null,
+      "musica": {
+        "id": "noticia-sobria-100",
+        "db_bajo_voz": 18
+      },
+      "cortina": null
+    },
+    {
+      "id": "resumen",
+      "tipo": "resumen",
+      "titulo": "En resumen",
+      "locucion": {
+        "proveedor": "elevenlabs",
+        "voz": "eleven-f1",
+        "tiempos": "estimados"
+      },
+      "palabras": [
+        {
+          "texto": "En",
+          "ini": 0.25,
+          "fin": 0.49
+        },
+        {
+          "texto": "resumen:",
+          "ini": 0.53,
+          "fin": 1.03
+        },
+        {
+          "texto": "ingresos",
+          "ini": 1.45,
+          "fin": 1.95
+        },
+        {
+          "texto": "récord,",
+          "ini": 1.99,
+          "fin": 2.44
+        },
+        {
+          "texto": "una",
+          "ini": 2.66,
+          "fin": 2.95
+        },
+        {
+          "texto": "ganancia",
+          "ini": 2.99,
+          "fin": 3.48
+        },
+        {
+          "texto": "menor",
+          "ini": 3.52,
+          "fin": 3.89
+        },
+        {
+          "texto": "a",
+          "ini": 3.93,
+          "fin": 4.13
+        },
+        {
+          "texto": "la",
+          "ini": 4.17,
+          "fin": 4.42
+        },
+        {
+          "texto": "esperada",
+          "ini": 4.46,
+          "fin": 4.95
+        },
+        {
+          "texto": "y",
+          "ini": 4.99,
+          "fin": 5.2
+        },
+        {
+          "texto": "una",
+          "ini": 5.24,
+          "fin": 5.52
+        },
+        {
+          "texto": "acción",
+          "ini": 5.56,
+          "fin": 5.97
+        },
+        {
+          "texto": "en",
+          "ini": 6.01,
+          "fin": 6.26
+        },
+        {
+          "texto": "su",
+          "ini": 6.3,
+          "fin": 6.54
+        },
+        {
+          "texto": "nivel",
+          "ini": 6.58,
+          "fin": 6.95
+        },
+        {
+          "texto": "más",
+          "ini": 6.99,
+          "fin": 7.28
+        },
+        {
+          "texto": "bajo",
+          "ini": 7.32,
+          "fin": 7.65
+        },
+        {
+          "texto": "desde",
+          "ini": 7.69,
+          "fin": 8.06
+        },
+        {
+          "texto": "abril",
+          "ini": 8.1,
+          "fin": 8.47
+        },
+        {
+          "texto": "de",
+          "ini": 8.51,
+          "fin": 8.75
+        },
+        {
+          "texto": "2024.",
+          "ini": 8.79,
+          "fin": 9.16
+        }
+      ],
+      "duracion_s": 9.86,
+      "planos": [
+        {
+          "ancla": {
+            "indice": 0,
+            "palabra": "En"
+          },
+          "dura_s": 2.74,
+          "tipo": "rotulo",
+          "estilo": "titulo_episodio",
+          "texto": "En resumen"
+        },
+        {
+          "ancla": {
+            "indice": 5,
+            "palabra": "ganancia"
+          },
+          "dura_s": 2.57,
+          "tipo": "foto_kenburns",
+          "recurso": "oficinas-generico",
+          "movimiento": "izquierda",
+          "escala_final": 1.06
+        },
+        {
+          "ancla": {
+            "indice": 12,
+            "palabra": "acción"
+          },
+          "dura_s": 4.3,
+          "tipo": "broll_video",
+          "recurso": "bolsa-generico",
+          "desde": 2,
+          "audio": "silencio",
+          "hasta": 6.5
+        }
+      ],
+      "zocalo": null,
+      "musica": {
+        "id": "noticia-sobria-100",
+        "db_bajo_voz": 18
+      },
+      "cortina": null
+    },
+    {
+      "id": "cierre",
+      "tipo": "cierre",
+      "titulo": "Cierre",
+      "locucion": {
+        "proveedor": "elevenlabs",
+        "voz": "eleven-f1",
+        "tiempos": "estimados"
+      },
+      "palabras": [
+        {
+          "texto": "Suscríbete",
+          "ini": 0.25,
+          "fin": 0.83
+        },
+        {
+          "texto": "a",
+          "ini": 0.87,
+          "fin": 1.07
+        },
+        {
+          "texto": "EcomNoticias",
+          "ini": 1.11,
+          "fin": 1.78
+        },
+        {
+          "texto": "para",
+          "ini": 1.82,
+          "fin": 2.14
+        },
+        {
+          "texto": "seguir",
+          "ini": 2.18,
+          "fin": 2.6
+        },
+        {
+          "texto": "cada",
+          "ini": 2.64,
+          "fin": 2.96
+        },
+        {
+          "texto": "día",
+          "ini": 3,
+          "fin": 3.29
+        },
+        {
+          "texto": "lo",
+          "ini": 3.33,
+          "fin": 3.57
+        },
+        {
+          "texto": "que",
+          "ini": 3.61,
+          "fin": 3.9
+        },
+        {
+          "texto": "mueve",
+          "ini": 3.94,
+          "fin": 4.31
+        },
+        {
+          "texto": "a",
+          "ini": 4.35,
+          "fin": 4.55
+        },
+        {
+          "texto": "la",
+          "ini": 4.59,
+          "fin": 4.84
+        },
+        {
+          "texto": "economía",
+          "ini": 4.88,
+          "fin": 5.37
+        },
+        {
+          "texto": "digital",
+          "ini": 5.41,
+          "fin": 5.87
+        },
+        {
+          "texto": "de",
+          "ini": 5.91,
+          "fin": 6.15
+        },
+        {
+          "texto": "la",
+          "ini": 6.19,
+          "fin": 6.43
+        },
+        {
+          "texto": "región.",
+          "ini": 6.47,
+          "fin": 6.93
+        }
+      ],
+      "duracion_s": 7.63,
+      "planos": [
+        {
+          "ancla": {
+            "indice": 0,
+            "palabra": "Suscríbete"
+          },
+          "dura_s": 4.63,
+          "tipo": "foto_kenburns",
+          "recurso": "oficinas-generico",
+          "movimiento": "alejar",
+          "escala_final": 1.05
+        },
+        {
+          "ancla": {
+            "indice": 12,
+            "palabra": "economía"
+          },
+          "dura_s": 2.75,
+          "tipo": "rotulo",
+          "estilo": "cierre",
+          "texto": "Suscríbete a EcomNoticias"
+        }
+      ],
+      "zocalo": null,
+      "musica": {
+        "id": "noticia-sobria-100",
+        "db_bajo_voz": 18
+      },
+      "cortina": "cortina-cierre"
+    }
+  ]
+}

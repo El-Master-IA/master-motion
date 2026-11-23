@@ -1,0 +1,26 @@
+# YT-T06 · evidencia (casa-dev, 2026-11-22). Árbol de trabajo de feat/youtube-t06-noticiero sobre 7ed7266, quinta ronda de revisión.
+# verify.mjs: corrido en podman (localhost/mm-render:1 = node:24-bookworm + libs de Chrome + ffmpeg) porque en el host Chrome no conecta por el loopback de casa-dev (falla «Catálogo al día»); en podman pasan todos los pasos.
+# test-noticiero.mjs: corrido en el host.
+# NOTA 1: con locución elevenlabs y tiempos: "estimados" el control valida tiempos de estimación. Hay que revalidar (controlar) el storyboard después de locutar, cuando los tiempos pasan a medidos.
+# NOTA 2: unidades que no están en las listas cerradas de prefijo, sufijo y unidad (km, años, empleados, personas…) van en la etiqueta de la cifra, no en el sufijo. El signo negativo va dentro del valor (-12,4): el control verifica la magnitud, no el sentido (baja/sube) contra la fuente.
+$ ~/mm-podman.sh node scripts/verify.mjs
+ok    Tipos (tsc)                7.0 s  ok
+ok    Linter anti-look-IA        0.7 s  motion-lint: 120 archivos · 0 errores · 0 warnings · 0 info
+ok    Prueba del linter          0.3 s  test-lint: OK (14 reglas detectadas)
+ok    KB con fuentes             0.0 s  check-kb: 19 archivos · 0 con problemas
+ok    DB de SFX y paleta         0.1 s  sfx-db: 512 sonidos · 3 paletas (33 roles) · OK
+ok    Catálogo al día            6.1 s  catalogo: al día · 12 plantillas · 74 presets
+ok    Contrato de NotaVertical   0.4 s  test-nota: OK
+ok    Contrato de NoticieroYouTube   1.0 s  test-noticiero: OK (194 pruebas)
+ok    Esquemas de NotaVertical   0.3 s  esquemas-nota: 2 esquemas al día
+ok    Prueba de la auditoría     8.3 s  test-audit: OK (8 reglas detectadas)
+ok    Auditoría dinámica       2474.5 s  motion-audit: 121 composiciones · 0 warnings/errores · 0 info
+
+verify: todo en verde
+exit 0
+
+$ node scripts/test-noticiero.mjs  (host)
+test-noticiero: OK (194 pruebas)
+exit 0
+
+Still 1920x1080: /srv/data/dev/mm-t06/studio/out/noticiero/NoticieroYouTube-horizontal-00045.png
