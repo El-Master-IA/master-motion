@@ -214,9 +214,9 @@
           },
           "dura_s": 3.97,
           "tipo": "cifra",
-          "valor": 12.4,
+          "valor": -12.4,
           "decimales": 1,
-          "prefijo": "−",
+          "prefijo": "",
           "sufijo": "%",
           "etiqueta": "Caída de la acción en Wall Street",
           "fuente": "nota-ecn"

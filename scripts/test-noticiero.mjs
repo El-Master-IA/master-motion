@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LICENCIAS, LIMITES, MEDIOS_REGISTRADOS, SUFIJOS, UNIDADES, CREDITOS_MAX, cargarStoryboard, controlar, lecturasCifras, problemasDeCifras, recorteBroll, resolver, zStoryboard } from "../studio/src/compositions/noticiero/esquema.ts";
+import { LICENCIAS, LIMITES, MEDIOS_REGISTRADOS, PREFIJOS, valoresConUnidad, SUFIJOS, UNIDADES, CREDITOS_MAX, cargarStoryboard, controlar, lecturasCifras, problemasDeCifras, recorteBroll, resolver, zStoryboard } from "../studio/src/compositions/noticiero/esquema.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const carpeta = join(root, "studio/src/compositions/noticiero");
@@ -181,7 +181,7 @@ prueba("MM-02 · problemasDeCifras no filtra en silencio lo que no se puede leer
 prueba("MM-02 · «9 millones» se compara como 9000000, no como 9", problemasDeCifras("9 millones", new Set([9])).length === 1 && problemasDeCifras("9 millones", new Set([9e6])).length === 0);
 prueba("MM-02 · el título del bloque verifica sus cifras", con((s) => (s.bloques[0].titulo = "Cae 77%")).includes("F-04"));
 prueba("MM-02 · el título y las etiquetas de año de un gráfico verifican sus cifras", con((s) => (plano(s, "resultados", "grafico").titulo = "Subió 99 millones")).includes("F-04") && con((s) => (plano(s, "resultados", "grafico").serie[0].x = "2031")).includes("F-04") && con((s) => (plano(s, "resultados", "grafico").unidad = "Subió 99 millones")).includes("F-05"));
-prueba("MM-02 · el prefijo de una cifra verifica sus cifras", con((s) => (plano(s, "apertura", "cifra").prefijo = "US$99")).includes("F-04"));
+prueba("MM-02 · un prefijo fuera de la lista se rechaza (F-05)", ["US$99", "¥ ", "−", "+", "US$", "USD "].every((p) => con((s) => (plano(s, "apertura", "cifra").prefijo = p)).includes("F-05")) && Object.keys(PREFIJOS).join("|") === "|US$ |€ |COP |$ ");
 prueba("MM-02 · un sufijo con una escala que no está en la fuente se rechaza", con((s) => (plano(s, "apertura", "cifra").sufijo = " mil")).includes("F-04"));
 prueba("MM-02 · el sufijo «M» pasa si la fuente dice millones", !con((s) => (plano(s, "resultados", "cifra").sufijo = " M")).includes("F-04"));
 prueba("MM-02 · una cifra con más decimales que los que muestra se rechaza", con((s) => (plano(s, "apertura", "cifra").decimales = 0)).includes("F-06"));
@@ -360,6 +360,51 @@ const conCreditos = (extras) =>
 prueba(`MM-02 · hasta ${CREDITOS_MAX} créditos distintos caben`, !conCreditos(CREDITOS_MAX - 2).includes("C-01"));
 prueba(`MM-02 · más de ${CREDITOS_MAX} créditos distintos se rechazan (C-01)`, conCreditos(CREDITOS_MAX - 1).includes("C-01"));
 prueba("MM-02 · los archivos del contrato llevan fin de línea LF", [join(carpeta, "esquema.ts"), join(carpeta, "presets.tsx"), join(carpeta, "Noticiero.tsx"), join(carpeta, "demos.tsx"), join(root, "scripts/test-noticiero.mjs"), rutaEsquema].every((f) => !readFileSync(f, "utf8").includes("\r")));
+
+
+// Cuarta revisión: prefijos cerrados, unidades pegadas al número y «B» con moneda.
+const conPrefijo = (prefijo, texto, valor = 448, sufijo = "") =>
+  controlar(
+    (() => {
+      const s = base();
+      const p = plano(s, "apertura", "cifra");
+      p.valor = valor;
+      p.decimales = 0;
+      p.prefijo = prefijo;
+      p.sufijo = sufijo;
+      if (texto !== undefined) s.fuentes[0].texto = texto;
+      return s;
+    })(),
+  );
+const prefijoMalo = (h) => h.some((x) => x.id === "F-04" && /plano 1 \(cifra\)/.test(x.msg) && /prefijo/.test(x.msg));
+prueba("MM-02 · el prefijo «US$ » con la fuente «448 empleados» se rechaza", prefijoMalo(conPrefijo("US$ ", "Hubo 448 empleados en la planta. Cayó 12,4%.")));
+prueba("MM-02 · el prefijo «US$ » con una fuente sin dólares se rechaza", prefijoMalo(conPrefijo("US$ ", "Hubo 448 empleados en la planta. Cayó 12,4%.")) && prefijoMalo(conPrefijo("€ ", "Pagó US$ 448 millones. Cayó 12,4%.")));
+prueba("MM-02 · el prefijo «US$ » pasa con «US$ 448» o «448 dólares» en la fuente", ["Pagó US$ 448 por acción. Cayó 12,4%.", "Pagó 448 dólares por acción. Cayó 12,4%."].every((x) => !prefijoMalo(conPrefijo("US$ ", x))));
+prueba("MM-02 · los prefijos € y COP exigen su moneda pegada al número", !prefijoMalo(conPrefijo("€ ", "Pagó 448 euros. Cayó 12,4%.")) && prefijoMalo(conPrefijo("€ ", "Pagó 448 dólares. Cayó 12,4%.")) && !prefijoMalo(conPrefijo("COP ", "Pagó COP 448. Cayó 12,4%.")) && prefijoMalo(conPrefijo("COP ", "Pagó 448 empleados. Cayó 12,4%.")));
+prueba("MM-02 · el prefijo con escala usa el valor escalado («US$ 448 millones»)", !prefijoMalo(conPrefijo("US$ ", "Pagó US$ 448 millones. Cayó 12,4%.", 448, " M")) && prefijoMalo(conPrefijo("US$ ", "Pagó 448 millones de pesos y US$ 448. Cayó 12,4%.", 448, " M")));
+prueba("MM-02 · la cifra negativa se verifica por su magnitud (el signo va en el valor)", !controlar(base()).length && plano(base(), "apertura", "cifra").valor === -12.4);
+
+const sufijoMalo = (h) => h.some((x) => x.id === "F-04" && /plano 1 \(cifra\)/.test(x.msg) && /sufijo/.test(x.msg));
+prueba("MM-02 · « puntos» con «8 empleados … 2 puntos clave» se rechaza", sufijoMalo(conPrefijo("", "Hubo 8 empleados en la planta, con 2 puntos clave. Cayó 12,4%.", 8, " puntos")));
+prueba("MM-02 · « puntos» con «8 puntos» en la fuente pasa", !sufijoMalo(conPrefijo("", "El indicador subió 8 puntos. Cayó 12,4%.", 8, " puntos")));
+prueba("MM-02 · « pp» solo vale como palabra suelta", sufijoMalo(conPrefijo("", "Hubo 8 empleados en la app. Cayó 12,4%.", 8, " pp")) && !sufijoMalo(conPrefijo("", "Subió 8 pp en el año. Cayó 12,4%.", 8, " pp")) && !sufijoMalo(conPrefijo("", "Subió 8 puntos porcentuales. Cayó 12,4%.", 8, " pp")));
+prueba("MM-02 · « veces», « US$», « COP» y « €» van pegados al número en la fuente", sufijoMalo(conPrefijo("", "Hubo 3 empleados y 2 veces más. Cayó 12,4%.", 3, " veces")) && !sufijoMalo(conPrefijo("", "Creció 3 veces. Cayó 12,4%.", 3, " veces")) && sufijoMalo(conPrefijo("", "Hubo 448 empleados en US$. Cayó 12,4%.", 448, " US$")) && !sufijoMalo(conPrefijo("", "Costó 448 dólares. Cayó 12,4%.", 448, " US$")) && !sufijoMalo(conPrefijo("", "Costó 448 pesos. Cayó 12,4%.", 448, " COP")) && !sufijoMalo(conPrefijo("", "Costó 448 euros. Cayó 12,4%.", 448, " €")));
+prueba("MM-02 · valoresConUnidad guarda solo lo que lleva la unidad pegada", (() => {
+  const m = valoresConUnidad("Hubo 8 empleados y 2 puntos clave, US$ 5 y 7 euros, 3 millones de dólares");
+  return m.get("puntos")?.has(2) && !m.get("puntos")?.has(8) && m.get("US$")?.has(5) && m.get("US$")?.has(3e6) && m.get("€")?.has(7) && !m.get("US$")?.has(8);
+})());
+const graficoMoneda = (texto) => {
+  const s = base();
+  s.fuentes[0].texto = texto;
+  const g = plano(s, "resultados", "grafico");
+  g.unidad = "US$";
+  g.serie = [{ x: "A", y: 473 }, { x: "B", y: 448 }];
+  return controlar(s).some((h) => h.id === "F-04" && /plano 4 \(grafico\)/.test(h.msg));
+};
+prueba("MM-02 · un gráfico con unidad de moneda exige la moneda pegada a cada valor", graficoMoneda("La ganancia fue de 448 empleados y 473 dólares. Cayó 12,4%.") && !graficoMoneda("La ganancia fue de 448 dólares y 473 dólares. Cayó 12,4%."));
+prueba("MM-02 · « mil millones» no se valida con «billón» en la fuente", !SUFIJOS[" mil millones"].dice.some((re) => re.test("un billón de pesos")) && SUFIJOS[" billones"].dice.some((re) => re.test("un billón de pesos")));
+prueba("MM-02 · la «B» es mil millones con moneda antes o después", ["€ 9 B", "COP 9 B", "US$ 9 B", "9 B €", "9 B COP", "9 B de dólares", "9 B de pesos"].every((x) => sinEscala(x, [9e9]).length === 0 && sinEscala(x, [9]).length === 1) && sinEscala("Vitamina 12 B", [12]).length === 0);
+prueba("MM-02 · la fuente «US$ 9 B» y «9 B €» da 9 mil millones", lecturasCifras("US$ 9 B").has(9e9) && lecturasCifras("9 B €").has(9e9) && !lecturasCifras("Vitamina 12 B").has(1.2e10));
 
 // Esquema publicado y registro.
 prueba("MM-02 · schemas/storyboard-noticiero.schema.json está al día", existsSync(rutaEsquema) && readFileSync(rutaEsquema, "utf8") === esquemaJson);

@@ -647,7 +647,7 @@
                     },
                     "valor": {
                       "type": "number",
-                      "minimum": 0,
+                      "minimum": -1000000000000,
                       "maximum": 1000000000000
                     },
                     "decimales": {
@@ -659,7 +659,13 @@
                     "prefijo": {
                       "default": "",
                       "type": "string",
-                      "maxLength": 6
+                      "enum": [
+                        "",
+                        "US$ ",
+                        "€ ",
+                        "COP ",
+                        "$ "
+                      ]
                     },
                     "sufijo": {
                       "default": "",
