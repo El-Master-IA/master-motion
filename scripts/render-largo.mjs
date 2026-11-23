@@ -44,6 +44,7 @@ import os from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { controlar, resolver, validar, zStoryboard } from "../studio/src/compositions/noticiero/esquema.ts";
+import { LEAD_VOZ, retemparStoryboard } from "./lib/retiempo.mjs";
 import { locutar, normalizarLectura, resolverVoz } from "./voz/proveedor.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -55,8 +56,6 @@ const LOCK_ORFANO_MS = 5 * 60 * 1000; // sin latido en 5 min, el dueño ya no es
 const LATIDO_MS = Number(process.env.RENDER_LARGO_LATIDO_MS ?? 60 * 1000);
 const TOPE_ETAPA_MS = 30 * 60 * 1000; // ninguna llamada a ffmpeg, ffprobe o bash se queda colgada más que esto
 const RENDER_VERSION = 1; // súbela si cambia algo del render que no está en el código de la composición
-const LEAD_VOZ = 0.25; // la voz de cada bloque arranca 0,25 s después de su primer cuadro
-const COLA_MIN = 0.5; // y el bloque dura al menos 0,5 s más que la voz
 const CONTEXTO_VOZ = 250; // caracteres de los bloques vecinos que van como previous_text y next_text
 const ESTILO_VOZ = "sobrio";
 const TARIFA_POR_DEFECTO = 0.0003; // US$ 0,30 por 1000 caracteres
@@ -354,64 +353,6 @@ const narrar = async (sb, marca, pregrabadas, cacheVoz) => {
     if (r.proveedor === "elevenlabs") caracteresReales += hablados[i].length;
   }
   return { porBloque: salida, resumen: { proveedor: proveedorEfectivo, sintetizados, desde_cache: desdeCache, caracteres_facturados: caracteresReales } };
-};
-
-/** Función creciente que lleva el tiempo del bloque con la voz estimada al del bloque con la voz medida, por tramos entre palabras. */
-const construirWarp = (puntos) => {
-  const xs = [0];
-  const ys = [0];
-  for (const [x, y] of puntos) {
-    if (x > xs[xs.length - 1] + 1e-9 && y >= ys[ys.length - 1]) {
-      xs.push(x);
-      ys.push(y);
-    }
-  }
-  return (t) => {
-    if (t <= 0) return t;
-    if (t >= xs[xs.length - 1]) return ys[ys.length - 1] + (t - xs[xs.length - 1]);
-    let k = 1;
-    while (xs[k] < t) k++;
-    const f = (t - xs[k - 1]) / (xs[k] - xs[k - 1]);
-    return ys[k - 1] + f * (ys[k] - ys[k - 1]);
-  };
-};
-
-/**
- * Pone en el storyboard los tiempos medidos de la voz. Cada palabra toma su inicio y fin medidos; cada plano sigue atado a su
- * palabra y su duración se estira o encoge con el mismo ajuste (así lo que se tapaba sigue tapado); el bloque dura hasta el
- * fin de la voz más su cola. Devuelve el storyboard nuevo.
- */
-const retemparStoryboard = (sb, voz) => {
-  const nuevo = structuredClone(sb);
-  for (const b of nuevo.bloques) {
-    const v = voz.get(b.id);
-    if (!v?.medida) continue;
-    const viejasPalabras = b.palabras;
-    const nuevasPalabras = viejasPalabras.map((p, i) => ({ texto: p.texto, ini: redondea(v.medida[i].start + LEAD_VOZ), fin: redondea(v.medida[i].end + LEAD_VOZ) }));
-    const viejoFin = Math.max(...viejasPalabras.map((p) => p.fin));
-    const nuevoFin = Math.max(...nuevasPalabras.map((p) => p.fin));
-    const viejaDur = b.duracion_s;
-    const nuevaDur = redondea(Math.max(2, nuevoFin + Math.max(viejaDur - viejoFin, COLA_MIN)), 2);
-    const puntos = viejasPalabras.map((p, i) => [p.ini, nuevasPalabras[i].ini]);
-    puntos.push([viejoFin, nuevoFin], [viejaDur, nuevaDur]);
-    puntos.sort((x, y) => x[0] - y[0] || x[1] - y[1]);
-    const warp = construirWarp(puntos);
-    const ajustar = (ini, dura, min, max) => {
-      const fin = warp(ini + dura);
-      return redondea(Math.min(max, Math.max(min, fin - warp(ini))), 2);
-    };
-    for (const p of b.planos) {
-      const ini = viejasPalabras[p.ancla.indice].ini;
-      p.dura_s = ajustar(ini, p.dura_s, 0.4, 30);
-      // Si el plano creció más que su tramo de clip, el tramo se alarga lo justo (el clip se congela en su último cuadro si no alcanza).
-      if (p.tipo === "broll_video" && p.hasta - p.desde < p.dura_s) p.hasta = redondea(p.desde + p.dura_s, 2);
-    }
-    if (b.zocalo) b.zocalo.dura_s = ajustar(viejasPalabras[b.zocalo.ancla.indice].ini, b.zocalo.dura_s, 0.8, 12);
-    b.palabras = nuevasPalabras;
-    b.duracion_s = Math.min(300, nuevaDur);
-    b.locucion = { ...b.locucion, tiempos: "medidos" };
-  }
-  return nuevo;
 };
 
 // ── Cuadros y codificación ──────────────────────────────────────────────────────────────────────────────────────────
