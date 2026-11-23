@@ -146,9 +146,11 @@ export const PROVEEDORES = {
   /**
    * ElevenLabs con tiempos por carácter (`/with-timestamps`) y PCM a 24 kHz: no hace falta Whisper ni ffmpeg.
    * La llave sale de ELEVENLABS_API_KEY; sin llave falla y entra la voz de respaldo. `fetchImpl` permite probar con un doble.
+   * `previous_text` y `next_text` (opcionales, ya en palabras como `hablado`) dan a la voz el contexto de los bloques vecinos
+   * para que la entonación enlace entre un bloque y el siguiente (render-largo, MM-03).
    */
   elevenlabs: {
-    async sintetizar({ hablado, id, velocidad, wav, fetchImpl = fetch, clave = process.env.ELEVENLABS_API_KEY }) {
+    async sintetizar({ hablado, id, velocidad, wav, previous_text, next_text, fetchImpl = fetch, clave = process.env.ELEVENLABS_API_KEY }) {
       if (!clave) throw new Error("elevenlabs: falta ELEVENLABS_API_KEY en el entorno");
       const r = await fetchImpl(`${ELEVEN_URL}/v1/text-to-speech/${encodeURIComponent(id)}/with-timestamps?output_format=pcm_24000`, {
         method: "POST",
@@ -157,6 +159,8 @@ export const PROVEEDORES = {
           text: hablado,
           model_id: process.env.ELEVENLABS_MODELO ?? "eleven_multilingual_v2",
           language_code: "es",
+          ...(previous_text ? { previous_text } : {}),
+          ...(next_text ? { next_text } : {}),
           voice_settings: { stability: 0.55, similarity_boost: 0.8, style: 0.15, speed: Math.min(1.15, Math.max(0.85, velocidad)) },
         }),
         signal: AbortSignal.timeout(120000),

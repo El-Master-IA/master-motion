@@ -1,0 +1,248 @@
+#!/usr/bin/env node
+/**
+ * Pruebas de `render-largo.mjs` (MM-03): reanudación, caché de voz por huella, candado, storyboard inválido y la salida
+ * completa (1920x1080, −14 LUFS, still, hoja, tiras e informe). Nunca llama a ElevenLabs: la voz va con el doble, y los
+ * cuadros de las pruebas rápidas salen de un doble de ffmpeg (`RENDER_LARGO_CUADROS_DOBLE`), sin Chrome.
+ *
+ *   node scripts/test-render-largo.mjs                    pruebas rápidas (sin Chrome)
+ *   node scripts/test-render-largo.mjs --ejemplo 5min     arma un storyboard de unos 5 min, lo renderiza de verdad (Chrome,
+ *                                                         voz doble) y deja en informe.json los minutos de render por minuto
+ *                                                         de video. Correr dentro de la imagen de render (podman).
+ *                                                         [--dir <carpeta de trabajo>]  [--repeticiones <n>]
+ */
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { PROVEEDORES } from "./voz/proveedor.mjs";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const script = join(root, "scripts/render-largo.mjs");
+const argv = process.argv.slice(2);
+const opt = (n) => (argv.includes(`--${n}`) ? argv[argv.indexOf(`--${n}`) + 1] : undefined);
+const leer = (ruta) => JSON.parse(readFileSync(ruta, "utf8"));
+const ejemplo = () => leer(join(root, "studio/src/compositions/noticiero/ejemplo-60s.json"));
+
+// ── Storyboards de prueba ───────────────────────────────────────────────────────────────────────────────────────────
+/** Música del banco real (el ejemplo de 60 s trae ids de un banco anterior). Alterna dos camas para probar el empalme. */
+const MUSICA = { apertura: "cama-ecn-2-01", resultados: "cama-ecn-2-01", contexto: "cama-ecn-3-01", resumen: "cama-ecn-3-01", cierre: "cama-ecn-3-01" };
+
+/** El ejemplo de 60 s con la música del banco; con `repeticiones` > 1 repite nota, contexto y resumen para llegar a más minutos. */
+const armar = (repeticiones = 1) => {
+  const s = ejemplo();
+  const [apertura, ...resto] = s.bloques;
+  const cierre = resto.pop();
+  const medio = [];
+  for (let k = 1; k <= repeticiones; k++) {
+    for (const b of resto) {
+      const copia = structuredClone(b);
+      if (k > 1) {
+        copia.id = `${b.id}-${k}`;
+        copia.titulo = `${b.titulo} (${k})`.slice(0, 100);
+      }
+      medio.push(copia);
+    }
+  }
+  s.id = repeticiones > 1 ? "noticiero-ejemplo-largo" : s.id;
+  s.bloques = [apertura, ...medio, cierre];
+  for (const b of s.bloques) {
+    const base = b.id.replace(/-\d+$/, "");
+    b.musica = { id: MUSICA[base], db_bajo_voz: 18 };
+    b.cortina = b.cortina ? "cortina-ecn-1-01" : null;
+  }
+  return s;
+};
+
+// ── Ejecución ───────────────────────────────────────────────────────────────────────────────────────────────────────
+const ENV_LIMPIO = { ...process.env };
+delete ENV_LIMPIO.ELEVENLABS_API_KEY; // las pruebas no tienen llave: si algo intentara llamar al servicio real, fallaría
+delete ENV_LIMPIO.RENDER_LARGO_FALLAR_EN;
+const correr = (args, env = {}) => {
+  const r = spawnSync(process.execPath, [script, ...args], { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024, env: { ...ENV_LIMPIO, ...env } });
+  const ultima = r.stdout.trim().split("\n").pop() ?? "";
+  let json = null;
+  try {
+    json = JSON.parse(ultima);
+  } catch {
+    /* sin JSON en la última línea */
+  }
+  return { codigo: r.status, json, stderr: r.stderr, stdout: r.stdout };
+};
+
+const sonda = (video) => {
+  const r = spawnSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,codec_name:format=duration", "-of", "json", video], { encoding: "utf8" });
+  const j = JSON.parse(r.stdout);
+  return { ancho: j.streams[0].width, alto: j.streams[0].height, duracion: Number(j.format.duration) };
+};
+const lufs = (video) => {
+  const r = spawnSync("ffmpeg", ["-hide_banner", "-i", video, "-af", "ebur128", "-f", "null", "-"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).stderr;
+  return Number(r.slice(r.lastIndexOf("Summary:")).match(/I:\s+(-?[\d.]+) LUFS/)?.[1]);
+};
+
+let fallos = 0;
+let total = 0;
+const prueba = (nombre, ok, detalle = "") => {
+  total++;
+  if (!ok) {
+    fallos++;
+    console.log(`FALLA ${nombre}${detalle ? `\n      ${String(detalle).slice(0, 1500).replace(/\n/g, "\n      ")}` : ""}`);
+  } else console.log(`ok    ${nombre}`);
+};
+
+const trabajo = opt("dir") ? resolve(opt("dir")) : mkdtempSync(join(tmpdir(), "render-largo-test-"));
+mkdirSync(trabajo, { recursive: true });
+const escribir = (nombre, storyboard) => {
+  const ruta = join(trabajo, nombre);
+  writeFileSync(ruta, typeof storyboard === "string" ? storyboard : JSON.stringify(storyboard, null, 2));
+  return ruta;
+};
+
+// ── Ejemplo de unos 5 min, con Chrome de verdad ─────────────────────────────────────────────────────────────────────
+if (opt("ejemplo")) {
+  if (opt("ejemplo") !== "5min") {
+    console.log(`--ejemplo solo admite 5min (llegó ${opt("ejemplo")})`);
+    process.exit(2);
+  }
+  const salida = join(trabajo, "5min");
+  const sb = armar(Number(opt("repeticiones") ?? 7));
+  const ruta = escribir("storyboard-5min.json", sb);
+  console.log(`storyboard de ${sb.bloques.length} bloques en ${ruta}; salida en ${salida}`);
+  const r = correr([ruta, "--salida", salida, "--medio", "ecn", "--voz-doble"]);
+  console.log(r.stderr.split("\n").slice(-40).join("\n"));
+  prueba("MM-03 · el render de 5 min sale con 0", r.codigo === 0, r.stdout.slice(-2000));
+  if (r.codigo !== 0) process.exit(1);
+  const informe = leer(join(salida, "informe.json"));
+  const v = sonda(join(salida, "video.mp4"));
+  const l = lufs(join(salida, "video.mp4"));
+  prueba(`MM-03 · el video es 1920x1080 (${v.ancho}x${v.alto})`, v.ancho === 1920 && v.alto === 1080);
+  prueba(`MM-03 · −14 LUFS ±1 (${l})`, Math.abs(l + 14) <= 1);
+  prueba(`MM-03 · dura unos 5 min (${informe.duracion_s} s)`, informe.duracion_s >= 270 && informe.duracion_s <= 360);
+  prueba("MM-03 · informe.json trae minutos_render_por_minuto", typeof informe.minutos_render_por_minuto === "number" && informe.minutos_render_por_minuto > 0);
+  console.log(`\nduración ${informe.duracion_s} s · ${informe.bloques.length} bloques · render ${informe.render_s} s · ${informe.minutos_render_por_minuto} minutos de render por minuto de video`);
+  console.log(`tiempos: ${JSON.stringify(informe.tiempos_s)} · codificador ${informe.sonda.codificador}`);
+  console.log(fallos ? `\ntest-render-largo --ejemplo 5min: ${fallos} FALLAS` : "\ntest-render-largo --ejemplo 5min: OK");
+  process.exit(fallos ? 1 : 0);
+}
+
+// ── Pruebas rápidas ─────────────────────────────────────────────────────────────────────────────────────────────────
+const RAPIDO = { RENDER_LARGO_CUADROS_DOBLE: "1" };
+const base = armar(1);
+const ruta = escribir("sb.json", base);
+const CAJAS = ["apertura", "resultados", "contexto", "resumen", "cierre"];
+
+// MM-03 · código 2: storyboard inválido.
+{
+  const malo = armar(1);
+  malo.bloques[1].planos.find((p) => p.tipo === "cifra").valor = 99.9; // cifra que la fuente no trae
+  const r = correr([escribir("malo.json", malo), "--salida", join(trabajo, "s-malo")], RAPIDO);
+  prueba("MM-03 · un storyboard con hallazgos sale con 2 y los lista", r.codigo === 2 && r.json?.codigo === 2 && JSON.stringify(r.json.detalle).includes("F-02"), r.stdout + r.stderr);
+  prueba("MM-03 · un storyboard inválido no deja trabajo a medias", !existsSync(join(trabajo, "s-malo", "video.mp4")));
+  const roto = correr([escribir("roto.json", "{ no es json"), "--salida", join(trabajo, "s-roto")], RAPIDO);
+  prueba("MM-03 · un JSON roto sale con 2", roto.codigo === 2, roto.stdout + roto.stderr);
+  const sinSalida = correr([ruta], RAPIDO);
+  prueba("MM-03 · sin --salida sale con 2", sinSalida.codigo === 2, sinSalida.stdout + sinSalida.stderr);
+  const otroMedio = correr([ruta, "--salida", join(trabajo, "s-medio"), "--medio", "otro"], RAPIDO);
+  prueba("MM-03 · un --medio que no es el del storyboard sale con 2", otroMedio.codigo === 2, otroMedio.stdout + otroMedio.stderr);
+}
+
+// MM-03 · código 75: otro render en curso. El candado es de un proceso vivo (este) y reciente.
+{
+  const salida = join(trabajo, "s-candado");
+  const candado = join(trabajo, ".render-largo.lock");
+  writeFileSync(candado, String(process.pid));
+  const r = correr([ruta, "--salida", salida, "--voz-doble"], RAPIDO);
+  prueba("MM-03 · con el candado tomado sale con 75", r.codigo === 75 && r.json?.codigo === 75, r.stdout + r.stderr);
+  prueba("MM-03 · el 75 no toca el candado del otro render", existsSync(candado) && readFileSync(candado, "utf8") === String(process.pid));
+  prueba("MM-03 · el 75 no empieza a renderizar", !existsSync(join(salida, "estado.json")));
+  // Un candado de más de 4 h es de un render que murió colgado: se retoma. Es también la corrida completa de las demás pruebas.
+  const viejo = new Date(Date.now() - 5 * 3600 * 1000);
+  utimesSync(candado, viejo, viejo);
+  var corrida = correr([ruta, "--salida", salida, "--voz-doble"], RAPIDO);
+  prueba("MM-03 · un candado de más de 4 h se retoma y el render sale con 0", corrida.codigo === 0, corrida.stdout.slice(-1500) + corrida.stderr.slice(-1500));
+  prueba("MM-03 · al terminar suelta el candado", !existsSync(candado));
+}
+
+// MM-03 · salida completa.
+const salidaA = join(trabajo, "s-candado");
+if (corrida.codigo === 0) {
+  const video = join(salidaA, "video.mp4");
+  const v = sonda(video);
+  const l = lufs(video);
+  prueba(`MM-03 · el MP4 es 1920x1080 (${v.ancho}x${v.alto})`, v.ancho === 1920 && v.alto === 1080);
+  prueba(`MM-03 · el MP4 está en −14 LUFS ±1 (${l})`, Math.abs(l + 14) <= 1);
+  const informe = leer(join(salidaA, "informe.json"));
+  prueba("MM-03 · trae still.jpg y hoja.jpg", existsSync(join(salidaA, "still.jpg")) && existsSync(join(salidaA, "hoja.jpg")) && statSync(join(salidaA, "hoja.jpg")).size > 1000);
+  const tiras = existsSync(join(salidaA, "tiras")) ? readdirSync(join(salidaA, "tiras")).sort() : [];
+  prueba("MM-03 · una tira por bloque", JSON.stringify(tiras) === JSON.stringify(CAJAS.map((c) => `${c}.jpg`).sort()), tiras.join(","));
+  prueba(
+    "MM-03 · informe.json trae duracion_s, bloques, caracteres_voz, costo_usd, minutos_render_por_minuto, lufs y sonda",
+    ["duracion_s", "bloques", "caracteres_voz", "costo_usd", "minutos_render_por_minuto", "lufs", "sonda"].every((k) => k in informe),
+    Object.keys(informe).join(","),
+  );
+  prueba("MM-03 · la duración del informe es la del video", Math.abs(informe.duracion_s - v.duracion) < 0.1, `${informe.duracion_s} vs ${v.duracion}`);
+  prueba("MM-03 · el informe lista un bloque por bloque del storyboard", informe.bloques.map((b) => b.id).join() === CAJAS.join());
+  prueba("MM-03 · los caracteres de voz son la suma de los bloques y la voz doble no cuesta", informe.caracteres_voz > 300 && informe.caracteres_voz === informe.bloques.reduce((n, b) => n + b.caracteres_voz, 0) && informe.costo_usd === 0);
+  prueba("MM-03 · la sonda y el lufs del informe son los del video", informe.sonda.ancho === 1920 && informe.sonda.alto === 1080 && Math.abs(informe.lufs - l) < 0.6);
+  prueba("MM-03 · las pruebas usan la voz doble", informe.voz?.proveedor === "doble");
+  prueba("MM-03 · no deja intermedios", !existsSync(join(salidaA, ".trabajo")));
+
+  // MM-03 · caché por huella: sin tocar nada, nada se vuelve a locutar.
+  const antes = informe.voz;
+  prueba("MM-03 · la primera corrida locuta los 5 bloques", antes.sintetizados === 5 && antes.desde_cache === 0, JSON.stringify(antes));
+  rmSync(join(salidaA, "estado.json"));
+  rmSync(video);
+  const otra = correr([ruta, "--salida", salidaA, "--voz-doble"], RAPIDO);
+  prueba("MM-03 · volver a correr sale con 0", otra.codigo === 0, otra.stdout.slice(-1500) + otra.stderr.slice(-1500));
+  prueba("MM-03 · SI ningún bloque cambió ENTONCES no se vuelve a locutar (caché por huella)", otra.json?.voz?.sintetizados === 0 && otra.json?.voz?.desde_cache === 5, JSON.stringify(otra.json?.voz));
+
+  // Cambiar una palabra de un bloque: se locuta ese bloque y sus dos vecinos (su previous_text o next_text cambió), no los demás.
+  const editado = armar(1);
+  const resumen = editado.bloques.find((b) => b.id === "resumen");
+  const usadas = new Set([...resumen.planos.map((p) => p.ancla.indice), resumen.zocalo?.ancla.indice]);
+  const k = resumen.palabras.findIndex((p, i) => !usadas.has(i) && /^[a-záéíóúñ]+$/i.test(p.texto) && i > 2 && i < resumen.palabras.length - 3);
+  resumen.palabras[k].texto = "bien";
+  const cambio = correr([escribir("editado.json", editado), "--salida", salidaA, "--voz-doble"], RAPIDO);
+  prueba("MM-03 · cambiar una palabra locuta solo ese bloque y sus vecinos", cambio.codigo === 0 && cambio.json?.voz?.sintetizados === 3 && cambio.json?.voz?.desde_cache === 2, `${cambio.stdout.slice(-800)} ${cambio.stderr.slice(-800)}`);
+}
+
+// MM-03 · reanudar tras un corte: el reintento sigue desde el bloque que falló.
+{
+  const salida = join(trabajo, "s-corte");
+  const corte = correr([ruta, "--salida", salida, "--voz-doble"], { ...RAPIDO, RENDER_LARGO_FALLAR_EN: "contexto" });
+  prueba("MM-03 · un corte en el bloque «contexto» sale con 4", corte.codigo === 4 && corte.json?.codigo === 4, corte.stdout + corte.stderr.slice(-800));
+  const estado = existsSync(join(salida, "estado.json")) ? leer(join(salida, "estado.json")) : { bloques: {} };
+  const hechos = Object.entries(estado.bloques).filter(([, b]) => b.hecho).map(([id]) => id);
+  prueba("MM-03 · el estado guarda los bloques hechos antes del corte, con su huella", hechos.join() === "apertura,resultados" && hechos.every((id) => /^[0-9a-f]{64}$/.test(estado.bloques[id].huella)), JSON.stringify(Object.keys(estado.bloques)));
+  const tira = join(salida, "tiras", "apertura.jpg");
+  const mtime = existsSync(tira) ? statSync(tira).mtimeMs : 0;
+  const retoma = correr([ruta, "--salida", salida, "--voz-doble"], RAPIDO);
+  prueba("MM-03 · el reintento termina con 0", retoma.codigo === 0, retoma.stdout.slice(-1500) + retoma.stderr.slice(-800));
+  prueba("MM-03 · SI el render se corta ENTONCES el reintento sigue desde el bloque que falló", retoma.json?.bloques_reutilizados?.join() === "apertura,resultados" && retoma.json?.bloques_renderizados?.join() === "contexto,resumen,cierre", JSON.stringify([retoma.json?.bloques_reutilizados, retoma.json?.bloques_renderizados]));
+  prueba("MM-03 · los bloques hechos no se vuelven a renderizar", statSync(tira).mtimeMs === mtime);
+  prueba("MM-03 · la voz del corte tampoco se vuelve a locutar", retoma.json?.voz?.sintetizados === 0 && retoma.json?.voz?.desde_cache === 5, JSON.stringify(retoma.json?.voz));
+  const video = join(salida, "video.mp4");
+  prueba("MM-03 · lo reanudado también sale en 1920x1080 y −14 LUFS", existsSync(video) && sonda(video).ancho === 1920 && Math.abs(lufs(video) + 14) <= 1);
+  // Un render ya terminado no se rehace.
+  const igual = correr([ruta, "--salida", salida, "--voz-doble"], RAPIDO);
+  prueba("MM-03 · correr de nuevo un render terminado sale con 0 sin renderizar nada", igual.codigo === 0 && igual.json?.bloques_renderizados?.length === 0, igual.stdout.slice(-800));
+}
+
+// MM-03 · el cuerpo que va a ElevenLabs lleva previous_text y next_text. Sin red: un fetch de mentira.
+{
+  const cuerpos = [];
+  const fetchImpl = async (url, init) => {
+    cuerpos.push({ url, cuerpo: JSON.parse(init.body) });
+    const pcm = Buffer.alloc(4800).toString("base64");
+    return { ok: true, status: 200, json: async () => ({ audio_base64: pcm, alignment: { characters: [..."hola"], character_start_times_seconds: [0, 0.05, 0.1, 0.15], character_end_times_seconds: [0.05, 0.1, 0.15, 0.2] } }) };
+  };
+  const wav = join(trabajo, "eleven.wav");
+  await PROVEEDORES.elevenlabs.sintetizar({ hablado: "hola", id: "voz-x", velocidad: 1, wav, previous_text: "lo anterior", next_text: "lo siguiente", fetchImpl, clave: "llave-de-prueba" });
+  await PROVEEDORES.elevenlabs.sintetizar({ hablado: "hola", id: "voz-x", velocidad: 1, wav, fetchImpl, clave: "llave-de-prueba" });
+  prueba("MM-03 · ElevenLabs recibe previous_text y next_text", cuerpos[0].cuerpo.previous_text === "lo anterior" && cuerpos[0].cuerpo.next_text === "lo siguiente" && cuerpos[0].url.includes("/with-timestamps"), JSON.stringify(cuerpos[0]));
+  prueba("MM-03 · sin vecinos no manda previous_text ni next_text", !("previous_text" in cuerpos[1].cuerpo) && !("next_text" in cuerpos[1].cuerpo));
+}
+
+if (!opt("dir")) rmSync(trabajo, { recursive: true, force: true });
+console.log(fallos ? `\ntest-render-largo: ${fallos} de ${total} FALLAN` : `\ntest-render-largo: OK (${total} pruebas)`);
+process.exit(fallos ? 1 : 0);
