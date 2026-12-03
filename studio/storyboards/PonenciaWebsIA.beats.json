@@ -1,0 +1,97 @@
+{
+ "pieza": "PonenciaWebsIA",
+ "formato": "horizontal",
+ "bocetos": "assets/ponencia-webs-ia-boceto",
+ "beats": [
+  {
+   "id": "01-idea",
+   "acto": "sueño",
+   "voz": "Todos conocemos a alguien con una idea. Una panadería. Un taller. Un sueño guardado en un cuaderno.",
+   "cue": "idea",
+   "se_ve": "Madrugada: panadera amasa, mecánico con grasa en las manos, cuaderno con bocetos; al final El Master IA en su escritorio de noche con Bambú dormido junto al monitor.",
+   "diagrama": "Cuaderno abierto con bocetos.",
+   "anotacion": "—"
+  },
+  {
+   "id": "02-muro",
+   "acto": "muro",
+   "voz": "Y casi siempre escucha lo mismo: una web cuesta mucho. Toma semanas. No es para ti.",
+   "cue": "mismo",
+   "se_ve": "Collage de papel: cotización con cifra tachada, calendario «6 semanas», sello «NO»; el cuaderno se cierra.",
+   "diagrama": "Cuaderno cerrado.",
+   "anotacion": "Sello «NO» en «ti»."
+  },
+  {
+   "id": "03-linea",
+   "acto": "giro",
+   "voz": "Eso cambió. Hoy, todo empieza con una línea. En Claude.",
+   "cue": "línea",
+   "se_ve": "Negro y silencio; el cuaderno se abre; punch-in a la terminal: el cursor escribe «quiero la web de mi taller de bicicletas»; El Master IA teclea y Bambú despierta.",
+   "diagrama": "Terminal con una línea.",
+   "anotacion": "Subrayado lima bajo la línea en «línea»."
+  },
+  {
+   "id": "04-historia",
+   "acto": "escucha",
+   "voz": "Le cuentas tu historia, como se la contarías a un amigo. Y Claude se pone a trabajar: entiende tu negocio, encuentra tu estilo, escribe tus palabras.",
+   "cue": "historia",
+   "se_ve": "La conversación en pantalla; alrededor brota un mood board: fotos, paleta, tipografías, frases que se escriben solas.",
+   "diagrama": "Chat + mood board.",
+   "anotacion": "Callout sobre la paleta en «estilo»."
+  },
+  {
+   "id": "05-forma",
+   "acto": "nace",
+   "voz": "Y frente a tus ojos, tu idea toma forma. Línea por línea. Se revisa a sí mismo, una y otra vez, hasta que todo está bien.",
+   "cue": "forma",
+   "se_ve": "Los bocetos del cuaderno se convierten en la web real: wireframe → diseño final; ticks de revisión; Bambú pega la cara a la pantalla.",
+   "diagrama": "Boceto → web.",
+   "anotacion": "Tick grande en «bien»."
+  },
+  {
+   "id": "06-pelicula",
+   "acto": "asombro",
+   "voz": "Una web que se mueve como una película. Productos que giras con un dedo. Una tienda que vende mientras duermes. Y que te encuentran, en Google y en la inteligencia artificial.",
+   "cue": "película",
+   "se_ve": "Laptop 3D que orbita: scroll cinematográfico, bici que gira 360, pago que entra a las 3 a. m., buscador y respuesta de IA.",
+   "diagrama": "Laptop + producto + celular.",
+   "anotacion": "—"
+  },
+  {
+   "id": "07-poder",
+   "acto": "poder",
+   "voz": "No necesitas ser programador. No necesitas un gran presupuesto. Necesitas una idea, y las ganas de empezar.",
+   "cue": "programador",
+   "se_ve": "La panadera y el mecánico abren su web en el celular y sonríen; la primera venta.",
+   "diagrama": "Celular con la web.",
+   "anotacion": "—"
+  },
+  {
+   "id": "08-conversacion",
+   "acto": "cambio",
+   "voz": "Lo que antes tomaba semanas, hoy es una conversación.",
+   "cue": "conversación",
+   "se_ve": "El calendario de semanas se pliega y se convierte en una burbuja de chat.",
+   "diagrama": "Calendario → burbuja.",
+   "anotacion": "—"
+  },
+  {
+   "id": "09-depende",
+   "acto": "tú",
+   "voz": "Y hasta dónde llegues con esto, ya solo depende de ti.",
+   "cue": "depende",
+   "se_ve": "Amanece sobre la ciudad; El Master IA y Bambú miran por la ventana, de espaldas.",
+   "diagrama": "—",
+   "anotacion": "—"
+  },
+  {
+   "id": "10-futuro",
+   "acto": "cierre",
+   "voz": "Webs con inteligencia artificial, hechas con Claude. El futuro no se espera. El futuro es ahora.",
+   "cue": "Webs",
+   "se_ve": "Tipografía cinética en retícula suiza; golpe; «EL FUTURO ES AHORA» subrayado por la línea lima; El Master IA y Bambú se giran a cámara; logo, hold 3 s.",
+   "diagrama": "Título + logo.",
+   "anotacion": "Subrayado bajo «AHORA»."
+  }
+ ]
+}

@@ -1,0 +1,488 @@
+{
+ "audio": "v8.wav",
+ "idioma": "es",
+ "duracion": 37.28,
+ "texto": "Mi moto ya está apagada. Mis brazos, ¿no? Diez horas agarrando el manubrio. Y acá estoy, acostado, con las manos todavía apretadas. Uno cree que de lo cansado cae de una. Pues no. Cansado y relajado no son lo mismo. Ahora el día lo cierro así. Una cucharada de MYND360 en un poquito de agua caliente. Media hora antes de dormir. Y el celular allá, lejos. Trae magnesio que contribuye al funcionamiento normal de los músculos. Y azafrán. Sin melatonina, sin azúcar. Sabe a maracuyá con durazno. Pídelo en el botón y pagas cuando te llegue.",
+ "words": [
+  {
+   "word": "Mi",
+   "start": 0,
+   "end": 0.54
+  },
+  {
+   "word": "moto",
+   "start": 0.54,
+   "end": 0.76
+  },
+  {
+   "word": "ya",
+   "start": 0.76,
+   "end": 0.9
+  },
+  {
+   "word": "está",
+   "start": 0.9,
+   "end": 1.04
+  },
+  {
+   "word": "apagada.",
+   "start": 1.04,
+   "end": 1.48
+  },
+  {
+   "word": "Mis",
+   "start": 2.02,
+   "end": 2.4
+  },
+  {
+   "word": "brazos,",
+   "start": 2.4,
+   "end": 2.88
+  },
+  {
+   "word": "¿no?",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "word": "Diez",
+   "start": 3.74,
+   "end": 4.14
+  },
+  {
+   "word": "horas",
+   "start": 4.14,
+   "end": 4.38
+  },
+  {
+   "word": "agarrando",
+   "start": 4.38,
+   "end": 4.82
+  },
+  {
+   "word": "el",
+   "start": 4.82,
+   "end": 4.94
+  },
+  {
+   "word": "manubrio.",
+   "start": 4.94,
+   "end": 5.42
+  },
+  {
+   "word": "Y",
+   "start": 5.7,
+   "end": 6.04
+  },
+  {
+   "word": "acá",
+   "start": 6.04,
+   "end": 6.18
+  },
+  {
+   "word": "estoy,",
+   "start": 6.18,
+   "end": 6.5
+  },
+  {
+   "word": "acostado,",
+   "start": 6.54,
+   "end": 7.18
+  },
+  {
+   "word": "con",
+   "start": 7.44,
+   "end": 7.84
+  },
+  {
+   "word": "las",
+   "start": 7.84,
+   "end": 7.98
+  },
+  {
+   "word": "manos",
+   "start": 7.98,
+   "end": 8.18
+  },
+  {
+   "word": "todavía",
+   "start": 8.18,
+   "end": 8.48
+  },
+  {
+   "word": "apretadas.",
+   "start": 8.48,
+   "end": 9.14
+  },
+  {
+   "word": "Uno",
+   "start": 9.46,
+   "end": 10.04
+  },
+  {
+   "word": "cree",
+   "start": 10.04,
+   "end": 10.22
+  },
+  {
+   "word": "que",
+   "start": 10.22,
+   "end": 10.34
+  },
+  {
+   "word": "de",
+   "start": 10.34,
+   "end": 10.44
+  },
+  {
+   "word": "lo",
+   "start": 10.44,
+   "end": 10.52
+  },
+  {
+   "word": "cansado",
+   "start": 10.52,
+   "end": 10.96
+  },
+  {
+   "word": "cae",
+   "start": 10.96,
+   "end": 11.18
+  },
+  {
+   "word": "de",
+   "start": 11.18,
+   "end": 11.28
+  },
+  {
+   "word": "una.",
+   "start": 11.28,
+   "end": 11.52
+  },
+  {
+   "word": "Pues",
+   "start": 11.98,
+   "end": 12.44
+  },
+  {
+   "word": "no.",
+   "start": 12.44,
+   "end": 12.62
+  },
+  {
+   "word": "Cansado",
+   "start": 12.96,
+   "end": 13.46
+  },
+  {
+   "word": "y",
+   "start": 13.46,
+   "end": 13.56
+  },
+  {
+   "word": "relajado",
+   "start": 13.56,
+   "end": 14.02
+  },
+  {
+   "word": "no",
+   "start": 14.02,
+   "end": 14.14
+  },
+  {
+   "word": "son",
+   "start": 14.14,
+   "end": 14.26
+  },
+  {
+   "word": "lo",
+   "start": 14.26,
+   "end": 14.38
+  },
+  {
+   "word": "mismo.",
+   "start": 14.38,
+   "end": 14.68
+  },
+  {
+   "word": "Ahora",
+   "start": 15.28,
+   "end": 15.62
+  },
+  {
+   "word": "el",
+   "start": 15.62,
+   "end": 15.76
+  },
+  {
+   "word": "día",
+   "start": 15.76,
+   "end": 15.94
+  },
+  {
+   "word": "lo",
+   "start": 15.94,
+   "end": 16.1
+  },
+  {
+   "word": "cierro",
+   "start": 16.1,
+   "end": 16.4
+  },
+  {
+   "word": "así.",
+   "start": 16.4,
+   "end": 16.66
+  },
+  {
+   "word": "Una",
+   "start": 16.92,
+   "end": 17.32
+  },
+  {
+   "word": "cucharada",
+   "start": 17.32,
+   "end": 17.82
+  },
+  {
+   "word": "de",
+   "start": 17.82,
+   "end": 17.94
+  },
+  {
+   "word": "MYND360",
+   "start": 17.94,
+   "end": 18.78
+  },
+  {
+   "word": "en",
+   "start": 18.78,
+   "end": 19.1
+  },
+  {
+   "word": "un",
+   "start": 19.1,
+   "end": 19.22
+  },
+  {
+   "word": "poquito",
+   "start": 19.22,
+   "end": 19.5
+  },
+  {
+   "word": "de",
+   "start": 19.5,
+   "end": 19.68
+  },
+  {
+   "word": "agua",
+   "start": 19.68,
+   "end": 19.9
+  },
+  {
+   "word": "caliente.",
+   "start": 19.9,
+   "end": 20.48
+  },
+  {
+   "word": "Media",
+   "start": 20.72,
+   "end": 21.16
+  },
+  {
+   "word": "hora",
+   "start": 21.16,
+   "end": 21.36
+  },
+  {
+   "word": "antes",
+   "start": 21.36,
+   "end": 21.56
+  },
+  {
+   "word": "de",
+   "start": 21.56,
+   "end": 21.68
+  },
+  {
+   "word": "dormir.",
+   "start": 21.68,
+   "end": 22.02
+  },
+  {
+   "word": "Y",
+   "start": 22.42,
+   "end": 22.8
+  },
+  {
+   "word": "el",
+   "start": 22.8,
+   "end": 22.9
+  },
+  {
+   "word": "celular",
+   "start": 22.9,
+   "end": 23.24
+  },
+  {
+   "word": "allá,",
+   "start": 23.24,
+   "end": 23.52
+  },
+  {
+   "word": "lejos.",
+   "start": 24,
+   "end": 24.58
+  },
+  {
+   "word": "Trae",
+   "start": 24.86,
+   "end": 25.34
+  },
+  {
+   "word": "magnesio",
+   "start": 25.34,
+   "end": 25.86
+  },
+  {
+   "word": "que",
+   "start": 25.86,
+   "end": 26.02
+  },
+  {
+   "word": "contribuye",
+   "start": 26.02,
+   "end": 26.48
+  },
+  {
+   "word": "al",
+   "start": 26.48,
+   "end": 26.56
+  },
+  {
+   "word": "funcionamiento",
+   "start": 26.56,
+   "end": 27.12
+  },
+  {
+   "word": "normal",
+   "start": 27.12,
+   "end": 27.4
+  },
+  {
+   "word": "de",
+   "start": 27.4,
+   "end": 27.54
+  },
+  {
+   "word": "los",
+   "start": 27.54,
+   "end": 27.68
+  },
+  {
+   "word": "músculos.",
+   "start": 27.68,
+   "end": 28.14
+  },
+  {
+   "word": "Y",
+   "start": 28.58,
+   "end": 28.9
+  },
+  {
+   "word": "azafrán.",
+   "start": 28.9,
+   "end": 29.38
+  },
+  {
+   "word": "Sin",
+   "start": 30.04,
+   "end": 30.58
+  },
+  {
+   "word": "melatonina,",
+   "start": 30.58,
+   "end": 31.12
+  },
+  {
+   "word": "sin",
+   "start": 31.3,
+   "end": 31.44
+  },
+  {
+   "word": "azúcar.",
+   "start": 31.44,
+   "end": 31.94
+  },
+  {
+   "word": "Sabe",
+   "start": 32.6,
+   "end": 32.92
+  },
+  {
+   "word": "a",
+   "start": 32.92,
+   "end": 33.14
+  },
+  {
+   "word": "maracuyá",
+   "start": 33.14,
+   "end": 33.38
+  },
+  {
+   "word": "con",
+   "start": 33.38,
+   "end": 33.58
+  },
+  {
+   "word": "durazno.",
+   "start": 33.58,
+   "end": 34.08
+  },
+  {
+   "word": "Pídelo",
+   "start": 34.62,
+   "end": 34.94
+  },
+  {
+   "word": "en",
+   "start": 34.94,
+   "end": 35.06
+  },
+  {
+   "word": "el",
+   "start": 35.06,
+   "end": 35.12
+  },
+  {
+   "word": "botón",
+   "start": 35.12,
+   "end": 35.4
+  },
+  {
+   "word": "y",
+   "start": 35.4,
+   "end": 35.5
+  },
+  {
+   "word": "pagas",
+   "start": 35.5,
+   "end": 35.82
+  },
+  {
+   "word": "cuando",
+   "start": 35.82,
+   "end": 36.04
+  },
+  {
+   "word": "te",
+   "start": 36.04,
+   "end": 36.2
+  },
+  {
+   "word": "llegue.",
+   "start": 36.2,
+   "end": 36.52
+  }
+ ]
+}

@@ -1,0 +1,613 @@
+{
+  "audio": "v3voz.wav",
+  "idioma": "es",
+  "duracion": 50.304,
+  "texto": "Haz esto conmigo, suelta la mandíbula. ¿Sentiste cuánto la estabas apretando? Así arrancan muchas mañanas. Mandíbula tensa, cueño duro, como si hubieras pasado la noche en guardia. Esto parece un jugo en polvo. No es un jugo. Si el cuerpo no suelta la tensión del día, la noche tampoco. Tiene 225 milbigramos de magnesio, que se ha estudiado en adultos que dormían mal, con una mejora moderas, hay que decirlo. Y azafrán, con varios ensuellos sobre calidad del sueño. Una cucharada en poquita agua caliente, 30 minutos antes de dormir. Sabe a fruta tropical, sin melatonina y sin azúcar. No es magia, es constancia, noche a noche. Pídelo en el botón. Pagas cuando te llegue y tienes 90 días para probarlo.",
+  "words": [
+    {
+      "word": "Haz",
+      "start": 1.12,
+      "end": 1.64
+    },
+    {
+      "word": "esto",
+      "start": 1.64,
+      "end": 1.8
+    },
+    {
+      "word": "conmigo,",
+      "start": 1.8,
+      "end": 2.12
+    },
+    {
+      "word": "suelta",
+      "start": 2.22,
+      "end": 2.44
+    },
+    {
+      "word": "la",
+      "start": 2.44,
+      "end": 2.54
+    },
+    {
+      "word": "mandíbula.",
+      "start": 2.54,
+      "end": 2.92
+    },
+    {
+      "word": "¿Sentiste",
+      "start": 3.1,
+      "end": 3.42
+    },
+    {
+      "word": "cuánto",
+      "start": 3.42,
+      "end": 3.64
+    },
+    {
+      "word": "la",
+      "start": 3.64,
+      "end": 3.72
+    },
+    {
+      "word": "estabas",
+      "start": 3.72,
+      "end": 3.94
+    },
+    {
+      "word": "apretando?",
+      "start": 3.94,
+      "end": 4.36
+    },
+    {
+      "word": "Así",
+      "start": 5.16,
+      "end": 5.68
+    },
+    {
+      "word": "arrancan",
+      "start": 5.68,
+      "end": 6.02
+    },
+    {
+      "word": "muchas",
+      "start": 6.02,
+      "end": 6.3
+    },
+    {
+      "word": "mañanas.",
+      "start": 6.3,
+      "end": 6.8
+    },
+    {
+      "word": "Mandíbula",
+      "start": 7.16,
+      "end": 7.68
+    },
+    {
+      "word": "tensa,",
+      "start": 7.68,
+      "end": 8.26
+    },
+    {
+      "word": "cueño",
+      "start": 8.44,
+      "end": 8.78
+    },
+    {
+      "word": "duro,",
+      "start": 8.78,
+      "end": 9.2
+    },
+    {
+      "word": "como",
+      "start": 9.4,
+      "end": 9.64
+    },
+    {
+      "word": "si",
+      "start": 9.64,
+      "end": 9.76
+    },
+    {
+      "word": "hubieras",
+      "start": 9.76,
+      "end": 10.02
+    },
+    {
+      "word": "pasado",
+      "start": 10.02,
+      "end": 10.3
+    },
+    {
+      "word": "la",
+      "start": 10.3,
+      "end": 10.46
+    },
+    {
+      "word": "noche",
+      "start": 10.46,
+      "end": 10.66
+    },
+    {
+      "word": "en",
+      "start": 10.66,
+      "end": 10.82
+    },
+    {
+      "word": "guardia.",
+      "start": 10.82,
+      "end": 11.14
+    },
+    {
+      "word": "Esto",
+      "start": 11.36,
+      "end": 11.74
+    },
+    {
+      "word": "parece",
+      "start": 11.74,
+      "end": 11.96
+    },
+    {
+      "word": "un",
+      "start": 11.96,
+      "end": 12.1
+    },
+    {
+      "word": "jugo",
+      "start": 12.1,
+      "end": 12.3
+    },
+    {
+      "word": "en",
+      "start": 12.3,
+      "end": 12.4
+    },
+    {
+      "word": "polvo.",
+      "start": 12.4,
+      "end": 12.68
+    },
+    {
+      "word": "No",
+      "start": 13.84,
+      "end": 14.36
+    },
+    {
+      "word": "es",
+      "start": 14.36,
+      "end": 14.5
+    },
+    {
+      "word": "un",
+      "start": 14.5,
+      "end": 14.6
+    },
+    {
+      "word": "jugo.",
+      "start": 14.6,
+      "end": 14.9
+    },
+    {
+      "word": "Si",
+      "start": 15.06,
+      "end": 15.32
+    },
+    {
+      "word": "el",
+      "start": 15.32,
+      "end": 15.42
+    },
+    {
+      "word": "cuerpo",
+      "start": 15.42,
+      "end": 15.66
+    },
+    {
+      "word": "no",
+      "start": 15.66,
+      "end": 15.8
+    },
+    {
+      "word": "suelta",
+      "start": 15.8,
+      "end": 16.1
+    },
+    {
+      "word": "la",
+      "start": 16.1,
+      "end": 16.22
+    },
+    {
+      "word": "tensión",
+      "start": 16.22,
+      "end": 16.58
+    },
+    {
+      "word": "del",
+      "start": 16.58,
+      "end": 16.76
+    },
+    {
+      "word": "día,",
+      "start": 16.76,
+      "end": 16.98
+    },
+    {
+      "word": "la",
+      "start": 17.2,
+      "end": 17.4
+    },
+    {
+      "word": "noche",
+      "start": 17.4,
+      "end": 17.66
+    },
+    {
+      "word": "tampoco.",
+      "start": 17.66,
+      "end": 17.96
+    },
+    {
+      "word": "Tiene",
+      "start": 18.28,
+      "end": 18.56
+    },
+    {
+      "word": "225",
+      "start": 18.56,
+      "end": 19.52
+    },
+    {
+      "word": "milbigramos",
+      "start": 19.52,
+      "end": 20.08
+    },
+    {
+      "word": "de",
+      "start": 20.08,
+      "end": 20.24
+    },
+    {
+      "word": "magnesio,",
+      "start": 20.24,
+      "end": 20.8
+    },
+    {
+      "word": "que",
+      "start": 20.88,
+      "end": 21.06
+    },
+    {
+      "word": "se",
+      "start": 21.06,
+      "end": 21.18
+    },
+    {
+      "word": "ha",
+      "start": 21.18,
+      "end": 21.24
+    },
+    {
+      "word": "estudiado",
+      "start": 21.24,
+      "end": 21.66
+    },
+    {
+      "word": "en",
+      "start": 21.66,
+      "end": 21.78
+    },
+    {
+      "word": "adultos",
+      "start": 21.78,
+      "end": 22.16
+    },
+    {
+      "word": "que",
+      "start": 22.16,
+      "end": 22.3
+    },
+    {
+      "word": "dormían",
+      "start": 22.3,
+      "end": 22.66
+    },
+    {
+      "word": "mal,",
+      "start": 22.66,
+      "end": 22.92
+    },
+    {
+      "word": "con",
+      "start": 23.08,
+      "end": 23.46
+    },
+    {
+      "word": "una",
+      "start": 23.46,
+      "end": 23.64
+    },
+    {
+      "word": "mejora",
+      "start": 23.64,
+      "end": 24.14
+    },
+    {
+      "word": "moderas,",
+      "start": 24.14,
+      "end": 24.84
+    },
+    {
+      "word": "hay",
+      "start": 24.9,
+      "end": 25.06
+    },
+    {
+      "word": "que",
+      "start": 25.06,
+      "end": 25.18
+    },
+    {
+      "word": "decirlo.",
+      "start": 25.18,
+      "end": 25.66
+    },
+    {
+      "word": "Y",
+      "start": 25.94,
+      "end": 26.28
+    },
+    {
+      "word": "azafrán,",
+      "start": 26.28,
+      "end": 26.86
+    },
+    {
+      "word": "con",
+      "start": 27.08,
+      "end": 27.44
+    },
+    {
+      "word": "varios",
+      "start": 27.44,
+      "end": 27.76
+    },
+    {
+      "word": "ensuellos",
+      "start": 27.76,
+      "end": 28.32
+    },
+    {
+      "word": "sobre",
+      "start": 28.32,
+      "end": 28.66
+    },
+    {
+      "word": "calidad",
+      "start": 28.66,
+      "end": 29
+    },
+    {
+      "word": "del",
+      "start": 29,
+      "end": 29.2
+    },
+    {
+      "word": "sueño.",
+      "start": 29.2,
+      "end": 29.52
+    },
+    {
+      "word": "Una",
+      "start": 30,
+      "end": 30.64
+    },
+    {
+      "word": "cucharada",
+      "start": 30.64,
+      "end": 31.22
+    },
+    {
+      "word": "en",
+      "start": 31.22,
+      "end": 31.38
+    },
+    {
+      "word": "poquita",
+      "start": 31.38,
+      "end": 31.76
+    },
+    {
+      "word": "agua",
+      "start": 31.76,
+      "end": 32
+    },
+    {
+      "word": "caliente,",
+      "start": 32,
+      "end": 32.58
+    },
+    {
+      "word": "30",
+      "start": 32.76,
+      "end": 33.1
+    },
+    {
+      "word": "minutos",
+      "start": 33.1,
+      "end": 33.52
+    },
+    {
+      "word": "antes",
+      "start": 33.52,
+      "end": 33.86
+    },
+    {
+      "word": "de",
+      "start": 33.86,
+      "end": 34.04
+    },
+    {
+      "word": "dormir.",
+      "start": 34.04,
+      "end": 34.36
+    },
+    {
+      "word": "Sabe",
+      "start": 34.72,
+      "end": 35.18
+    },
+    {
+      "word": "a",
+      "start": 35.18,
+      "end": 35.3
+    },
+    {
+      "word": "fruta",
+      "start": 35.3,
+      "end": 35.5
+    },
+    {
+      "word": "tropical,",
+      "start": 35.5,
+      "end": 35.94
+    },
+    {
+      "word": "sin",
+      "start": 36.34,
+      "end": 36.5
+    },
+    {
+      "word": "melatonina",
+      "start": 36.5,
+      "end": 37.16
+    },
+    {
+      "word": "y",
+      "start": 37.16,
+      "end": 37.4
+    },
+    {
+      "word": "sin",
+      "start": 37.4,
+      "end": 37.6
+    },
+    {
+      "word": "azúcar.",
+      "start": 37.6,
+      "end": 38.02
+    },
+    {
+      "word": "No",
+      "start": 38.42,
+      "end": 38.84
+    },
+    {
+      "word": "es",
+      "start": 38.84,
+      "end": 39
+    },
+    {
+      "word": "magia,",
+      "start": 39,
+      "end": 39.4
+    },
+    {
+      "word": "es",
+      "start": 39.62,
+      "end": 40.08
+    },
+    {
+      "word": "constancia,",
+      "start": 40.08,
+      "end": 40.78
+    },
+    {
+      "word": "noche",
+      "start": 41.12,
+      "end": 41.44
+    },
+    {
+      "word": "a",
+      "start": 41.44,
+      "end": 41.58
+    },
+    {
+      "word": "noche.",
+      "start": 41.58,
+      "end": 41.84
+    },
+    {
+      "word": "Pídelo",
+      "start": 45.28,
+      "end": 45.96
+    },
+    {
+      "word": "en",
+      "start": 45.96,
+      "end": 46.08
+    },
+    {
+      "word": "el",
+      "start": 46.08,
+      "end": 46.16
+    },
+    {
+      "word": "botón.",
+      "start": 46.16,
+      "end": 46.52
+    },
+    {
+      "word": "Pagas",
+      "start": 46.86,
+      "end": 47.2
+    },
+    {
+      "word": "cuando",
+      "start": 47.2,
+      "end": 47.42
+    },
+    {
+      "word": "te",
+      "start": 47.42,
+      "end": 47.58
+    },
+    {
+      "word": "llegue",
+      "start": 47.58,
+      "end": 47.92
+    },
+    {
+      "word": "y",
+      "start": 47.92,
+      "end": 48.16
+    },
+    {
+      "word": "tienes",
+      "start": 48.16,
+      "end": 48.48
+    },
+    {
+      "word": "90",
+      "start": 48.48,
+      "end": 48.96
+    },
+    {
+      "word": "días",
+      "start": 48.96,
+      "end": 49.26
+    },
+    {
+      "word": "para",
+      "start": 49.26,
+      "end": 49.52
+    },
+    {
+      "word": "probarlo.",
+      "start": 49.52,
+      "end": 50.02
+    }
+  ]
+}

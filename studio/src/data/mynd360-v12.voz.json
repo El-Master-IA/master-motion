@@ -1,0 +1,328 @@
+{
+ "audio": "v12-16k.wav",
+ "idioma": "es",
+ "duracion": 30.88,
+ "texto": "Mi día lo deciden 12 reuniones y un calendario compartido. La noche la decido yo. Cierro el portátil a las 9 y media. Agua caliente, una cucharada de MYND360. Y el teléfono se queda en el estudio. Magnesio, azafrán, sin melatonina, sin azúcar. No es para rendir más mañana, es para que hoy termine bien. Lo pides en el botón y pagas al recibir.",
+ "words": [
+  {
+   "word": "Mi",
+   "start": 0.6,
+   "end": 1.08
+  },
+  {
+   "word": "día",
+   "start": 1.08,
+   "end": 1.28
+  },
+  {
+   "word": "lo",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "word": "deciden",
+   "start": 1.44,
+   "end": 1.8
+  },
+  {
+   "word": "doce",
+   "start": 1.8,
+   "end": 2.06
+  },
+  {
+   "word": "reuniones",
+   "start": 2.06,
+   "end": 2.68
+  },
+  {
+   "word": "y",
+   "start": 2.68,
+   "end": 3.04
+  },
+  {
+   "word": "un",
+   "start": 3.04,
+   "end": 3.14
+  },
+  {
+   "word": "calendario",
+   "start": 3.14,
+   "end": 3.64
+  },
+  {
+   "word": "compartido.",
+   "start": 3.64,
+   "end": 4.26
+  },
+  {
+   "word": "La",
+   "start": 5.04,
+   "end": 5.44
+  },
+  {
+   "word": "noche",
+   "start": 5.44,
+   "end": 5.8
+  },
+  {
+   "word": "la",
+   "start": 5.8,
+   "end": 7.06
+  },
+  {
+   "word": "decido",
+   "start": 7.06,
+   "end": 7.46
+  },
+  {
+   "word": "yo.",
+   "start": 7.46,
+   "end": 7.64
+  },
+  {
+   "word": "Cierro",
+   "start": 8.22,
+   "end": 8.78
+  },
+  {
+   "word": "el",
+   "start": 8.78,
+   "end": 8.88
+  },
+  {
+   "word": "portátil",
+   "start": 8.88,
+   "end": 9.46
+  },
+  {
+   "word": "a",
+   "start": 9.46,
+   "end": 9.74
+  },
+  {
+   "word": "las",
+   "start": 9.74,
+   "end": 9.96
+  },
+  {
+   "word": "nueve",
+   "start": 9.96,
+   "end": 10.26
+  },
+  {
+   "word": "y",
+   "start": 10.26,
+   "end": 10.78
+  },
+  {
+   "word": "media.",
+   "start": 10.78,
+   "end": 11.1
+  },
+  {
+   "word": "Agua",
+   "start": 11.98,
+   "end": 12.36
+  },
+  {
+   "word": "caliente,",
+   "start": 12.36,
+   "end": 12.86
+  },
+  {
+   "word": "una",
+   "start": 13.2,
+   "end": 13.5
+  },
+  {
+   "word": "cucharada",
+   "start": 13.5,
+   "end": 14.0
+  },
+  {
+   "word": "de",
+   "start": 14.0,
+   "end": 14.16
+  },
+  {
+   "word": "MYND360.",
+   "start": 14.16,
+   "end": 14.88
+  },
+  {
+   "word": "Y",
+   "start": 15.52,
+   "end": 15.86
+  },
+  {
+   "word": "el",
+   "start": 15.86,
+   "end": 15.98
+  },
+  {
+   "word": "teléfono",
+   "start": 15.98,
+   "end": 16.38
+  },
+  {
+   "word": "se",
+   "start": 16.38,
+   "end": 16.54
+  },
+  {
+   "word": "queda",
+   "start": 16.54,
+   "end": 16.76
+  },
+  {
+   "word": "en",
+   "start": 16.76,
+   "end": 16.88
+  },
+  {
+   "word": "el",
+   "start": 16.88,
+   "end": 16.98
+  },
+  {
+   "word": "estudio.",
+   "start": 16.98,
+   "end": 17.34
+  },
+  {
+   "word": "Magnesio,",
+   "start": 17.78,
+   "end": 18.38
+  },
+  {
+   "word": "azafrán,",
+   "start": 19.6,
+   "end": 20.26
+  },
+  {
+   "word": "sin",
+   "start": 21.04,
+   "end": 21.2
+  },
+  {
+   "word": "melatonina,",
+   "start": 21.2,
+   "end": 21.86
+  },
+  {
+   "word": "sin",
+   "start": 22.42,
+   "end": 22.6
+  },
+  {
+   "word": "azúcar.",
+   "start": 22.6,
+   "end": 23.04
+  },
+  {
+   "word": "No",
+   "start": 23.44,
+   "end": 24.0
+  },
+  {
+   "word": "es",
+   "start": 24.0,
+   "end": 24.14
+  },
+  {
+   "word": "para",
+   "start": 24.14,
+   "end": 24.32
+  },
+  {
+   "word": "rendir",
+   "start": 24.32,
+   "end": 24.68
+  },
+  {
+   "word": "más",
+   "start": 24.68,
+   "end": 24.86
+  },
+  {
+   "word": "mañana,",
+   "start": 24.86,
+   "end": 25.24
+  },
+  {
+   "word": "es",
+   "start": 25.56,
+   "end": 26.34
+  },
+  {
+   "word": "para",
+   "start": 26.34,
+   "end": 26.54
+  },
+  {
+   "word": "que",
+   "start": 26.54,
+   "end": 26.7
+  },
+  {
+   "word": "hoy",
+   "start": 26.7,
+   "end": 26.96
+  },
+  {
+   "word": "termine",
+   "start": 26.96,
+   "end": 27.6
+  },
+  {
+   "word": "bien.",
+   "start": 27.6,
+   "end": 27.84
+  },
+  {
+   "word": "Lo",
+   "start": 27.84,
+   "end": 28.64
+  },
+  {
+   "word": "pides",
+   "start": 28.64,
+   "end": 28.9
+  },
+  {
+   "word": "en",
+   "start": 28.9,
+   "end": 29.04
+  },
+  {
+   "word": "el",
+   "start": 29.04,
+   "end": 29.14
+  },
+  {
+   "word": "botón",
+   "start": 29.14,
+   "end": 29.52
+  },
+  {
+   "word": "y",
+   "start": 29.52,
+   "end": 30.26
+  },
+  {
+   "word": "pagas",
+   "start": 30.26,
+   "end": 30.6
+  },
+  {
+   "word": "al",
+   "start": 30.6,
+   "end": 30.72
+  },
+  {
+   "word": "recibir.",
+   "start": 30.72,
+   "end": 31.06
+  }
+ ]
+}

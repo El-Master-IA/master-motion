@@ -1,0 +1,62 @@
+{
+  "producto": "MYND360 NT",
+  "fuente": "https://mynd360nt.online/products/mynd360-nt-bebida-para-dormir-con-magnesio-y-azafran-30-porciones (leída 2026-11-23)",
+  "que_es": "Mezcla en polvo para preparar una bebida tibia antes de dormir",
+  "sabor": "Fruta tropical (durazno y maracuyá)",
+  "magnesio_mg_por_toma": 225,
+  "ingredientes_clave": [
+    "Magnesio",
+    "Azafrán (Crocus sativus)",
+    "Inulina 1 g"
+  ],
+  "sin_melatonina": true,
+  "azucar_g": 0,
+  "endulzante": "Estevia (contiene edulcorantes: lleva sello de advertencia MinSalud)",
+  "porciones": 30,
+  "porcion_g": 3.15,
+  "contenido_neto_g": 94.5,
+  "modo_de_uso": "1 cucharada en 60-90 ml de agua caliente, 30 minutos antes de acostarse, lejos del celular, todas las noches",
+  "precios_cop": {
+    "1_tarro": 279000,
+    "1_tarro_antes": 310000,
+    "2_tarros": 529000,
+    "3_tarros_tratamiento": 749000,
+    "ahorro_3_tarros": 88000
+  },
+  "pago": "Contraentrega en efectivo, sin pagos por adelantado",
+  "envio": "Toda Colombia con número de guía, normalmente 5-7 días hábiles",
+  "garantia_dias": 90,
+  "promesa_landing": "Vuelve a dormir como antes: en 7 noches tu cabeza aprende a descansar otra vez",
+  "claim_tarro": "Apaga la cabeza, duerme de corrido",
+  "leyenda_obligatoria": "Suplemento dietario, no es un medicamento. Los resultados pueden variar.",
+  "paleta_tarro": {
+    "azul_cobalto": "#1F4FB8",
+    "azul_marino": "#0E1F4D",
+    "blanco": "#FFFFFF",
+    "fondo_celeste": "#DCE7F7"
+  },
+  "datos_sin_verificar": [
+    "'Made in the United States' del banner (no se usa en el video)",
+    "'desde la primera semana' (se dice solo como proceso de la landing, sin garantizar)"
+  ],
+  "apariencia": {
+    "polvo": "Blanco, fino",
+    "bebida": "Translúcida, dorada/amarillo claro, tipo aromática; NO lechosa ni rosada",
+    "recipiente": "Taza pequeña de vidrio transparente, 60-90 ml (un tercio de taza)",
+    "medida": "1 cucharada nivelada (3,15 g)",
+    "tiempo_preparacion": "Menos de 1 minuto",
+    "ritual": "Mientras se toma: sin celular, lámpara tenue (imagen de uso de la landing)"
+  },
+  "claims_landing_adicionales": [
+    "Ayuda a relajar y a soltar los pensamientos",
+    "Cuerpo relajado: magnesio para músculos y mandíbula sueltos",
+    "Apto vegetarianos",
+    "Sabor fruta tropical (durazno y maracuyá)"
+  ],
+  "dolor_landing": "¿Te levantas como un zombi y necesitas tres tintos para funcionar? (imagen hk-mynd-dolor)",
+  "no_usar": [
+    "Made in the United States (sin verificar)",
+    "noches de corrido desde la semana 2 (es promesa de resultado)",
+    "sin riesgo de dependencia (claim de salud)"
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "audio": "voz/entrada-digitalex.wav",
+  "idioma": "es",
+  "duracion": 27.443,
+  "texto": "Para obtener tu entrada, entra a la Play Store o a la App Store o al sitio AppFairy FIXCOM. Cuando tengas la app instalada, haces todo el proceso desde ahí. Entras a Digital EX, eliques la entrada gratuita y tocas Solicitar mi entrada. Confirmas tus datos y te comprometes a asistir porque los cupos son limitados. El equipo revisa tu solicitud y cuando la aprueba, aquí te aparece tu QR. Nos vemos el 30 en Plaza Mayor.",
+  "words": [
+    {
+      "word": "Para",
+      "start": 0,
+      "end": 0.16
+    },
+    {
+      "word": "obtener",
+      "start": 0.16,
+      "end": 0.52
+    },
+    {
+      "word": "tu",
+      "start": 0.52,
+      "end": 0.66
+    },
+    {
+      "word": "entrada,",
+      "start": 0.66,
+      "end": 1.08
+    },
+    {
+      "word": "entra",
+      "start": 1.4,
+      "end": 1.66
+    },
+    {
+      "word": "a",
+      "start": 1.66,
+      "end": 1.76
+    },
+    {
+      "word": "la",
+      "start": 1.76,
+      "end": 1.8
+    },
+    {
+      "word": "Play",
+      "start": 1.8,
+      "end": 2.02
+    },
+    {
+      "word": "Store",
+      "start": 2.02,
+      "end": 2.34
+    },
+    {
+      "word": "o",
+      "start": 2.34,
+      "end": 2.6
+    },
+    {
+      "word": "a",
+      "start": 2.6,
+      "end": 2.7
+    },
+    {
+      "word": "la",
+      "start": 2.7,
+      "end": 2.76
+    },
+    {
+      "word": "App",
+      "start": 2.76,
+      "end": 2.96
+    },
+    {
+      "word": "Store",
+      "start": 2.96,
+      "end": 3.32
+    },
+    {
+      "word": "o",
+      "start": 3.32,
+      "end": 3.78
+    },
+    {
+      "word": "al",
+      "start": 3.78,
+      "end": 3.92
+    },
+    {
+      "word": "sitio",
+      "start": 3.92,
+      "end": 4.24
+    },
+    {
+      "word": "AppFairy",
+      "start": 4.24,
+      "end": 4.72
+    },
+    {
+      "word": "FIXCOM.",
+      "start": 4.72,
+      "end": 5.36
+    },
+    {
+      "word": "Cuando",
+      "start": 5.64,
+      "end": 6.04
+    },
+    {
+      "word": "tengas",
+      "start": 6.04,
+      "end": 6.48
+    },
+    {
+      "word": "la",
+      "start": 6.48,
+      "end": 6.6
+    },
+    {
+      "word": "app",
+      "start": 6.6,
+      "end": 6.8
+    },
+    {
+      "word": "instalada,",
+      "start": 6.8,
+      "end": 7.4
+    },
+    {
+      "word": "haces",
+      "start": 7.56,
+      "end": 8
+    },
+    {
+      "word": "todo",
+      "start": 8,
+      "end": 8.24
+    },
+    {
+      "word": "el",
+      "start": 8.24,
+      "end": 8.38
+    },
+    {
+      "word": "proceso",
+      "start": 8.38,
+      "end": 8.8
+    },
+    {
+      "word": "desde",
+      "start": 8.8,
+      "end": 9.04
+    },
+    {
+      "word": "ahí.",
+      "start": 9.04,
+      "end": 9.32
+    },
+    {
+      "word": "Entras",
+      "start": 9.7,
+      "end": 10.04
+    },
+    {
+      "word": "a",
+      "start": 10.04,
+      "end": 10.12
+    },
+    {
+      "word": "Digital",
+      "start": 10.12,
+      "end": 10.42
+    },
+    {
+      "word": "EX,",
+      "start": 10.42,
+      "end": 10.82
+    },
+    {
+      "word": "eliques",
+      "start": 11.24,
+      "end": 11.54
+    },
+    {
+      "word": "la",
+      "start": 11.54,
+      "end": 11.7
+    },
+    {
+      "word": "entrada",
+      "start": 11.7,
+      "end": 12
+    },
+    {
+      "word": "gratuita",
+      "start": 12,
+      "end": 12.6
+    },
+    {
+      "word": "y",
+      "start": 12.6,
+      "end": 12.74
+    },
+    {
+      "word": "tocas",
+      "start": 12.74,
+      "end": 13.2
+    },
+    {
+      "word": "Solicitar",
+      "start": 13.2,
+      "end": 13.9
+    },
+    {
+      "word": "mi",
+      "start": 13.9,
+      "end": 14.06
+    },
+    {
+      "word": "entrada.",
+      "start": 14.06,
+      "end": 14.42
+    },
+    {
+      "word": "Confirmas",
+      "start": 14.92,
+      "end": 15.52
+    },
+    {
+      "word": "tus",
+      "start": 15.52,
+      "end": 15.68
+    },
+    {
+      "word": "datos",
+      "start": 15.68,
+      "end": 16.08
+    },
+    {
+      "word": "y",
+      "start": 16.08,
+      "end": 16.36
+    },
+    {
+      "word": "te",
+      "start": 16.36,
+      "end": 16.5
+    },
+    {
+      "word": "comprometes",
+      "start": 16.5,
+      "end": 17.18
+    },
+    {
+      "word": "a",
+      "start": 17.18,
+      "end": 17.28
+    },
+    {
+      "word": "asistir",
+      "start": 17.28,
+      "end": 17.84
+    },
+    {
+      "word": "porque",
+      "start": 17.84,
+      "end": 18.28
+    },
+    {
+      "word": "los",
+      "start": 18.28,
+      "end": 18.48
+    },
+    {
+      "word": "cupos",
+      "start": 18.48,
+      "end": 18.86
+    },
+    {
+      "word": "son",
+      "start": 18.86,
+      "end": 19.04
+    },
+    {
+      "word": "limitados.",
+      "start": 19.04,
+      "end": 19.64
+    },
+    {
+      "word": "El",
+      "start": 19.86,
+      "end": 20.18
+    },
+    {
+      "word": "equipo",
+      "start": 20.18,
+      "end": 20.42
+    },
+    {
+      "word": "revisa",
+      "start": 20.42,
+      "end": 20.88
+    },
+    {
+      "word": "tu",
+      "start": 20.88,
+      "end": 21.06
+    },
+    {
+      "word": "solicitud",
+      "start": 21.06,
+      "end": 21.66
+    },
+    {
+      "word": "y",
+      "start": 21.66,
+      "end": 22
+    },
+    {
+      "word": "cuando",
+      "start": 22,
+      "end": 22.24
+    },
+    {
+      "word": "la",
+      "start": 22.24,
+      "end": 22.38
+    },
+    {
+      "word": "aprueba,",
+      "start": 22.38,
+      "end": 22.8
+    },
+    {
+      "word": "aquí",
+      "start": 22.96,
+      "end": 23.18
+    },
+    {
+      "word": "te",
+      "start": 23.18,
+      "end": 23.34
+    },
+    {
+      "word": "aparece",
+      "start": 23.34,
+      "end": 23.72
+    },
+    {
+      "word": "tu",
+      "start": 23.72,
+      "end": 23.92
+    },
+    {
+      "word": "QR.",
+      "start": 23.92,
+      "end": 24.24
+    },
+    {
+      "word": "Nos",
+      "start": 24.54,
+      "end": 24.86
+    },
+    {
+      "word": "vemos",
+      "start": 24.86,
+      "end": 25.14
+    },
+    {
+      "word": "el",
+      "start": 25.14,
+      "end": 25.36
+    },
+    {
+      "word": "30",
+      "start": 25.36,
+      "end": 25.78
+    },
+    {
+      "word": "en",
+      "start": 25.78,
+      "end": 26.2
+    },
+    {
+      "word": "Plaza",
+      "start": 26.2,
+      "end": 26.48
+    },
+    {
+      "word": "Mayor.",
+      "start": 26.48,
+      "end": 26.86
+    }
+  ]
+}

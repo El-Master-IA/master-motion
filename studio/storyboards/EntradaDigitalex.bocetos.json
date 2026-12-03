@@ -1,0 +1,78 @@
+{
+  "pieza": "entrada-digitalex-boceto",
+  "prompt_estilo": "Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, vertical phone-screen composition",
+  "paleta": [
+    {
+      "nombre": "black",
+      "hex": "#14110D"
+    },
+    {
+      "nombre": "mid gray",
+      "hex": "#8C8A84"
+    },
+    {
+      "nombre": "off-white",
+      "hex": "#F4F1EA"
+    }
+  ],
+  "negativo": "photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, people, hands",
+  "modelo": "zimage",
+  "assets": [
+    {
+      "id": "01-tiendas",
+      "tipo": "boceto",
+      "tamano": [
+        576,
+        1024
+      ],
+      "descripcion": "Single full-bleed panel, no inner frames or dividing lines. A modern smartphone seen from the back, tilted mid-rotation, large, floating in the upper half slightly left of center, three camera lenses in its top corner. In the lower left quarter, well separated from the phone: two small flat horizontal rounded rectangles side by side like app store badges, and under them one longer flat rounded pill underlined with a quick marker stroke. Empty space on the right.",
+      "semilla": 7101
+    },
+    {
+      "id": "02-instalada",
+      "tipo": "boceto",
+      "tamano": [
+        576,
+        1024
+      ],
+      "descripcion": "A modern smartphone seen from the front, centered and filling two thirds of the frame, its screen lit showing a simple form with four empty horizontal input boxes and one wide button at the bottom, a small circle ripple drawn on the button like a finger tap; one rounded pill shape near the top left corner"
+    },
+    {
+      "id": "03-solicitar",
+      "tipo": "boceto",
+      "tamano": [
+        576,
+        1024
+      ],
+      "descripcion": "Close-up of the lower half of a smartphone screen, slightly tilted, showing a card with a wide image banner at the top, two short lines and one wide rounded button at the bottom; a big hand-drawn marker oval loops around the button; in the top third of the frame large empty space for a headline and one small rounded pill"
+    },
+    {
+      "id": "04-datos",
+      "tipo": "boceto",
+      "tamano": [
+        576,
+        1024
+      ],
+      "descripcion": "Close-up of a smartphone screen tilted slightly, showing a form with three filled horizontal input boxes, below them a rectangular box with a highlighted border and a square checkbox with a check mark being ticked; a quick marker highlight stroke behind the rectangular box; one small rounded pill near the top left"
+    },
+    {
+      "id": "05-revision",
+      "tipo": "boceto",
+      "tamano": [
+        576,
+        1024
+      ],
+      "descripcion": "A modern smartphone seen from the front, upright and centered, smaller in the frame, its screen showing a single simple hourglass icon in the middle with two short lines below it, calm empty space all around"
+    },
+    {
+      "id": "06-qr",
+      "tipo": "boceto",
+      "tamano": [
+        576,
+        1024
+      ],
+      "descripcion": "Single full-bleed panel. Across the top quarter, a big bold word-shaped blob with a thick double outline like a sticker logo, empty inside. Under it, in the middle, three separate flat horizontal rounded pills stacked with gaps, each with a small filled circle on its left end. In the bottom third, separated from the pills, a smartphone tilted toward the viewer showing a large square QR code pattern on its screen.",
+      "semilla": 7106
+    }
+  ]
+}

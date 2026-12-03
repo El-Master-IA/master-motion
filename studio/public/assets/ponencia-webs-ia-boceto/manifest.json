@@ -1,0 +1,284 @@
+{
+  "pieza": "ponencia-webs-ia-boceto",
+  "assets": [
+    {
+      "id": "01-idea",
+      "tipo": "boceto",
+      "archivo": "01-idea.png",
+      "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Cinematic wide shot at dawn inside a small bakery, a woman kneading dough at a wooden table in warm light, an open notebook with hand sketches in the foreground on the right.",
+      "prompt": "Single full-bleed panel, no inner frames or dividing lines. Cinematic wide shot at dawn inside a small bakery, a woman kneading dough at a wooden table in warm light, an open notebook with hand sketches in the foreground on the right. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, widescreen 16:9 cinematic composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, readable text",
+      "negativo_activo": true,
+      "semilla": 8200,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        1024,
+        576
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-30"
+    },
+    {
+      "id": "02-muro",
+      "tipo": "boceto",
+      "archivo": "02-muro.png",
+      "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Flat lay paper collage seen from above: an invoice sheet with a big crossed out number, a desk calendar, a large rubber stamp mark, and a closed notebook in the center.",
+      "prompt": "Single full-bleed panel, no inner frames or dividing lines. Flat lay paper collage seen from above: an invoice sheet with a big crossed out number, a desk calendar, a large rubber stamp mark, and a closed notebook in the center. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, widescreen 16:9 cinematic composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, readable text",
+      "negativo_activo": true,
+      "semilla": 8201,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        1024,
+        576
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-30"
+    },
+    {
+      "id": "03-linea",
+      "tipo": "boceto",
+      "archivo": "03-linea.png",
+      "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Over the shoulder shot of a man typing on a laptop at night, the screen shows a single line with a cursor, a small panda character waking up next to the laptop, dark room.",
+      "prompt": "Single full-bleed panel, no inner frames or dividing lines. Over the shoulder shot of a man typing on a laptop at night, the screen shows a single line with a cursor, a small panda character waking up next to the laptop, dark room. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, widescreen 16:9 cinematic composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, readable text",
+      "negativo_activo": true,
+      "semilla": 8202,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        1024,
+        576
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-30"
+    },
+    {
+      "id": "04-historia",
+      "tipo": "boceto",
+      "archivo": "04-historia.png",
+      "descripcion": "Single full-bleed panel, no inner frames or dividing lines. A chat window in the center of the frame, around it a mood board of floating photo cards, color swatches and letter samples arranged in a loose circle.",
+      "prompt": "Single full-bleed panel, no inner frames or dividing lines. A chat window in the center of the frame, around it a mood board of floating photo cards, color swatches and letter samples arranged in a loose circle. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, widescreen 16:9 cinematic composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, readable text",
+      "negativo_activo": true,
+      "semilla": 8203,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        1024,
+        576
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-30"
+    },
+    {
+      "id": "05-forma",
+      "tipo": "boceto",
+      "archivo": "05-forma.png",
+      "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Split transformation: on the left a hand-drawn website sketch on notebook paper, on the right the same layout as a finished website on a large screen, an arrow between them, a row of check marks at the bottom.",
+      "prompt": "Single full-bleed panel, no inner frames or dividing lines. Split transformation: on the left a hand-drawn website sketch on notebook paper, on the right the same layout as a finished website on a large screen, an arrow between them, a row of check marks at the bottom. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, widescreen 16:9 cinematic composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, readable text",
+      "negativo_activo": true,
+      "semilla": 8204,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        1024,
+        576
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-30"
+    },
+    {
+      "id": "06-pelicula",
+      "tipo": "boceto",
+      "archivo": "06-pelicula.png",
+      "descripcion": "Single full-bleed panel, no inner frames or dividing lines. A laptop floating at three quarter angle on the left showing a website, a bicycle in profile on the right with a circular rotation arrow, a phone in the lower right showing a notification.",
+      "prompt": "Single full-bleed panel, no inner frames or dividing lines. A laptop floating at three quarter angle on the left showing a website, a bicycle in profile on the right with a circular rotation arrow, a phone in the lower right showing a notification. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, widescreen 16:9 cinematic composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, readable text",
+      "negativo_activo": true,
+      "semilla": 8205,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        1024,
+        576
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-30"
+    },
+    {
+      "id": "07-poder",
+      "tipo": "boceto",
+      "archivo": "07-poder.png",
+      "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Medium shot of a smiling baker woman holding a phone in her bakery, warm morning light, shelves of bread behind her.",
+      "prompt": "Single full-bleed panel, no inner frames or dividing lines. Medium shot of a smiling baker woman holding a phone in her bakery, warm morning light, shelves of bread behind her. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, widescreen 16:9 cinematic composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, readable text",
+      "negativo_activo": true,
+      "semilla": 8206,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        1024,
+        576
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-30"
+    },
+    {
+      "id": "08-conversacion",
+      "tipo": "boceto",
+      "archivo": "08-conversacion.png",
+      "descripcion": "Single full-bleed panel, no inner frames or dividing lines. A big wall calendar on the left morphing and folding into a single large speech bubble on the right, motion lines between them, simple.",
+      "prompt": "Single full-bleed panel, no inner frames or dividing lines. A big wall calendar on the left morphing and folding into a single large speech bubble on the right, motion lines between them, simple. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, widescreen 16:9 cinematic composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, readable text",
+      "negativo_activo": true,
+      "semilla": 8207,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        1024,
+        576
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-30"
+    },
+    {
+      "id": "09-depende",
+      "tipo": "boceto",
+      "archivo": "09-depende.png",
+      "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Silhouette from behind of a man and a small panda standing side by side at a large window, sunrise over a city skyline, very cinematic, lots of sky.",
+      "prompt": "Single full-bleed panel, no inner frames or dividing lines. Silhouette from behind of a man and a small panda standing side by side at a large window, sunrise over a city skyline, very cinematic, lots of sky. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, widescreen 16:9 cinematic composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, readable text",
+      "negativo_activo": true,
+      "semilla": 8208,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        1024,
+        576
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-30"
+    },
+    {
+      "id": "10-futuro",
+      "tipo": "boceto",
+      "archivo": "10-futuro.png",
+      "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Bold typographic poster layout: very large block letters stacked on the left two thirds aligned to a strict grid, a thick underline under the last word, a small logo mark in the bottom right corner.",
+      "prompt": "Single full-bleed panel, no inner frames or dividing lines. Bold typographic poster layout: very large block letters stacked on the left two thirds aligned to a strict grid, a thick underline under the last word, a small logo mark in the bottom right corner. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, widescreen 16:9 cinematic composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, readable text",
+      "negativo_activo": true,
+      "semilla": 8209,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        1024,
+        576
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-30"
+    }
+  ],
+  "estilo": {
+    "prompt_estilo": "Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, widescreen 16:9 cinematic composition",
+    "paleta": [
+      {
+        "nombre": "black",
+        "hex": "#14110D"
+      },
+      {
+        "nombre": "mid gray",
+        "hex": "#8C8A84"
+      },
+      {
+        "nombre": "off-white",
+        "hex": "#F4F1EA"
+      }
+    ],
+    "negativo": "photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, readable text",
+    "fondo_recorte": null
+  }
+}

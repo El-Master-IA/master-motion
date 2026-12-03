@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "remotion-studio",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["remotion", "studio", "src/index.ts", "--port", "3333", "--no-open"],
+      "cwd": "studio",
+      "port": 3333
+    },
+    {
+      "name": "catalogo",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "catalogo"],
+      "port": 8765
+    }
+  ]
+}

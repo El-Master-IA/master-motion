@@ -1,0 +1,13 @@
+{
+  "pieza": "EntradaDigitalex",
+  "formato": "vertical",
+  "bocetos": "assets/entrada-digitalex-boceto",
+  "beats": [
+    {"id": "01-tiendas", "acto": "problema", "voz": "Para obtener tu entrada, entra a la Play Store o a la App Store, o al sitio app.feriaeffix.com.", "cue": "Para", "se_ve": "El iPhone gira de canto a frente; entran las insignias de Google Play y App Store y la URL, cada una en su palabra.", "diagrama": "iPhone apagado + 2 insignias + URL.", "anotacion": "Subrayado bajo la URL en «sitio»."},
+    {"id": "02-instalada", "acto": "tensión", "voz": "Cuando tengas la app instalada, haces todo el proceso desde ahí.", "cue": "Cuando", "se_ve": "La pantalla se enciende: crear cuenta y llegar a Inicio. Rótulos PASO 1 y PASO 2.", "diagrama": "iPhone de frente con la app.", "anotacion": "Indicador de toque en «Crear cuenta»."},
+    {"id": "03-solicitar", "acto": "tensión", "voz": "Entras a DigitaleX, eliges la entrada gratuita y tocas \"Solicitar mi entrada\".", "cue": "Entras", "se_ve": "Toque en el hero de DigitaleX, tarjeta del evento, toque en el botón. PASO 3.", "diagrama": "Tarjeta DigitaleX 2.0 con el botón.", "anotacion": "Círculo sobre «Solicitar mi entrada» en «Solicitar»."},
+    {"id": "04-datos", "acto": "tensión", "voz": "Confirmas tus datos y te comprometes a asistir, porque los cupos son limitados.", "cue": "Confirmas", "se_ve": "Formulario con datos demo, recuadro de compromiso, se marca la casilla. PASO 4.", "diagrama": "Formulario + compromiso.", "anotacion": "Resaltado del compromiso en «comprometes»."},
+    {"id": "05-revision", "acto": "revelación", "voz": "El equipo revisa tu solicitud,", "cue": "equipo", "se_ve": "«Tu solicitud está en revisión».", "diagrama": "Estado en revisión.", "anotacion": "Ninguna."},
+    {"id": "06-qr", "acto": "cierre", "voz": "y cuando la aprueba, aquí te aparece tu QR. Nos vemos el 30 en Plaza Mayor.", "cue": "aprueba", "se_ve": "El QR se revela; el teléfono se inclina a cámara; Logotipo sticker DigitaleX 2.0 y píldoras: 30 de noviembre · 9:00 a. m. a 8:00 p. m. · Gran Salón, Plaza Mayor · Entrada gratuita. PASO 5.", "diagrama": "QR aprobado + rótulo de cierre.", "anotacion": "Ninguna; hold 2 s."}
+  ]
+}

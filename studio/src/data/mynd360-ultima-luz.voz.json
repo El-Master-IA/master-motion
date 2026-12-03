@@ -1,0 +1,538 @@
+{
+ "audio": "v4voz.wav",
+ "idioma": "es",
+ "duracion": 44.311,
+ "texto": "Eres la última en apagar la luz de la casa. Y la primera en seguir pensando. Los niños dormidos, la cocina limpia, el uniforme listo y tu cabeza todavía encendida. Te acuestas y repasas el día como un turno que no termina. Ese ratico antes de dormir también es tuyo. Hazte un ritual. Una cucharada de Main 360 en poquita agua caliente, 30 minutos antes de dormir. Sabe a fruta tropical, magnesio y azafrán, sin melatonina y sin azúcar, para ayudarte a relajar y soltar el día. Apagas la luz y esta vez te toca descansar a ti. Pídelo en el botón y pagas cuando te llegue.",
+ "words": [
+  {
+   "word": "Eres",
+   "start": 0,
+   "end": 0.62
+  },
+  {
+   "word": "la",
+   "start": 0.62,
+   "end": 0.74
+  },
+  {
+   "word": "última",
+   "start": 0.74,
+   "end": 1
+  },
+  {
+   "word": "en",
+   "start": 1,
+   "end": 1.22
+  },
+  {
+   "word": "apagar",
+   "start": 1.22,
+   "end": 1.56
+  },
+  {
+   "word": "la",
+   "start": 1.56,
+   "end": 1.7
+  },
+  {
+   "word": "luz",
+   "start": 1.7,
+   "end": 1.88
+  },
+  {
+   "word": "de",
+   "start": 1.88,
+   "end": 2
+  },
+  {
+   "word": "la",
+   "start": 2,
+   "end": 2.1
+  },
+  {
+   "word": "casa.",
+   "start": 2.1,
+   "end": 2.44
+  },
+  {
+   "word": "Y",
+   "start": 2.92,
+   "end": 3.6
+  },
+  {
+   "word": "la",
+   "start": 3.6,
+   "end": 3.74
+  },
+  {
+   "word": "primera",
+   "start": 3.74,
+   "end": 4.1
+  },
+  {
+   "word": "en",
+   "start": 4.1,
+   "end": 4.26
+  },
+  {
+   "word": "seguir",
+   "start": 4.26,
+   "end": 4.48
+  },
+  {
+   "word": "pensando.",
+   "start": 4.48,
+   "end": 5.06
+  },
+  {
+   "word": "Los",
+   "start": 5.6,
+   "end": 6.12
+  },
+  {
+   "word": "niños",
+   "start": 6.12,
+   "end": 6.36
+  },
+  {
+   "word": "dormidos,",
+   "start": 6.36,
+   "end": 6.96
+  },
+  {
+   "word": "la",
+   "start": 7.32,
+   "end": 7.9
+  },
+  {
+   "word": "cocina",
+   "start": 7.9,
+   "end": 8.28
+  },
+  {
+   "word": "limpia,",
+   "start": 8.28,
+   "end": 8.78
+  },
+  {
+   "word": "el",
+   "start": 9.16,
+   "end": 9.56
+  },
+  {
+   "word": "uniforme",
+   "start": 9.56,
+   "end": 10.1
+  },
+  {
+   "word": "listo",
+   "start": 10.1,
+   "end": 10.6
+  },
+  {
+   "word": "y",
+   "start": 10.6,
+   "end": 11.48
+  },
+  {
+   "word": "tu",
+   "start": 11.48,
+   "end": 11.62
+  },
+  {
+   "word": "cabeza",
+   "start": 11.62,
+   "end": 12.04
+  },
+  {
+   "word": "todavía",
+   "start": 12.04,
+   "end": 13.08
+  },
+  {
+   "word": "encendida.",
+   "start": 13.08,
+   "end": 13.84
+  },
+  {
+   "word": "Te",
+   "start": 14.26,
+   "end": 14.58
+  },
+  {
+   "word": "acuestas",
+   "start": 14.58,
+   "end": 14.98
+  },
+  {
+   "word": "y",
+   "start": 14.98,
+   "end": 15.16
+  },
+  {
+   "word": "repasas",
+   "start": 15.16,
+   "end": 15.56
+  },
+  {
+   "word": "el",
+   "start": 15.56,
+   "end": 15.7
+  },
+  {
+   "word": "día",
+   "start": 15.7,
+   "end": 15.92
+  },
+  {
+   "word": "como",
+   "start": 15.92,
+   "end": 16.2
+  },
+  {
+   "word": "un",
+   "start": 16.2,
+   "end": 16.36
+  },
+  {
+   "word": "turno",
+   "start": 16.36,
+   "end": 16.66
+  },
+  {
+   "word": "que",
+   "start": 16.66,
+   "end": 16.78
+  },
+  {
+   "word": "no",
+   "start": 16.78,
+   "end": 16.92
+  },
+  {
+   "word": "termina.",
+   "start": 16.92,
+   "end": 17.36
+  },
+  {
+   "word": "Ese",
+   "start": 17.88,
+   "end": 18.32
+  },
+  {
+   "word": "ratico",
+   "start": 18.32,
+   "end": 18.76
+  },
+  {
+   "word": "antes",
+   "start": 18.76,
+   "end": 18.94
+  },
+  {
+   "word": "de",
+   "start": 18.94,
+   "end": 19.1
+  },
+  {
+   "word": "dormir",
+   "start": 19.1,
+   "end": 19.42
+  },
+  {
+   "word": "también",
+   "start": 19.42,
+   "end": 19.82
+  },
+  {
+   "word": "es",
+   "start": 19.82,
+   "end": 20.14
+  },
+  {
+   "word": "tuyo.",
+   "start": 20.14,
+   "end": 20.4
+  },
+  {
+   "word": "Hazte",
+   "start": 20.4,
+   "end": 21.3
+  },
+  {
+   "word": "un",
+   "start": 21.3,
+   "end": 21.38
+  },
+  {
+   "word": "ritual.",
+   "start": 21.38,
+   "end": 21.7
+  },
+  {
+   "word": "Una",
+   "start": 22.18,
+   "end": 22.28
+  },
+  {
+   "word": "cucharada",
+   "start": 22.28,
+   "end": 22.82
+  },
+  {
+   "word": "de",
+   "start": 22.82,
+   "end": 22.94
+  },
+  {
+   "word": "MYND360",
+   "start": 22.94,
+   "end": 23.2
+  },
+  {
+   "word": "en",
+   "start": 23.7,
+   "end": 24.22
+  },
+  {
+   "word": "poquita",
+   "start": 24.22,
+   "end": 24.6
+  },
+  {
+   "word": "agua",
+   "start": 24.6,
+   "end": 24.8
+  },
+  {
+   "word": "caliente,",
+   "start": 24.8,
+   "end": 25.36
+  },
+  {
+   "word": "30",
+   "start": 25.56,
+   "end": 25.96
+  },
+  {
+   "word": "minutos",
+   "start": 25.96,
+   "end": 26.38
+  },
+  {
+   "word": "antes",
+   "start": 26.38,
+   "end": 26.72
+  },
+  {
+   "word": "de",
+   "start": 26.72,
+   "end": 26.88
+  },
+  {
+   "word": "dormir.",
+   "start": 26.88,
+   "end": 27.2
+  },
+  {
+   "word": "Sabe",
+   "start": 28.92,
+   "end": 29.56
+  },
+  {
+   "word": "a",
+   "start": 29.56,
+   "end": 29.66
+  },
+  {
+   "word": "fruta",
+   "start": 29.66,
+   "end": 29.88
+  },
+  {
+   "word": "tropical,",
+   "start": 29.88,
+   "end": 30.28
+  },
+  {
+   "word": "magnesio",
+   "start": 30.98,
+   "end": 31.62
+  },
+  {
+   "word": "y",
+   "start": 31.62,
+   "end": 31.76
+  },
+  {
+   "word": "azafrán,",
+   "start": 31.76,
+   "end": 32.28
+  },
+  {
+   "word": "sin",
+   "start": 32.58,
+   "end": 32.74
+  },
+  {
+   "word": "melatonina",
+   "start": 32.74,
+   "end": 33.42
+  },
+  {
+   "word": "y",
+   "start": 33.42,
+   "end": 33.72
+  },
+  {
+   "word": "sin",
+   "start": 33.72,
+   "end": 33.9
+  },
+  {
+   "word": "azúcar,",
+   "start": 33.9,
+   "end": 34.34
+  },
+  {
+   "word": "para",
+   "start": 34.66,
+   "end": 35.1
+  },
+  {
+   "word": "ayudarte",
+   "start": 35.1,
+   "end": 35.6
+  },
+  {
+   "word": "a",
+   "start": 35.6,
+   "end": 35.68
+  },
+  {
+   "word": "relajar",
+   "start": 35.68,
+   "end": 36.1
+  },
+  {
+   "word": "y",
+   "start": 36.1,
+   "end": 36.38
+  },
+  {
+   "word": "soltar",
+   "start": 36.38,
+   "end": 36.72
+  },
+  {
+   "word": "el",
+   "start": 36.72,
+   "end": 36.86
+  },
+  {
+   "word": "día.",
+   "start": 36.86,
+   "end": 37.08
+  },
+  {
+   "word": "Apagas",
+   "start": 37.66,
+   "end": 38.14
+  },
+  {
+   "word": "la",
+   "start": 38.14,
+   "end": 38.28
+  },
+  {
+   "word": "luz",
+   "start": 38.28,
+   "end": 38.56
+  },
+  {
+   "word": "y",
+   "start": 38.56,
+   "end": 39.38
+  },
+  {
+   "word": "esta",
+   "start": 39.38,
+   "end": 39.6
+  },
+  {
+   "word": "vez",
+   "start": 39.6,
+   "end": 39.92
+  },
+  {
+   "word": "te",
+   "start": 39.92,
+   "end": 40.2
+  },
+  {
+   "word": "toca",
+   "start": 40.2,
+   "end": 40.44
+  },
+  {
+   "word": "descansar",
+   "start": 40.44,
+   "end": 40.98
+  },
+  {
+   "word": "a",
+   "start": 40.98,
+   "end": 41.1
+  },
+  {
+   "word": "ti.",
+   "start": 41.1,
+   "end": 41.22
+  },
+  {
+   "word": "Pídelo",
+   "start": 41.6,
+   "end": 41.92
+  },
+  {
+   "word": "en",
+   "start": 41.92,
+   "end": 42.04
+  },
+  {
+   "word": "el",
+   "start": 42.04,
+   "end": 42.12
+  },
+  {
+   "word": "botón",
+   "start": 42.12,
+   "end": 42.48
+  },
+  {
+   "word": "y",
+   "start": 42.48,
+   "end": 42.72
+  },
+  {
+   "word": "pagas",
+   "start": 42.72,
+   "end": 43.04
+  },
+  {
+   "word": "cuando",
+   "start": 43.04,
+   "end": 43.26
+  },
+  {
+   "word": "te",
+   "start": 43.26,
+   "end": 43.42
+  },
+  {
+   "word": "llegue.",
+   "start": 43.42,
+   "end": 43.82
+  }
+ ]
+}

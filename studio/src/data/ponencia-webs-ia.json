@@ -1,0 +1,11 @@
+{
+  "fuente": "D:/Github/05-marca-propia/master-web (README.md, SKILL.md, docs/prueba-taller-la-cadena.md)",
+  "piezas_con_demo": { "valor": 43, "detalle": "12 estilos + 31 efectos", "fuente": "README.md:13" },
+  "agentes": { "valor": 11, "frase": "solo los que tu web necesita", "fuente": "README.md:16" },
+  "comprobaciones": { "valor": "30+", "frase": "no entrega con fallos graves", "fuente": "README.md:25" },
+  "vueltas_critico": { "valor": 3, "fuente": "README.md:26" },
+  "nota_critico": { "antes": 3.8, "despues": 4.1, "fuente": "docs/prueba-taller-la-cadena.md (fase 6)" },
+  "productos_tienda": { "valor": "~150", "fuente": "README.md:18" },
+  "giro_360_frames": { "valor": 72, "fuente": "ejemplos/taller-la-cadena/web/img/giro/" },
+  "frases": ["Un solo prompt lo instala todo", "Gratis y de código abierto"]
+}

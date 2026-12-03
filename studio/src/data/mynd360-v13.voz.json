@@ -1,0 +1,343 @@
+{
+ "audio": "v13-16k.wav",
+ "idioma": "es",
+ "duracion": 31.88,
+ "texto": "En los hoteles buenos, alguien te prepara la cama, baja la luz y te deja algo en la mesa. Yo dejé de esperar las vacaciones para eso. Sábanas de lino, la luz a la mitad y mi MYND360 tibio, una cucharada, media hora antes. Sabe a maracuyá con durazno, sin azúcar. Mi ritual de hotel, todos los días. Lo pides en el botón y pagas al recibir.",
+ "words": [
+  {
+   "word": "En",
+   "start": 0.6,
+   "end": 1.16
+  },
+  {
+   "word": "los",
+   "start": 1.16,
+   "end": 1.28
+  },
+  {
+   "word": "hoteles",
+   "start": 1.28,
+   "end": 1.62
+  },
+  {
+   "word": "buenos,",
+   "start": 1.62,
+   "end": 1.94
+  },
+  {
+   "word": "alguien",
+   "start": 2.24,
+   "end": 2.64
+  },
+  {
+   "word": "te",
+   "start": 2.64,
+   "end": 2.8
+  },
+  {
+   "word": "prepara",
+   "start": 2.8,
+   "end": 3.14
+  },
+  {
+   "word": "la",
+   "start": 3.14,
+   "end": 3.26
+  },
+  {
+   "word": "cama,",
+   "start": 3.26,
+   "end": 3.58
+  },
+  {
+   "word": "baja",
+   "start": 4.02,
+   "end": 4.2
+  },
+  {
+   "word": "la",
+   "start": 4.2,
+   "end": 4.34
+  },
+  {
+   "word": "luz",
+   "start": 4.34,
+   "end": 4.68
+  },
+  {
+   "word": "y",
+   "start": 4.68,
+   "end": 5.06
+  },
+  {
+   "word": "te",
+   "start": 5.06,
+   "end": 5.18
+  },
+  {
+   "word": "deja",
+   "start": 5.18,
+   "end": 5.42
+  },
+  {
+   "word": "algo",
+   "start": 5.42,
+   "end": 5.66
+  },
+  {
+   "word": "en",
+   "start": 5.66,
+   "end": 5.76
+  },
+  {
+   "word": "la",
+   "start": 5.76,
+   "end": 5.84
+  },
+  {
+   "word": "mesa.",
+   "start": 5.84,
+   "end": 6.12
+  },
+  {
+   "word": "Yo",
+   "start": 6.48,
+   "end": 6.9
+  },
+  {
+   "word": "dejé",
+   "start": 6.9,
+   "end": 7.16
+  },
+  {
+   "word": "de",
+   "start": 7.16,
+   "end": 7.28
+  },
+  {
+   "word": "esperar",
+   "start": 7.28,
+   "end": 7.56
+  },
+  {
+   "word": "las",
+   "start": 7.56,
+   "end": 7.78
+  },
+  {
+   "word": "vacaciones",
+   "start": 7.78,
+   "end": 8.26
+  },
+  {
+   "word": "para",
+   "start": 8.26,
+   "end": 8.54
+  },
+  {
+   "word": "eso.",
+   "start": 8.54,
+   "end": 8.84
+  },
+  {
+   "word": "Sábanas",
+   "start": 9.34,
+   "end": 9.78
+  },
+  {
+   "word": "de",
+   "start": 9.78,
+   "end": 9.88
+  },
+  {
+   "word": "lino,",
+   "start": 9.88,
+   "end": 10.14
+  },
+  {
+   "word": "la",
+   "start": 10.38,
+   "end": 10.76
+  },
+  {
+   "word": "luz",
+   "start": 10.76,
+   "end": 10.98
+  },
+  {
+   "word": "a",
+   "start": 10.98,
+   "end": 11.12
+  },
+  {
+   "word": "la",
+   "start": 11.12,
+   "end": 11.18
+  },
+  {
+   "word": "mitad",
+   "start": 11.18,
+   "end": 11.5
+  },
+  {
+   "word": "y",
+   "start": 11.5,
+   "end": 12.1
+  },
+  {
+   "word": "mi",
+   "start": 12.1,
+   "end": 12.26
+  },
+  {
+   "word": "MYND360",
+   "start": 12.26,
+   "end": 12.9
+  },
+  {
+   "word": "tibio,",
+   "start": 12.9,
+   "end": 13.6
+  },
+  {
+   "word": "una",
+   "start": 13.88,
+   "end": 14.24
+  },
+  {
+   "word": "cucharada,",
+   "start": 14.24,
+   "end": 14.84
+  },
+  {
+   "word": "media",
+   "start": 15.48,
+   "end": 15.66
+  },
+  {
+   "word": "hora",
+   "start": 15.66,
+   "end": 15.98
+  },
+  {
+   "word": "antes.",
+   "start": 15.98,
+   "end": 16.38
+  },
+  {
+   "word": "Sabe",
+   "start": 16.9,
+   "end": 17.18
+  },
+  {
+   "word": "a",
+   "start": 17.18,
+   "end": 17.32
+  },
+  {
+   "word": "maracuyá",
+   "start": 17.32,
+   "end": 17.74
+  },
+  {
+   "word": "con",
+   "start": 17.74,
+   "end": 17.94
+  },
+  {
+   "word": "durazno,",
+   "start": 17.94,
+   "end": 18.38
+  },
+  {
+   "word": "sin",
+   "start": 18.82,
+   "end": 19.06
+  },
+  {
+   "word": "azúcar.",
+   "start": 19.06,
+   "end": 19.54
+  },
+  {
+   "word": "Mi",
+   "start": 19.98,
+   "end": 20.3
+  },
+  {
+   "word": "ritual",
+   "start": 20.3,
+   "end": 20.62
+  },
+  {
+   "word": "de",
+   "start": 20.62,
+   "end": 20.8
+  },
+  {
+   "word": "hotel,",
+   "start": 20.8,
+   "end": 21.12
+  },
+  {
+   "word": "todos",
+   "start": 21.32,
+   "end": 22.86
+  },
+  {
+   "word": "los",
+   "start": 22.86,
+   "end": 23.06
+  },
+  {
+   "word": "días.",
+   "start": 23.06,
+   "end": 23.32
+  },
+  {
+   "word": "Lo",
+   "start": 24.05,
+   "end": 24.4
+  },
+  {
+   "word": "pides",
+   "start": 24.45,
+   "end": 24.75
+  },
+  {
+   "word": "en",
+   "start": 24.75,
+   "end": 24.89
+  },
+  {
+   "word": "el",
+   "start": 24.89,
+   "end": 24.99
+  },
+  {
+   "word": "botón",
+   "start": 24.99,
+   "end": 25.41
+  },
+  {
+   "word": "y",
+   "start": 25.41,
+   "end": 26.15
+  },
+  {
+   "word": "pagas",
+   "start": 26.15,
+   "end": 26.47
+  },
+  {
+   "word": "al",
+   "start": 26.47,
+   "end": 26.61
+  },
+  {
+   "word": "recibir.",
+   "start": 26.61,
+   "end": 26.97
+  }
+ ]
+}

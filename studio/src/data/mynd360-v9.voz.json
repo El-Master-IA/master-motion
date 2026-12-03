@@ -1,0 +1,458 @@
+{
+ "audio": "v9.wav",
+ "idioma": "es",
+ "duracion": 34.78,
+ "texto": "Ni muerto puedo dormir. Literal. Me destapo. Me tapo. Le doy la vuelta a la almohada buscando el lado frío. Y nada. Los huesos molidos y la cabeza de rumba. Así que me armé un ritual, parce. Una cucharada de MYND360 en agua caliente, media hora antes de acostarme. Y el celular se queda cargando en la sala. Magnesio y azafrán. Nada de melatonina, nada de azúcar. Y sabe a maracuyá. Ayuda a relajar. Hasta los huesos. Bueno, me voy a acostar. Pídelo en el botón y pagas al recibir.",
+ "words": [
+  {
+   "word": "Ni",
+   "start": 0,
+   "end": 0.38
+  },
+  {
+   "word": "muerto",
+   "start": 0.38,
+   "end": 0.9
+  },
+  {
+   "word": "puedo",
+   "start": 0.9,
+   "end": 1.26
+  },
+  {
+   "word": "dormir.",
+   "start": 1.26,
+   "end": 1.68
+  },
+  {
+   "word": "Literal.",
+   "start": 2.16,
+   "end": 2.76
+  },
+  {
+   "word": "Me",
+   "start": 2.98,
+   "end": 3.3
+  },
+  {
+   "word": "destapo.",
+   "start": 3.3,
+   "end": 3.82
+  },
+  {
+   "word": "Me",
+   "start": 4.18,
+   "end": 4.46
+  },
+  {
+   "word": "tapo.",
+   "start": 4.46,
+   "end": 4.86
+  },
+  {
+   "word": "Le",
+   "start": 5.06,
+   "end": 5.34
+  },
+  {
+   "word": "doy",
+   "start": 5.34,
+   "end": 5.5
+  },
+  {
+   "word": "la",
+   "start": 5.5,
+   "end": 5.6
+  },
+  {
+   "word": "vuelta",
+   "start": 5.6,
+   "end": 5.88
+  },
+  {
+   "word": "a",
+   "start": 5.88,
+   "end": 6.02
+  },
+  {
+   "word": "la",
+   "start": 6.02,
+   "end": 6.12
+  },
+  {
+   "word": "almohada",
+   "start": 6.12,
+   "end": 6.6
+  },
+  {
+   "word": "buscando",
+   "start": 6.6,
+   "end": 6.98
+  },
+  {
+   "word": "el",
+   "start": 6.98,
+   "end": 7.2
+  },
+  {
+   "word": "lado",
+   "start": 7.2,
+   "end": 7.38
+  },
+  {
+   "word": "frío.",
+   "start": 7.38,
+   "end": 7.8
+  },
+  {
+   "word": "Y",
+   "start": 8.06,
+   "end": 8.5
+  },
+  {
+   "word": "nada.",
+   "start": 8.5,
+   "end": 8.94
+  },
+  {
+   "word": "Los",
+   "start": 9.26,
+   "end": 9.64
+  },
+  {
+   "word": "huesos",
+   "start": 9.64,
+   "end": 9.96
+  },
+  {
+   "word": "molidos",
+   "start": 9.96,
+   "end": 10.44
+  },
+  {
+   "word": "y",
+   "start": 10.44,
+   "end": 10.68
+  },
+  {
+   "word": "la",
+   "start": 10.68,
+   "end": 10.78
+  },
+  {
+   "word": "cabeza",
+   "start": 10.78,
+   "end": 11.2
+  },
+  {
+   "word": "de",
+   "start": 11.2,
+   "end": 11.44
+  },
+  {
+   "word": "rumba.",
+   "start": 11.44,
+   "end": 11.68
+  },
+  {
+   "word": "Así",
+   "start": 12.02,
+   "end": 12.48
+  },
+  {
+   "word": "que",
+   "start": 12.48,
+   "end": 12.64
+  },
+  {
+   "word": "me",
+   "start": 12.64,
+   "end": 12.78
+  },
+  {
+   "word": "armé",
+   "start": 12.78,
+   "end": 13.06
+  },
+  {
+   "word": "un",
+   "start": 13.06,
+   "end": 13.18
+  },
+  {
+   "word": "ritual,",
+   "start": 13.18,
+   "end": 13.58
+  },
+  {
+   "word": "parce.",
+   "start": 13.86,
+   "end": 14.1
+  },
+  {
+   "word": "Una",
+   "start": 14.4,
+   "end": 14.64
+  },
+  {
+   "word": "cucharada",
+   "start": 14.64,
+   "end": 15.18
+  },
+  {
+   "word": "de",
+   "start": 15.18,
+   "end": 15.34
+  },
+  {
+   "word": "MYND360",
+   "start": 15.34,
+   "end": 16.3
+  },
+  {
+   "word": "en",
+   "start": 16.3,
+   "end": 16.7
+  },
+  {
+   "word": "agua",
+   "start": 16.7,
+   "end": 16.9
+  },
+  {
+   "word": "caliente,",
+   "start": 16.9,
+   "end": 17.46
+  },
+  {
+   "word": "media",
+   "start": 17.72,
+   "end": 18.16
+  },
+  {
+   "word": "hora",
+   "start": 18.16,
+   "end": 18.48
+  },
+  {
+   "word": "antes",
+   "start": 18.48,
+   "end": 18.82
+  },
+  {
+   "word": "de",
+   "start": 18.82,
+   "end": 19.02
+  },
+  {
+   "word": "acostarme.",
+   "start": 19.02,
+   "end": 19.56
+  },
+  {
+   "word": "Y",
+   "start": 19.8,
+   "end": 20.08
+  },
+  {
+   "word": "el",
+   "start": 20.08,
+   "end": 20.18
+  },
+  {
+   "word": "celular",
+   "start": 20.18,
+   "end": 20.54
+  },
+  {
+   "word": "se",
+   "start": 20.54,
+   "end": 20.78
+  },
+  {
+   "word": "queda",
+   "start": 20.78,
+   "end": 21.02
+  },
+  {
+   "word": "cargando",
+   "start": 21.02,
+   "end": 21.54
+  },
+  {
+   "word": "en",
+   "start": 21.54,
+   "end": 21.64
+  },
+  {
+   "word": "la",
+   "start": 21.64,
+   "end": 21.76
+  },
+  {
+   "word": "sala.",
+   "start": 21.76,
+   "end": 22.06
+  },
+  {
+   "word": "Magnesio",
+   "start": 22.56,
+   "end": 23.16
+  },
+  {
+   "word": "y",
+   "start": 23.16,
+   "end": 23.3
+  },
+  {
+   "word": "azafrán.",
+   "start": 23.3,
+   "end": 23.82
+  },
+  {
+   "word": "Nada",
+   "start": 24.12,
+   "end": 24.46
+  },
+  {
+   "word": "de",
+   "start": 24.46,
+   "end": 24.62
+  },
+  {
+   "word": "melatonina,",
+   "start": 24.62,
+   "end": 25.2
+  },
+  {
+   "word": "nada",
+   "start": 25.5,
+   "end": 25.74
+  },
+  {
+   "word": "de",
+   "start": 25.74,
+   "end": 25.88
+  },
+  {
+   "word": "azúcar.",
+   "start": 25.88,
+   "end": 26.3
+  },
+  {
+   "word": "Y",
+   "start": 26.52,
+   "end": 26.8
+  },
+  {
+   "word": "sabe",
+   "start": 26.8,
+   "end": 27.02
+  },
+  {
+   "word": "a",
+   "start": 27.02,
+   "end": 27.16
+  },
+  {
+   "word": "maracuyá.",
+   "start": 27.16,
+   "end": 27.66
+  },
+  {
+   "word": "Ayuda",
+   "start": 27.92,
+   "end": 28.44
+  },
+  {
+   "word": "a",
+   "start": 28.44,
+   "end": 28.56
+  },
+  {
+   "word": "relajar.",
+   "start": 28.56,
+   "end": 29.06
+  },
+  {
+   "word": "Hasta",
+   "start": 29.48,
+   "end": 29.88
+  },
+  {
+   "word": "los",
+   "start": 29.88,
+   "end": 30.08
+  },
+  {
+   "word": "huesos.",
+   "start": 30.08,
+   "end": 30.6
+  },
+  {
+   "word": "Bueno,",
+   "start": 30.76,
+   "end": 31.14
+  },
+  {
+   "word": "me",
+   "start": 31.34,
+   "end": 31.52
+  },
+  {
+   "word": "voy",
+   "start": 31.52,
+   "end": 31.68
+  },
+  {
+   "word": "a",
+   "start": 31.68,
+   "end": 31.76
+  },
+  {
+   "word": "acostar.",
+   "start": 31.76,
+   "end": 32.26
+  },
+  {
+   "word": "Pídelo",
+   "start": 32.46,
+   "end": 32.86
+  },
+  {
+   "word": "en",
+   "start": 32.86,
+   "end": 32.98
+  },
+  {
+   "word": "el",
+   "start": 32.98,
+   "end": 33.08
+  },
+  {
+   "word": "botón",
+   "start": 33.08,
+   "end": 33.44
+  },
+  {
+   "word": "y",
+   "start": 33.44,
+   "end": 33.62
+  },
+  {
+   "word": "pagas",
+   "start": 33.62,
+   "end": 34
+  },
+  {
+   "word": "al",
+   "start": 34,
+   "end": 34.12
+  },
+  {
+   "word": "recibir.",
+   "start": 34.12,
+   "end": 34.48
+  }
+ ]
+}

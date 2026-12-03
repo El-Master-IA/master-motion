@@ -1,0 +1,803 @@
+{
+  "audio": "voz/mynd360-ugc.wav",
+  "idioma": "es",
+  "duracion": 60.299,
+  "texto": "Tres y siete de la mañana y otra vez con los ojos abiertos. Le das la vuelta a la almohalla, cuentas cuántas horas te quedan y la cabeza no se apaga. Ya sabes lo que viene, mañana otra vez como un zombie. Te dices que es el estrés, que ya se pasará, o te tomas algo y amaneces pesada. Pero no es una noche, es martes, jueves, domingo. Y el tinto de la mañana ya no te alcanza. A veces no es falta de sueño, llegas a la cama con el día encima. Por eso existe Mind360 NT, una bebida tibia que te tomas 30 minutos antes de acostarte, con magnesio, que ayuda a relajar el cuerpo y a zafrur. Sin melatonina y cero azúcar. Imagina esa misma mesa de noche, el vasito vacío, el celular boca abajo, y que lo próximo que veas sea la alarma. Pagas cuando te llegue con 90 días de garantía. Empieza esta noche.",
+  "words": [
+    {
+      "word": "Tres",
+      "start": 4.5,
+      "end": 4.9
+    },
+    {
+      "word": "y",
+      "start": 4.9,
+      "end": 5.14
+    },
+    {
+      "word": "siete",
+      "start": 5.14,
+      "end": 5.38
+    },
+    {
+      "word": "de",
+      "start": 5.38,
+      "end": 5.5
+    },
+    {
+      "word": "la",
+      "start": 5.5,
+      "end": 5.62
+    },
+    {
+      "word": "mañana",
+      "start": 5.62,
+      "end": 6
+    },
+    {
+      "word": "y",
+      "start": 6,
+      "end": 6.34
+    },
+    {
+      "word": "otra",
+      "start": 6.34,
+      "end": 6.48
+    },
+    {
+      "word": "vez",
+      "start": 6.48,
+      "end": 6.64
+    },
+    {
+      "word": "con",
+      "start": 6.64,
+      "end": 6.78
+    },
+    {
+      "word": "los",
+      "start": 6.78,
+      "end": 6.9
+    },
+    {
+      "word": "ojos",
+      "start": 6.9,
+      "end": 7.1
+    },
+    {
+      "word": "abiertos.",
+      "start": 7.1,
+      "end": 7.7
+    },
+    {
+      "word": "Le",
+      "start": 7.8,
+      "end": 7.88
+    },
+    {
+      "word": "das",
+      "start": 7.88,
+      "end": 8
+    },
+    {
+      "word": "la",
+      "start": 8,
+      "end": 8.12
+    },
+    {
+      "word": "vuelta",
+      "start": 8.12,
+      "end": 8.36
+    },
+    {
+      "word": "a",
+      "start": 8.36,
+      "end": 8.5
+    },
+    {
+      "word": "la",
+      "start": 8.5,
+      "end": 8.54
+    },
+    {
+      "word": "almohalla,",
+      "start": 8.54,
+      "end": 9.14
+    },
+    {
+      "word": "cuentas",
+      "start": 9.42,
+      "end": 9.68
+    },
+    {
+      "word": "cuántas",
+      "start": 9.68,
+      "end": 10.02
+    },
+    {
+      "word": "horas",
+      "start": 10.02,
+      "end": 10.18
+    },
+    {
+      "word": "te",
+      "start": 10.18,
+      "end": 10.36
+    },
+    {
+      "word": "quedan",
+      "start": 10.36,
+      "end": 10.76
+    },
+    {
+      "word": "y",
+      "start": 10.76,
+      "end": 11.06
+    },
+    {
+      "word": "la",
+      "start": 11.06,
+      "end": 11.18
+    },
+    {
+      "word": "cabeza",
+      "start": 11.18,
+      "end": 11.44
+    },
+    {
+      "word": "no",
+      "start": 11.44,
+      "end": 11.6
+    },
+    {
+      "word": "se",
+      "start": 11.6,
+      "end": 11.7
+    },
+    {
+      "word": "apaga.",
+      "start": 11.7,
+      "end": 12.02
+    },
+    {
+      "word": "Ya",
+      "start": 12.12,
+      "end": 12.22
+    },
+    {
+      "word": "sabes",
+      "start": 12.22,
+      "end": 12.42
+    },
+    {
+      "word": "lo",
+      "start": 12.42,
+      "end": 12.54
+    },
+    {
+      "word": "que",
+      "start": 12.54,
+      "end": 12.62
+    },
+    {
+      "word": "viene,",
+      "start": 12.62,
+      "end": 12.86
+    },
+    {
+      "word": "mañana",
+      "start": 13,
+      "end": 13.2
+    },
+    {
+      "word": "otra",
+      "start": 13.2,
+      "end": 13.4
+    },
+    {
+      "word": "vez",
+      "start": 13.4,
+      "end": 13.54
+    },
+    {
+      "word": "como",
+      "start": 13.54,
+      "end": 13.72
+    },
+    {
+      "word": "un",
+      "start": 13.72,
+      "end": 13.86
+    },
+    {
+      "word": "zombie.",
+      "start": 13.86,
+      "end": 14.08
+    },
+    {
+      "word": "Te",
+      "start": 14.86,
+      "end": 15.26
+    },
+    {
+      "word": "dices",
+      "start": 15.26,
+      "end": 15.5
+    },
+    {
+      "word": "que",
+      "start": 15.5,
+      "end": 15.62
+    },
+    {
+      "word": "es",
+      "start": 15.62,
+      "end": 15.72
+    },
+    {
+      "word": "el",
+      "start": 15.72,
+      "end": 15.84
+    },
+    {
+      "word": "estrés,",
+      "start": 15.84,
+      "end": 16.24
+    },
+    {
+      "word": "que",
+      "start": 16.62,
+      "end": 16.8
+    },
+    {
+      "word": "ya",
+      "start": 16.8,
+      "end": 16.92
+    },
+    {
+      "word": "se",
+      "start": 16.92,
+      "end": 17.04
+    },
+    {
+      "word": "pasará,",
+      "start": 17.04,
+      "end": 17.5
+    },
+    {
+      "word": "o",
+      "start": 17.84,
+      "end": 19.08
+    },
+    {
+      "word": "te",
+      "start": 19.08,
+      "end": 19.2
+    },
+    {
+      "word": "tomas",
+      "start": 19.2,
+      "end": 19.5
+    },
+    {
+      "word": "algo",
+      "start": 19.5,
+      "end": 19.86
+    },
+    {
+      "word": "y",
+      "start": 19.86,
+      "end": 20.14
+    },
+    {
+      "word": "amaneces",
+      "start": 20.14,
+      "end": 20.56
+    },
+    {
+      "word": "pesada.",
+      "start": 20.56,
+      "end": 21.06
+    },
+    {
+      "word": "Pero",
+      "start": 23.84,
+      "end": 24.24
+    },
+    {
+      "word": "no",
+      "start": 24.24,
+      "end": 24.36
+    },
+    {
+      "word": "es",
+      "start": 24.36,
+      "end": 24.46
+    },
+    {
+      "word": "una",
+      "start": 24.46,
+      "end": 24.62
+    },
+    {
+      "word": "noche,",
+      "start": 24.62,
+      "end": 24.92
+    },
+    {
+      "word": "es",
+      "start": 25.12,
+      "end": 25.38
+    },
+    {
+      "word": "martes,",
+      "start": 25.38,
+      "end": 25.86
+    },
+    {
+      "word": "jueves,",
+      "start": 26,
+      "end": 26.34
+    },
+    {
+      "word": "domingo.",
+      "start": 26.5,
+      "end": 26.94
+    },
+    {
+      "word": "Y",
+      "start": 27.96,
+      "end": 28.44
+    },
+    {
+      "word": "el",
+      "start": 28.44,
+      "end": 28.54
+    },
+    {
+      "word": "tinto",
+      "start": 28.54,
+      "end": 28.76
+    },
+    {
+      "word": "de",
+      "start": 28.76,
+      "end": 28.86
+    },
+    {
+      "word": "la",
+      "start": 28.86,
+      "end": 28.96
+    },
+    {
+      "word": "mañana",
+      "start": 28.96,
+      "end": 29.22
+    },
+    {
+      "word": "ya",
+      "start": 29.22,
+      "end": 29.38
+    },
+    {
+      "word": "no",
+      "start": 29.38,
+      "end": 29.5
+    },
+    {
+      "word": "te",
+      "start": 29.5,
+      "end": 29.6
+    },
+    {
+      "word": "alcanza.",
+      "start": 29.6,
+      "end": 30.02
+    },
+    {
+      "word": "A",
+      "start": 30.2,
+      "end": 30.36
+    },
+    {
+      "word": "veces",
+      "start": 30.36,
+      "end": 30.56
+    },
+    {
+      "word": "no",
+      "start": 30.56,
+      "end": 30.72
+    },
+    {
+      "word": "es",
+      "start": 30.72,
+      "end": 30.82
+    },
+    {
+      "word": "falta",
+      "start": 30.82,
+      "end": 31.06
+    },
+    {
+      "word": "de",
+      "start": 31.06,
+      "end": 31.2
+    },
+    {
+      "word": "sueño,",
+      "start": 31.2,
+      "end": 31.56
+    },
+    {
+      "word": "llegas",
+      "start": 31.72,
+      "end": 32.06
+    },
+    {
+      "word": "a",
+      "start": 32.06,
+      "end": 32.14
+    },
+    {
+      "word": "la",
+      "start": 32.14,
+      "end": 32.22
+    },
+    {
+      "word": "cama",
+      "start": 32.22,
+      "end": 32.46
+    },
+    {
+      "word": "con",
+      "start": 32.46,
+      "end": 32.64
+    },
+    {
+      "word": "el",
+      "start": 32.64,
+      "end": 32.76
+    },
+    {
+      "word": "día",
+      "start": 32.76,
+      "end": 32.92
+    },
+    {
+      "word": "encima.",
+      "start": 32.92,
+      "end": 33.3
+    },
+    {
+      "word": "Por",
+      "start": 35.44,
+      "end": 35.92
+    },
+    {
+      "word": "eso",
+      "start": 35.92,
+      "end": 36.06
+    },
+    {
+      "word": "existe",
+      "start": 36.06,
+      "end": 36.4
+    },
+    {
+      "word": "Mind360",
+      "start": 36.4,
+      "end": 36.98
+    },
+    {
+      "word": "NT,",
+      "start": 36.98,
+      "end": 37.48
+    },
+    {
+      "word": "una",
+      "start": 37.82,
+      "end": 38
+    },
+    {
+      "word": "bebida",
+      "start": 38,
+      "end": 38.32
+    },
+    {
+      "word": "tibia",
+      "start": 38.32,
+      "end": 38.64
+    },
+    {
+      "word": "que",
+      "start": 38.64,
+      "end": 38.76
+    },
+    {
+      "word": "te",
+      "start": 38.76,
+      "end": 38.88
+    },
+    {
+      "word": "tomas",
+      "start": 38.88,
+      "end": 39.16
+    },
+    {
+      "word": "30",
+      "start": 39.16,
+      "end": 39.42
+    },
+    {
+      "word": "minutos",
+      "start": 39.42,
+      "end": 39.76
+    },
+    {
+      "word": "antes",
+      "start": 39.76,
+      "end": 40
+    },
+    {
+      "word": "de",
+      "start": 40,
+      "end": 40.14
+    },
+    {
+      "word": "acostarte,",
+      "start": 40.14,
+      "end": 40.68
+    },
+    {
+      "word": "con",
+      "start": 40.8,
+      "end": 41.1
+    },
+    {
+      "word": "magnesio,",
+      "start": 41.1,
+      "end": 41.72
+    },
+    {
+      "word": "que",
+      "start": 41.86,
+      "end": 42.16
+    },
+    {
+      "word": "ayuda",
+      "start": 42.16,
+      "end": 42.4
+    },
+    {
+      "word": "a",
+      "start": 42.4,
+      "end": 42.5
+    },
+    {
+      "word": "relajar",
+      "start": 42.5,
+      "end": 42.76
+    },
+    {
+      "word": "el",
+      "start": 42.76,
+      "end": 42.92
+    },
+    {
+      "word": "cuerpo",
+      "start": 42.92,
+      "end": 43.3
+    },
+    {
+      "word": "y",
+      "start": 43.3,
+      "end": 43.78
+    },
+    {
+      "word": "a",
+      "start": 43.78,
+      "end": 43.86
+    },
+    {
+      "word": "zafrur.",
+      "start": 43.86,
+      "end": 44.26
+    },
+    {
+      "word": "Sin",
+      "start": 45.26,
+      "end": 45.74
+    },
+    {
+      "word": "melatonina",
+      "start": 45.74,
+      "end": 46.22
+    },
+    {
+      "word": "y",
+      "start": 46.22,
+      "end": 46.5
+    },
+    {
+      "word": "cero",
+      "start": 46.5,
+      "end": 46.72
+    },
+    {
+      "word": "azúcar.",
+      "start": 46.72,
+      "end": 47.12
+    },
+    {
+      "word": "Imagina",
+      "start": 47.44,
+      "end": 47.84
+    },
+    {
+      "word": "esa",
+      "start": 47.84,
+      "end": 47.98
+    },
+    {
+      "word": "misma",
+      "start": 47.98,
+      "end": 48.22
+    },
+    {
+      "word": "mesa",
+      "start": 48.22,
+      "end": 48.44
+    },
+    {
+      "word": "de",
+      "start": 48.44,
+      "end": 48.58
+    },
+    {
+      "word": "noche,",
+      "start": 48.58,
+      "end": 48.88
+    },
+    {
+      "word": "el",
+      "start": 49.06,
+      "end": 49.18
+    },
+    {
+      "word": "vasito",
+      "start": 49.18,
+      "end": 49.52
+    },
+    {
+      "word": "vacío,",
+      "start": 49.52,
+      "end": 49.98
+    },
+    {
+      "word": "el",
+      "start": 50.18,
+      "end": 50.36
+    },
+    {
+      "word": "celular",
+      "start": 50.36,
+      "end": 50.72
+    },
+    {
+      "word": "boca",
+      "start": 50.72,
+      "end": 50.96
+    },
+    {
+      "word": "abajo,",
+      "start": 50.96,
+      "end": 51.34
+    },
+    {
+      "word": "y",
+      "start": 51.5,
+      "end": 51.78
+    },
+    {
+      "word": "que",
+      "start": 51.78,
+      "end": 51.86
+    },
+    {
+      "word": "lo",
+      "start": 51.86,
+      "end": 51.98
+    },
+    {
+      "word": "próximo",
+      "start": 51.98,
+      "end": 52.32
+    },
+    {
+      "word": "que",
+      "start": 52.32,
+      "end": 52.54
+    },
+    {
+      "word": "veas",
+      "start": 52.54,
+      "end": 52.92
+    },
+    {
+      "word": "sea",
+      "start": 52.92,
+      "end": 53.3
+    },
+    {
+      "word": "la",
+      "start": 53.3,
+      "end": 53.44
+    },
+    {
+      "word": "alarma.",
+      "start": 53.44,
+      "end": 53.82
+    },
+    {
+      "word": "Pagas",
+      "start": 56.62,
+      "end": 57.08
+    },
+    {
+      "word": "cuando",
+      "start": 57.08,
+      "end": 57.28
+    },
+    {
+      "word": "te",
+      "start": 57.28,
+      "end": 57.44
+    },
+    {
+      "word": "llegue",
+      "start": 57.44,
+      "end": 57.78
+    },
+    {
+      "word": "con",
+      "start": 57.78,
+      "end": 58.04
+    },
+    {
+      "word": "90",
+      "start": 58.04,
+      "end": 58.38
+    },
+    {
+      "word": "días",
+      "start": 58.38,
+      "end": 58.6
+    },
+    {
+      "word": "de",
+      "start": 58.6,
+      "end": 58.76
+    },
+    {
+      "word": "garantía.",
+      "start": 58.76,
+      "end": 59.24
+    },
+    {
+      "word": "Empieza",
+      "start": 59.42,
+      "end": 59.74
+    },
+    {
+      "word": "esta",
+      "start": 59.74,
+      "end": 59.92
+    },
+    {
+      "word": "noche.",
+      "start": 59.92,
+      "end": 60.16
+    }
+  ]
+}

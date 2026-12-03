@@ -1,0 +1,318 @@
+{
+ "audio": "v15-16k.wav",
+ "idioma": "es",
+ "duracion": 30.28,
+ "texto": "Lunes en Bogotá, miércoles en Miami, jueves en Lima. El viernes la maleta queda en la entrada. Y ya. Nosotros tenemos un trato. Los viernes. Nada de pantallas después de las 10. Dos vasos. Agua caliente, MYND360. Magnesio y azafrán sin melatonina. Ayuda a relajar el cuerpo y a soltar la semana. Lo pides en el botón. Y pagas cuando te llegue.",
+ "words": [
+  {
+   "word": "Lunes",
+   "start": 0.6,
+   "end": 1.46
+  },
+  {
+   "word": "en",
+   "start": 1.46,
+   "end": 1.7
+  },
+  {
+   "word": "Bogotá,",
+   "start": 1.7,
+   "end": 2.22
+  },
+  {
+   "word": "miércoles",
+   "start": 2.52,
+   "end": 2.96
+  },
+  {
+   "word": "en",
+   "start": 2.96,
+   "end": 3.16
+  },
+  {
+   "word": "Miami,",
+   "start": 3.16,
+   "end": 3.46
+  },
+  {
+   "word": "jueves",
+   "start": 4.16,
+   "end": 4.5
+  },
+  {
+   "word": "en",
+   "start": 4.5,
+   "end": 4.64
+  },
+  {
+   "word": "Lima.",
+   "start": 4.64,
+   "end": 4.94
+  },
+  {
+   "word": "El",
+   "start": 5.48,
+   "end": 5.88
+  },
+  {
+   "word": "viernes",
+   "start": 5.88,
+   "end": 6.26
+  },
+  {
+   "word": "la",
+   "start": 6.26,
+   "end": 6.44
+  },
+  {
+   "word": "maleta",
+   "start": 6.44,
+   "end": 6.76
+  },
+  {
+   "word": "queda",
+   "start": 6.76,
+   "end": 7.02
+  },
+  {
+   "word": "en",
+   "start": 7.02,
+   "end": 7.14
+  },
+  {
+   "word": "la",
+   "start": 7.14,
+   "end": 7.24
+  },
+  {
+   "word": "entrada.",
+   "start": 7.24,
+   "end": 7.7
+  },
+  {
+   "word": "Y",
+   "start": 8.1,
+   "end": 8.6
+  },
+  {
+   "word": "ya.",
+   "start": 8.6,
+   "end": 8.78
+  },
+  {
+   "word": "Nosotros",
+   "start": 9.46,
+   "end": 10.14
+  },
+  {
+   "word": "tenemos",
+   "start": 10.14,
+   "end": 10.46
+  },
+  {
+   "word": "un",
+   "start": 10.46,
+   "end": 10.76
+  },
+  {
+   "word": "trato.",
+   "start": 10.76,
+   "end": 11.08
+  },
+  {
+   "word": "Los",
+   "start": 11.38,
+   "end": 11.76
+  },
+  {
+   "word": "viernes.",
+   "start": 11.76,
+   "end": 12.3
+  },
+  {
+   "word": "Nada",
+   "start": 12.82,
+   "end": 13.5
+  },
+  {
+   "word": "de",
+   "start": 13.5,
+   "end": 13.72
+  },
+  {
+   "word": "pantallas",
+   "start": 13.72,
+   "end": 14.32
+  },
+  {
+   "word": "después",
+   "start": 14.32,
+   "end": 14.7
+  },
+  {
+   "word": "de",
+   "start": 14.7,
+   "end": 14.88
+  },
+  {
+   "word": "las",
+   "start": 14.88,
+   "end": 15.02
+  },
+  {
+   "word": "diez.",
+   "start": 15.02,
+   "end": 15.24
+  },
+  {
+   "word": "Dos",
+   "start": 15.92,
+   "end": 16.52
+  },
+  {
+   "word": "vasos.",
+   "start": 16.52,
+   "end": 17.04
+  },
+  {
+   "word": "Agua",
+   "start": 17.26,
+   "end": 17.68
+  },
+  {
+   "word": "caliente,",
+   "start": 17.68,
+   "end": 18.24
+  },
+  {
+   "word": "MYND360.",
+   "start": 18.42,
+   "end": 19.16
+  },
+  {
+   "word": "Magnesio",
+   "start": 20.18,
+   "end": 20.86
+  },
+  {
+   "word": "y",
+   "start": 20.86,
+   "end": 21.02
+  },
+  {
+   "word": "azafrán",
+   "start": 21.02,
+   "end": 21.48
+  },
+  {
+   "word": "sin",
+   "start": 21.48,
+   "end": 21.9
+  },
+  {
+   "word": "melatonina.",
+   "start": 21.9,
+   "end": 22.62
+  },
+  {
+   "word": "Ayuda",
+   "start": 23.16,
+   "end": 23.84
+  },
+  {
+   "word": "a",
+   "start": 23.84,
+   "end": 23.94
+  },
+  {
+   "word": "relajar",
+   "start": 23.94,
+   "end": 24.28
+  },
+  {
+   "word": "el",
+   "start": 24.28,
+   "end": 24.44
+  },
+  {
+   "word": "cuerpo",
+   "start": 24.44,
+   "end": 24.82
+  },
+  {
+   "word": "y",
+   "start": 24.82,
+   "end": 25.32
+  },
+  {
+   "word": "a",
+   "start": 25.32,
+   "end": 25.44
+  },
+  {
+   "word": "soltar",
+   "start": 25.44,
+   "end": 25.72
+  },
+  {
+   "word": "la",
+   "start": 25.72,
+   "end": 25.86
+  },
+  {
+   "word": "semana.",
+   "start": 25.86,
+   "end": 26.2
+  },
+  {
+   "word": "Lo",
+   "start": 27.06,
+   "end": 27.4
+  },
+  {
+   "word": "pides",
+   "start": 27.4,
+   "end": 27.7
+  },
+  {
+   "word": "en",
+   "start": 27.7,
+   "end": 27.88
+  },
+  {
+   "word": "el",
+   "start": 27.88,
+   "end": 27.96
+  },
+  {
+   "word": "botón.",
+   "start": 27.96,
+   "end": 28.36
+  },
+  {
+   "word": "Y",
+   "start": 28.36,
+   "end": 29.38
+  },
+  {
+   "word": "pagas",
+   "start": 29.38,
+   "end": 29.8
+  },
+  {
+   "word": "cuando",
+   "start": 29.8,
+   "end": 30.06
+  },
+  {
+   "word": "te",
+   "start": 30.06,
+   "end": 30.26
+  },
+  {
+   "word": "llegue.",
+   "start": 30.26,
+   "end": 30.64
+  }
+ ]
+}

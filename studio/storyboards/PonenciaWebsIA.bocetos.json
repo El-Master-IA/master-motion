@@ -1,0 +1,122 @@
+{
+ "pieza": "ponencia-webs-ia-boceto",
+ "prompt_estilo": "Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, widescreen 16:9 cinematic composition",
+ "paleta": [
+  {
+   "nombre": "black",
+   "hex": "#14110D"
+  },
+  {
+   "nombre": "mid gray",
+   "hex": "#8C8A84"
+  },
+  {
+   "nombre": "off-white",
+   "hex": "#F4F1EA"
+  }
+ ],
+ "negativo": "photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, readable text",
+ "modelo": "zimage",
+ "assets": [
+  {
+   "id": "01-idea",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Cinematic wide shot at dawn inside a small bakery, a woman kneading dough at a wooden table in warm light, an open notebook with hand sketches in the foreground on the right.",
+   "semilla": 8200
+  },
+  {
+   "id": "02-muro",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Flat lay paper collage seen from above: an invoice sheet with a big crossed out number, a desk calendar, a large rubber stamp mark, and a closed notebook in the center.",
+   "semilla": 8201
+  },
+  {
+   "id": "03-linea",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Over the shoulder shot of a man typing on a laptop at night, the screen shows a single line with a cursor, a small panda character waking up next to the laptop, dark room.",
+   "semilla": 8202
+  },
+  {
+   "id": "04-historia",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. A chat window in the center of the frame, around it a mood board of floating photo cards, color swatches and letter samples arranged in a loose circle.",
+   "semilla": 8203
+  },
+  {
+   "id": "05-forma",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Split transformation: on the left a hand-drawn website sketch on notebook paper, on the right the same layout as a finished website on a large screen, an arrow between them, a row of check marks at the bottom.",
+   "semilla": 8204
+  },
+  {
+   "id": "06-pelicula",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. A laptop floating at three quarter angle on the left showing a website, a bicycle in profile on the right with a circular rotation arrow, a phone in the lower right showing a notification.",
+   "semilla": 8205
+  },
+  {
+   "id": "07-poder",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Medium shot of a smiling baker woman holding a phone in her bakery, warm morning light, shelves of bread behind her.",
+   "semilla": 8206
+  },
+  {
+   "id": "08-conversacion",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. A big wall calendar on the left morphing and folding into a single large speech bubble on the right, motion lines between them, simple.",
+   "semilla": 8207
+  },
+  {
+   "id": "09-depende",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Silhouette from behind of a man and a small panda standing side by side at a large window, sunrise over a city skyline, very cinematic, lots of sky.",
+   "semilla": 8208
+  },
+  {
+   "id": "10-futuro",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Bold typographic poster layout: very large block letters stacked on the left two thirds aligned to a strict grid, a thick underline under the last word, a small logo mark in the bottom right corner.",
+   "semilla": 8209
+  }
+ ]
+}

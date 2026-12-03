@@ -1,0 +1,122 @@
+{
+ "pieza": "ponencia-negocios-ia-boceto",
+ "prompt_estilo": "Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, widescreen 16:9 cinematic composition",
+ "paleta": [
+  {
+   "nombre": "black",
+   "hex": "#14110D"
+  },
+  {
+   "nombre": "mid gray",
+   "hex": "#8C8A84"
+  },
+  {
+   "nombre": "off-white",
+   "hex": "#F4F1EA"
+  }
+ ],
+ "negativo": "photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, readable text",
+ "modelo": "zimage",
+ "assets": [
+  {
+   "id": "01-noche",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Cinematic night shot inside a small neighborhood corner shop after closing, a woman turning off the lights, a phone glowing and vibrating on the wooden counter in the foreground.",
+   "semilla": 9100
+  },
+  {
+   "id": "02-abrumada",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. A phone in the center of the frame surrounded by dozens of chat bubbles stacking up chaotically, a big unread counter badge.",
+   "semilla": 9101
+  },
+  {
+   "id": "03-empleado",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. A cute panda character wearing an apron walking through the door of a small shop, ready to work, the shop owner surprised behind the counter.",
+   "semilla": 9102
+  },
+  {
+   "id": "04-whatsapp",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Close-up of a phone screen with a chat conversation, a question bubble on the left and an instant answer bubble on the right, a clock showing late night.",
+   "semilla": 9103
+  },
+  {
+   "id": "05-web",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. A sketch of a website on paper transforming into a finished website on a laptop screen.",
+   "semilla": 9104
+  },
+  {
+   "id": "06-contenido",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. A grid of social media posts and vertical phone videos appearing one after another, product photos of bread and haircuts.",
+   "semilla": 9105
+  },
+  {
+   "id": "07-procesos",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. A simple inventory table on the left, on the right three connected boxes in a row with arrows between them and check marks.",
+   "semilla": 9106
+  },
+  {
+   "id": "08-pedir",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. A large text box with a typed sentence and four rounded question chips below it, clean and simple.",
+   "semilla": 9107
+  },
+  {
+   "id": "09-todos",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Three panels in a row: a baker, a hairdresser and a hardware store owner, each smiling at their phone.",
+   "semilla": 9108
+  },
+  {
+   "id": "10-cierre",
+   "tipo": "boceto",
+   "tamano": [
+    1024,
+    576
+   ],
+   "descripcion": "Single full-bleed panel, no inner frames or dividing lines. Bold typographic poster: two big lines of block letters on the left, a man and a small panda standing in a shop on the right looking at the camera.",
+   "semilla": 9109
+  }
+ ]
+}

@@ -32,7 +32,10 @@ p.add_argument("--opciones", type=int, default=3)
 p.add_argument("--salida", required=True)
 p.add_argument("--lm", default="acestep-5Hz-lm-1.7B", help="o acestep-5Hz-lm-0.6B si falta VRAM")
 p.add_argument("--semilla", type=int)
+p.add_argument("--letra", help="archivo .txt con la letra para cantar ([Verse], [Chorus]...); sin él, instrumental")
+p.add_argument("--idioma", default="es", help="idioma de la voz cantada (con --letra)")
 a = p.parse_args()
+letra = Path(a.letra).read_text(encoding="utf-8").strip() if a.letra else None
 
 salida = Path(a.salida)
 salida.mkdir(parents=True, exist_ok=True)
@@ -42,7 +45,12 @@ dit.initialize_service(project_root=str(ACE), config_path="acestep-v15-turbo", d
 lm = LLMHandler()
 lm.initialize(checkpoint_dir=str(ACE / "checkpoints"), lm_model_path=a.lm, backend="pt", device="cuda")
 
-params = GenerationParams(caption=a.descripcion, lyrics="[Instrumental]", instrumental=True, bpm=a.bpm, duration=a.duracion)
+if letra:
+    params = GenerationParams(caption=a.descripcion, lyrics=letra, instrumental=False, vocal_language=a.idioma,
+                              bpm=a.bpm, duration=a.duracion)
+else:
+    params = GenerationParams(caption=a.descripcion, lyrics="[Instrumental]", instrumental=True, bpm=a.bpm,
+                              duration=a.duracion)
 if a.semilla is not None:
     params.seed = a.semilla
 config = GenerationConfig(batch_size=a.opciones, audio_format="flac")

@@ -1,0 +1,36 @@
+{
+  "pieza": "entrada-digitalex",
+  "evento": {
+    "nombre": "DigitaleX 2.0",
+    "fecha": "Lunes 30 de noviembre de 2026",
+    "lugar": "Gran Salón · Plaza Mayor · Medellín",
+    "cupos": 2000,
+    "precio": "Entrada gratuita",
+    "aprobacion": "El equipo revisa cada solicitud",
+    "fuente": "App Feria Effix, /eventos/digitalex-2 (tabla app_eventos, slug digitalex-2); captura docs/capturas/eventos-compromiso/01-evento-solicitar.jpg del repo app_feria_effix; dossier oficial DigitaleX 2.0 (hora, lugar, marca)",
+    "hora": "De 9:00 a. m. a 8:00 p. m.",
+    "lema": "El poder de las herramientas"
+  },
+  "canales": {
+    "android": "Google Play Store · Feria Effix",
+    "ios": "App Store · Feria Effix",
+    "web": "app.feriaeffix.com",
+    "fuente": "Apps publicadas en Play Store y App Store; dominio confirmado en el código de la app (app.feriaeffix.com)"
+  },
+  "flujo": [
+    "Descargar la app o abrir app.feriaeffix.com",
+    "Crear la cuenta",
+    "Inicio: tocar DigitaleX 2.0",
+    "Tipo de entrada: Entrada Gratuita → Solicitar mi entrada",
+    "Confirma tus datos + Compromiso de asistencia → Confirmar",
+    "Tu solicitud está en revisión",
+    "Aprobada: aparece el QR de la entrada"
+  ],
+  "marca": {
+    "turquesa": "#00A7B7",
+    "negro": "#000000",
+    "blanco": "#FFFFFF",
+    "noche": "#1A1A1A",
+    "fuente": "dossier DIGITALEX 2.0.pptx, lámina 8"
+  }
+}

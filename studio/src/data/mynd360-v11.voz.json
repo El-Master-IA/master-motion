@@ -1,0 +1,343 @@
+{
+ "audio": "v11.wav",
+ "idioma": "es",
+ "duracion": 42.031,
+ "texto": "Una cucharada en agua calientica, media hora antes, la luz bajita Suelta el celular, que eso no se acaba, mañana estudias, hoy ya no hay nada Nana pa' los grandes, Nana pa' ti, magnesio y azafrán, sabor maracuyá Sin melatonina y sin azúcar, pa' que el cuerpo afloje y la mente también Nana pa' los grandes Ya, a descansar, pídelo en el botón y pagas al recibir",
+ "words": [
+  {
+   "word": "Una",
+   "start": 2.94,
+   "end": 3.58
+  },
+  {
+   "word": "cucharada",
+   "start": 3.58,
+   "end": 4.22
+  },
+  {
+   "word": "en",
+   "start": 4.22,
+   "end": 4.56
+  },
+  {
+   "word": "agua",
+   "start": 4.56,
+   "end": 4.84
+  },
+  {
+   "word": "calientica,",
+   "start": 4.84,
+   "end": 5.82
+  },
+  {
+   "word": "media",
+   "start": 6.14,
+   "end": 6.32
+  },
+  {
+   "word": "hora",
+   "start": 6.32,
+   "end": 6.72
+  },
+  {
+   "word": "antes,",
+   "start": 6.72,
+   "end": 7.4
+  },
+  {
+   "word": "la",
+   "start": 7.68,
+   "end": 7.76
+  },
+  {
+   "word": "luz",
+   "start": 7.76,
+   "end": 8.12
+  },
+  {
+   "word": "bajita",
+   "start": 8.12,
+   "end": 8.84
+  },
+  {
+   "word": "Suelta",
+   "start": 8.84,
+   "end": 9.42
+  },
+  {
+   "word": "el",
+   "start": 9.42,
+   "end": 9.54
+  },
+  {
+   "word": "celular,",
+   "start": 9.54,
+   "end": 10.12
+  },
+  {
+   "word": "que",
+   "start": 10.42,
+   "end": 10.68
+  },
+  {
+   "word": "eso",
+   "start": 10.68,
+   "end": 11
+  },
+  {
+   "word": "no",
+   "start": 11,
+   "end": 11.18
+  },
+  {
+   "word": "se",
+   "start": 11.18,
+   "end": 11.34
+  },
+  {
+   "word": "acaba,",
+   "start": 11.34,
+   "end": 11.88
+  },
+  {
+   "word": "mañana",
+   "start": 12.34,
+   "end": 12.62
+  },
+  {
+   "word": "estudias,",
+   "start": 12.62,
+   "end": 13.64
+  },
+  {
+   "word": "hoy",
+   "start": 13.76,
+   "end": 13.98
+  },
+  {
+   "word": "ya",
+   "start": 13.98,
+   "end": 14.16
+  },
+  {
+   "word": "no",
+   "start": 14.16,
+   "end": 14.4
+  },
+  {
+   "word": "hay",
+   "start": 14.4,
+   "end": 14.54
+  },
+  {
+   "word": "nada",
+   "start": 14.54,
+   "end": 15
+  },
+  {
+   "word": "Nana",
+   "start": 15,
+   "end": 15.52
+  },
+  {
+   "word": "pa'",
+   "start": 15.52,
+   "end": 15.82
+  },
+  {
+   "word": "los",
+   "start": 16.02,
+   "end": 16.02
+  },
+  {
+   "word": "grandes,",
+   "start": 16.02,
+   "end": 16.54
+  },
+  {
+   "word": "Nana",
+   "start": 16.88,
+   "end": 17.16
+  },
+  {
+   "word": "pa'",
+   "start": 17.16,
+   "end": 17.64
+  },
+  {
+   "word": "ti,",
+   "start": 17.88,
+   "end": 17.88
+  },
+  {
+   "word": "magnesio",
+   "start": 18.3,
+   "end": 18.7
+  },
+  {
+   "word": "y",
+   "start": 18.7,
+   "end": 18.84
+  },
+  {
+   "word": "azafrán,",
+   "start": 18.84,
+   "end": 19.46
+  },
+  {
+   "word": "sabor",
+   "start": 19.8,
+   "end": 20.1
+  },
+  {
+   "word": "maracuyá",
+   "start": 20.1,
+   "end": 20.94
+  },
+  {
+   "word": "Sin",
+   "start": 20.94,
+   "end": 21.6
+  },
+  {
+   "word": "melatonina",
+   "start": 21.6,
+   "end": 22.58
+  },
+  {
+   "word": "y",
+   "start": 22.58,
+   "end": 22.86
+  },
+  {
+   "word": "sin",
+   "start": 22.86,
+   "end": 23.28
+  },
+  {
+   "word": "azúcar,",
+   "start": 23.28,
+   "end": 24.04
+  },
+  {
+   "word": "pa'",
+   "start": 24.58,
+   "end": 24.66
+  },
+  {
+   "word": "que",
+   "start": 24.78,
+   "end": 24.8
+  },
+  {
+   "word": "el",
+   "start": 24.8,
+   "end": 24.88
+  },
+  {
+   "word": "cuerpo",
+   "start": 24.88,
+   "end": 25.18
+  },
+  {
+   "word": "afloje",
+   "start": 25.18,
+   "end": 25.72
+  },
+  {
+   "word": "y",
+   "start": 25.72,
+   "end": 26
+  },
+  {
+   "word": "la",
+   "start": 26,
+   "end": 26.24
+  },
+  {
+   "word": "mente",
+   "start": 26.24,
+   "end": 26.52
+  },
+  {
+   "word": "también",
+   "start": 26.52,
+   "end": 26.98
+  },
+  {
+   "word": "Nana",
+   "start": 26.98,
+   "end": 27.82
+  },
+  {
+   "word": "pa'",
+   "start": 27.82,
+   "end": 28.12
+  },
+  {
+   "word": "los",
+   "start": 28.34,
+   "end": 28.34
+  },
+  {
+   "word": "grandes",
+   "start": 28.34,
+   "end": 28.86
+  },
+  {
+   "word": "Ya,",
+   "start": 30,
+   "end": 30.88
+  },
+  {
+   "word": "a",
+   "start": 31.3,
+   "end": 31.8
+  },
+  {
+   "word": "descansar,",
+   "start": 31.8,
+   "end": 32.7
+  },
+  {
+   "word": "pídelo",
+   "start": 33.82,
+   "end": 34.24
+  },
+  {
+   "word": "en",
+   "start": 34.24,
+   "end": 34.4
+  },
+  {
+   "word": "el",
+   "start": 34.4,
+   "end": 34.54
+  },
+  {
+   "word": "botón",
+   "start": 34.54,
+   "end": 35.02
+  },
+  {
+   "word": "y",
+   "start": 35.02,
+   "end": 35.32
+  },
+  {
+   "word": "pagas",
+   "start": 35.32,
+   "end": 35.76
+  },
+  {
+   "word": "al",
+   "start": 35.76,
+   "end": 36.04
+  },
+  {
+   "word": "recibir",
+   "start": 36.04,
+   "end": 36.6
+  }
+ ]
+}

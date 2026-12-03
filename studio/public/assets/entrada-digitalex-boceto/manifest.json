@@ -1,0 +1,180 @@
+{
+  "pieza": "entrada-digitalex-boceto",
+  "assets": [
+    {
+      "id": "01-tiendas",
+      "tipo": "boceto",
+      "archivo": "01-tiendas.png",
+      "descripcion": "Single full-bleed panel, no inner frames or dividing lines. A modern smartphone seen from the back, tilted mid-rotation, large, floating in the upper half slightly left of center, three camera lenses in its top corner. In the lower left quarter, well separated from the phone: two small flat horizontal rounded rectangles side by side like app store badges, and under them one longer flat rounded pill underlined with a quick marker stroke. Empty space on the right.",
+      "prompt": "Single full-bleed panel, no inner frames or dividing lines. A modern smartphone seen from the back, tilted mid-rotation, large, floating in the upper half slightly left of center, three camera lenses in its top corner. In the lower left quarter, well separated from the phone: two small flat horizontal rounded rectangles side by side like app store badges, and under them one longer flat rounded pill underlined with a quick marker stroke. Empty space on the right. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, vertical phone-screen composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, people, hands",
+      "negativo_activo": true,
+      "semilla": 7101,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        576,
+        1024
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-20"
+    },
+    {
+      "id": "02-instalada",
+      "tipo": "boceto",
+      "archivo": "02-instalada.png",
+      "descripcion": "A modern smartphone seen from the front, centered and filling two thirds of the frame, its screen lit showing a simple form with four empty horizontal input boxes and one wide button at the bottom, a small circle ripple drawn on the button like a finger tap; one rounded pill shape near the top left corner",
+      "prompt": "A modern smartphone seen from the front, centered and filling two thirds of the frame, its screen lit showing a simple form with four empty horizontal input boxes and one wide button at the bottom, a small circle ripple drawn on the button like a finger tap; one rounded pill shape near the top left corner. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, vertical phone-screen composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, people, hands",
+      "negativo_activo": true,
+      "semilla": 898296225,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        576,
+        1024
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-20"
+    },
+    {
+      "id": "03-solicitar",
+      "tipo": "boceto",
+      "archivo": "03-solicitar.png",
+      "descripcion": "Close-up of the lower half of a smartphone screen, slightly tilted, showing a card with a wide image banner at the top, two short lines and one wide rounded button at the bottom; a big hand-drawn marker oval loops around the button; in the top third of the frame large empty space for a headline and one small rounded pill",
+      "prompt": "Close-up of the lower half of a smartphone screen, slightly tilted, showing a card with a wide image banner at the top, two short lines and one wide rounded button at the bottom; a big hand-drawn marker oval loops around the button; in the top third of the frame large empty space for a headline and one small rounded pill. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, vertical phone-screen composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, people, hands",
+      "negativo_activo": true,
+      "semilla": 3550154175,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        576,
+        1024
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-20"
+    },
+    {
+      "id": "04-datos",
+      "tipo": "boceto",
+      "archivo": "04-datos.png",
+      "descripcion": "Close-up of a smartphone screen tilted slightly, showing a form with three filled horizontal input boxes, below them a rectangular box with a highlighted border and a square checkbox with a check mark being ticked; a quick marker highlight stroke behind the rectangular box; one small rounded pill near the top left",
+      "prompt": "Close-up of a smartphone screen tilted slightly, showing a form with three filled horizontal input boxes, below them a rectangular box with a highlighted border and a square checkbox with a check mark being ticked; a quick marker highlight stroke behind the rectangular box; one small rounded pill near the top left. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, vertical phone-screen composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, people, hands",
+      "negativo_activo": true,
+      "semilla": 2340602988,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        576,
+        1024
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-20"
+    },
+    {
+      "id": "05-revision",
+      "tipo": "boceto",
+      "archivo": "05-revision.png",
+      "descripcion": "A modern smartphone seen from the front, upright and centered, smaller in the frame, its screen showing a single simple hourglass icon in the middle with two short lines below it, calm empty space all around",
+      "prompt": "A modern smartphone seen from the front, upright and centered, smaller in the frame, its screen showing a single simple hourglass icon in the middle with two short lines below it, calm empty space all around. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, vertical phone-screen composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, people, hands",
+      "negativo_activo": true,
+      "semilla": 967456515,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        576,
+        1024
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-20"
+    },
+    {
+      "id": "06-qr",
+      "tipo": "boceto",
+      "archivo": "06-qr.png",
+      "descripcion": "Single full-bleed panel. Across the top quarter, a big bold word-shaped blob with a thick double outline like a sticker logo, empty inside. Under it, in the middle, three separate flat horizontal rounded pills stacked with gaps, each with a small filled circle on its left end. In the bottom third, separated from the pills, a smartphone tilted toward the viewer showing a large square QR code pattern on its screen.",
+      "prompt": "Single full-bleed panel. Across the top quarter, a big bold word-shaped blob with a thick double outline like a sticker logo, empty inside. Under it, in the middle, three separate flat horizontal rounded pills stacked with gaps, each with a small filled circle on its left end. In the bottom third, separated from the pills, a smartphone tilted toward the viewer showing a large square QR code pattern on its screen. Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, vertical phone-screen composition. Limited color palette: black, mid gray, off-white. Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go. No text, no letters, no numbers, no logos anywhere in the image; every surface, screen and label is blank.",
+      "negativo": "text, letters, words, numbers, digits, typography, captions, labels, signage, logo, watermark, signature, handwriting, UI text, subtitles, photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, people, hands",
+      "negativo_activo": true,
+      "semilla": 7106,
+      "modelo": {
+        "clave": "zimage",
+        "nombre": "Z-Image Turbo (int8)",
+        "unet": "z_image_turbo_int8_convrot.safetensors",
+        "clip": "qwen_3_4b_fp8_mixed.safetensors",
+        "vae": "ae.safetensors"
+      },
+      "pasos": 8,
+      "cfg": 2.0,
+      "tamano": [
+        576,
+        1024
+      ],
+      "referencia_sha256": null,
+      "comfyui": "0.37.0",
+      "fecha": "2026-11-20"
+    }
+  ],
+  "estilo": {
+    "prompt_estilo": "Rough storyboard thumbnail sketch, loose black marker lines on off-white paper, flat mid-gray marker shading, simple shapes, no detail, no color, drawn quickly by a storyboard artist, vertical phone-screen composition",
+    "paleta": [
+      {
+        "nombre": "black",
+        "hex": "#14110D"
+      },
+      {
+        "nombre": "mid gray",
+        "hex": "#8C8A84"
+      },
+      {
+        "nombre": "off-white",
+        "hex": "#F4F1EA"
+      }
+    ],
+    "negativo": "photo, 3d render, color, glossy, gradient, detailed illustration, frame, border, people, hands",
+    "fondo_recorte": null
+  }
+}
