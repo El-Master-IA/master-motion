@@ -1,0 +1,248 @@
+{
+  "media": "medios/acento-ejemplo/presentador.mp4",
+  "matte": "medios/acento-ejemplo/persona.webm",
+  "palabras": [
+    {
+      "word": "Le",
+      "start": 0,
+      "end": 0.16
+    },
+    {
+      "word": "pides",
+      "start": 0.16,
+      "end": 0.52
+    },
+    {
+      "word": "algo",
+      "start": 0.52,
+      "end": 0.86
+    },
+    {
+      "word": "a",
+      "start": 0.86,
+      "end": 0.98
+    },
+    {
+      "word": "un",
+      "start": 0.98,
+      "end": 1.06
+    },
+    {
+      "word": "chatbot",
+      "start": 1.06,
+      "end": 1.7
+    },
+    {
+      "word": "y",
+      "start": 1.7,
+      "end": 1.94
+    },
+    {
+      "word": "te",
+      "start": 1.94,
+      "end": 2.08
+    },
+    {
+      "word": "responde",
+      "start": 2.08,
+      "end": 2.7
+    },
+    {
+      "word": "con",
+      "start": 2.7,
+      "end": 2.88
+    },
+    {
+      "word": "un",
+      "start": 2.88,
+      "end": 3.06
+    },
+    {
+      "word": "texto,",
+      "start": 3.06,
+      "end": 3.54
+    },
+    {
+      "word": "muy",
+      "start": 3.84,
+      "end": 4.4
+    },
+    {
+      "word": "bonito,",
+      "start": 4.4,
+      "end": 4.92
+    },
+    {
+      "word": "pero",
+      "start": 5.14,
+      "end": 5.26
+    },
+    {
+      "word": "el",
+      "start": 5.26,
+      "end": 5.38
+    },
+    {
+      "word": "trabajo",
+      "start": 5.38,
+      "end": 5.76
+    },
+    {
+      "word": "sigue",
+      "start": 5.76,
+      "end": 6.26
+    },
+    {
+      "word": "ahí",
+      "start": 6.26,
+      "end": 6.58
+    },
+    {
+      "word": "esperándote.",
+      "start": 6.58,
+      "end": 7.58
+    },
+    {
+      "word": "Porque",
+      "start": 7.78,
+      "end": 8.26
+    },
+    {
+      "word": "un",
+      "start": 8.26,
+      "end": 8.44
+    },
+    {
+      "word": "chatbot",
+      "start": 8.44,
+      "end": 8.96
+    },
+    {
+      "word": "solo",
+      "start": 8.96,
+      "end": 9.36
+    },
+    {
+      "word": "hace",
+      "start": 9.36,
+      "end": 9.74
+    },
+    {
+      "word": "una",
+      "start": 9.74,
+      "end": 9.94
+    },
+    {
+      "word": "cosa,",
+      "start": 9.94,
+      "end": 10.42
+    },
+    {
+      "word": "recibe",
+      "start": 10.88,
+      "end": 11.24
+    },
+    {
+      "word": "una",
+      "start": 11.24,
+      "end": 11.4
+    },
+    {
+      "word": "pregunta",
+      "start": 11.4,
+      "end": 11.98
+    },
+    {
+      "word": "y",
+      "start": 11.98,
+      "end": 12.2
+    },
+    {
+      "word": "devuelve",
+      "start": 12.2,
+      "end": 12.74
+    },
+    {
+      "word": "una",
+      "start": 12.74,
+      "end": 12.94
+    },
+    {
+      "word": "respuesta,",
+      "start": 12.94,
+      "end": 13.62
+    },
+    {
+      "word": "una",
+      "start": 14.04,
+      "end": 14.32
+    },
+    {
+      "word": "sola",
+      "start": 14.32,
+      "end": 14.66
+    }
+  ],
+  "claves": [
+    "esperándote",
+    "respuesta",
+    "responde",
+    "pregunta",
+    "devuelve",
+    "chatbot",
+    "trabajo",
+    "bonito",
+    "porque",
+    "recibe"
+  ],
+  "pill": "Chatbot vs agente",
+  "textosDetras": [
+    {
+      "texto": "TRABAJO",
+      "at": 5.3,
+      "duracion": 2.4,
+      "y": 0.27
+    }
+  ],
+  "stickers": [
+    {
+      "src": "assets/stickers/ejemplo/panda-saludo.png",
+      "at": 1,
+      "duracion": 2,
+      "lado": "izq",
+      "y": 0.6,
+      "ancho": 250
+    },
+    {
+      "src": "assets/stickers/ejemplo/panda-llave.png",
+      "at": 8.4,
+      "duracion": 1.8,
+      "lado": "der",
+      "y": 0.58,
+      "ancho": 250
+    }
+  ],
+  "insertos": [
+    {
+      "tipo": "telefono-chat",
+      "at": 10.4,
+      "duracion": 3.5,
+      "chat": {
+        "titulo": "Agente",
+        "mensajes": [
+          {
+            "quien": "tu",
+            "texto": "¿Qué hace un agente?",
+            "en": 0.5
+          },
+          {
+            "quien": "ia",
+            "texto": "Piensa, actúa, mira y repite.",
+            "en": 2.5
+          }
+        ]
+      }
+    }
+  ],
+  "segundosCola": 0.4
+}

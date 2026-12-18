@@ -1,0 +1,28 @@
+{
+  "video": "",
+  "voz_f": 300,
+  "gancho": [
+    "Gancho del clip",
+    "en dos líneas"
+  ],
+  "resaltar": [],
+  "palabras": [],
+  "tomas": [
+    {
+      "f": 0,
+      "x": 760,
+      "y": 520,
+      "w": 1000
+    }
+  ],
+  "pip": [],
+  "congelar": [],
+  "congelar_cara": [],
+  "insertos": [],
+  "fondo_panel": "#0B0D0C",
+  "cara": "abajo",
+  "insertos_lugar": "arriba",
+  "presentador": false,
+  "handle": "@elmaster.ia",
+  "serie": ""
+}

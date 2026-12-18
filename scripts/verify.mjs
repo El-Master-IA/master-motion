@@ -35,6 +35,7 @@ const steps = [
   ["Prueba del linter", node, [s("test-lint.mjs")]],
   ["KB con fuentes", node, [s("check-kb.mjs")]],
   ["DB de SFX y paleta", node, [s("sfx-db/check.mjs")]],
+  ["Plantilla TalkingHeadAcento", node, [s("test-acento.mjs")]],
   ["Catálogo al día", node, [s("catalogo.mjs"), "--check"]],
   ["Contrato de NotaVertical", node, [s("test-nota.mjs")]],
   ["Contrato de NoticieroYouTube", node, [s("test-noticiero.mjs")]],

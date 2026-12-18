@@ -1,0 +1,64 @@
+{
+  "video": "",
+  "cara": {
+    "x": 1477,
+    "y": 798,
+    "w": 270,
+    "h": 203
+  },
+  "cara_fuente": {
+    "w": 1920,
+    "h": 1080
+  },
+  "cara_zoom": 1,
+  "cara_tramos": [],
+  "voz_f": 300,
+  "palabras": [],
+  "gancho": [
+    "Gancho del clip",
+    "en dos líneas"
+  ],
+  "resaltar": [],
+  "gancho_f": 60,
+  "handle": "@elmaster.ia",
+  "sesion": {
+    "titulo": "claude-code",
+    "ruta": "~/proyecto",
+    "bienvenida": "sesión nueva"
+  },
+  "eventos": [
+    {
+      "tipo": "prompt",
+      "f": 20,
+      "hasta": 110,
+      "texto": "Ayúdame a dividir esto en tres prompts.",
+      "continua": false,
+      "prefijo": "❯"
+    },
+    {
+      "tipo": "respuesta",
+      "f": 130,
+      "texto": "Va. Lo divido en 3 pasos:",
+      "sangria": 0,
+      "pensar": 14
+    },
+    {
+      "tipo": "check",
+      "f": 170,
+      "texto": "Investigación",
+      "sangria": 1
+    },
+    {
+      "tipo": "check",
+      "f": 190,
+      "texto": "Estrategia",
+      "sangria": 1
+    },
+    {
+      "tipo": "check",
+      "f": 212,
+      "texto": "Construcción",
+      "sangria": 1
+    }
+  ]
+}

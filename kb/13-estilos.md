@@ -127,6 +127,10 @@ Prioridad por cuánto amplía el rango de El Master IA con el stack actual (todo
   (`referentes/lote-2026-11-08.md`, `referentes/pinterest/catalogo.md`): TextOnPath, TextWarp, TextTunnel,
   SliceDisplace, MarqueeRows, ChipCaption, Pill, BlurStack, TypeSandwich, Cursor, ScreenFrame, BentoGrid, CardMorph,
   CardCarousel, CutoutObject, BeforeAfter, SplitStack, GradientFlow.
+- **Plantilla talking-head-acento (hecho, 2026-11-24):** `SerifAccentCaption`, `TextoDetras` (con matte de `scripts/matte-persona.py`),
+  `StickerTroquel`, `VideoToPhone` (sobre CardMorph), `ChatMock`/`ChatInputTyping` y `SfxLayer` (sonido automático por evento,
+  `lib/sfxAuto.ts`), más el helper de zonas seguras `lib/zonas.ts`. Recetas; ficha `referentes/fichas/Plantilla-TalkingHeadAcento.md`.
+  Pendiente de sus recetas: `TileCollage` (mosaico de miniaturas), `WaveformBar`, `NotificacionBanner`, `ContextoFondo`.
 - **P4 (candidatos del lote, por frecuencia):** ConcentricRings (3 pins), ProceduralArray (3), CutoutPop (3),
   ExtrudedType (3, Blender), KaleidoMirror (2), CutoutCollage (2 videos), ZoomOutTremor (parámetros de CapCut en
   `referentes/recursos.md`), StepBoard, DeviceScreenSwap, SmearType (CC Smear), RadialDial, FlipTiles,

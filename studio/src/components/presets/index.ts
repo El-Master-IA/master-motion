@@ -59,4 +59,12 @@ export * from "./CutoutObject";
 export * from "./BeforeAfter";
 export * from "./SplitStack";
 export * from "./GradientFlow";
+// Plantilla talking-head-acento (kb/13 §5, 2026-11-24): subtítulo serif, texto detrás, sticker, teléfono, chat, sonido.
+export * from "./SerifAccentCaption";
+export * from "./TextoDetras";
+export * from "./StickerTroquel";
+export * from "./MemeTroquel";
+export * from "./VideoToPhone";
+export * from "./ChatMock";
+export * from "./SfxLayer";
 export { whip, zoomThrough, maskWipe, snapTiming, noiseBlocks, clockWipeSpring } from "../../transitions";

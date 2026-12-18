@@ -7,7 +7,7 @@
  *   AI-04  ≥ 80 % de las entradas con la misma duración (n ≥ 5)
  *   AI-11  ritmo de metrónomo: ≥ 75 % de los intervalos entre golpes a ±1 f de la mediana (n ≥ 5)
  *   D-01   hueco sin eventos nuevos mayor al umbral del género (solo con --genre)
- *   S-01   más de 1 riser · S-02 más de 2 whoosh largos · S-03 más de 10 sonidos en 10 s
+ *   S-01   más de 1 riser · S-02 más de 2 whoosh largos · S-03 más de 10 sonidos (sin ticks) en 10 s
  *   S-04   sonido chico a menos de 0,25 s de un hit (info)
  *
  * Además escribe `studio/out/audit/<comp>.sfx-cues.json` con los cues de sonido en segundos.
@@ -135,10 +135,14 @@ for (const comp of targets) {
   const roleCount = (r) => sounds.filter((s) => s.role === r).length;
   if (roleCount("riser") > 1) add(comp.id, "S-01", "warning", `${roleCount("riser")} risers: máximo 1 por pieza.`);
   if (roleCount("whoosh.long") > 2) add(comp.id, "S-02", "warning", `${roleCount("whoosh.long")} whoosh largos: máximo 2 por pieza.`);
-  for (let i = 0; i < sounds.length; i++) {
-    const inWindow = sounds.filter((s) => s.start >= sounds[i].start && s.start < sounds[i].start + 10 * fps).length;
+  // No cuentan como gesto los ticks (subtítulo por frase, teclas de un chat: kb/07 §5 "ticks muy suaves") ni los
+  // sonidos puestos 8 dB o más por debajo de su nivel de paleta (gain ≤ −8 en sfx(): soplos de salida, vueltas
+  // de zoom). Son acentos bajo la voz, no golpes. Pedido de Alexander 2026-11-24: sonido en cada aparición y salida.
+  const gestos = sounds.filter((s) => s.role !== "tick" && (s.gain ?? 0) > -8);
+  for (let i = 0; i < gestos.length; i++) {
+    const inWindow = gestos.filter((s) => s.start >= gestos[i].start && s.start < gestos[i].start + 10 * fps).length;
     if (inWindow > 10) {
-      add(comp.id, "S-03", "warning", `${inWindow} sonidos en 10 s desde el cuadro ${sounds[i].start}: máximo ~10 gestos.`);
+      add(comp.id, "S-03", "warning", `${inWindow} sonidos en 10 s desde el cuadro ${gestos[i].start}: máximo ~10 gestos (sin contar ticks ni sonidos a −8 dB o menos).`);
       break;
     }
   }

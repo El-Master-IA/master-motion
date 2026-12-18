@@ -72,5 +72,11 @@
   {"id": "Llave", "grupo": "Anotación", "resumen": "Llave que agrupa varios elementos con su rótulo", "duration": 100, "still": 82},
   {"id": "DatoCallout", "grupo": "Anotación", "resumen": "Cifra grande que sale de un punto del objeto", "duration": 120, "still": 104},
   {"id": "PasoTracker", "grupo": "Anotación", "resumen": "Lista de pasos que lleva la cuenta", "duration": 150, "still": 134},
-  {"id": "Lupa", "grupo": "Anotación", "resumen": "Lupa que amplía una zona en un recuadro", "duration": 110, "still": 96}
+  {"id": "Lupa", "grupo": "Anotación", "resumen": "Lupa que amplía una zona en un recuadro", "duration": 110, "still": 96},
+  {"id": "SerifAccentCaption", "grupo": "Retención y captions", "resumen": "Subtítulo en sans bold con una palabra clave en serif itálica de acento", "duration": 150, "still": 36},
+  {"id": "TextoDetras", "grupo": "Tipografía", "resumen": "Palabra gigante entre el fondo y la persona recortada", "duration": 150, "still": 46},
+  {"id": "StickerTroquel", "grupo": "Forma, cámara y 3D", "resumen": "Logo o mascota con troquel de color, sombra y giro leve que entra con pop", "duration": 150, "still": 34},
+  {"id": "MemeTroquel", "grupo": "Forma, cámara y 3D", "resumen": "Meme o GIF en recuadro con troquel de color, sombra y giro leve que entra con pop", "duration": 150, "still": 34},
+  {"id": "VideoToPhone", "grupo": "Interfaz y producto", "resumen": "El video se encoge a un teléfono arriba y vuelve a cuadro completo", "duration": 150, "still": 70},
+  {"id": "ChatMock", "grupo": "Interfaz y producto", "resumen": "Tarjeta de chat que se escribe sola, con caja de tecleo y burbujas", "duration": 150, "still": 128}
 ]

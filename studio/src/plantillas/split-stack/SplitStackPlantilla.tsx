@@ -139,6 +139,8 @@ export const schema = z.object({
   cta: z.string().default("").describe("pill final (variante ugc-paneles); vacío = sin CTA"),
   segundosCola: z.number().min(0.3).max(4).default(1),
   colores: zColores,
+  /** Fondo del panel de arriba; vacío = el de la variante (para usarlo con la paleta de marca). */
+  panel: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(),
 });
 
 type Props = z.infer<typeof schema>;
@@ -281,7 +283,7 @@ const ReencuadreAbajo: React.FC<{ rellenos: number[]; children: React.ReactNode 
 };
 
 export const SplitStackPlantilla: React.FC<Props> = (p) => {
-  const v = VARIANTES[p.variante];
+  const v = p.panel ? { ...VARIANTES[p.variante], panel: p.panel } : VARIANTES[p.variante];
   const { u, alto, zona } = useEscala();
   const acento = p.colores.acento ?? v.acento;
   const fondo = p.colores.fondo ?? v.fondo;
