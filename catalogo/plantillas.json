@@ -5157,5 +5157,457 @@
     "miniatura": "catalogo/miniaturas/Plantilla-Terminal.jpg",
     "video": "catalogo/videos/Plantilla-Terminal.mp4",
     "invocar": "/mm-plantilla Plantilla-Terminal"
+  },
+  {
+    "id": "Plantilla-RecapEvento",
+    "resumen": "Recap vertical de un evento con voz en off: clips y fotos a pantalla completa, subtítulos por palabra, título, rótulo, claves en placa y cierre de marca.",
+    "cuando": "Resumir un evento, charla o lanzamiento en 9:16 a partir de clips propios y una voz en off ya grabada.",
+    "fuente": "masterplan/DESIGN.md de elmaster-contenido · Componentes base de video (recap de evento con voz en off)",
+    "formatos": [
+      "vertical"
+    ],
+    "composiciones": [
+      "Plantilla-RecapEvento-vertical"
+    ],
+    "segundos": 8,
+    "campos": [
+      {
+        "nombre": "marca",
+        "tipo": "objeto",
+        "obligatorio": true,
+        "campos": [
+          {
+            "nombre": "fondo",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "fondo liso"
+          },
+          {
+            "nombre": "texto",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "texto y subtítulos de Alexander (blanco)"
+          },
+          {
+            "nombre": "acento",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "lima: lo que habla Bambú"
+          },
+          {
+            "nombre": "acentoClaro",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "placa de Bambú"
+          },
+          {
+            "nombre": "acentoProfundo",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "énfasis sobre claro"
+          },
+          {
+            "nombre": "sombraCalida",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "viñeta de dos verdes casi negros"
+          },
+          {
+            "nombre": "fuentes",
+            "tipo": "objeto",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "clips",
+        "tipo": "lista de objetos",
+        "obligatorio": true,
+        "campos": [
+          {
+            "nombre": "src",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "video o foto en public/ o URL"
+          },
+          {
+            "nombre": "desde",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "segundos"
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "segundos"
+          },
+          {
+            "nombre": "entrada",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "segundo del clip donde arranca"
+          },
+          {
+            "nombre": "ritmo",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "1",
+            "descripcion": "velocidad de reproducción"
+          },
+          {
+            "nombre": "foto",
+            "tipo": "sí/no",
+            "obligatorio": false,
+            "defecto": "false"
+          },
+          {
+            "nombre": "transicion",
+            "tipo": "\"corte\" | \"empuje\" | \"barrido\"",
+            "obligatorio": false,
+            "defecto": "\"corte\"",
+            "descripcion": "cómo entra"
+          },
+          {
+            "nombre": "zoom",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0.05",
+            "descripcion": "acercamiento lento a lo largo del clip"
+          },
+          {
+            "nombre": "foco",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"50% 50%\"",
+            "descripcion": "object-position del encuadre"
+          }
+        ]
+      },
+      {
+        "nombre": "palabras",
+        "tipo": "lista de objetos",
+        "obligatorio": true,
+        "campos": [
+          {
+            "nombre": "word",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "start",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "end",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "titulo",
+        "tipo": "objeto",
+        "obligatorio": true,
+        "campos": [
+          {
+            "nombre": "palabras",
+            "tipo": "lista de objetos",
+            "obligatorio": true
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "rotulo",
+        "tipo": "objeto",
+        "obligatorio": true,
+        "campos": [
+          {
+            "nombre": "nombre",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "detalle",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "desde",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "segundos"
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "segundos"
+          }
+        ]
+      },
+      {
+        "nombre": "claves",
+        "tipo": "objeto",
+        "obligatorio": true,
+        "campos": [
+          {
+            "nombre": "lineas",
+            "tipo": "lista de objetos",
+            "obligatorio": true
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "etiqueta",
+        "tipo": "objeto",
+        "obligatorio": true,
+        "campos": [
+          {
+            "nombre": "texto",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "desde",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "segundos"
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "segundos"
+          }
+        ]
+      },
+      {
+        "nombre": "cierre",
+        "tipo": "objeto",
+        "obligatorio": true,
+        "campos": [
+          {
+            "nombre": "desde",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "antetitulo",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "titular",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "cuerpo",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "cuenta",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "bambu",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"\"",
+            "descripcion": "toma aprobada de Bambú con alfa (o imagen) para su caja de DESIGN.md; vacío = sin Bambú"
+          }
+        ]
+      },
+      {
+        "nombre": "duracionS",
+        "tipo": "número",
+        "obligatorio": true
+      }
+    ],
+    "ejemplo": "catalogo/ejemplos/Plantilla-RecapEvento.json",
+    "miniatura": "catalogo/miniaturas/Plantilla-RecapEvento.jpg",
+    "video": "catalogo/videos/Plantilla-RecapEvento.mp4",
+    "invocar": "/mm-plantilla Plantilla-RecapEvento"
+  },
+  {
+    "id": "Plantilla-PresentacionBambu",
+    "resumen": "Reel vertical donde el panda Bambú se presenta: caja héroe con sus tomas, planos de texto entre tomas, cuenta y cierre.",
+    "cuando": "Presentar una mascota o personaje de marca en Instagram con tomas con alfa (o imágenes fijas de plan B).",
+    "fuente": "pedido de El Máster IA (2026-11-12): presentación de Bambú para Instagram, con caja héroe",
+    "formatos": [
+      "vertical"
+    ],
+    "composiciones": [
+      "Plantilla-PresentacionBambu-vertical"
+    ],
+    "segundos": 18,
+    "campos": [
+      {
+        "nombre": "marca",
+        "tipo": "objeto",
+        "obligatorio": true,
+        "campos": [
+          {
+            "nombre": "fondo",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "fondo liso"
+          },
+          {
+            "nombre": "texto",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "texto y subtítulos de Alexander (blanco)"
+          },
+          {
+            "nombre": "acento",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "lima: lo que habla Bambú"
+          },
+          {
+            "nombre": "acentoClaro",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "placa de Bambú"
+          },
+          {
+            "nombre": "acentoProfundo",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "énfasis sobre claro"
+          },
+          {
+            "nombre": "sombraCalida",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "viñeta de dos verdes casi negros"
+          },
+          {
+            "nombre": "fuentes",
+            "tipo": "objeto",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "duracionS",
+        "tipo": "número",
+        "obligatorio": true,
+        "descripcion": "segundos totales de la pieza"
+      },
+      {
+        "nombre": "palabras",
+        "tipo": "lista de objetos",
+        "obligatorio": true,
+        "descripcion": "palabras de Bambú con tiempos en segundos",
+        "campos": [
+          {
+            "nombre": "word",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "start",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "end",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "tomas",
+        "tipo": "lista de objetos",
+        "obligatorio": true,
+        "campos": [
+          {
+            "nombre": "gesto",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "gesto del catálogo (formato.md): entra-saluda, explica, remata…"
+          },
+          {
+            "nombre": "video",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"\"",
+            "descripcion": "clip con alfa (webm/mov) en public/ o URL"
+          },
+          {
+            "nombre": "imagen",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"\"",
+            "descripcion": "imagen fija del panda con alfa: plan B si no hay video"
+          },
+          {
+            "nombre": "inicio",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "segundos"
+          },
+          {
+            "nombre": "fin",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "segundos"
+          }
+        ]
+      },
+      {
+        "nombre": "textos",
+        "tipo": "objeto",
+        "obligatorio": true,
+        "campos": [
+          {
+            "nombre": "nombre",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "nombre que entra letra a letra con la primera toma"
+          },
+          {
+            "nombre": "planos",
+            "tipo": "lista de objetos",
+            "obligatorio": true,
+            "descripcion": "planos de solo texto entre tomas"
+          },
+          {
+            "nombre": "cuenta",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "cuenta de Instagram; llega por props"
+          },
+          {
+            "nombre": "cierre",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "cierre de marca"
+          }
+        ]
+      }
+    ],
+    "ejemplo": "catalogo/ejemplos/Plantilla-PresentacionBambu.json",
+    "miniatura": "catalogo/miniaturas/Plantilla-PresentacionBambu.jpg",
+    "video": "catalogo/videos/Plantilla-PresentacionBambu.mp4",
+    "invocar": "/mm-plantilla Plantilla-PresentacionBambu"
   }
 ]

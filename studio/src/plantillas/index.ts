@@ -12,6 +12,8 @@ import { personajes } from "./personajes/Personajes";
 import { pizarra } from "./pizarra/Pizarra";
 import { pizarra3d } from "./pizarra-3d/Pizarra3D";
 import { portada } from "./portada/Portada";
+import { presentacionBambu } from "./presentacion-bambu/PresentacionBambu";
+import { recapEvento } from "./recap-evento/RecapEvento";
 import { saasUiCristal } from "./saas-ui-cristal/SaasUiCristal";
 import { showcaseDispositivo } from "./showcase-dispositivo/ShowcaseDispositivo";
 import { splitStack } from "./split-stack/SplitStackPlantilla";
@@ -59,4 +61,8 @@ export const plantillas: PlantillaRegistrada[] = [
   portada,
   // Experimental: la clase como sesión de Claude Code de marca, prompts y respuestas sincronizados a la voz (terminal/).
   terminalEnVivo,
+  // Recap de evento con voz en off: clips, subtítulos por palabra, rótulo y cierre de marca.
+  recapEvento,
+  // Presentación de Bambú para Instagram: caja héroe, planos de texto entre tomas, cuenta y cierre.
+  presentacionBambu,
 ];

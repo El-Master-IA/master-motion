@@ -36,7 +36,7 @@
 <body>
 <header>
   <h1>Catálogo Master Motion</h1>
-  <p>22 plantillas y 80 presets. Generado desde el código con <code>node scripts/catalogo.mjs</code>.</p>
+  <p>24 plantillas y 80 presets. Generado desde el código con <code>node scripts/catalogo.mjs</code>.</p>
   <p class="ayuda">Pasa el cursor sobre un ejemplo para verlo en movimiento. Clic para verlo grande.</p>
   <input id="buscar" type="search" placeholder="Buscar: tutorial, producto, antes y después…" aria-label="Buscar en el catálogo">
 </header>
@@ -348,6 +348,34 @@
           <details>
             <summary>Campos (13)</summary>
             <ul><li><code>video</code> <span>texto</span> <em>clip ya cortado en public/; de ahí sale la cara (se usa sin sonido)</em></li><li><code>cara</code> <span>objeto</span> <em>rectángulo de la cara en el video fuente (1920×1080)</em><ul><li><code>x</code> <span>número</span></li><li><code>y</code> <span>número</span></li><li><code>w</code> <span>número</span></li><li><code>h</code> <span>número</span></li></ul></li><li><code>cara_fuente</code> <span>objeto</span><ul><li><code>w</code> <span>número</span></li><li><code>h</code> <span>número</span></li></ul></li><li><code>cara_zoom</code> <span>número</span></li><li><code>cara_tramos</code> <span>lista de lista de cualquiera</span> <em>tramos con cara buena; fuera se congela</em></li><li><code>voz_f</code> <span>número</span></li><li><code>palabras</code> <span>lista de objetos</span><ul><li><code>text</code> <span>texto</span></li><li><code>start</code> <span>número</span></li><li><code>end</code> <span>número</span></li></ul></li><li><code>gancho</code> <span>lista de texto</span></li><li><code>resaltar</code> <span>lista de texto</span></li><li><code>gancho_f</code> <span>número</span> <em>cuadro en que el gancho se achica a título</em></li><li><code>handle</code> <span>texto</span></li><li><code>sesion</code> <span>objeto</span><ul><li><code>titulo</code> <span>texto</span></li><li><code>ruta</code> <span>texto</span></li><li><code>bienvenida</code> <span>texto</span></li></ul></li><li><code>eventos</code> <span>lista de cualquiera</span></li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="tarjeta" data-texto="plantilla-recapevento recap vertical de un evento con voz en off: clips y fotos a pantalla completa, subtítulos por palabra, título, rótulo, claves en placa y cierre de marca. resumir un evento, charla o lanzamiento en 9:16 a partir de clips propios y una voz en off ya grabada.">
+        <video class="muestra" muted loop playsinline preload="none" poster="miniaturas/Plantilla-RecapEvento.jpg" src="videos/Plantilla-RecapEvento.mp4" aria-label="Ejemplo de RecapEvento" tabindex="0"></video>
+        <div class="cuerpo">
+          <h3>RecapEvento</h3>
+          <p>Recap vertical de un evento con voz en off: clips y fotos a pantalla completa, subtítulos por palabra, título, rótulo, claves en placa y cierre de marca.</p>
+          <p class="cuando"><strong>Úsala para:</strong> Resumir un evento, charla o lanzamiento en 9:16 a partir de clips propios y una voz en off ya grabada.</p>
+          <p class="meta">9:16 · muestra de 8 s</p>
+          <code>/mm-plantilla Plantilla-RecapEvento</code>
+          <details>
+            <summary>Campos (9)</summary>
+            <ul><li><code>marca</code> <span>objeto</span><ul><li><code>fondo</code> <span>texto</span></li><li><code>texto</code> <span>texto</span></li><li><code>acento</code> <span>texto</span></li><li><code>acentoClaro</code> <span>texto</span></li><li><code>acentoProfundo</code> <span>texto</span></li><li><code>sombraCalida</code> <span>texto</span></li><li><code>fuentes</code> <span>objeto</span></li></ul></li><li><code>clips</code> <span>lista de objetos</span><ul><li><code>src</code> <span>texto</span></li><li><code>desde</code> <span>número</span></li><li><code>hasta</code> <span>número</span></li><li><code>entrada</code> <span>número</span></li><li><code>ritmo</code> <span>número</span></li><li><code>foto</code> <span>sí/no</span></li><li><code>transicion</code> <span>&quot;corte&quot; | &quot;empuje&quot; | &quot;barrido&quot;</span></li><li><code>zoom</code> <span>número</span></li><li><code>foco</code> <span>texto</span></li></ul></li><li><code>palabras</code> <span>lista de objetos</span><ul><li><code>word</code> <span>texto</span></li><li><code>start</code> <span>número</span></li><li><code>end</code> <span>número</span></li></ul></li><li><code>titulo</code> <span>objeto</span><ul><li><code>palabras</code> <span>lista de objetos</span></li><li><code>hasta</code> <span>número</span></li></ul></li><li><code>rotulo</code> <span>objeto</span><ul><li><code>nombre</code> <span>texto</span></li><li><code>detalle</code> <span>texto</span></li><li><code>desde</code> <span>número</span></li><li><code>hasta</code> <span>número</span></li></ul></li><li><code>claves</code> <span>objeto</span><ul><li><code>lineas</code> <span>lista de objetos</span></li><li><code>hasta</code> <span>número</span></li></ul></li><li><code>etiqueta</code> <span>objeto</span><ul><li><code>texto</code> <span>texto</span></li><li><code>desde</code> <span>número</span></li><li><code>hasta</code> <span>número</span></li></ul></li><li><code>cierre</code> <span>objeto</span><ul><li><code>desde</code> <span>número</span></li><li><code>antetitulo</code> <span>texto</span></li><li><code>titular</code> <span>texto</span></li><li><code>cuerpo</code> <span>texto</span></li><li><code>cuenta</code> <span>texto</span></li><li><code>bambu</code> <span>texto</span></li></ul></li><li><code>duracionS</code> <span>número</span></li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="tarjeta" data-texto="plantilla-presentacionbambu reel vertical donde el panda bambú se presenta: caja héroe con sus tomas, planos de texto entre tomas, cuenta y cierre. presentar una mascota o personaje de marca en instagram con tomas con alfa (o imágenes fijas de plan b).">
+        <video class="muestra" muted loop playsinline preload="none" poster="miniaturas/Plantilla-PresentacionBambu.jpg" src="videos/Plantilla-PresentacionBambu.mp4" aria-label="Ejemplo de PresentacionBambu" tabindex="0"></video>
+        <div class="cuerpo">
+          <h3>PresentacionBambu</h3>
+          <p>Reel vertical donde el panda Bambú se presenta: caja héroe con sus tomas, planos de texto entre tomas, cuenta y cierre.</p>
+          <p class="cuando"><strong>Úsala para:</strong> Presentar una mascota o personaje de marca en Instagram con tomas con alfa (o imágenes fijas de plan B).</p>
+          <p class="meta">9:16 · muestra de 18 s</p>
+          <code>/mm-plantilla Plantilla-PresentacionBambu</code>
+          <details>
+            <summary>Campos (5)</summary>
+            <ul><li><code>marca</code> <span>objeto</span><ul><li><code>fondo</code> <span>texto</span></li><li><code>texto</code> <span>texto</span></li><li><code>acento</code> <span>texto</span></li><li><code>acentoClaro</code> <span>texto</span></li><li><code>acentoProfundo</code> <span>texto</span></li><li><code>sombraCalida</code> <span>texto</span></li><li><code>fuentes</code> <span>objeto</span></li></ul></li><li><code>duracionS</code> <span>número</span> <em>segundos totales de la pieza</em></li><li><code>palabras</code> <span>lista de objetos</span> <em>palabras de Bambú con tiempos en segundos</em><ul><li><code>word</code> <span>texto</span></li><li><code>start</code> <span>número</span></li><li><code>end</code> <span>número</span></li></ul></li><li><code>tomas</code> <span>lista de objetos</span><ul><li><code>gesto</code> <span>texto</span></li><li><code>video</code> <span>texto</span></li><li><code>imagen</code> <span>texto</span></li><li><code>inicio</code> <span>número</span></li><li><code>fin</code> <span>número</span></li></ul></li><li><code>textos</code> <span>objeto</span><ul><li><code>nombre</code> <span>texto</span></li><li><code>planos</code> <span>lista de objetos</span></li><li><code>cuenta</code> <span>texto</span></li><li><code>cierre</code> <span>texto</span></li></ul></li></ul>
           </details>
         </div>
       </article>

@@ -1,0 +1,89 @@
+{
+  "marca": {
+    "fondo": "#050705",
+    "texto": "#FFFFFF",
+    "acento": "#A3E635",
+    "acentoClaro": "#ECFCCB",
+    "acentoProfundo": "#3F6212",
+    "sombraCalida": "#0B1406",
+    "fuentes": {
+      "titulo": "Space Grotesk",
+      "cuerpo": "Inter",
+      "mono": "JetBrains Mono"
+    }
+  },
+  "clips": [],
+  "palabras": [
+    {
+      "word": "Esto",
+      "start": 1.2,
+      "end": 1.5
+    },
+    {
+      "word": "pasó",
+      "start": 1.5,
+      "end": 1.9
+    },
+    {
+      "word": "en",
+      "start": 1.9,
+      "end": 2
+    },
+    {
+      "word": "el",
+      "start": 2,
+      "end": 2.1
+    },
+    {
+      "word": "evento.",
+      "start": 2.1,
+      "end": 2.6
+    }
+  ],
+  "titulo": {
+    "palabras": [
+      {
+        "texto": "UN",
+        "desde": 0.2
+      },
+      {
+        "texto": "AÑO.",
+        "desde": 0.5
+      }
+    ],
+    "hasta": 1
+  },
+  "rotulo": {
+    "nombre": "Alexander Cast",
+    "detalle": "EVENTO · CIUDAD",
+    "desde": 1.2,
+    "hasta": 3
+  },
+  "claves": {
+    "lineas": [
+      {
+        "texto": "Una persona",
+        "desde": 3.2
+      },
+      {
+        "texto": "Un negocio",
+        "desde": 3.8
+      }
+    ],
+    "hasta": 5
+  },
+  "etiqueta": {
+    "texto": "ANTES DE LA CHARLA",
+    "desde": 1.2,
+    "hasta": 3
+  },
+  "cierre": {
+    "desde": 5,
+    "antetitulo": "COMENTA",
+    "titular": "¿De qué es tu negocio?",
+    "cuerpo": "Te dejo el paso a paso.",
+    "cuenta": "@elmaster.ia",
+    "bambu": ""
+  },
+  "duracionS": 8
+}

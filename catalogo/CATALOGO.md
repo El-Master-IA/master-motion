@@ -2,7 +2,7 @@
 
 Generado por `node scripts/catalogo.mjs`. No lo edites a mano: cambia la plantilla o el manifiesto y vuelve a generarlo.
 
-## Plantillas (22)
+## Plantillas (24)
 
 Una plantilla es una pieza completa a la que se le cambia el contenido por props. Se invoca con
 `/mm-plantilla <id>` o con `node scripts/plantilla.mjs <id> --props archivo.json`.
@@ -31,6 +31,8 @@ Una plantilla es una pieza completa a la que se le cambia el contenido por props
 | `Plantilla-Personajes` | Recortes de 20 a 90 s de una clase que cuentan una historia o una metáfora con personas (cliente y proveedor, antes y después, error y arreglo) y conviene actuarla en vez de diagramarla. | 9:16 | 12.6 s |
 | `Plantilla-Portada` | Siempre que se publique un reel de Pizarra, Personajes o Pizarra3D: se renderiza con `remotion still` y se sube como portada. | 9:16 | 13.4 s |
 | `Plantilla-Terminal` | Recortes de 20 a 90 s donde el profesor le dicta o le explica algo a Claude Code (prompts, flujos, divisiones en pasos) y conviene mostrar la conversación en vez de la pantalla compartida. | 9:16 | 12.6 s |
+| `Plantilla-RecapEvento` | Resumir un evento, charla o lanzamiento en 9:16 a partir de clips propios y una voz en off ya grabada. | 9:16 | 8 s |
+| `Plantilla-PresentacionBambu` | Presentar una mascota o personaje de marca en Instagram con tomas con alfa (o imágenes fijas de plan B). | 9:16 | 18 s |
 
 ### Plantilla-Molde
 
@@ -1061,6 +1063,99 @@ Campos:
   - `ruta` · texto · por defecto "~/proyecto"
   - `bienvenida` · texto · por defecto "sesión nueva"
 - `eventos` · lista de cualquiera · por defecto [{"tipo":"prompt","f":20,"hasta":110,"texto":"Ayúdame a d…
+
+### Plantilla-RecapEvento
+
+Recap vertical de un evento con voz en off: clips y fotos a pantalla completa, subtítulos por palabra, título, rótulo, claves en placa y cierre de marca.
+
+- **Cuándo usarla:** Resumir un evento, charla o lanzamiento en 9:16 a partir de clips propios y una voz en off ya grabada.
+- **Formatos:** 9:16 (`Plantilla-RecapEvento-vertical`)
+- **Ejemplo de props:** `catalogo/ejemplos/Plantilla-RecapEvento.json`
+- **Origen:** masterplan/DESIGN.md de elmaster-contenido · Componentes base de video (recap de evento con voz en off)
+
+Campos:
+
+- `marca` · objeto · obligatorio
+  - `fondo` · texto · obligatorio · fondo liso
+  - `texto` · texto · obligatorio · texto y subtítulos de Alexander (blanco)
+  - `acento` · texto · obligatorio · lima: lo que habla Bambú
+  - `acentoClaro` · texto · obligatorio · placa de Bambú
+  - `acentoProfundo` · texto · obligatorio · énfasis sobre claro
+  - `sombraCalida` · texto · obligatorio · viñeta de dos verdes casi negros
+  - `fuentes` · objeto · obligatorio
+- `clips` · lista de objetos · obligatorio
+  - `src` · texto · obligatorio · video o foto en public/ o URL
+  - `desde` · número · obligatorio · segundos
+  - `hasta` · número · obligatorio · segundos
+  - `entrada` · número · por defecto 0 · segundo del clip donde arranca
+  - `ritmo` · número · por defecto 1 · velocidad de reproducción
+  - `foto` · sí/no · por defecto false
+  - `transicion` · "corte" | "empuje" | "barrido" · por defecto "corte" · cómo entra
+  - `zoom` · número · por defecto 0.05 · acercamiento lento a lo largo del clip
+  - `foco` · texto · por defecto "50% 50%" · object-position del encuadre
+- `palabras` · lista de objetos · obligatorio
+  - `word` · texto · obligatorio
+  - `start` · número · obligatorio
+  - `end` · número · obligatorio
+- `titulo` · objeto · obligatorio
+  - `palabras` · lista de objetos · obligatorio
+  - `hasta` · número · obligatorio
+- `rotulo` · objeto · obligatorio
+  - `nombre` · texto · obligatorio
+  - `detalle` · texto · obligatorio
+  - `desde` · número · obligatorio · segundos
+  - `hasta` · número · obligatorio · segundos
+- `claves` · objeto · obligatorio
+  - `lineas` · lista de objetos · obligatorio
+  - `hasta` · número · obligatorio
+- `etiqueta` · objeto · obligatorio
+  - `texto` · texto · obligatorio
+  - `desde` · número · obligatorio · segundos
+  - `hasta` · número · obligatorio · segundos
+- `cierre` · objeto · obligatorio
+  - `desde` · número · obligatorio
+  - `antetitulo` · texto · obligatorio
+  - `titular` · texto · obligatorio
+  - `cuerpo` · texto · obligatorio
+  - `cuenta` · texto · obligatorio
+  - `bambu` · texto · por defecto "" · toma aprobada de Bambú con alfa (o imagen) para su caja de DESIGN.md; vacío = sin Bambú
+- `duracionS` · número · obligatorio
+
+### Plantilla-PresentacionBambu
+
+Reel vertical donde el panda Bambú se presenta: caja héroe con sus tomas, planos de texto entre tomas, cuenta y cierre.
+
+- **Cuándo usarla:** Presentar una mascota o personaje de marca en Instagram con tomas con alfa (o imágenes fijas de plan B).
+- **Formatos:** 9:16 (`Plantilla-PresentacionBambu-vertical`)
+- **Ejemplo de props:** `catalogo/ejemplos/Plantilla-PresentacionBambu.json`
+- **Origen:** pedido de El Máster IA (2026-11-12): presentación de Bambú para Instagram, con caja héroe
+
+Campos:
+
+- `marca` · objeto · obligatorio
+  - `fondo` · texto · obligatorio · fondo liso
+  - `texto` · texto · obligatorio · texto y subtítulos de Alexander (blanco)
+  - `acento` · texto · obligatorio · lima: lo que habla Bambú
+  - `acentoClaro` · texto · obligatorio · placa de Bambú
+  - `acentoProfundo` · texto · obligatorio · énfasis sobre claro
+  - `sombraCalida` · texto · obligatorio · viñeta de dos verdes casi negros
+  - `fuentes` · objeto · obligatorio
+- `duracionS` · número · obligatorio · segundos totales de la pieza
+- `palabras` · lista de objetos · obligatorio · palabras de Bambú con tiempos en segundos
+  - `word` · texto · obligatorio
+  - `start` · número · obligatorio
+  - `end` · número · obligatorio
+- `tomas` · lista de objetos · obligatorio
+  - `gesto` · texto · obligatorio · gesto del catálogo (formato.md): entra-saluda, explica, remata…
+  - `video` · texto · por defecto "" · clip con alfa (webm/mov) en public/ o URL
+  - `imagen` · texto · por defecto "" · imagen fija del panda con alfa: plan B si no hay video
+  - `inicio` · número · obligatorio · segundos
+  - `fin` · número · obligatorio · segundos
+- `textos` · objeto · obligatorio
+  - `nombre` · texto · obligatorio · nombre que entra letra a letra con la primera toma
+  - `planos` · lista de objetos · obligatorio · planos de solo texto entre tomas
+  - `cuenta` · texto · obligatorio · cuenta de Instagram; llega por props
+  - `cierre` · texto · obligatorio · cierre de marca
 
 ## Presets (80)
 
