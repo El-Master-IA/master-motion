@@ -2,7 +2,7 @@
 
 Generado por `node scripts/catalogo.mjs`. No lo edites a mano: cambia la plantilla o el manifiesto y vuelve a generarlo.
 
-## Plantillas (13)
+## Plantillas (22)
 
 Una plantilla es una pieza completa a la que se le cambia el contenido por props. Se invoca con
 `/mm-plantilla <id>` o con `node scripts/plantilla.mjs <id> --props archivo.json`.
@@ -22,6 +22,15 @@ Una plantilla es una pieza completa a la que se le cambia el contenido por props
 | `Plantilla-TutorialPasos` | Enseñar un proceso en pantalla a partir de una grabación de pantalla y una locución. | 9:16, 16:9 | 34.3 s |
 | `Plantilla-GlosarioHibrido` | Las piezas de glosario de El Master IA (formato A): un término, su definición y un ejemplo. | 9:16 | 11.1 s |
 | `NotaVertical` | Videos noticiosos verticales de los medios (EcomNoticias y demás) que se arman desde un storyboard con scripts/render-brief.mjs. | 9:16 | 22.4 s |
+| `Plantilla-ClipClase` | Recortes de 30 a 90 s de una clase o transmisión con pantalla compartida, para Reels, TikTok, Shorts y LinkedIn. | 9:16 | 12.6 s |
+| `Plantilla-ClipClaseB` | Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase. | 9:16 | 12.5 s |
+| `Plantilla-ClipClaseC` | Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase. | 9:16 | 12.5 s |
+| `Plantilla-ClipClaseD` | Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase. | 9:16 | 12.5 s |
+| `Plantilla-Pizarra` | Recortes de 20 a 90 s de una clase o charla donde la pantalla compartida no aporta y conviene explicar con diagramas, metáforas dibujadas, tachados y cifras. | 9:16 | 12.6 s |
+| `Plantilla-Pizarra3D` | Recortes de 20 a 90 s de una clase donde la idea es física o espacial (construir, cambiar, comparar dos versiones, ordenar una estructura) y conviene verla armarse y romperse en 3D, sincronizada a la palabra. | 9:16 | 12.6 s |
+| `Plantilla-Personajes` | Recortes de 20 a 90 s de una clase que cuentan una historia o una metáfora con personas (cliente y proveedor, antes y después, error y arreglo) y conviene actuarla en vez de diagramarla. | 9:16 | 12.6 s |
+| `Plantilla-Portada` | Siempre que se publique un reel de Pizarra, Personajes o Pizarra3D: se renderiza con `remotion still` y se sube como portada. | 9:16 | 13.4 s |
+| `Plantilla-Terminal` | Recortes de 20 a 90 s donde el profesor le dicta o le explica algo a Claude Code (prompts, flujos, divisiones en pasos) y conviene mostrar la conversación en vez de la pantalla compartida. | 9:16 | 12.6 s |
 
 ### Plantilla-Molde
 
@@ -382,6 +391,7 @@ Campos:
   - `fondo` · color (hex)
   - `texto` · color (hex)
   - `acento` · color (hex)
+- `panel` · texto
 
 ### Plantilla-TutorialPasos
 
@@ -484,6 +494,573 @@ Campos:
   - `escena` · número · obligatorio
   - `palabras` · lista de objetos · obligatorio
   - `enfasis` · texto · por defecto ""
+
+### Plantilla-ClipClase
+
+Clip vertical de una clase en vivo: gancho arriba, pantalla reencuadrada con la cara en PiP, subtítulos por palabra y cierre de marca.
+
+- **Cuándo usarla:** Recortes de 30 a 90 s de una clase o transmisión con pantalla compartida, para Reels, TikTok, Shorts y LinkedIn.
+- **Formatos:** 9:16 (`Plantilla-ClipClase-vertical`)
+- **Ejemplo de props:** `catalogo/ejemplos/Plantilla-ClipClase.json`
+- **Origen:** remaster-clases/clips_redes.json (clips para redes de clases en vivo)
+
+Campos:
+
+- `video` · texto · por defecto ""
+- `voz_f` · número · por defecto 300
+- `gancho` · lista de texto · por defecto ["Gancho del clip","en dos líneas"]
+- `resaltar` · lista de texto · por defecto []
+- `palabras` · lista de objetos · por defecto []
+  - `text` · texto · obligatorio
+  - `start` · número · obligatorio
+  - `end` · número · obligatorio
+- `tomas` · lista de objetos · por defecto [{"f":0,"x":760,"y":520,"w":1000}]
+  - `f` · número · obligatorio
+  - `x` · número · obligatorio
+  - `y` · número · obligatorio
+  - `w` · número · obligatorio
+  - `tapa` · texto
+- `pip` · lista de lista de cualquiera · por defecto []
+- `congelar` · lista de lista de cualquiera · por defecto []
+- `congelar_cara` · lista de lista de cualquiera · por defecto []
+- `insertos` · lista de objetos · por defecto []
+  - `f` · número · obligatorio
+  - `hasta` · número · obligatorio
+  - `arriba` · texto · obligatorio
+  - `abajo` · texto · obligatorio
+  - `resaltar` · lista de texto · por defecto []
+  - `cuerpo` · lista de texto · por defecto []
+- `fondo_panel` · texto · por defecto "#0B0D0C"
+- `cara` · "abajo" | "arriba" · por defecto "abajo"
+- `tapa_rect` · lista de cualquiera
+- `insertos_lugar` · "abajo" | "arriba" · por defecto "arriba"
+- `presentador` · sí/no · por defecto false
+- `handle` · texto · por defecto "@elmaster.ia"
+- `serie` · texto · por defecto ""
+
+### Plantilla-ClipClaseB
+
+Clip de clase inmersivo: la pantalla llena el cuadro, cara en placa y subtítulos grandes en placa.
+
+- **Cuándo usarla:** Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase.
+- **Formatos:** 9:16 (`Plantilla-ClipClaseB-vertical`)
+- **Ejemplo de props:** `catalogo/ejemplos/Plantilla-ClipClaseB.json`
+- **Origen:** storyboards/ClipsCDC-AB.md (prueba A/B de motion sobre Plantilla-ClipClase)
+
+Campos:
+
+- `video` · texto · por defecto ""
+- `voz_f` · número · por defecto 300
+- `gancho` · lista de texto · por defecto ["Gancho del clip","en dos líneas"]
+- `resaltar` · lista de texto · por defecto []
+- `palabras` · lista de objetos · por defecto []
+  - `text` · texto · obligatorio
+  - `start` · número · obligatorio
+  - `end` · número · obligatorio
+- `tomas` · lista de objetos · por defecto [{"f":0,"x":760,"y":520,"w":1000}]
+  - `f` · número · obligatorio
+  - `x` · número · obligatorio
+  - `y` · número · obligatorio
+  - `w` · número · obligatorio
+  - `tapa` · texto
+- `pip` · lista de lista de cualquiera · por defecto []
+- `congelar` · lista de lista de cualquiera · por defecto []
+- `congelar_cara` · lista de lista de cualquiera · por defecto []
+- `insertos` · lista de objetos · por defecto []
+  - `f` · número · obligatorio
+  - `hasta` · número · obligatorio
+  - `arriba` · texto · obligatorio
+  - `abajo` · texto · obligatorio
+  - `resaltar` · lista de texto · por defecto []
+  - `cuerpo` · lista de texto · por defecto []
+- `fondo_panel` · texto · por defecto "#0B0D0C"
+- `cara` · "abajo" | "arriba" · por defecto "abajo"
+- `tapa_rect` · lista de cualquiera
+- `insertos_lugar` · "abajo" | "arriba" · por defecto "arriba"
+- `presentador` · sí/no · por defecto false
+- `handle` · texto · por defecto "@elmaster.ia"
+- `serie` · texto · por defecto ""
+
+### Plantilla-ClipClaseC
+
+Clip de clase kinético: punch-in en las cifras, reencuadre cada 3 s y palabra activa gigante.
+
+- **Cuándo usarla:** Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase.
+- **Formatos:** 9:16 (`Plantilla-ClipClaseC-vertical`)
+- **Ejemplo de props:** `catalogo/ejemplos/Plantilla-ClipClaseC.json`
+- **Origen:** storyboards/ClipsCDC-AB.md (prueba A/B de motion sobre Plantilla-ClipClase)
+
+Campos:
+
+- `video` · texto · por defecto ""
+- `voz_f` · número · por defecto 300
+- `gancho` · lista de texto · por defecto ["Gancho del clip","en dos líneas"]
+- `resaltar` · lista de texto · por defecto []
+- `palabras` · lista de objetos · por defecto []
+  - `text` · texto · obligatorio
+  - `start` · número · obligatorio
+  - `end` · número · obligatorio
+- `tomas` · lista de objetos · por defecto [{"f":0,"x":760,"y":520,"w":1000}]
+  - `f` · número · obligatorio
+  - `x` · número · obligatorio
+  - `y` · número · obligatorio
+  - `w` · número · obligatorio
+  - `tapa` · texto
+- `pip` · lista de lista de cualquiera · por defecto []
+- `congelar` · lista de lista de cualquiera · por defecto []
+- `congelar_cara` · lista de lista de cualquiera · por defecto []
+- `insertos` · lista de objetos · por defecto []
+  - `f` · número · obligatorio
+  - `hasta` · número · obligatorio
+  - `arriba` · texto · obligatorio
+  - `abajo` · texto · obligatorio
+  - `resaltar` · lista de texto · por defecto []
+  - `cuerpo` · lista de texto · por defecto []
+- `fondo_panel` · texto · por defecto "#0B0D0C"
+- `cara` · "abajo" | "arriba" · por defecto "abajo"
+- `tapa_rect` · lista de cualquiera
+- `insertos_lugar` · "abajo" | "arriba" · por defecto "arriba"
+- `presentador` · sí/no · por defecto false
+- `handle` · texto · por defecto "@elmaster.ia"
+- `serie` · texto · por defecto ""
+
+### Plantilla-ClipClaseD
+
+Clip de clase editorial: pantalla en tarjeta, cara con subtítulos al lado y rótulo de serie.
+
+- **Cuándo usarla:** Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase.
+- **Formatos:** 9:16 (`Plantilla-ClipClaseD-vertical`)
+- **Ejemplo de props:** `catalogo/ejemplos/Plantilla-ClipClaseD.json`
+- **Origen:** storyboards/ClipsCDC-AB.md (prueba A/B de motion sobre Plantilla-ClipClase)
+
+Campos:
+
+- `video` · texto · por defecto ""
+- `voz_f` · número · por defecto 300
+- `gancho` · lista de texto · por defecto ["Gancho del clip","en dos líneas"]
+- `resaltar` · lista de texto · por defecto []
+- `palabras` · lista de objetos · por defecto []
+  - `text` · texto · obligatorio
+  - `start` · número · obligatorio
+  - `end` · número · obligatorio
+- `tomas` · lista de objetos · por defecto [{"f":0,"x":760,"y":520,"w":1000}]
+  - `f` · número · obligatorio
+  - `x` · número · obligatorio
+  - `y` · número · obligatorio
+  - `w` · número · obligatorio
+  - `tapa` · texto
+- `pip` · lista de lista de cualquiera · por defecto []
+- `congelar` · lista de lista de cualquiera · por defecto []
+- `congelar_cara` · lista de lista de cualquiera · por defecto []
+- `insertos` · lista de objetos · por defecto []
+  - `f` · número · obligatorio
+  - `hasta` · número · obligatorio
+  - `arriba` · texto · obligatorio
+  - `abajo` · texto · obligatorio
+  - `resaltar` · lista de texto · por defecto []
+  - `cuerpo` · lista de texto · por defecto []
+- `fondo_panel` · texto · por defecto "#0B0D0C"
+- `cara` · "abajo" | "arriba" · por defecto "abajo"
+- `tapa_rect` · lista de cualquiera
+- `insertos_lugar` · "abajo" | "arriba" · por defecto "arriba"
+- `presentador` · sí/no · por defecto false
+- `handle` · texto · por defecto "@elmaster.ia"
+- `serie` · texto · por defecto ""
+
+### Plantilla-Pizarra
+
+Clip vertical de una clase: pizarra blanca donde se dibuja a mano lo que se dice, sincronizado a la palabra, con la cara en un círculo, subtítulos en tinta y cierre de marca.
+
+- **Cuándo usarla:** Recortes de 20 a 90 s de una clase o charla donde la pantalla compartida no aporta y conviene explicar con diagramas, metáforas dibujadas, tachados y cifras.
+- **Formatos:** 9:16 (`Plantilla-Pizarra-vertical`)
+- **Ejemplo de props:** `catalogo/ejemplos/Plantilla-Pizarra.json`
+- **Origen:** pedido de El Máster IA (2026-12-17): clase en vivo explicada en pizarra blanca con marcador; kit de anotación (kb/17)
+
+Campos:
+
+- `video` · texto · por defecto "" · clip ya cortado en public/; de ahí sale la cara (se usa sin sonido)
+- `cara` · objeto · por defecto {"x":1477,"y":798,"w":270,"h":203} · rectángulo de la cara en el video fuente (1920×1080)
+  - `x` · número · obligatorio
+  - `y` · número · obligatorio
+  - `w` · número · obligatorio
+  - `h` · número · obligatorio
+- `cara_fuente` · objeto · por defecto {"w":1920,"h":1080}
+  - `w` · número · obligatorio
+  - `h` · número · obligatorio
+- `cara_zoom` · número · por defecto 1 · >1 acerca la cara dentro del círculo
+- `cara_tramos` · lista de lista de cualquiera · por defecto [] · tramos con cara buena; fuera de ellos se congela el último cuadro bueno. Vacío = siempre en vivo
+- `cara_lugar` · "abajo" | "arriba" · por defecto "abajo"
+- `voz_f` · número · por defecto 300
+- `palabras` · lista de objetos · por defecto []
+  - `text` · texto · obligatorio
+  - `start` · número · obligatorio
+  - `end` · número · obligatorio
+- `gancho` · lista de texto · por defecto ["Gancho del clip","en dos líneas"]
+- `resaltar` · lista de texto · por defecto [] · palabras del gancho con resaltador
+- `gancho_f` · número · por defecto 60 · cuadro en que el gancho se achica a título
+- `handle` · texto · por defecto "@elmaster.ia"
+- `escenas` · lista de objetos · por defecto [{"desde":0,"elementos":[{"tipo":"icono","figura":"casa",…
+  - `desde` · número · obligatorio · cuadro en que la pizarra anterior se borra y empieza esta
+  - `elementos` · lista de cualquiera · por defecto []
+- `camaras` · lista de objetos · por defecto [] · línea de tiempo de cámara (circulo, dividida, completa, lateral); vacía = la cara en círculo fijo como siempre
+  - `f` · número · obligatorio · cuadro del golpe del discurso en que empieza el cambio
+  - `modo` · "circulo" | "dividida" | "completa" | "lateral" · obligatorio
+  - `lugar` · "abajo-der" | "abajo-izq" | "arriba-der" | "arriba-izq" · por defecto "abajo-der" · solo circulo
+  - `lado` · "der" | "izq" · por defecto "der" · solo lateral
+  - `zoom` · número · por defecto 1.08 · solo completa: punch-in sobre el encuadre (1 = sin acercar)
+  - `pizarra` · "tarjeta" | "oculta" · por defecto "tarjeta" · solo completa: la pizarra como tarjeta flotante o fuera
+  - `dur` · número · por defecto 10 · cuadros de la transición desde el modo anterior
+- `encuadres` · objeto · por defecto {} · recorte del video por modo; sin valor sale de `cara`
+  - `circulo` · objeto · qué parte del video fuente se ve en ese modo
+  - `dividida` · objeto · qué parte del video fuente se ve en ese modo
+  - `completa` · objeto · qué parte del video fuente se ve en ese modo
+  - `lateral` · objeto · qué parte del video fuente se ve en ese modo
+- `sonidos` · sí/no · por defecto false
+
+### Plantilla-Pizarra3D
+
+Clip vertical de una clase explicado en una maqueta 3D de papel: piezas que se construyen y se destruyen, cámara que orbita y sube a cenital, pantalla dividida, rótulos a mano anclados al mundo, karaoke, cara en círculo y cierre de marca.
+
+- **Cuándo usarla:** Recortes de 20 a 90 s de una clase donde la idea es física o espacial (construir, cambiar, comparar dos versiones, ordenar una estructura) y conviene verla armarse y romperse en 3D, sincronizada a la palabra.
+- **Formatos:** 9:16 (`Plantilla-Pizarra3D-vertical`)
+- **Ejemplo de props:** `catalogo/ejemplos/Plantilla-Pizarra3D.json`
+- **Origen:** pedido de El Máster IA (2026-12-17): pizarra explicativa en 3D, con cambios, pantalla dividida y las herramientas del estudio
+
+Campos:
+
+- `video` · texto · por defecto "" · clip ya cortado en public/; de ahí sale la cara (sin sonido)
+- `cara` · objeto · por defecto {"x":1477,"y":798,"w":270,"h":203}
+  - `x` · número · obligatorio
+  - `y` · número · obligatorio
+  - `w` · número · obligatorio
+  - `h` · número · obligatorio
+- `cara_fuente` · objeto · por defecto {"w":1920,"h":1080}
+  - `w` · número · obligatorio
+  - `h` · número · obligatorio
+- `cara_zoom` · número · por defecto 1
+- `voz_f` · número · por defecto 300
+- `palabras` · lista de objetos · por defecto []
+  - `text` · texto · obligatorio
+  - `start` · número · obligatorio
+  - `end` · número · obligatorio
+- `gancho` · lista de texto · por defecto ["Gancho del clip","en dos líneas"]
+- `resaltar` · lista de texto · por defecto []
+- `gancho_f` · número · por defecto 60
+- `handle` · texto · por defecto "@elmaster.ia"
+- `grupos` · lista de texto · por defecto ["A"] · grupos que se ven en la vista principal
+- `camara` · lista de objetos · por defecto [{"f":0,"x":0,"y":0,"z":40,"yaw":-45,"pitch":38,"zoom":1.…
+  - `f` · número · obligatorio
+  - `x` · número · obligatorio
+  - `y` · número · obligatorio
+  - `z` · número · por defecto 0
+  - `yaw` · número · obligatorio · órbita, grados
+  - `pitch` · número · obligatorio · inclinación: 90 = cenital
+  - `zoom` · número · obligatorio
+  - `curva` · "move" | "glide" | "arrive" | "arriveSoft" | "snap" | "aeEasy" · por defecto "move"
+- `piezas` · lista de objetos · por defecto [{"grupo":"A","forma":"caja","x":0,"y":0,"z":0,"w":300,"d…
+  - `id` · texto
+  - `grupo` · texto · por defecto "A" · mundo al que pertenece; la vista dividida muestra un grupo por lado
+  - `forma` · "caja" | "techo" | "peon" | "cilindro" · por defecto "caja" · cilindro: w y d son los diámetros
+  - `x` · número · por defecto 0 · centro de la planta
+  - `y` · número · por defecto 0
+  - `z` · número · por defecto 0 · altura de la base
+  - `w` · número · por defecto 100 · ancho en x
+  - `d` · número · por defecto 100 · fondo en y
+  - `h` · número · por defecto 100 · alto
+  - `rot` · número · por defecto 0 · giro sobre el eje vertical, grados (torcido = 5 a 15)
+  - `eje` · "x" | "y" · por defecto "x" · techo: dirección de la cumbrera
+  - `color` · "papel" | "crema" | "gris" | "tinta" | "lima" | "verde" · por defecto "papel"
+  - `casco` · "papel" | "crema" | "gris" | "tinta" | "lima" | "verde" · peón: color del casco (maestro de obra)
+  - `estilo` · "solido" | "alambre" · por defecto "solido" · alambre = idea: aristas punteadas y relleno tenue
+  - `capa` · número · por defecto 0 · -1 = losa o piso: se pinta debajo de todo y no hace sombra
+  - `ventanas` · lista de objetos · por defecto []
+  - `inclina` · objeto · vuelco fijo (pieza pegada torcida)
+  - `entra` · objeto · por defecto {"f":0,"modo":"ya","dir":"+y","alto":420}
+  - `sale` · objeto
+  - `pulso` · objeto · late (crece y vuelve) desde f hasta `hasta`: botones con pulso, algo vivo
+  - `fin` · número · cuadro en que se encoge hasta desaparecer (después de su salida, si tiene)
+  - `mueve` · lista de objetos · por defecto [] · keyframes de posición; el primero fija cuándo arranca
+- `suelo` · lista de objetos · por defecto []
+  - `f` · número · obligatorio
+  - `hasta` · número
+  - `grupo` · texto · por defecto "A"
+  - `z` · número · por defecto 0 · altura del plano donde se dibuja (10 = encima de una losa de 10)
+  - `tipo` · "rect" | "linea" | "flecha" | "texto" | "arco" | "check" | "mancha" | "cota" · obligatorio
+  - `x` · número · por defecto 0
+  - `y` · número · por defecto 0
+  - `w` · número · por defecto 100
+  - `h` · número · por defecto 100
+  - `de` · objeto
+  - `a` · objeto
+  - `r` · número · por defecto 60
+  - `desde_ang` · número · por defecto 0
+  - `hasta_ang` · número · por defecto 90
+  - `curvatura` · número · por defecto 0.2
+  - `texto` · texto · por defecto ""
+  - `tam` · número · por defecto 56
+  - `color` · "tinta" | "acento" | "lima" · por defecto "tinta"
+  - `punteado` · sí/no · por defecto false
+- `rotulos` · lista de objetos · por defecto []
+  - `f` · número · obligatorio
+  - `hasta` · número
+  - `grupo` · texto · por defecto "A"
+  - `texto` · texto · obligatorio
+  - `ancla` · objeto · punto del mundo al que apunta la flecha (sigue a la cámara)
+  - `pos` · objeto · sin ancla: lugar fijo en el cuadro de la vista
+  - `dx` · número · por defecto 0 · dónde va el texto respecto del ancla, en px de pantalla
+  - `dy` · número · por defecto -160
+  - `tam` · número · por defecto 58
+  - `color` · "tinta" | "acento" · por defecto "tinta"
+  - `resaltar` · lista de texto · por defecto []
+  - `tachar` · número · cuadro en que se tacha
+- `dividida` · lista de objetos · por defecto []
+  - `desde` · número · obligatorio
+  - `hasta` · número · obligatorio
+  - `izq` · objeto · obligatorio
+  - `der` · objeto · obligatorio
+  - `distinto` · número · cuadro en que se dibuja ≠ sobre la línea
+- `sonidos` · sí/no · por defecto false
+
+### Plantilla-Personajes
+
+Clip vertical de una clase actuado por dos personajes vectoriales articulados (Bambú y El Máster) con biblioteca de poses, utilería que se arma y se derrumba, cámara 2D con paneos y cortes, cara en círculo, subtítulos karaoke y cierre de marca.
+
+- **Cuándo usarla:** Recortes de 20 a 90 s de una clase que cuentan una historia o una metáfora con personas (cliente y proveedor, antes y después, error y arreglo) y conviene actuarla en vez de diagramarla.
+- **Formatos:** 9:16 (`Plantilla-Personajes-vertical`)
+- **Ejemplo de props:** `catalogo/ejemplos/Plantilla-Personajes.json`
+- **Origen:** pedido de El Máster IA (2026-12-17): personajes hechos en código (Bambú y El Máster) que hacen la mímica de la clase
+
+Campos:
+
+- `video` · texto · por defecto "" · clip ya cortado en public/; de ahí sale la cara (se usa sin sonido)
+- `cara` · objeto · por defecto {"x":1477,"y":798,"w":270,"h":203} · rectángulo de la cara en el video fuente (1920×1080)
+  - `x` · número · obligatorio
+  - `y` · número · obligatorio
+  - `w` · número · obligatorio
+  - `h` · número · obligatorio
+- `cara_fuente` · objeto · por defecto {"w":1920,"h":1080}
+  - `w` · número · obligatorio
+  - `h` · número · obligatorio
+- `cara_zoom` · número · por defecto 1
+- `voz_f` · número · por defecto 300
+- `palabras` · lista de objetos · por defecto []
+  - `text` · texto · obligatorio
+  - `start` · número · obligatorio
+  - `end` · número · obligatorio
+- `gancho` · lista de texto · por defecto ["Gancho del clip","en dos líneas"]
+- `resaltar` · lista de texto · por defecto []
+- `gancho_f` · número · por defecto 70
+- `handle` · texto · por defecto "@elmaster.ia"
+- `personajes` · lista de objetos · por defecto [{"id":"master","x":-300,"casco":false},{"id":"bambu","x"…
+  - `id` · "master" | "bambu" · obligatorio
+  - `x` · número · obligatorio · posición inicial en el mundo
+  - `casco` · sí/no · por defecto false · casco de obra (Bambú)
+- `acciones` · lista de objetos · por defecto [{"f":20,"personaje":"master","accion":"hablar","dur":60,…
+  - `f` · número · obligatorio · cuadro en que arranca (el de la palabra)
+  - `personaje` · "master" | "bambu" · obligatorio
+  - `accion` · "idle" | "hablar" | "señalar" | "pensar" | "sorpresa" | "martillar" | "celebrar" | "negar" | "caminar" | "mirar" | "secarse" · obligatorio
+  - `dur` · número · cuadros que dura; al terminar vuelve a idle. Sin valor, sigue hasta la próxima acción
+  - `hacia` · texto o objeto · a quién o a dónde mira o señala
+  - `x` · número · caminar: x de llegada. En otra acción: lo coloca ahí en ese cuadro (para un corte)
+  - `nube` · "casa" | "casa_otra" | "persona" | "maestro" | "martillo" | "plano" | "pared" | "check" | "distinto" | "pregunta" | "lupa" | "candado" | "calendario" | "bandera" | "infinito" | "pantalla" | "cursor" | "bd" | "carrito" | "chat" | "bucle" | "boton" | "documento" | "embudo" | "imagen" | "estrella" · pensar: figura de la pizarra dentro de la nube
+  - `objeto` · "ninguno" | "martillo" · lo que lleva en la mano; martillar pone el martillo
+  - `sudor` · sí/no · por defecto false
+- `objetos` · lista de objetos · por defecto []
+  - `id` · texto · obligatorio
+  - `tipo` · "casa_rara" | "ampliacion" | "plano" | "pantalla" | "bandera" | "caja" | "cartel" | "cable" · obligatorio
+  - `x` · número · obligatorio
+  - `y` · número · por defecto 0 · altura de la base (negativo = arriba del suelo)
+  - `desde` · número · obligatorio · cuadro en que empieza a armarse
+  - `hasta` · número · cuadro en que desaparece (corte de escena)
+  - `derribar` · número · casa_rara: cuadro en que cae la pared de ladrillos
+  - `grietas` · número · casa_rara: desde qué cuadro se raja la pared
+  - `ancho` · número · por defecto 220
+  - `alto` · número · por defecto 220
+  - `rotulo` · texto
+  - `marcar` · número · plano: cuadro del visto bueno; bandera: cuadro en que se enciende (llegaste)
+  - `texto` · texto · por defecto "" · caja y cartel: lo que dice
+  - `color` · "papel" | "lima" | "verde" | "gris" · por defecto "papel" · caja y cartel
+  - `ui` · "pagina" | "codigo" | "chat" | "lista" | "botones" | "vacia" · por defecto "pagina" · pantalla: qué muestra
+  - `items` · lista de objetos · por defecto [] · pantalla lista o chat: renglones, cada uno en su cuadro
+  - `pulso` · número · pantalla: cuadro desde el que los botones laten
+  - `tachar` · número · caja, cartel o pantalla: cuadro en que se tacha con una X
+- `camara` · lista de objetos · por defecto [{"f":0,"x":0,"y":-430,"zoom":0.74,"corte":true,"dur":22}]
+  - `f` · número · obligatorio
+  - `x` · número · obligatorio
+  - `y` · número · obligatorio
+  - `zoom` · número · obligatorio
+  - `corte` · sí/no · por defecto false · salta sin paneo (corte de escena)
+  - `dur` · número · por defecto 22 · cuadros del paneo desde la toma anterior
+- `rotulos` · lista de objetos · por defecto []
+  - `f` · número · obligatorio
+  - `hasta` · número · obligatorio
+  - `texto` · texto · obligatorio
+  - `sobre` · texto · obligatorio · id del personaje u objeto sobre el que va
+- `voz` · lista de objetos · por defecto [{"f":0,"personaje":"master"}] · quién mueve la boca con la voz desde cada cuadro
+  - `f` · número · obligatorio
+  - `personaje` · "master" | "bambu" | "nadie" · obligatorio
+- `sacudir` · lista de número · por defecto [] · cuadros con sacudida de cámara (golpes, derrumbes)
+- `hoja` · sí/no · por defecto false · muestra la hoja de personajes (ambos en cuatro poses) en vez del clip
+
+### Plantilla-Portada
+
+Portada fija 1080×1920 de un reel: titular grande con la palabra clave resaltada en lima, visual del formato (viñeta de Pizarra, Bambú y El Máster en pose, o la maqueta de Pizarra3D) y firma chica, todo dentro del recorte 3:4 del perfil.
+
+- **Cuándo usarla:** Siempre que se publique un reel de Pizarra, Personajes o Pizarra3D: se renderiza con `remotion still` y se sube como portada.
+- **Formatos:** 9:16 (`Plantilla-Portada-vertical`)
+- **Ejemplo de props:** `catalogo/ejemplos/Plantilla-Portada.json`
+- **Origen:** regla de El Máster IA (2026-12-18): todo reel se sube con portada; recorte 3:4 de la cuadrícula de Instagram
+
+Campos:
+
+- `formato` · "pizarra" | "personajes" | "pizarra3d" · por defecto "pizarra"
+- `gancho` · lista de texto · por defecto ["Gancho del reel","en dos o tres","líneas"] · titular, una línea por renglón
+- `resaltar` · lista de texto · por defecto ["líneas"] · palabras del gancho con resaltador lima detrás
+- `tam` · número · cuerpo del titular en px; sin valor se ajusta al renglón más largo
+- `firma` · texto · por defecto "El Máster IA"
+- `handle` · texto · por defecto "@elmaster.ia"
+- `escena` · objeto · por defecto {"desde":0,"elementos":[]} · pizarra: elementos de la Pizarra (coordenadas de su tablero 1080×880)
+  - `desde` · número · obligatorio · cuadro en que la pizarra anterior se borra y empieza esta
+  - `elementos` · lista de cualquiera · por defecto []
+- `cara` · objeto · cara real recortada del video, en un círculo
+  - `video` · texto · obligatorio
+  - `cuadro` · número · por defecto 0 · cuadro del video del que sale la cara
+  - `x` · número · obligatorio · centro de la cara en el video fuente
+  - `y` · número · obligatorio
+  - `lado` · número · obligatorio · lado del cuadrado del video que entra en el círculo
+  - `fuente` · objeto · por defecto {"w":1920,"h":1080}
+  - `d` · número · por defecto 380 · diámetro del círculo en px
+  - `en` · objeto · obligatorio · centro del círculo en la portada
+- `master` · objeto
+  - `accion` · "idle" | "hablar" | "señalar" | "pensar" | "sorpresa" | "martillar" | "celebrar" | "negar" | "caminar" | "mirar" | "secarse" · obligatorio
+  - `t` · número · por defecto 10 · cuadro dentro de la acción (martillar: 9 = martillo arriba, 12 = golpe)
+  - `x` · número · obligatorio · posición en el mundo (suelo y = 0, centro x = 0)
+  - `hacia` · objeto · punto que mira, relativo al personaje
+  - `sudor` · sí/no · por defecto false
+  - `casco` · sí/no · por defecto false
+  - `martillo` · sí/no · por defecto false
+  - `boca` · número · por defecto 0 · 0–1, boca abierta
+- `bambu` · objeto
+  - `accion` · "idle" | "hablar" | "señalar" | "pensar" | "sorpresa" | "martillar" | "celebrar" | "negar" | "caminar" | "mirar" | "secarse" · obligatorio
+  - `t` · número · por defecto 10 · cuadro dentro de la acción (martillar: 9 = martillo arriba, 12 = golpe)
+  - `x` · número · obligatorio · posición en el mundo (suelo y = 0, centro x = 0)
+  - `hacia` · objeto · punto que mira, relativo al personaje
+  - `sudor` · sí/no · por defecto false
+  - `casco` · sí/no · por defecto false
+  - `martillo` · sí/no · por defecto false
+  - `boca` · número · por defecto 0 · 0–1, boca abierta
+- `utileria` · objeto
+  - `tipo` · "casa_rara" · obligatorio
+  - `x` · número · por defecto 0
+  - `grietas` · sí/no · por defecto true
+- `escala_personajes` · número · por defecto 0.86
+- `suelo_y` · número · por defecto 720 · y del suelo dentro de la franja del visual
+- `cuadro3d` · número · por defecto 400 · cuadro en que se congela la escena 3D
+- `piezas` · lista de objetos · por defecto []
+  - `id` · texto
+  - `grupo` · texto · por defecto "A" · mundo al que pertenece; la vista dividida muestra un grupo por lado
+  - `forma` · "caja" | "techo" | "peon" | "cilindro" · por defecto "caja" · cilindro: w y d son los diámetros
+  - `x` · número · por defecto 0 · centro de la planta
+  - `y` · número · por defecto 0
+  - `z` · número · por defecto 0 · altura de la base
+  - `w` · número · por defecto 100 · ancho en x
+  - `d` · número · por defecto 100 · fondo en y
+  - `h` · número · por defecto 100 · alto
+  - `rot` · número · por defecto 0 · giro sobre el eje vertical, grados (torcido = 5 a 15)
+  - `eje` · "x" | "y" · por defecto "x" · techo: dirección de la cumbrera
+  - `color` · "papel" | "crema" | "gris" | "tinta" | "lima" | "verde" · por defecto "papel"
+  - `casco` · "papel" | "crema" | "gris" | "tinta" | "lima" | "verde" · peón: color del casco (maestro de obra)
+  - `estilo` · "solido" | "alambre" · por defecto "solido" · alambre = idea: aristas punteadas y relleno tenue
+  - `capa` · número · por defecto 0 · -1 = losa o piso: se pinta debajo de todo y no hace sombra
+  - `ventanas` · lista de objetos · por defecto []
+  - `inclina` · objeto · vuelco fijo (pieza pegada torcida)
+  - `entra` · objeto · por defecto {"f":0,"modo":"ya","dir":"+y","alto":420}
+  - `sale` · objeto
+  - `pulso` · objeto · late (crece y vuelve) desde f hasta `hasta`: botones con pulso, algo vivo
+  - `fin` · número · cuadro en que se encoge hasta desaparecer (después de su salida, si tiene)
+  - `mueve` · lista de objetos · por defecto [] · keyframes de posición; el primero fija cuándo arranca
+- `suelo3d` · lista de objetos · por defecto []
+  - `f` · número · obligatorio
+  - `hasta` · número
+  - `grupo` · texto · por defecto "A"
+  - `z` · número · por defecto 0 · altura del plano donde se dibuja (10 = encima de una losa de 10)
+  - `tipo` · "rect" | "linea" | "flecha" | "texto" | "arco" | "check" | "mancha" | "cota" · obligatorio
+  - `x` · número · por defecto 0
+  - `y` · número · por defecto 0
+  - `w` · número · por defecto 100
+  - `h` · número · por defecto 100
+  - `de` · objeto
+  - `a` · objeto
+  - `r` · número · por defecto 60
+  - `desde_ang` · número · por defecto 0
+  - `hasta_ang` · número · por defecto 90
+  - `curvatura` · número · por defecto 0.2
+  - `texto` · texto · por defecto ""
+  - `tam` · número · por defecto 56
+  - `color` · "tinta" | "acento" | "lima" · por defecto "tinta"
+  - `punteado` · sí/no · por defecto false
+- `rotulos3d` · lista de objetos · por defecto []
+  - `f` · número · obligatorio
+  - `hasta` · número
+  - `grupo` · texto · por defecto "A"
+  - `texto` · texto · obligatorio
+  - `ancla` · objeto · punto del mundo al que apunta la flecha (sigue a la cámara)
+  - `pos` · objeto · sin ancla: lugar fijo en el cuadro de la vista
+  - `dx` · número · por defecto 0 · dónde va el texto respecto del ancla, en px de pantalla
+  - `dy` · número · por defecto -160
+  - `tam` · número · por defecto 58
+  - `color` · "tinta" | "acento" · por defecto "tinta"
+  - `resaltar` · lista de texto · por defecto []
+  - `tachar` · número · cuadro en que se tacha
+- `camara3d` · objeto · por defecto {"f":0,"x":0,"y":0,"z":40,"yaw":-45,"pitch":38,"zoom":1.2…
+  - `f` · número · obligatorio
+  - `x` · número · obligatorio
+  - `y` · número · obligatorio
+  - `z` · número · por defecto 0
+  - `yaw` · número · obligatorio · órbita, grados
+  - `pitch` · número · obligatorio · inclinación: 90 = cenital
+  - `zoom` · número · obligatorio
+  - `curva` · "move" | "glide" | "arrive" | "arriveSoft" | "snap" | "aeEasy" · por defecto "move"
+- `dividida` · objeto · dos mundos lado a lado con ≠ en la divisoria
+  - `izq` · objeto · obligatorio
+  - `der` · objeto · obligatorio
+
+### Plantilla-Terminal
+
+Clip vertical de una clase convertido en una sesión de terminal de marca: lo que se dice se teclea como prompt y Claude responde con pasos, checks, archivos y barras, con punch-in y pantalla partida en los golpes.
+
+- **Cuándo usarla:** Recortes de 20 a 90 s donde el profesor le dicta o le explica algo a Claude Code (prompts, flujos, divisiones en pasos) y conviene mostrar la conversación en vez de la pantalla compartida.
+- **Formatos:** 9:16 (`Plantilla-Terminal-vertical`)
+- **Ejemplo de props:** `catalogo/ejemplos/Plantilla-Terminal.json`
+- **Origen:** formato experimental de El Máster IA (2026-12-18): la clase como sesión de Claude Code estilizada, sincronizada a la voz
+
+Campos:
+
+- `video` · texto · por defecto "" · clip ya cortado en public/; de ahí sale la cara (se usa sin sonido)
+- `cara` · objeto · por defecto {"x":1477,"y":798,"w":270,"h":203} · rectángulo de la cara en el video fuente (1920×1080)
+  - `x` · número · obligatorio
+  - `y` · número · obligatorio
+  - `w` · número · obligatorio
+  - `h` · número · obligatorio
+- `cara_fuente` · objeto · por defecto {"w":1920,"h":1080}
+  - `w` · número · obligatorio
+  - `h` · número · obligatorio
+- `cara_zoom` · número · por defecto 1
+- `cara_tramos` · lista de lista de cualquiera · por defecto [] · tramos con cara buena; fuera se congela
+- `voz_f` · número · por defecto 300
+- `palabras` · lista de objetos · por defecto []
+  - `text` · texto · obligatorio
+  - `start` · número · obligatorio
+  - `end` · número · obligatorio
+- `gancho` · lista de texto · por defecto ["Gancho del clip","en dos líneas"]
+- `resaltar` · lista de texto · por defecto []
+- `gancho_f` · número · por defecto 60 · cuadro en que el gancho se achica a título
+- `handle` · texto · por defecto "@elmaster.ia"
+- `sesion` · objeto · por defecto {"titulo":"claude-code","ruta":"~/proyecto","bienvenida":…
+  - `titulo` · texto · por defecto "claude-code"
+  - `ruta` · texto · por defecto "~/proyecto"
+  - `bienvenida` · texto · por defecto "sesión nueva"
+- `eventos` · lista de cualquiera · por defecto [{"tipo":"prompt","f":20,"hasta":110,"texto":"Ayúdame a d…
 
 ## Presets (80)
 

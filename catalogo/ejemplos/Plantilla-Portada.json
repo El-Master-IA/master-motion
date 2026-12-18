@@ -1,0 +1,33 @@
+{
+  "formato": "pizarra",
+  "gancho": [
+    "Gancho del reel",
+    "en dos o tres",
+    "líneas"
+  ],
+  "resaltar": [
+    "líneas"
+  ],
+  "firma": "El Máster IA",
+  "handle": "@elmaster.ia",
+  "escena": {
+    "desde": 0,
+    "elementos": []
+  },
+  "escala_personajes": 0.86,
+  "suelo_y": 720,
+  "cuadro3d": 400,
+  "piezas": [],
+  "suelo3d": [],
+  "rotulos3d": [],
+  "camara3d": {
+    "f": 0,
+    "x": 0,
+    "y": 0,
+    "z": 40,
+    "yaw": -45,
+    "pitch": 38,
+    "zoom": 1.2,
+    "curva": "move"
+  }
+}

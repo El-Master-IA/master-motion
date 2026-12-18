@@ -1,0 +1,113 @@
+{
+  "video": "",
+  "cara": {
+    "x": 1477,
+    "y": 798,
+    "w": 270,
+    "h": 203
+  },
+  "cara_fuente": {
+    "w": 1920,
+    "h": 1080
+  },
+  "cara_zoom": 1,
+  "voz_f": 300,
+  "palabras": [],
+  "gancho": [
+    "Gancho del clip",
+    "en dos líneas"
+  ],
+  "resaltar": [],
+  "gancho_f": 60,
+  "handle": "@elmaster.ia",
+  "grupos": [
+    "A"
+  ],
+  "camara": [
+    {
+      "f": 0,
+      "x": 0,
+      "y": 0,
+      "z": 40,
+      "yaw": -45,
+      "pitch": 38,
+      "zoom": 1.2,
+      "curva": "move"
+    }
+  ],
+  "piezas": [
+    {
+      "grupo": "A",
+      "forma": "caja",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 300,
+      "d": 260,
+      "h": 10,
+      "rot": 0,
+      "eje": "x",
+      "color": "crema",
+      "estilo": "solido",
+      "capa": -1,
+      "ventanas": [],
+      "entra": {
+        "f": 10,
+        "modo": "sube",
+        "dir": "+y",
+        "alto": 420
+      },
+      "mueve": []
+    },
+    {
+      "grupo": "A",
+      "forma": "caja",
+      "x": 0,
+      "y": 0,
+      "z": 10,
+      "w": 260,
+      "d": 220,
+      "h": 130,
+      "rot": 0,
+      "eje": "x",
+      "color": "papel",
+      "estilo": "solido",
+      "capa": 0,
+      "ventanas": [],
+      "entra": {
+        "f": 20,
+        "modo": "sube",
+        "dir": "+y",
+        "alto": 420
+      },
+      "mueve": []
+    },
+    {
+      "grupo": "A",
+      "forma": "techo",
+      "x": 0,
+      "y": 0,
+      "z": 140,
+      "w": 300,
+      "d": 260,
+      "h": 90,
+      "rot": 0,
+      "eje": "x",
+      "color": "lima",
+      "estilo": "solido",
+      "capa": 0,
+      "ventanas": [],
+      "entra": {
+        "f": 40,
+        "modo": "cae",
+        "dir": "+y",
+        "alto": 420
+      },
+      "mueve": []
+    }
+  ],
+  "suelo": [],
+  "rotulos": [],
+  "dividida": [],
+  "sonidos": false
+}

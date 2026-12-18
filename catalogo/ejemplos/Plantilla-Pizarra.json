@@ -1,0 +1,68 @@
+{
+  "video": "",
+  "cara": {
+    "x": 1477,
+    "y": 798,
+    "w": 270,
+    "h": 203
+  },
+  "cara_fuente": {
+    "w": 1920,
+    "h": 1080
+  },
+  "cara_zoom": 1,
+  "cara_tramos": [],
+  "cara_lugar": "abajo",
+  "voz_f": 300,
+  "palabras": [],
+  "gancho": [
+    "Gancho del clip",
+    "en dos líneas"
+  ],
+  "resaltar": [],
+  "gancho_f": 60,
+  "handle": "@elmaster.ia",
+  "escenas": [
+    {
+      "desde": 0,
+      "elementos": [
+        {
+          "tipo": "icono",
+          "figura": "casa",
+          "f": 70,
+          "x": 300,
+          "y": 400,
+          "tam": 280,
+          "color": "tinta",
+          "rotulo": "tu idea"
+        },
+        {
+          "tipo": "icono",
+          "figura": "plano",
+          "f": 100,
+          "x": 720,
+          "y": 360,
+          "tam": 260,
+          "color": "acento"
+        },
+        {
+          "tipo": "flecha",
+          "f": 130,
+          "de": {
+            "x": 460,
+            "y": 420
+          },
+          "a": {
+            "x": 600,
+            "y": 380
+          },
+          "curvatura": 0.15,
+          "color": "tinta"
+        }
+      ]
+    }
+  ],
+  "camaras": [],
+  "encuadres": {},
+  "sonidos": false
+}

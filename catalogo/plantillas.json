@@ -1747,6 +1747,11 @@
             "obligatorio": false
           }
         ]
+      },
+      {
+        "nombre": "panel",
+        "tipo": "texto",
+        "obligatorio": false
       }
     ],
     "ejemplo": "catalogo/ejemplos/Plantilla-SplitStack.json",
@@ -2205,5 +2210,2952 @@
     "miniatura": "catalogo/miniaturas/NotaVertical.jpg",
     "video": "catalogo/videos/NotaVertical.mp4",
     "invocar": "/mm-plantilla NotaVertical"
+  },
+  {
+    "id": "Plantilla-ClipClase",
+    "resumen": "Clip vertical de una clase en vivo: gancho arriba, pantalla reencuadrada con la cara en PiP, subtítulos por palabra y cierre de marca.",
+    "cuando": "Recortes de 30 a 90 s de una clase o transmisión con pantalla compartida, para Reels, TikTok, Shorts y LinkedIn.",
+    "fuente": "remaster-clases/clips_redes.json (clips para redes de clases en vivo)",
+    "formatos": [
+      "vertical"
+    ],
+    "composiciones": [
+      "Plantilla-ClipClase-vertical"
+    ],
+    "segundos": 12.6,
+    "campos": [
+      {
+        "nombre": "video",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\""
+      },
+      {
+        "nombre": "voz_f",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "300"
+      },
+      {
+        "nombre": "gancho",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[\"Gancho del clip\",\"en dos líneas\"]"
+      },
+      {
+        "nombre": "resaltar",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "palabras",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "text",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "start",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "end",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "tomas",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[{\"f\":0,\"x\":760,\"y\":520,\"w\":1000}]",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "tapa",
+            "tipo": "texto",
+            "obligatorio": false
+          }
+        ]
+      },
+      {
+        "nombre": "pip",
+        "tipo": "lista de lista de cualquiera",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "congelar",
+        "tipo": "lista de lista de cualquiera",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "congelar_cara",
+        "tipo": "lista de lista de cualquiera",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "insertos",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "arriba",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "abajo",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "resaltar",
+            "tipo": "lista de texto",
+            "obligatorio": false,
+            "defecto": "[]"
+          },
+          {
+            "nombre": "cuerpo",
+            "tipo": "lista de texto",
+            "obligatorio": false,
+            "defecto": "[]"
+          }
+        ]
+      },
+      {
+        "nombre": "fondo_panel",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"#0B0D0C\""
+      },
+      {
+        "nombre": "cara",
+        "tipo": "\"abajo\" | \"arriba\"",
+        "obligatorio": false,
+        "defecto": "\"abajo\""
+      },
+      {
+        "nombre": "tapa_rect",
+        "tipo": "lista de cualquiera",
+        "obligatorio": false
+      },
+      {
+        "nombre": "insertos_lugar",
+        "tipo": "\"abajo\" | \"arriba\"",
+        "obligatorio": false,
+        "defecto": "\"arriba\""
+      },
+      {
+        "nombre": "presentador",
+        "tipo": "sí/no",
+        "obligatorio": false,
+        "defecto": "false"
+      },
+      {
+        "nombre": "handle",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"@elmaster.ia\""
+      },
+      {
+        "nombre": "serie",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\""
+      }
+    ],
+    "ejemplo": "catalogo/ejemplos/Plantilla-ClipClase.json",
+    "miniatura": "catalogo/miniaturas/Plantilla-ClipClase.jpg",
+    "video": "catalogo/videos/Plantilla-ClipClase.mp4",
+    "invocar": "/mm-plantilla Plantilla-ClipClase"
+  },
+  {
+    "id": "Plantilla-ClipClaseB",
+    "resumen": "Clip de clase inmersivo: la pantalla llena el cuadro, cara en placa y subtítulos grandes en placa.",
+    "cuando": "Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase.",
+    "fuente": "storyboards/ClipsCDC-AB.md (prueba A/B de motion sobre Plantilla-ClipClase)",
+    "formatos": [
+      "vertical"
+    ],
+    "composiciones": [
+      "Plantilla-ClipClaseB-vertical"
+    ],
+    "segundos": 12.5,
+    "campos": [
+      {
+        "nombre": "video",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\""
+      },
+      {
+        "nombre": "voz_f",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "300"
+      },
+      {
+        "nombre": "gancho",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[\"Gancho del clip\",\"en dos líneas\"]"
+      },
+      {
+        "nombre": "resaltar",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "palabras",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "text",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "start",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "end",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "tomas",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[{\"f\":0,\"x\":760,\"y\":520,\"w\":1000}]",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "tapa",
+            "tipo": "texto",
+            "obligatorio": false
+          }
+        ]
+      },
+      {
+        "nombre": "pip",
+        "tipo": "lista de lista de cualquiera",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "congelar",
+        "tipo": "lista de lista de cualquiera",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "congelar_cara",
+        "tipo": "lista de lista de cualquiera",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "insertos",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "arriba",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "abajo",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "resaltar",
+            "tipo": "lista de texto",
+            "obligatorio": false,
+            "defecto": "[]"
+          },
+          {
+            "nombre": "cuerpo",
+            "tipo": "lista de texto",
+            "obligatorio": false,
+            "defecto": "[]"
+          }
+        ]
+      },
+      {
+        "nombre": "fondo_panel",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"#0B0D0C\""
+      },
+      {
+        "nombre": "cara",
+        "tipo": "\"abajo\" | \"arriba\"",
+        "obligatorio": false,
+        "defecto": "\"abajo\""
+      },
+      {
+        "nombre": "tapa_rect",
+        "tipo": "lista de cualquiera",
+        "obligatorio": false
+      },
+      {
+        "nombre": "insertos_lugar",
+        "tipo": "\"abajo\" | \"arriba\"",
+        "obligatorio": false,
+        "defecto": "\"arriba\""
+      },
+      {
+        "nombre": "presentador",
+        "tipo": "sí/no",
+        "obligatorio": false,
+        "defecto": "false"
+      },
+      {
+        "nombre": "handle",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"@elmaster.ia\""
+      },
+      {
+        "nombre": "serie",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\""
+      }
+    ],
+    "ejemplo": "catalogo/ejemplos/Plantilla-ClipClaseB.json",
+    "miniatura": "catalogo/miniaturas/Plantilla-ClipClaseB.jpg",
+    "video": "catalogo/videos/Plantilla-ClipClaseB.mp4",
+    "invocar": "/mm-plantilla Plantilla-ClipClaseB"
+  },
+  {
+    "id": "Plantilla-ClipClaseC",
+    "resumen": "Clip de clase kinético: punch-in en las cifras, reencuadre cada 3 s y palabra activa gigante.",
+    "cuando": "Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase.",
+    "fuente": "storyboards/ClipsCDC-AB.md (prueba A/B de motion sobre Plantilla-ClipClase)",
+    "formatos": [
+      "vertical"
+    ],
+    "composiciones": [
+      "Plantilla-ClipClaseC-vertical"
+    ],
+    "segundos": 12.5,
+    "campos": [
+      {
+        "nombre": "video",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\""
+      },
+      {
+        "nombre": "voz_f",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "300"
+      },
+      {
+        "nombre": "gancho",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[\"Gancho del clip\",\"en dos líneas\"]"
+      },
+      {
+        "nombre": "resaltar",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "palabras",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "text",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "start",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "end",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "tomas",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[{\"f\":0,\"x\":760,\"y\":520,\"w\":1000}]",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "tapa",
+            "tipo": "texto",
+            "obligatorio": false
+          }
+        ]
+      },
+      {
+        "nombre": "pip",
+        "tipo": "lista de lista de cualquiera",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "congelar",
+        "tipo": "lista de lista de cualquiera",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "congelar_cara",
+        "tipo": "lista de lista de cualquiera",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "insertos",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "arriba",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "abajo",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "resaltar",
+            "tipo": "lista de texto",
+            "obligatorio": false,
+            "defecto": "[]"
+          },
+          {
+            "nombre": "cuerpo",
+            "tipo": "lista de texto",
+            "obligatorio": false,
+            "defecto": "[]"
+          }
+        ]
+      },
+      {
+        "nombre": "fondo_panel",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"#0B0D0C\""
+      },
+      {
+        "nombre": "cara",
+        "tipo": "\"abajo\" | \"arriba\"",
+        "obligatorio": false,
+        "defecto": "\"abajo\""
+      },
+      {
+        "nombre": "tapa_rect",
+        "tipo": "lista de cualquiera",
+        "obligatorio": false
+      },
+      {
+        "nombre": "insertos_lugar",
+        "tipo": "\"abajo\" | \"arriba\"",
+        "obligatorio": false,
+        "defecto": "\"arriba\""
+      },
+      {
+        "nombre": "presentador",
+        "tipo": "sí/no",
+        "obligatorio": false,
+        "defecto": "false"
+      },
+      {
+        "nombre": "handle",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"@elmaster.ia\""
+      },
+      {
+        "nombre": "serie",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\""
+      }
+    ],
+    "ejemplo": "catalogo/ejemplos/Plantilla-ClipClaseC.json",
+    "miniatura": "catalogo/miniaturas/Plantilla-ClipClaseC.jpg",
+    "video": "catalogo/videos/Plantilla-ClipClaseC.mp4",
+    "invocar": "/mm-plantilla Plantilla-ClipClaseC"
+  },
+  {
+    "id": "Plantilla-ClipClaseD",
+    "resumen": "Clip de clase editorial: pantalla en tarjeta, cara con subtítulos al lado y rótulo de serie.",
+    "cuando": "Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase.",
+    "fuente": "storyboards/ClipsCDC-AB.md (prueba A/B de motion sobre Plantilla-ClipClase)",
+    "formatos": [
+      "vertical"
+    ],
+    "composiciones": [
+      "Plantilla-ClipClaseD-vertical"
+    ],
+    "segundos": 12.5,
+    "campos": [
+      {
+        "nombre": "video",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\""
+      },
+      {
+        "nombre": "voz_f",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "300"
+      },
+      {
+        "nombre": "gancho",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[\"Gancho del clip\",\"en dos líneas\"]"
+      },
+      {
+        "nombre": "resaltar",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "palabras",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "text",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "start",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "end",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "tomas",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[{\"f\":0,\"x\":760,\"y\":520,\"w\":1000}]",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "tapa",
+            "tipo": "texto",
+            "obligatorio": false
+          }
+        ]
+      },
+      {
+        "nombre": "pip",
+        "tipo": "lista de lista de cualquiera",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "congelar",
+        "tipo": "lista de lista de cualquiera",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "congelar_cara",
+        "tipo": "lista de lista de cualquiera",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "insertos",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "arriba",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "abajo",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "resaltar",
+            "tipo": "lista de texto",
+            "obligatorio": false,
+            "defecto": "[]"
+          },
+          {
+            "nombre": "cuerpo",
+            "tipo": "lista de texto",
+            "obligatorio": false,
+            "defecto": "[]"
+          }
+        ]
+      },
+      {
+        "nombre": "fondo_panel",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"#0B0D0C\""
+      },
+      {
+        "nombre": "cara",
+        "tipo": "\"abajo\" | \"arriba\"",
+        "obligatorio": false,
+        "defecto": "\"abajo\""
+      },
+      {
+        "nombre": "tapa_rect",
+        "tipo": "lista de cualquiera",
+        "obligatorio": false
+      },
+      {
+        "nombre": "insertos_lugar",
+        "tipo": "\"abajo\" | \"arriba\"",
+        "obligatorio": false,
+        "defecto": "\"arriba\""
+      },
+      {
+        "nombre": "presentador",
+        "tipo": "sí/no",
+        "obligatorio": false,
+        "defecto": "false"
+      },
+      {
+        "nombre": "handle",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"@elmaster.ia\""
+      },
+      {
+        "nombre": "serie",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\""
+      }
+    ],
+    "ejemplo": "catalogo/ejemplos/Plantilla-ClipClaseD.json",
+    "miniatura": "catalogo/miniaturas/Plantilla-ClipClaseD.jpg",
+    "video": "catalogo/videos/Plantilla-ClipClaseD.mp4",
+    "invocar": "/mm-plantilla Plantilla-ClipClaseD"
+  },
+  {
+    "id": "Plantilla-Pizarra",
+    "resumen": "Clip vertical de una clase: pizarra blanca donde se dibuja a mano lo que se dice, sincronizado a la palabra, con la cara en un círculo, subtítulos en tinta y cierre de marca.",
+    "cuando": "Recortes de 20 a 90 s de una clase o charla donde la pantalla compartida no aporta y conviene explicar con diagramas, metáforas dibujadas, tachados y cifras.",
+    "fuente": "pedido de El Máster IA (2026-12-17): clase en vivo explicada en pizarra blanca con marcador; kit de anotación (kb/17)",
+    "formatos": [
+      "vertical"
+    ],
+    "composiciones": [
+      "Plantilla-Pizarra-vertical"
+    ],
+    "segundos": 12.6,
+    "campos": [
+      {
+        "nombre": "video",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\"",
+        "descripcion": "clip ya cortado en public/; de ahí sale la cara (se usa sin sonido)"
+      },
+      {
+        "nombre": "cara",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "defecto": "{\"x\":1477,\"y\":798,\"w\":270,\"h\":203}",
+        "descripcion": "rectángulo de la cara en el video fuente (1920×1080)",
+        "campos": [
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "h",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "cara_fuente",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "defecto": "{\"w\":1920,\"h\":1080}",
+        "campos": [
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "h",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "cara_zoom",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "1",
+        "descripcion": ">1 acerca la cara dentro del círculo"
+      },
+      {
+        "nombre": "cara_tramos",
+        "tipo": "lista de lista de cualquiera",
+        "obligatorio": false,
+        "defecto": "[]",
+        "descripcion": "tramos con cara buena; fuera de ellos se congela el último cuadro bueno. Vacío = siempre en vivo"
+      },
+      {
+        "nombre": "cara_lugar",
+        "tipo": "\"abajo\" | \"arriba\"",
+        "obligatorio": false,
+        "defecto": "\"abajo\""
+      },
+      {
+        "nombre": "voz_f",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "300"
+      },
+      {
+        "nombre": "palabras",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "text",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "start",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "end",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "gancho",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[\"Gancho del clip\",\"en dos líneas\"]"
+      },
+      {
+        "nombre": "resaltar",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[]",
+        "descripcion": "palabras del gancho con resaltador"
+      },
+      {
+        "nombre": "gancho_f",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "60",
+        "descripcion": "cuadro en que el gancho se achica a título"
+      },
+      {
+        "nombre": "handle",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"@elmaster.ia\""
+      },
+      {
+        "nombre": "escenas",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[{\"desde\":0,\"elementos\":[{\"tipo\":\"icono\",\"figura\":\"casa\",…",
+        "campos": [
+          {
+            "nombre": "desde",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "cuadro en que la pizarra anterior se borra y empieza esta"
+          },
+          {
+            "nombre": "elementos",
+            "tipo": "lista de cualquiera",
+            "obligatorio": false,
+            "defecto": "[]"
+          }
+        ]
+      },
+      {
+        "nombre": "camaras",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "descripcion": "línea de tiempo de cámara (circulo, dividida, completa, lateral); vacía = la cara en círculo fijo como siempre",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "cuadro del golpe del discurso en que empieza el cambio"
+          },
+          {
+            "nombre": "modo",
+            "tipo": "\"circulo\" | \"dividida\" | \"completa\" | \"lateral\"",
+            "obligatorio": true
+          },
+          {
+            "nombre": "lugar",
+            "tipo": "\"abajo-der\" | \"abajo-izq\" | \"arriba-der\" | \"arriba-izq\"",
+            "obligatorio": false,
+            "defecto": "\"abajo-der\"",
+            "descripcion": "solo circulo"
+          },
+          {
+            "nombre": "lado",
+            "tipo": "\"der\" | \"izq\"",
+            "obligatorio": false,
+            "defecto": "\"der\"",
+            "descripcion": "solo lateral"
+          },
+          {
+            "nombre": "zoom",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "1.08",
+            "descripcion": "solo completa: punch-in sobre el encuadre (1 = sin acercar)"
+          },
+          {
+            "nombre": "pizarra",
+            "tipo": "\"tarjeta\" | \"oculta\"",
+            "obligatorio": false,
+            "defecto": "\"tarjeta\"",
+            "descripcion": "solo completa: la pizarra como tarjeta flotante o fuera"
+          },
+          {
+            "nombre": "dur",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "10",
+            "descripcion": "cuadros de la transición desde el modo anterior"
+          }
+        ]
+      },
+      {
+        "nombre": "encuadres",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "defecto": "{}",
+        "descripcion": "recorte del video por modo; sin valor sale de `cara`",
+        "campos": [
+          {
+            "nombre": "circulo",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "descripcion": "qué parte del video fuente se ve en ese modo"
+          },
+          {
+            "nombre": "dividida",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "descripcion": "qué parte del video fuente se ve en ese modo"
+          },
+          {
+            "nombre": "completa",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "descripcion": "qué parte del video fuente se ve en ese modo"
+          },
+          {
+            "nombre": "lateral",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "descripcion": "qué parte del video fuente se ve en ese modo"
+          }
+        ]
+      },
+      {
+        "nombre": "sonidos",
+        "tipo": "sí/no",
+        "obligatorio": false,
+        "defecto": "false"
+      }
+    ],
+    "ejemplo": "catalogo/ejemplos/Plantilla-Pizarra.json",
+    "miniatura": "catalogo/miniaturas/Plantilla-Pizarra.jpg",
+    "video": "catalogo/videos/Plantilla-Pizarra.mp4",
+    "invocar": "/mm-plantilla Plantilla-Pizarra"
+  },
+  {
+    "id": "Plantilla-Pizarra3D",
+    "resumen": "Clip vertical de una clase explicado en una maqueta 3D de papel: piezas que se construyen y se destruyen, cámara que orbita y sube a cenital, pantalla dividida, rótulos a mano anclados al mundo, karaoke, cara en círculo y cierre de marca.",
+    "cuando": "Recortes de 20 a 90 s de una clase donde la idea es física o espacial (construir, cambiar, comparar dos versiones, ordenar una estructura) y conviene verla armarse y romperse en 3D, sincronizada a la palabra.",
+    "fuente": "pedido de El Máster IA (2026-12-17): pizarra explicativa en 3D, con cambios, pantalla dividida y las herramientas del estudio",
+    "formatos": [
+      "vertical"
+    ],
+    "composiciones": [
+      "Plantilla-Pizarra3D-vertical"
+    ],
+    "segundos": 12.6,
+    "campos": [
+      {
+        "nombre": "video",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\"",
+        "descripcion": "clip ya cortado en public/; de ahí sale la cara (sin sonido)"
+      },
+      {
+        "nombre": "cara",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "defecto": "{\"x\":1477,\"y\":798,\"w\":270,\"h\":203}",
+        "campos": [
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "h",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "cara_fuente",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "defecto": "{\"w\":1920,\"h\":1080}",
+        "campos": [
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "h",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "cara_zoom",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "1"
+      },
+      {
+        "nombre": "voz_f",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "300"
+      },
+      {
+        "nombre": "palabras",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "text",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "start",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "end",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "gancho",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[\"Gancho del clip\",\"en dos líneas\"]"
+      },
+      {
+        "nombre": "resaltar",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "gancho_f",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "60"
+      },
+      {
+        "nombre": "handle",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"@elmaster.ia\""
+      },
+      {
+        "nombre": "grupos",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[\"A\"]",
+        "descripcion": "grupos que se ven en la vista principal"
+      },
+      {
+        "nombre": "camara",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[{\"f\":0,\"x\":0,\"y\":0,\"z\":40,\"yaw\":-45,\"pitch\":38,\"zoom\":1.…",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "z",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0"
+          },
+          {
+            "nombre": "yaw",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "órbita, grados"
+          },
+          {
+            "nombre": "pitch",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "inclinación: 90 = cenital"
+          },
+          {
+            "nombre": "zoom",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "curva",
+            "tipo": "\"move\" | \"glide\" | \"arrive\" | \"arriveSoft\" | \"snap\" | \"aeEasy\"",
+            "obligatorio": false,
+            "defecto": "\"move\""
+          }
+        ]
+      },
+      {
+        "nombre": "piezas",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[{\"grupo\":\"A\",\"forma\":\"caja\",\"x\":0,\"y\":0,\"z\":0,\"w\":300,\"d…",
+        "campos": [
+          {
+            "nombre": "id",
+            "tipo": "texto",
+            "obligatorio": false
+          },
+          {
+            "nombre": "grupo",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"A\"",
+            "descripcion": "mundo al que pertenece; la vista dividida muestra un grupo por lado"
+          },
+          {
+            "nombre": "forma",
+            "tipo": "\"caja\" | \"techo\" | \"peon\" | \"cilindro\"",
+            "obligatorio": false,
+            "defecto": "\"caja\"",
+            "descripcion": "cilindro: w y d son los diámetros"
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "centro de la planta"
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0"
+          },
+          {
+            "nombre": "z",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "altura de la base"
+          },
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "100",
+            "descripcion": "ancho en x"
+          },
+          {
+            "nombre": "d",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "100",
+            "descripcion": "fondo en y"
+          },
+          {
+            "nombre": "h",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "100",
+            "descripcion": "alto"
+          },
+          {
+            "nombre": "rot",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "giro sobre el eje vertical, grados (torcido = 5 a 15)"
+          },
+          {
+            "nombre": "eje",
+            "tipo": "\"x\" | \"y\"",
+            "obligatorio": false,
+            "defecto": "\"x\"",
+            "descripcion": "techo: dirección de la cumbrera"
+          },
+          {
+            "nombre": "color",
+            "tipo": "\"papel\" | \"crema\" | \"gris\" | \"tinta\" | \"lima\" | \"verde\"",
+            "obligatorio": false,
+            "defecto": "\"papel\""
+          },
+          {
+            "nombre": "casco",
+            "tipo": "\"papel\" | \"crema\" | \"gris\" | \"tinta\" | \"lima\" | \"verde\"",
+            "obligatorio": false,
+            "descripcion": "peón: color del casco (maestro de obra)"
+          },
+          {
+            "nombre": "estilo",
+            "tipo": "\"solido\" | \"alambre\"",
+            "obligatorio": false,
+            "defecto": "\"solido\"",
+            "descripcion": "alambre = idea: aristas punteadas y relleno tenue"
+          },
+          {
+            "nombre": "capa",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "-1 = losa o piso: se pinta debajo de todo y no hace sombra"
+          },
+          {
+            "nombre": "ventanas",
+            "tipo": "lista de objetos",
+            "obligatorio": false,
+            "defecto": "[]"
+          },
+          {
+            "nombre": "inclina",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "descripcion": "vuelco fijo (pieza pegada torcida)"
+          },
+          {
+            "nombre": "entra",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "defecto": "{\"f\":0,\"modo\":\"ya\",\"dir\":\"+y\",\"alto\":420}"
+          },
+          {
+            "nombre": "sale",
+            "tipo": "objeto",
+            "obligatorio": false
+          },
+          {
+            "nombre": "pulso",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "descripcion": "late (crece y vuelve) desde f hasta `hasta`: botones con pulso, algo vivo"
+          },
+          {
+            "nombre": "fin",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "cuadro en que se encoge hasta desaparecer (después de su salida, si tiene)"
+          },
+          {
+            "nombre": "mueve",
+            "tipo": "lista de objetos",
+            "obligatorio": false,
+            "defecto": "[]",
+            "descripcion": "keyframes de posición; el primero fija cuándo arranca"
+          }
+        ]
+      },
+      {
+        "nombre": "suelo",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": false
+          },
+          {
+            "nombre": "grupo",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"A\""
+          },
+          {
+            "nombre": "z",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "altura del plano donde se dibuja (10 = encima de una losa de 10)"
+          },
+          {
+            "nombre": "tipo",
+            "tipo": "\"rect\" | \"linea\" | \"flecha\" | \"texto\" | \"arco\" | \"check\" | \"mancha\" | \"cota\"",
+            "obligatorio": true
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0"
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0"
+          },
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "100"
+          },
+          {
+            "nombre": "h",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "100"
+          },
+          {
+            "nombre": "de",
+            "tipo": "objeto",
+            "obligatorio": false
+          },
+          {
+            "nombre": "a",
+            "tipo": "objeto",
+            "obligatorio": false
+          },
+          {
+            "nombre": "r",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "60"
+          },
+          {
+            "nombre": "desde_ang",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0"
+          },
+          {
+            "nombre": "hasta_ang",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "90"
+          },
+          {
+            "nombre": "curvatura",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0.2"
+          },
+          {
+            "nombre": "texto",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"\""
+          },
+          {
+            "nombre": "tam",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "56"
+          },
+          {
+            "nombre": "color",
+            "tipo": "\"tinta\" | \"acento\" | \"lima\"",
+            "obligatorio": false,
+            "defecto": "\"tinta\""
+          },
+          {
+            "nombre": "punteado",
+            "tipo": "sí/no",
+            "obligatorio": false,
+            "defecto": "false"
+          }
+        ]
+      },
+      {
+        "nombre": "rotulos",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": false
+          },
+          {
+            "nombre": "grupo",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"A\""
+          },
+          {
+            "nombre": "texto",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "ancla",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "descripcion": "punto del mundo al que apunta la flecha (sigue a la cámara)"
+          },
+          {
+            "nombre": "pos",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "descripcion": "sin ancla: lugar fijo en el cuadro de la vista"
+          },
+          {
+            "nombre": "dx",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "dónde va el texto respecto del ancla, en px de pantalla"
+          },
+          {
+            "nombre": "dy",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "-160"
+          },
+          {
+            "nombre": "tam",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "58"
+          },
+          {
+            "nombre": "color",
+            "tipo": "\"tinta\" | \"acento\"",
+            "obligatorio": false,
+            "defecto": "\"tinta\""
+          },
+          {
+            "nombre": "resaltar",
+            "tipo": "lista de texto",
+            "obligatorio": false,
+            "defecto": "[]"
+          },
+          {
+            "nombre": "tachar",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "cuadro en que se tacha"
+          }
+        ]
+      },
+      {
+        "nombre": "dividida",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "desde",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "izq",
+            "tipo": "objeto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "der",
+            "tipo": "objeto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "distinto",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "cuadro en que se dibuja ≠ sobre la línea"
+          }
+        ]
+      },
+      {
+        "nombre": "sonidos",
+        "tipo": "sí/no",
+        "obligatorio": false,
+        "defecto": "false"
+      }
+    ],
+    "ejemplo": "catalogo/ejemplos/Plantilla-Pizarra3D.json",
+    "miniatura": "catalogo/miniaturas/Plantilla-Pizarra3D.jpg",
+    "video": "catalogo/videos/Plantilla-Pizarra3D.mp4",
+    "invocar": "/mm-plantilla Plantilla-Pizarra3D"
+  },
+  {
+    "id": "Plantilla-Personajes",
+    "resumen": "Clip vertical de una clase actuado por dos personajes vectoriales articulados (Bambú y El Máster) con biblioteca de poses, utilería que se arma y se derrumba, cámara 2D con paneos y cortes, cara en círculo, subtítulos karaoke y cierre de marca.",
+    "cuando": "Recortes de 20 a 90 s de una clase que cuentan una historia o una metáfora con personas (cliente y proveedor, antes y después, error y arreglo) y conviene actuarla en vez de diagramarla.",
+    "fuente": "pedido de El Máster IA (2026-12-17): personajes hechos en código (Bambú y El Máster) que hacen la mímica de la clase",
+    "formatos": [
+      "vertical"
+    ],
+    "composiciones": [
+      "Plantilla-Personajes-vertical"
+    ],
+    "segundos": 12.6,
+    "campos": [
+      {
+        "nombre": "video",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\"",
+        "descripcion": "clip ya cortado en public/; de ahí sale la cara (se usa sin sonido)"
+      },
+      {
+        "nombre": "cara",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "defecto": "{\"x\":1477,\"y\":798,\"w\":270,\"h\":203}",
+        "descripcion": "rectángulo de la cara en el video fuente (1920×1080)",
+        "campos": [
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "h",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "cara_fuente",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "defecto": "{\"w\":1920,\"h\":1080}",
+        "campos": [
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "h",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "cara_zoom",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "1"
+      },
+      {
+        "nombre": "voz_f",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "300"
+      },
+      {
+        "nombre": "palabras",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "text",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "start",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "end",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "gancho",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[\"Gancho del clip\",\"en dos líneas\"]"
+      },
+      {
+        "nombre": "resaltar",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "gancho_f",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "70"
+      },
+      {
+        "nombre": "handle",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"@elmaster.ia\""
+      },
+      {
+        "nombre": "personajes",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[{\"id\":\"master\",\"x\":-300,\"casco\":false},{\"id\":\"bambu\",\"x\"…",
+        "campos": [
+          {
+            "nombre": "id",
+            "tipo": "\"master\" | \"bambu\"",
+            "obligatorio": true
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "posición inicial en el mundo"
+          },
+          {
+            "nombre": "casco",
+            "tipo": "sí/no",
+            "obligatorio": false,
+            "defecto": "false",
+            "descripcion": "casco de obra (Bambú)"
+          }
+        ]
+      },
+      {
+        "nombre": "acciones",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[{\"f\":20,\"personaje\":\"master\",\"accion\":\"hablar\",\"dur\":60,…",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "cuadro en que arranca (el de la palabra)"
+          },
+          {
+            "nombre": "personaje",
+            "tipo": "\"master\" | \"bambu\"",
+            "obligatorio": true
+          },
+          {
+            "nombre": "accion",
+            "tipo": "\"idle\" | \"hablar\" | \"señalar\" | \"pensar\" | \"sorpresa\" | \"martillar\" | \"celebrar\" | \"negar\" | \"caminar\" | \"mirar\" | \"secarse\"",
+            "obligatorio": true
+          },
+          {
+            "nombre": "dur",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "cuadros que dura; al terminar vuelve a idle. Sin valor, sigue hasta la próxima acción"
+          },
+          {
+            "nombre": "hacia",
+            "tipo": "texto o objeto",
+            "obligatorio": false,
+            "descripcion": "a quién o a dónde mira o señala"
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "caminar: x de llegada. En otra acción: lo coloca ahí en ese cuadro (para un corte)"
+          },
+          {
+            "nombre": "nube",
+            "tipo": "\"casa\" | \"casa_otra\" | \"persona\" | \"maestro\" | \"martillo\" | \"plano\" | \"pared\" | \"check\" | \"distinto\" | \"pregunta\" | \"lupa\" | \"candado\" | \"calendario\" | \"bandera\" | \"infinito\" | \"pantalla\" | \"cursor\" | \"bd\" | \"carrito\" | \"chat\" | \"bucle\" | \"boton\" | \"documento\" | \"embudo\" | \"imagen\" | \"estrella\"",
+            "obligatorio": false,
+            "descripcion": "pensar: figura de la pizarra dentro de la nube"
+          },
+          {
+            "nombre": "objeto",
+            "tipo": "\"ninguno\" | \"martillo\"",
+            "obligatorio": false,
+            "descripcion": "lo que lleva en la mano; martillar pone el martillo"
+          },
+          {
+            "nombre": "sudor",
+            "tipo": "sí/no",
+            "obligatorio": false,
+            "defecto": "false"
+          }
+        ]
+      },
+      {
+        "nombre": "objetos",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "id",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "tipo",
+            "tipo": "\"casa_rara\" | \"ampliacion\" | \"plano\" | \"pantalla\" | \"bandera\" | \"caja\" | \"cartel\" | \"cable\"",
+            "obligatorio": true
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "altura de la base (negativo = arriba del suelo)"
+          },
+          {
+            "nombre": "desde",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "cuadro en que empieza a armarse"
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "cuadro en que desaparece (corte de escena)"
+          },
+          {
+            "nombre": "derribar",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "casa_rara: cuadro en que cae la pared de ladrillos"
+          },
+          {
+            "nombre": "grietas",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "casa_rara: desde qué cuadro se raja la pared"
+          },
+          {
+            "nombre": "ancho",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "220"
+          },
+          {
+            "nombre": "alto",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "220"
+          },
+          {
+            "nombre": "rotulo",
+            "tipo": "texto",
+            "obligatorio": false
+          },
+          {
+            "nombre": "marcar",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "plano: cuadro del visto bueno; bandera: cuadro en que se enciende (llegaste)"
+          },
+          {
+            "nombre": "texto",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"\"",
+            "descripcion": "caja y cartel: lo que dice"
+          },
+          {
+            "nombre": "color",
+            "tipo": "\"papel\" | \"lima\" | \"verde\" | \"gris\"",
+            "obligatorio": false,
+            "defecto": "\"papel\"",
+            "descripcion": "caja y cartel"
+          },
+          {
+            "nombre": "ui",
+            "tipo": "\"pagina\" | \"codigo\" | \"chat\" | \"lista\" | \"botones\" | \"vacia\"",
+            "obligatorio": false,
+            "defecto": "\"pagina\"",
+            "descripcion": "pantalla: qué muestra"
+          },
+          {
+            "nombre": "items",
+            "tipo": "lista de objetos",
+            "obligatorio": false,
+            "defecto": "[]",
+            "descripcion": "pantalla lista o chat: renglones, cada uno en su cuadro"
+          },
+          {
+            "nombre": "pulso",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "pantalla: cuadro desde el que los botones laten"
+          },
+          {
+            "nombre": "tachar",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "caja, cartel o pantalla: cuadro en que se tacha con una X"
+          }
+        ]
+      },
+      {
+        "nombre": "camara",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[{\"f\":0,\"x\":0,\"y\":-430,\"zoom\":0.74,\"corte\":true,\"dur\":22}]",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "zoom",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "corte",
+            "tipo": "sí/no",
+            "obligatorio": false,
+            "defecto": "false",
+            "descripcion": "salta sin paneo (corte de escena)"
+          },
+          {
+            "nombre": "dur",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "22",
+            "descripcion": "cuadros del paneo desde la toma anterior"
+          }
+        ]
+      },
+      {
+        "nombre": "rotulos",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "texto",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "sobre",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "id del personaje u objeto sobre el que va"
+          }
+        ]
+      },
+      {
+        "nombre": "voz",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[{\"f\":0,\"personaje\":\"master\"}]",
+        "descripcion": "quién mueve la boca con la voz desde cada cuadro",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "personaje",
+            "tipo": "\"master\" | \"bambu\" | \"nadie\"",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "sacudir",
+        "tipo": "lista de número",
+        "obligatorio": false,
+        "defecto": "[]",
+        "descripcion": "cuadros con sacudida de cámara (golpes, derrumbes)"
+      },
+      {
+        "nombre": "hoja",
+        "tipo": "sí/no",
+        "obligatorio": false,
+        "defecto": "false",
+        "descripcion": "muestra la hoja de personajes (ambos en cuatro poses) en vez del clip"
+      }
+    ],
+    "ejemplo": "catalogo/ejemplos/Plantilla-Personajes.json",
+    "miniatura": "catalogo/miniaturas/Plantilla-Personajes.jpg",
+    "video": "catalogo/videos/Plantilla-Personajes.mp4",
+    "invocar": "/mm-plantilla Plantilla-Personajes"
+  },
+  {
+    "id": "Plantilla-Portada",
+    "resumen": "Portada fija 1080×1920 de un reel: titular grande con la palabra clave resaltada en lima, visual del formato (viñeta de Pizarra, Bambú y El Máster en pose, o la maqueta de Pizarra3D) y firma chica, todo dentro del recorte 3:4 del perfil.",
+    "cuando": "Siempre que se publique un reel de Pizarra, Personajes o Pizarra3D: se renderiza con `remotion still` y se sube como portada.",
+    "fuente": "regla de El Máster IA (2026-12-18): todo reel se sube con portada; recorte 3:4 de la cuadrícula de Instagram",
+    "formatos": [
+      "vertical"
+    ],
+    "composiciones": [
+      "Plantilla-Portada-vertical"
+    ],
+    "segundos": 13.4,
+    "campos": [
+      {
+        "nombre": "formato",
+        "tipo": "\"pizarra\" | \"personajes\" | \"pizarra3d\"",
+        "obligatorio": false,
+        "defecto": "\"pizarra\""
+      },
+      {
+        "nombre": "gancho",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[\"Gancho del reel\",\"en dos o tres\",\"líneas\"]",
+        "descripcion": "titular, una línea por renglón"
+      },
+      {
+        "nombre": "resaltar",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[\"líneas\"]",
+        "descripcion": "palabras del gancho con resaltador lima detrás"
+      },
+      {
+        "nombre": "tam",
+        "tipo": "número",
+        "obligatorio": false,
+        "descripcion": "cuerpo del titular en px; sin valor se ajusta al renglón más largo"
+      },
+      {
+        "nombre": "firma",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"El Máster IA\""
+      },
+      {
+        "nombre": "handle",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"@elmaster.ia\""
+      },
+      {
+        "nombre": "escena",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "defecto": "{\"desde\":0,\"elementos\":[]}",
+        "descripcion": "pizarra: elementos de la Pizarra (coordenadas de su tablero 1080×880)",
+        "campos": [
+          {
+            "nombre": "desde",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "cuadro en que la pizarra anterior se borra y empieza esta"
+          },
+          {
+            "nombre": "elementos",
+            "tipo": "lista de cualquiera",
+            "obligatorio": false,
+            "defecto": "[]"
+          }
+        ]
+      },
+      {
+        "nombre": "cara",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "descripcion": "cara real recortada del video, en un círculo",
+        "campos": [
+          {
+            "nombre": "video",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "cuadro",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "cuadro del video del que sale la cara"
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "centro de la cara en el video fuente"
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "lado",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "lado del cuadrado del video que entra en el círculo"
+          },
+          {
+            "nombre": "fuente",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "defecto": "{\"w\":1920,\"h\":1080}"
+          },
+          {
+            "nombre": "d",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "380",
+            "descripcion": "diámetro del círculo en px"
+          },
+          {
+            "nombre": "en",
+            "tipo": "objeto",
+            "obligatorio": true,
+            "descripcion": "centro del círculo en la portada"
+          }
+        ]
+      },
+      {
+        "nombre": "master",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "campos": [
+          {
+            "nombre": "accion",
+            "tipo": "\"idle\" | \"hablar\" | \"señalar\" | \"pensar\" | \"sorpresa\" | \"martillar\" | \"celebrar\" | \"negar\" | \"caminar\" | \"mirar\" | \"secarse\"",
+            "obligatorio": true
+          },
+          {
+            "nombre": "t",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "10",
+            "descripcion": "cuadro dentro de la acción (martillar: 9 = martillo arriba, 12 = golpe)"
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "posición en el mundo (suelo y = 0, centro x = 0)"
+          },
+          {
+            "nombre": "hacia",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "descripcion": "punto que mira, relativo al personaje"
+          },
+          {
+            "nombre": "sudor",
+            "tipo": "sí/no",
+            "obligatorio": false,
+            "defecto": "false"
+          },
+          {
+            "nombre": "casco",
+            "tipo": "sí/no",
+            "obligatorio": false,
+            "defecto": "false"
+          },
+          {
+            "nombre": "martillo",
+            "tipo": "sí/no",
+            "obligatorio": false,
+            "defecto": "false"
+          },
+          {
+            "nombre": "boca",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "0–1, boca abierta"
+          }
+        ]
+      },
+      {
+        "nombre": "bambu",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "campos": [
+          {
+            "nombre": "accion",
+            "tipo": "\"idle\" | \"hablar\" | \"señalar\" | \"pensar\" | \"sorpresa\" | \"martillar\" | \"celebrar\" | \"negar\" | \"caminar\" | \"mirar\" | \"secarse\"",
+            "obligatorio": true
+          },
+          {
+            "nombre": "t",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "10",
+            "descripcion": "cuadro dentro de la acción (martillar: 9 = martillo arriba, 12 = golpe)"
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "posición en el mundo (suelo y = 0, centro x = 0)"
+          },
+          {
+            "nombre": "hacia",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "descripcion": "punto que mira, relativo al personaje"
+          },
+          {
+            "nombre": "sudor",
+            "tipo": "sí/no",
+            "obligatorio": false,
+            "defecto": "false"
+          },
+          {
+            "nombre": "casco",
+            "tipo": "sí/no",
+            "obligatorio": false,
+            "defecto": "false"
+          },
+          {
+            "nombre": "martillo",
+            "tipo": "sí/no",
+            "obligatorio": false,
+            "defecto": "false"
+          },
+          {
+            "nombre": "boca",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "0–1, boca abierta"
+          }
+        ]
+      },
+      {
+        "nombre": "utileria",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "campos": [
+          {
+            "nombre": "tipo",
+            "tipo": "\"casa_rara\"",
+            "obligatorio": true
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0"
+          },
+          {
+            "nombre": "grietas",
+            "tipo": "sí/no",
+            "obligatorio": false,
+            "defecto": "true"
+          }
+        ]
+      },
+      {
+        "nombre": "escala_personajes",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "0.86"
+      },
+      {
+        "nombre": "suelo_y",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "720",
+        "descripcion": "y del suelo dentro de la franja del visual"
+      },
+      {
+        "nombre": "cuadro3d",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "400",
+        "descripcion": "cuadro en que se congela la escena 3D"
+      },
+      {
+        "nombre": "piezas",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "id",
+            "tipo": "texto",
+            "obligatorio": false
+          },
+          {
+            "nombre": "grupo",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"A\"",
+            "descripcion": "mundo al que pertenece; la vista dividida muestra un grupo por lado"
+          },
+          {
+            "nombre": "forma",
+            "tipo": "\"caja\" | \"techo\" | \"peon\" | \"cilindro\"",
+            "obligatorio": false,
+            "defecto": "\"caja\"",
+            "descripcion": "cilindro: w y d son los diámetros"
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "centro de la planta"
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0"
+          },
+          {
+            "nombre": "z",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "altura de la base"
+          },
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "100",
+            "descripcion": "ancho en x"
+          },
+          {
+            "nombre": "d",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "100",
+            "descripcion": "fondo en y"
+          },
+          {
+            "nombre": "h",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "100",
+            "descripcion": "alto"
+          },
+          {
+            "nombre": "rot",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "giro sobre el eje vertical, grados (torcido = 5 a 15)"
+          },
+          {
+            "nombre": "eje",
+            "tipo": "\"x\" | \"y\"",
+            "obligatorio": false,
+            "defecto": "\"x\"",
+            "descripcion": "techo: dirección de la cumbrera"
+          },
+          {
+            "nombre": "color",
+            "tipo": "\"papel\" | \"crema\" | \"gris\" | \"tinta\" | \"lima\" | \"verde\"",
+            "obligatorio": false,
+            "defecto": "\"papel\""
+          },
+          {
+            "nombre": "casco",
+            "tipo": "\"papel\" | \"crema\" | \"gris\" | \"tinta\" | \"lima\" | \"verde\"",
+            "obligatorio": false,
+            "descripcion": "peón: color del casco (maestro de obra)"
+          },
+          {
+            "nombre": "estilo",
+            "tipo": "\"solido\" | \"alambre\"",
+            "obligatorio": false,
+            "defecto": "\"solido\"",
+            "descripcion": "alambre = idea: aristas punteadas y relleno tenue"
+          },
+          {
+            "nombre": "capa",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "-1 = losa o piso: se pinta debajo de todo y no hace sombra"
+          },
+          {
+            "nombre": "ventanas",
+            "tipo": "lista de objetos",
+            "obligatorio": false,
+            "defecto": "[]"
+          },
+          {
+            "nombre": "inclina",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "descripcion": "vuelco fijo (pieza pegada torcida)"
+          },
+          {
+            "nombre": "entra",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "defecto": "{\"f\":0,\"modo\":\"ya\",\"dir\":\"+y\",\"alto\":420}"
+          },
+          {
+            "nombre": "sale",
+            "tipo": "objeto",
+            "obligatorio": false
+          },
+          {
+            "nombre": "pulso",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "descripcion": "late (crece y vuelve) desde f hasta `hasta`: botones con pulso, algo vivo"
+          },
+          {
+            "nombre": "fin",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "cuadro en que se encoge hasta desaparecer (después de su salida, si tiene)"
+          },
+          {
+            "nombre": "mueve",
+            "tipo": "lista de objetos",
+            "obligatorio": false,
+            "defecto": "[]",
+            "descripcion": "keyframes de posición; el primero fija cuándo arranca"
+          }
+        ]
+      },
+      {
+        "nombre": "suelo3d",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": false
+          },
+          {
+            "nombre": "grupo",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"A\""
+          },
+          {
+            "nombre": "z",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "altura del plano donde se dibuja (10 = encima de una losa de 10)"
+          },
+          {
+            "nombre": "tipo",
+            "tipo": "\"rect\" | \"linea\" | \"flecha\" | \"texto\" | \"arco\" | \"check\" | \"mancha\" | \"cota\"",
+            "obligatorio": true
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0"
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0"
+          },
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "100"
+          },
+          {
+            "nombre": "h",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "100"
+          },
+          {
+            "nombre": "de",
+            "tipo": "objeto",
+            "obligatorio": false
+          },
+          {
+            "nombre": "a",
+            "tipo": "objeto",
+            "obligatorio": false
+          },
+          {
+            "nombre": "r",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "60"
+          },
+          {
+            "nombre": "desde_ang",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0"
+          },
+          {
+            "nombre": "hasta_ang",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "90"
+          },
+          {
+            "nombre": "curvatura",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0.2"
+          },
+          {
+            "nombre": "texto",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"\""
+          },
+          {
+            "nombre": "tam",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "56"
+          },
+          {
+            "nombre": "color",
+            "tipo": "\"tinta\" | \"acento\" | \"lima\"",
+            "obligatorio": false,
+            "defecto": "\"tinta\""
+          },
+          {
+            "nombre": "punteado",
+            "tipo": "sí/no",
+            "obligatorio": false,
+            "defecto": "false"
+          }
+        ]
+      },
+      {
+        "nombre": "rotulos3d",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "hasta",
+            "tipo": "número",
+            "obligatorio": false
+          },
+          {
+            "nombre": "grupo",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"A\""
+          },
+          {
+            "nombre": "texto",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "ancla",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "descripcion": "punto del mundo al que apunta la flecha (sigue a la cámara)"
+          },
+          {
+            "nombre": "pos",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "descripcion": "sin ancla: lugar fijo en el cuadro de la vista"
+          },
+          {
+            "nombre": "dx",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "dónde va el texto respecto del ancla, en px de pantalla"
+          },
+          {
+            "nombre": "dy",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "-160"
+          },
+          {
+            "nombre": "tam",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "58"
+          },
+          {
+            "nombre": "color",
+            "tipo": "\"tinta\" | \"acento\"",
+            "obligatorio": false,
+            "defecto": "\"tinta\""
+          },
+          {
+            "nombre": "resaltar",
+            "tipo": "lista de texto",
+            "obligatorio": false,
+            "defecto": "[]"
+          },
+          {
+            "nombre": "tachar",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "cuadro en que se tacha"
+          }
+        ]
+      },
+      {
+        "nombre": "camara3d",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "defecto": "{\"f\":0,\"x\":0,\"y\":0,\"z\":40,\"yaw\":-45,\"pitch\":38,\"zoom\":1.2…",
+        "campos": [
+          {
+            "nombre": "f",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "z",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0"
+          },
+          {
+            "nombre": "yaw",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "órbita, grados"
+          },
+          {
+            "nombre": "pitch",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "inclinación: 90 = cenital"
+          },
+          {
+            "nombre": "zoom",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "curva",
+            "tipo": "\"move\" | \"glide\" | \"arrive\" | \"arriveSoft\" | \"snap\" | \"aeEasy\"",
+            "obligatorio": false,
+            "defecto": "\"move\""
+          }
+        ]
+      },
+      {
+        "nombre": "dividida",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "descripcion": "dos mundos lado a lado con ≠ en la divisoria",
+        "campos": [
+          {
+            "nombre": "izq",
+            "tipo": "objeto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "der",
+            "tipo": "objeto",
+            "obligatorio": true
+          }
+        ]
+      }
+    ],
+    "ejemplo": "catalogo/ejemplos/Plantilla-Portada.json",
+    "miniatura": "catalogo/miniaturas/Plantilla-Portada.jpg",
+    "video": "catalogo/videos/Plantilla-Portada.mp4",
+    "invocar": "/mm-plantilla Plantilla-Portada"
+  },
+  {
+    "id": "Plantilla-Terminal",
+    "resumen": "Clip vertical de una clase convertido en una sesión de terminal de marca: lo que se dice se teclea como prompt y Claude responde con pasos, checks, archivos y barras, con punch-in y pantalla partida en los golpes.",
+    "cuando": "Recortes de 20 a 90 s donde el profesor le dicta o le explica algo a Claude Code (prompts, flujos, divisiones en pasos) y conviene mostrar la conversación en vez de la pantalla compartida.",
+    "fuente": "formato experimental de El Máster IA (2026-12-18): la clase como sesión de Claude Code estilizada, sincronizada a la voz",
+    "formatos": [
+      "vertical"
+    ],
+    "composiciones": [
+      "Plantilla-Terminal-vertical"
+    ],
+    "segundos": 12.6,
+    "campos": [
+      {
+        "nombre": "video",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\"",
+        "descripcion": "clip ya cortado en public/; de ahí sale la cara (se usa sin sonido)"
+      },
+      {
+        "nombre": "cara",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "defecto": "{\"x\":1477,\"y\":798,\"w\":270,\"h\":203}",
+        "descripcion": "rectángulo de la cara en el video fuente (1920×1080)",
+        "campos": [
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "h",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "cara_fuente",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "defecto": "{\"w\":1920,\"h\":1080}",
+        "campos": [
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "h",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "cara_zoom",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "1"
+      },
+      {
+        "nombre": "cara_tramos",
+        "tipo": "lista de lista de cualquiera",
+        "obligatorio": false,
+        "defecto": "[]",
+        "descripcion": "tramos con cara buena; fuera se congela"
+      },
+      {
+        "nombre": "voz_f",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "300"
+      },
+      {
+        "nombre": "palabras",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "text",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "start",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "end",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "gancho",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[\"Gancho del clip\",\"en dos líneas\"]"
+      },
+      {
+        "nombre": "resaltar",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[]"
+      },
+      {
+        "nombre": "gancho_f",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "60",
+        "descripcion": "cuadro en que el gancho se achica a título"
+      },
+      {
+        "nombre": "handle",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"@elmaster.ia\""
+      },
+      {
+        "nombre": "sesion",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "defecto": "{\"titulo\":\"claude-code\",\"ruta\":\"~/proyecto\",\"bienvenida\":…",
+        "campos": [
+          {
+            "nombre": "titulo",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"claude-code\""
+          },
+          {
+            "nombre": "ruta",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"~/proyecto\""
+          },
+          {
+            "nombre": "bienvenida",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"sesión nueva\""
+          }
+        ]
+      },
+      {
+        "nombre": "eventos",
+        "tipo": "lista de cualquiera",
+        "obligatorio": false,
+        "defecto": "[{\"tipo\":\"prompt\",\"f\":20,\"hasta\":110,\"texto\":\"Ayúdame a d…"
+      }
+    ],
+    "ejemplo": "catalogo/ejemplos/Plantilla-Terminal.json",
+    "miniatura": "catalogo/miniaturas/Plantilla-Terminal.jpg",
+    "video": "catalogo/videos/Plantilla-Terminal.mp4",
+    "invocar": "/mm-plantilla Plantilla-Terminal"
   }
 ]
