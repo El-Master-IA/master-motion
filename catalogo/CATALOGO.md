@@ -2,7 +2,7 @@
 
 Generado por `node scripts/catalogo.mjs`. No lo edites a mano: cambia la plantilla o el manifiesto y vuelve a generarlo.
 
-## Plantillas (12)
+## Plantillas (13)
 
 Una plantilla es una pieza completa a la que se le cambia el contenido por props. Se invoca con
 `/mm-plantilla <id>` o con `node scripts/plantilla.mjs <id> --props archivo.json`.
@@ -17,6 +17,7 @@ Una plantilla es una pieza completa a la que se le cambia el contenido por props
 | `Plantilla-AntesDespues` | Mostrar transformaciones: rediseños, ediciones de foto, estilos generados con IA o resultados de un servicio. | 9:16, 4:5 | 11.7 s |
 | `Plantilla-ShowcaseDispositivo` | Mostrar una app o una web dentro del dispositivo: recorrido de pantallas o anuncio de app. | 9:16, 4:5, 1:1 | 14 s |
 | `Plantilla-TalkingHeadInsertos` | Editar una grabación tuya hablando a cámara, con su transcripción por palabras, sin montarla a mano. | 9:16 | 33.4 s |
+| `Plantilla-TalkingHeadAcento` | Editar un crudo tuyo hablando a cámara (con su transcripción por palabras) al estilo de los reels con acento serif: subtítulo de 1–4 palabras, texto detrás, stickers de herramientas y de Bambú, insertos y zooms, con el sonido puesto solo. | 9:16 | 27.8 s |
 | `Plantilla-SplitStack` | Una grabación a cámara que necesita datos, titulares o B-roll visibles todo el tiempo. | 9:16 | 27.7 s |
 | `Plantilla-TutorialPasos` | Enseñar un proceso en pantalla a partir de una grabación de pantalla y una locución. | 9:16, 16:9 | 34.3 s |
 | `Plantilla-GlosarioHibrido` | Las piezas de glosario de El Master IA (formato A): un término, su definición y un ejemplo. | 9:16 | 11.1 s |
@@ -264,6 +265,86 @@ Campos:
   - `texto` · color (hex)
   - `acento` · color (hex)
 
+### Plantilla-TalkingHeadAcento
+
+Alexander a cámara con subtítulo de acento serif lima, palabra gigante detrás de la persona, stickers troquelados, video que se encoge a teléfono con chat y zooms secos, con un efecto de sonido en cada evento.
+
+- **Cuándo usarla:** Editar un crudo tuyo hablando a cámara (con su transcripción por palabras) al estilo de los reels con acento serif: subtítulo de 1–4 palabras, texto detrás, stickers de herramientas y de Bambú, insertos y zooms, con el sonido puesto solo.
+- **Formatos:** 9:16 (`Plantilla-TalkingHeadAcento-vertical`)
+- **Ejemplo de props:** `catalogo/ejemplos/Plantilla-TalkingHeadAcento.json`
+- **Origen:** referentes/fichas/Plantilla-TalkingHeadAcento.md · 3 reels de referencia medidos (R1, R2, R3)
+
+Campos:
+
+- `media` · texto · por defecto "" · video del presentador CON su voz (suena); vacío = silueta de maqueta
+- `matte` · texto · por defecto "" · carpeta en public/ con las máscaras PNG de la persona (scripts/matte-persona.py): un PNG por cuadro, NNNNNN.png (número de cuadro de la pieza), con alfa 1 donde NO hay persona. El texto detrás se recorta con ellas y la persona sale del MISMO video base, así el color no cambia. Vacío = sin recorte: el texto detrás va fantasma y esquiva el rostro
+- `palabras` · lista de objetos · obligatorio · palabras de Whisper en segundos: [{word, start, end}]
+  - `word` · texto · obligatorio
+  - `start` · número · obligatorio
+  - `end` · número · obligatorio
+- `claves` · lista de texto · por defecto [] · palabra de acento serif de cada frase (una por frase). Si la frase no tiene ninguna, se usa la más larga de 6+ letras
+- `maxPalabrasFrase` · número · por defecto 4 · palabras por golpe de subtítulo (1–4)
+- `pill` · texto · por defecto "" · promesa fija arriba (3–4 palabras); vacío = sin pill
+- `golpes` · lista de número · por defecto [] · segundos de cada zoom in seco; vacío = automático sobre las claves, uno cada 4–7 s. Cada zoom vuelve solo (zoomSostener)
+- `zoomEscala` · número · por defecto 1.12 · escala del zoom in (≈1,12 en el género)
+- `zoomSostener` · número · por defecto 2.2 · segundos que dura cada zoom antes de volver al plano abierto
+- `textosDetras` · lista de objetos · por defecto []
+  - `texto` · texto · obligatorio · UNA palabra clave de la frase, se pone en mayúsculas
+  - `at` · número · obligatorio · segundo en que cae
+  - `duracion` · número · por defecto 2.4
+  - `y` · número · por defecto 0.27 · centro vertical en fracción del alto: entre la barra de la app y la cabeza
+- `stickers` · lista de objetos · por defecto [] · máx. 6 por video, 1 cada ~4 s, siempre a un lado y fuera del rostro y de la columna de iconos de IG
+  - `src` · texto · obligatorio · PNG con alfa en public/ o URL: logo 3D, Bambú o panda (assets/stickers/…)
+  - `at` · número · obligatorio · segundo en que entra
+  - `duracion` · número · por defecto 2.4 · segundos en pantalla
+  - `lado` · "izq" | "der" · por defecto "izq" · siempre a un lado: nunca centro, nunca sobre el rostro
+  - `y` · número · por defecto 0.6 · centro vertical en fracción del alto (0,3–0,8)
+  - `ancho` · número · por defecto 250 · px sobre 1080
+  - `giro` · número · grados; vacío = −3° a la izquierda, +3° a la derecha
+- `emojis` · lista de objetos · por defecto [] · emojis estilo sticker (troquel lima) en momentos de humor, frustración o sorpresa; mismas reglas que los stickers
+  - `at` · número · obligatorio · segundo en que entra
+  - `duracion` · número · por defecto 2.4 · segundos en pantalla
+  - `lado` · "izq" | "der" · por defecto "izq" · siempre a un lado: nunca centro, nunca sobre el rostro
+  - `y` · número · por defecto 0.6 · centro vertical en fracción del alto (0,3–0,8)
+  - `ancho` · número · por defecto 250 · px sobre 1080
+  - `giro` · número · grados; vacío = −3° a la izquierda, +3° a la derecha
+  - `src` · texto · obligatorio · PNG con alfa del emoji 3D (assets/emojis/<id>.png) o de Bambú con la emoción
+  - `emocion` · texto · por defecto "" · humor, sorpresa, frustracion… (documenta por qué está aquí)
+- `memes` · lista de objetos · por defecto [] · memes de la biblioteca (sin descartados) en un recuadro con troquel lima; mismas reglas que los stickers
+  - `at` · número · obligatorio · segundo en que entra
+  - `duracion` · número · por defecto 2.4 · segundos en pantalla
+  - `lado` · "izq" | "der" · por defecto "izq" · siempre a un lado: nunca centro, nunca sobre el rostro
+  - `y` · número · por defecto 0.6 · centro vertical en fracción del alto (0,3–0,8)
+  - `ancho` · número · por defecto 300 · px sobre 1080 (el meme va cuadrado)
+  - `giro` · número · grados; vacío = −3° a la izquierda, +3° a la derecha
+  - `src` · texto · obligatorio · mp4/webm de la biblioteca de memes (assets/memes/<id>.mp4 o clientes/<pieza>/memes/<id>.mp4)
+  - `clip` · número · segundos que dura el archivo; si es menor que `duracion` el meme se repite. Vacío = se reproduce una vez
+  - `emocion` · texto · por defecto "" · humor, frustracion, sorpresa…
+- `insertos` · lista de objetos · por defecto [] · beats de inserto: captura, contador o teléfono con chat
+  - `tipo` · "captura" | "contador" | "telefono-chat" · obligatorio · captura = grabación de pantalla a cuadro completo con zoom · contador = cifra que cuenta · telefono-chat = el video se encoge a un teléfono y debajo se escribe un chat
+  - `at` · número · obligatorio · segundo en que entra
+  - `duracion` · número · obligatorio
+  - `titulo` · texto · por defecto "" · captura: texto de la nota inicial · contador: etiqueta bajo la cifra
+  - `media` · texto · por defecto "" · solo captura: grabación o captura de pantalla
+  - `zonas` · lista de objetos · por defecto [] · solo captura: zonas a las que se acerca la cámara
+  - `valor` · número · por defecto 0 · solo contador: cifra final
+  - `prefijo` · texto · por defecto "" · solo contador: antes de la cifra, p. ej. US$
+  - `sufijo` · texto · por defecto "" · solo contador: después de la cifra, p. ej. % o x
+  - `chat` · objeto · por defecto {"titulo":"Asistente","mensajes":[]} · solo telefono-chat
+- `sfx` · objeto · por defecto {"activo":true,"nivelDb":0}
+  - `activo` · sí/no · por defecto true · false si el sonido se mezcla aparte con scripts/sfx-db/cama.py
+  - `nivelDb` · número · por defecto 0 · ajuste global de los efectos en dB (negativo = más bajo bajo la voz)
+- `rostro` · objeto · por defecto {"x":0.28,"y":0.16,"w":0.44,"h":0.3} · rostro del presentador en fracciones del cuadro (para esquivarlo con stickers y texto detrás sin matte)
+  - `x` · número · obligatorio
+  - `y` · número · obligatorio
+  - `w` · número · obligatorio
+  - `h` · número · obligatorio
+- `segundosCola` · número · por defecto 1.2
+- `colores` · objeto · por defecto {} · vacío = marca activa (studio/src/marca): fondo #050705, texto #F7FEE7, acento lima #A3E635
+  - `fondo` · texto · fondo de los insertos y de la pieza sin media
+  - `texto` · texto · texto del subtítulo (blanco cálido de la marca)
+  - `acento` · texto · palabra serif, texto detrás, troquel y chips (lima de la marca)
+
 ### Plantilla-SplitStack
 
 Pantalla partida: gráficos o B-roll arriba, presentador abajo y el subtítulo en la costura con palabras clave en color.
@@ -404,7 +485,7 @@ Campos:
   - `palabras` · lista de objetos · obligatorio
   - `enfasis` · texto · por defecto ""
 
-## Presets (74)
+## Presets (80)
 
 Un preset es una pieza suelta (un titular, una transición, una anotación) para armar composiciones propias.
 Cada uno tiene su escena de muestra `Preset-<Id>-horizontal`.
@@ -426,6 +507,7 @@ Cada uno tiene su escena de muestra `Preset-<Id>-horizontal`.
 | `MarqueeRows` | Filas de texto que corren en sentidos opuestos |
 | `BlurStack` | Pila de líneas donde solo una queda nítida |
 | `TypeSandwich` | Un objeto metido entre dos capas de titular |
+| `TextoDetras` | Palabra gigante entre el fondo y la persona recortada |
 
 ### Datos
 
@@ -449,6 +531,7 @@ Cada uno tiene su escena de muestra `Preset-<Id>-horizontal`.
 | `ImpactFrame` | Cuadro de impacto: flash invertido y temblor |
 | `ChipCaption` | Subtítulo con la palabra clave en un chip de color |
 | `Pill` | Etiqueta fija en forma de pastilla |
+| `SerifAccentCaption` | Subtítulo en sans bold con una palabra clave en serif itálica de acento |
 
 ### Forma, cámara y 3D
 
@@ -463,6 +546,8 @@ Cada uno tiene su escena de muestra `Preset-<Id>-horizontal`.
 | `GooeyMerge` | Formas que se funden como gotas |
 | `IsoScene` | Diagrama isométrico que se arma |
 | `CutoutObject` | Objeto recortado que cae al papel con su sombra |
+| `StickerTroquel` | Logo o mascota con troquel de color, sombra y giro leve que entra con pop |
+| `MemeTroquel` | Meme o GIF en recuadro con troquel de color, sombra y giro leve que entra con pop |
 
 ### Transiciones
 
@@ -509,6 +594,8 @@ Cada uno tiene su escena de muestra `Preset-<Id>-horizontal`.
 | `CardCarousel` | Carrusel de tarjetas |
 | `BeforeAfter` | Comparación antes y después con cortina |
 | `SplitStack` | Pantalla partida: gráfico arriba, presentador abajo |
+| `VideoToPhone` | El video se encoge a un teléfono arriba y vuelve a cuadro completo |
+| `ChatMock` | Tarjeta de chat que se escribe sola, con caja de tecleo y burbujas |
 
 ### Anotación
 

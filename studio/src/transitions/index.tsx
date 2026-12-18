@@ -55,6 +55,15 @@ const ZoomThrough: React.FC<TransitionPresentationComponentProps<Record<string, 
 export const zoomThrough = (): TransitionPresentation<Record<string, never>> => ({ component: ZoomThrough, props: {} });
 
 // ── Mask wipe diagonal: la entrante se destapa con un borde inclinado ──
+/**
+ * `clip-path` del wipe diagonal para un progreso p de 0 a 1 (0 = nada visible, 1 = todo). Es la misma máscara de
+ * la transición `maskWipe`, expuesta para capas que entran sobre otra sin TransitionSeries (insertos de las plantillas).
+ */
+export const maskWipeClip = (p: number) => {
+  const edge = p * 140 - 20; // % del ancho
+  return `polygon(0 0, ${edge + 20}% 0, ${edge}% 100%, 0 100%)`;
+};
+
 const MaskWipe: React.FC<TransitionPresentationComponentProps<Record<string, never>>> = ({
   children,
   presentationDirection,
@@ -63,9 +72,8 @@ const MaskWipe: React.FC<TransitionPresentationComponentProps<Record<string, nev
   if (presentationDirection === "exiting") {
     return <AbsoluteFill style={{ transform: `translateX(${-p * 8}%)` }}>{children}</AbsoluteFill>;
   }
-  const edge = p * 140 - 20; // % del ancho
   return (
-    <AbsoluteFill style={{ clipPath: `polygon(0 0, ${edge + 20}% 0, ${edge}% 100%, 0 100%)` }}>
+    <AbsoluteFill style={{ clipPath: maskWipeClip(p) }}>
       <AbsoluteFill style={{ transform: `translateX(${(1 - p) * 6}%)` }}>{children}</AbsoluteFill>
     </AbsoluteFill>
   );

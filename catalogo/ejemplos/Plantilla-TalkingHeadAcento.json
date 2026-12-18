@@ -1,0 +1,443 @@
+{
+  "media": "",
+  "matte": "",
+  "palabras": [
+    {
+      "word": "Nadie",
+      "start": 0.3,
+      "end": 0.67
+    },
+    {
+      "word": "te",
+      "start": 0.72,
+      "end": 0.94
+    },
+    {
+      "word": "cuenta",
+      "start": 0.99,
+      "end": 1.44
+    },
+    {
+      "word": "cómo",
+      "start": 1.49,
+      "end": 1.81
+    },
+    {
+      "word": "se",
+      "start": 1.86,
+      "end": 2.08
+    },
+    {
+      "word": "arma",
+      "start": 2.13,
+      "end": 2.45
+    },
+    {
+      "word": "un",
+      "start": 2.5,
+      "end": 2.76
+    },
+    {
+      "word": "video",
+      "start": 2.82,
+      "end": 3.18
+    },
+    {
+      "word": "así.",
+      "start": 3.23,
+      "end": 3.5
+    },
+    {
+      "word": "Parece",
+      "start": 3.97,
+      "end": 4.38
+    },
+    {
+      "word": "magia,",
+      "start": 4.43,
+      "end": 4.84
+    },
+    {
+      "word": "pero",
+      "start": 5.11,
+      "end": 5.43
+    },
+    {
+      "word": "son",
+      "start": 5.48,
+      "end": 5.75
+    },
+    {
+      "word": "dos",
+      "start": 5.8,
+      "end": 6.07
+    },
+    {
+      "word": "pasos",
+      "start": 6.12,
+      "end": 6.52
+    },
+    {
+      "word": "y",
+      "start": 6.57,
+      "end": 6.75
+    },
+    {
+      "word": "un",
+      "start": 6.8,
+      "end": 7.02
+    },
+    {
+      "word": "truco.",
+      "start": 7.07,
+      "end": 7.44
+    },
+    {
+      "word": "Primero",
+      "start": 7.91,
+      "end": 8.41
+    },
+    {
+      "word": "eliges",
+      "start": 8.46,
+      "end": 8.87
+    },
+    {
+      "word": "tu",
+      "start": 8.92,
+      "end": 9.14
+    },
+    {
+      "word": "referencia",
+      "start": 9.19,
+      "end": 9.79
+    },
+    {
+      "word": "y",
+      "start": 9.84,
+      "end": 10.06
+    },
+    {
+      "word": "copias",
+      "start": 10.11,
+      "end": 10.52
+    },
+    {
+      "word": "el",
+      "start": 10.57,
+      "end": 10.8
+    },
+    {
+      "word": "prompt.",
+      "start": 10.85,
+      "end": 11.26
+    },
+    {
+      "word": "Después",
+      "start": 11.73,
+      "end": 12.23
+    },
+    {
+      "word": "le",
+      "start": 12.28,
+      "end": 12.5
+    },
+    {
+      "word": "pegas",
+      "start": 12.55,
+      "end": 12.92
+    },
+    {
+      "word": "tu",
+      "start": 12.97,
+      "end": 13.19
+    },
+    {
+      "word": "marca",
+      "start": 13.24,
+      "end": 13.65
+    },
+    {
+      "word": "y",
+      "start": 13.7,
+      "end": 13.87
+    },
+    {
+      "word": "el",
+      "start": 13.92,
+      "end": 14.15
+    },
+    {
+      "word": "agente",
+      "start": 14.2,
+      "end": 14.61
+    },
+    {
+      "word": "trabaja",
+      "start": 14.66,
+      "end": 15.16
+    },
+    {
+      "word": "por",
+      "start": 15.21,
+      "end": 15.48
+    },
+    {
+      "word": "ti.",
+      "start": 15.53,
+      "end": 15.75
+    },
+    {
+      "word": "Mira",
+      "start": 16.22,
+      "end": 16.54
+    },
+    {
+      "word": "el",
+      "start": 16.59,
+      "end": 16.85
+    },
+    {
+      "word": "resultado:",
+      "start": 16.9,
+      "end": 17.46
+    },
+    {
+      "word": "cuatro",
+      "start": 17.73,
+      "end": 18.14
+    },
+    {
+      "word": "minutos",
+      "start": 18.19,
+      "end": 18.65
+    },
+    {
+      "word": "y",
+      "start": 18.7,
+      "end": 18.92
+    },
+    {
+      "word": "veinte",
+      "start": 18.97,
+      "end": 19.38
+    },
+    {
+      "word": "clips",
+      "start": 19.43,
+      "end": 19.79
+    },
+    {
+      "word": "listos.",
+      "start": 19.84,
+      "end": 20.25
+    },
+    {
+      "word": "Y",
+      "start": 20.72,
+      "end": 20.94
+    },
+    {
+      "word": "el",
+      "start": 20.99,
+      "end": 21.22
+    },
+    {
+      "word": "truco:",
+      "start": 21.27,
+      "end": 21.63
+    },
+    {
+      "word": "lo",
+      "start": 21.9,
+      "end": 22.12
+    },
+    {
+      "word": "repites",
+      "start": 22.17,
+      "end": 22.67
+    },
+    {
+      "word": "con",
+      "start": 22.72,
+      "end": 22.99
+    },
+    {
+      "word": "cualquier",
+      "start": 23.05,
+      "end": 23.6
+    },
+    {
+      "word": "tema.",
+      "start": 23.65,
+      "end": 23.97
+    },
+    {
+      "word": "Guárdalo",
+      "start": 24.44,
+      "end": 24.98
+    },
+    {
+      "word": "para",
+      "start": 25.03,
+      "end": 25.35
+    },
+    {
+      "word": "tu",
+      "start": 25.4,
+      "end": 25.62
+    },
+    {
+      "word": "próximo",
+      "start": 25.67,
+      "end": 26.13
+    },
+    {
+      "word": "video.",
+      "start": 26.18,
+      "end": 26.59
+    }
+  ],
+  "claves": [
+    "magia",
+    "truco",
+    "referencia",
+    "prompt",
+    "marca",
+    "agente",
+    "resultado",
+    "clips",
+    "cualquier"
+  ],
+  "maxPalabrasFrase": 4,
+  "pill": "Tu video en dos pasos",
+  "golpes": [],
+  "zoomEscala": 1.12,
+  "zoomSostener": 2.2,
+  "textosDetras": [
+    {
+      "texto": "MAGIA",
+      "at": 4.33,
+      "duracion": 2.4,
+      "y": 0.27
+    },
+    {
+      "texto": "TRUCO",
+      "at": 21.17,
+      "duracion": 2.4,
+      "y": 0.27
+    }
+  ],
+  "stickers": [
+    {
+      "src": "assets/stickers/ejemplo/panda-llave.png",
+      "at": 24.44,
+      "duracion": 2,
+      "lado": "der",
+      "y": 0.58,
+      "ancho": 250
+    }
+  ],
+  "emojis": [
+    {
+      "src": "assets/emojis/sorpresa.png",
+      "at": 0.3,
+      "duracion": 2,
+      "lado": "der",
+      "y": 0.62,
+      "ancho": 240,
+      "emocion": "sorpresa"
+    }
+  ],
+  "memes": [
+    {
+      "src": "medios/acento-ejemplo/presentador.mp4",
+      "at": 15.82,
+      "duracion": 1.6,
+      "lado": "izq",
+      "y": 0.6,
+      "ancho": 280,
+      "clip": 2,
+      "emocion": "humor"
+    }
+  ],
+  "insertos": [
+    {
+      "tipo": "captura",
+      "at": 7.91,
+      "duracion": 3.62,
+      "titulo": "Elige tu referencia",
+      "media": "",
+      "zonas": [
+        {
+          "x": 0.26,
+          "y": 0.2,
+          "w": 0.45,
+          "h": 0.42,
+          "en": 1.2,
+          "nota": "Copia el prompt"
+        }
+      ],
+      "valor": 0,
+      "prefijo": "",
+      "sufijo": "",
+      "chat": {
+        "titulo": "Asistente",
+        "mensajes": []
+      }
+    },
+    {
+      "tipo": "telefono-chat",
+      "at": 11.73,
+      "duracion": 3.39,
+      "titulo": "",
+      "media": "",
+      "zonas": [],
+      "valor": 0,
+      "prefijo": "",
+      "sufijo": "",
+      "chat": {
+        "titulo": "Asistente",
+        "mensajes": [
+          {
+            "quien": "tu",
+            "texto": "Hazme 20 clips con mi marca",
+            "en": 0.5
+          },
+          {
+            "quien": "ia",
+            "texto": "Listo: 20 clips en tu estilo, con subtítulos y sonido.",
+            "en": 2.6
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "contador",
+      "at": 17.73,
+      "duracion": 2.6,
+      "titulo": "clips listos",
+      "media": "",
+      "zonas": [],
+      "valor": 20,
+      "prefijo": "",
+      "sufijo": "",
+      "chat": {
+        "titulo": "Asistente",
+        "mensajes": []
+      }
+    }
+  ],
+  "sfx": {
+    "activo": true,
+    "nivelDb": 0
+  },
+  "rostro": {
+    "x": 0.28,
+    "y": 0.16,
+    "w": 0.44,
+    "h": 0.3
+  },
+  "segundosCola": 1.2,
+  "colores": {}
+}

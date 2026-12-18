@@ -664,5 +664,59 @@
     "segundos": 3.7,
     "miniatura": "catalogo/miniaturas/Preset-Lupa.jpg",
     "video": "catalogo/videos/Preset-Lupa.mp4"
+  },
+  {
+    "id": "SerifAccentCaption",
+    "grupo": "Retención y captions",
+    "resumen": "Subtítulo en sans bold con una palabra clave en serif itálica de acento",
+    "composicion": "Preset-SerifAccentCaption-horizontal",
+    "segundos": 5,
+    "miniatura": "catalogo/miniaturas/Preset-SerifAccentCaption.jpg",
+    "video": "catalogo/videos/Preset-SerifAccentCaption.mp4"
+  },
+  {
+    "id": "TextoDetras",
+    "grupo": "Tipografía",
+    "resumen": "Palabra gigante entre el fondo y la persona recortada",
+    "composicion": "Preset-TextoDetras-horizontal",
+    "segundos": 5,
+    "miniatura": "catalogo/miniaturas/Preset-TextoDetras.jpg",
+    "video": "catalogo/videos/Preset-TextoDetras.mp4"
+  },
+  {
+    "id": "StickerTroquel",
+    "grupo": "Forma, cámara y 3D",
+    "resumen": "Logo o mascota con troquel de color, sombra y giro leve que entra con pop",
+    "composicion": "Preset-StickerTroquel-horizontal",
+    "segundos": 5,
+    "miniatura": "catalogo/miniaturas/Preset-StickerTroquel.jpg",
+    "video": "catalogo/videos/Preset-StickerTroquel.mp4"
+  },
+  {
+    "id": "MemeTroquel",
+    "grupo": "Forma, cámara y 3D",
+    "resumen": "Meme o GIF en recuadro con troquel de color, sombra y giro leve que entra con pop",
+    "composicion": "Preset-MemeTroquel-horizontal",
+    "segundos": 5,
+    "miniatura": "catalogo/miniaturas/Preset-MemeTroquel.jpg",
+    "video": "catalogo/videos/Preset-MemeTroquel.mp4"
+  },
+  {
+    "id": "VideoToPhone",
+    "grupo": "Interfaz y producto",
+    "resumen": "El video se encoge a un teléfono arriba y vuelve a cuadro completo",
+    "composicion": "Preset-VideoToPhone-horizontal",
+    "segundos": 5,
+    "miniatura": "catalogo/miniaturas/Preset-VideoToPhone.jpg",
+    "video": "catalogo/videos/Preset-VideoToPhone.mp4"
+  },
+  {
+    "id": "ChatMock",
+    "grupo": "Interfaz y producto",
+    "resumen": "Tarjeta de chat que se escribe sola, con caja de tecleo y burbujas",
+    "composicion": "Preset-ChatMock-horizontal",
+    "segundos": 5,
+    "miniatura": "catalogo/miniaturas/Preset-ChatMock.jpg",
+    "video": "catalogo/videos/Preset-ChatMock.mp4"
   }
 ]

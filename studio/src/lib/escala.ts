@@ -1,4 +1,5 @@
 import { useVideoConfig } from "remotion";
+import { zonasSeguras } from "./zonas";
 
 /**
  * Escala del lienzo. `u` vale 1 px cuando el lado corto mide 1080: todo se diseña en esa unidad
@@ -16,4 +17,10 @@ export const useEscala = () => {
     lados: (vertical ? 72 : 120) * u,
   };
   return { u, ancho: width, alto: height, vertical, horizontal, zona };
+};
+
+/** Zonas seguras del reel 9:16 del lienzo actual (`lib/zonas.ts`): 250 px arriba, 1500 abajo, 120 a la derecha. */
+export const useZonasSeguras = () => {
+  const { width, height } = useVideoConfig();
+  return zonasSeguras(width, height);
 };

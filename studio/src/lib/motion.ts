@@ -57,10 +57,10 @@ export const tween = (frame: number, start: number, duration: number, curve: Cur
   return interpolate(frame, [start, start + duration], [0, 1], { easing: curves[curve], ...clamp });
 };
 
-/** Spring con token y retardo. */
-export const springPreset = (frame: number, fps: number, name: SpringName = "smooth", delay = 0) => {
-  auditEvent(frame, delay, { kind: "spring", curve: name });
-  return spring({ frame: frame - delay, fps, config: springs[name] });
+/** Spring con token y retardo. `durationInFrames` estira o recoge el spring para que se asiente justo en ese tiempo (pop de 12–14 f). */
+export const springPreset = (frame: number, fps: number, name: SpringName = "smooth", delay = 0, durationInFrames?: number) => {
+  auditEvent(frame, delay, { kind: "spring", curve: name, duration: durationInFrames });
+  return spring({ frame: frame - delay, fps, config: springs[name], ...(durationInFrames ? { durationInFrames } : {}) });
 };
 
 /** Stagger no lineal: los primeros salen rápido, los últimos se espacian (kb/02 §2). */

@@ -1,0 +1,184 @@
+{
+ "risa": {
+  "nombre": "Face with tears of joy",
+  "emocion": "humor",
+  "cuando": "humor, algo muy gracioso, ironia",
+  "archivo": "assets/emojis/risa.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "sorpresa": {
+  "nombre": "Exploding head",
+  "emocion": "sorpresa",
+  "cuando": "mente volada, dato increible, sorpresa fuerte",
+  "archivo": "assets/emojis/sorpresa.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "asombro": {
+  "nombre": "Astonished face",
+  "emocion": "sorpresa",
+  "cuando": "sorpresa, no lo puedo creer, wow",
+  "archivo": "assets/emojis/asombro.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "llanto": {
+  "nombre": "Loudly crying face",
+  "emocion": "frustracion",
+  "cuando": "dolor, frustracion, drama exagerado",
+  "archivo": "assets/emojis/llanto.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "furia": {
+  "nombre": "Face with symbols on mouth",
+  "emocion": "frustracion",
+  "cuando": "rabia, frustracion, mala palabra, desesperacion",
+  "archivo": "assets/emojis/furia.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "duda": {
+  "nombre": "Thinking face",
+  "emocion": "duda",
+  "cuando": "pregunta, duda, reflexion, y si...",
+  "archivo": "assets/emojis/duda.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "fuego": {
+  "nombre": "Fire",
+  "emocion": "exito",
+  "cuando": "algo brutal, tendencia, esta que arde",
+  "archivo": "assets/emojis/fuego.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "cohete": {
+  "nombre": "Rocket",
+  "emocion": "exito",
+  "cuando": "despegar, rapidez, crecimiento, lanzamiento",
+  "archivo": "assets/emojis/cohete.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "idea": {
+  "nombre": "Light bulb",
+  "emocion": "idea",
+  "cuando": "idea, truco, se me prendio el bombillo",
+  "archivo": "assets/emojis/idea.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "reloj": {
+  "nombre": "Hourglass not done",
+  "emocion": "tiempo",
+  "cuando": "tiempo, espera, lo que tarda algo",
+  "archivo": "assets/emojis/reloj.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "carrito": {
+  "nombre": "Shopping cart",
+  "emocion": "tema",
+  "cuando": "compras, mercado, tienda",
+  "archivo": "assets/emojis/carrito.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "fiesta": {
+  "nombre": "Party popper",
+  "emocion": "exito",
+  "cuando": "celebracion, logro, resultado listo",
+  "archivo": "assets/emojis/fiesta.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "ok": {
+  "nombre": "Thumbs up",
+  "emocion": "exito",
+  "cuando": "aprobado, salio bien, listo",
+  "archivo": "assets/emojis/ok.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "ojos": {
+  "nombre": "Eyes",
+  "emocion": "atencion",
+  "cuando": "mira esto, atencion, ojo, cuidado",
+  "archivo": "assets/emojis/ojos.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "dinero": {
+  "nombre": "Money bag",
+  "emocion": "dinero",
+  "cuando": "plata, ahorro, precio, presupuesto",
+  "archivo": "assets/emojis/dinero.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "derretido": {
+  "nombre": "Melting face",
+  "emocion": "frustracion",
+  "cuando": "calor, verguenza, me derrito, agotado",
+  "archivo": "assets/emojis/derretido.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "gafas": {
+  "nombre": "Smiling face with sunglasses",
+  "emocion": "exito",
+  "cuando": "cool, seguro de si, facil",
+  "archivo": "assets/emojis/gafas.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "cien": {
+  "nombre": "Hundred points",
+  "emocion": "exito",
+  "cuando": "perfecto, 100%, totalmente de acuerdo",
+  "archivo": "assets/emojis/cien.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "miedo": {
+  "nombre": "Face screaming in fear",
+  "emocion": "sorpresa",
+  "cuando": "susto, terror, pesadilla",
+  "archivo": "assets/emojis/miedo.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "cansado": {
+  "nombre": "Weary face",
+  "emocion": "frustracion",
+  "cuando": "cansancio, harto, ya no mas",
+  "archivo": "assets/emojis/cansado.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "aplausos": {
+  "nombre": "Clapping hands",
+  "emocion": "exito",
+  "cuando": "aplauso, bien hecho, felicitacion",
+  "archivo": "assets/emojis/aplausos.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "corazon": {
+  "nombre": "Red heart",
+  "emocion": "afecto",
+  "cuando": "amor, gracias, cariño, apoyo",
+  "archivo": "assets/emojis/corazon.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "sudor": {
+  "nombre": "Downcast face with sweat",
+  "emocion": "frustracion",
+  "cuando": "estres, presion, por poco, nervios",
+  "archivo": "assets/emojis/sudor.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "risa-nerviosa": {
+  "nombre": "Grinning face with sweat",
+  "emocion": "humor",
+  "cuando": "incomodidad, ups, casi se daña, risa nerviosa",
+  "archivo": "assets/emojis/risa-nerviosa.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "ojos-al-cielo": {
+  "nombre": "Face with rolling eyes",
+  "emocion": "frustracion",
+  "cuando": "fastidio, otra vez lo mismo, que pereza",
+  "archivo": "assets/emojis/ojos-al-cielo.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ },
+ "manos": {
+  "nombre": "Folded hands",
+  "emocion": "afecto",
+  "cuando": "por favor, gracias, ruego",
+  "archivo": "assets/emojis/manos.png",
+  "fuente": "microsoft/fluentui-emoji (MIT), versión 3D"
+ }
+}

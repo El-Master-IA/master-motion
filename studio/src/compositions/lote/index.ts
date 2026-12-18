@@ -1,3 +1,4 @@
+import { escenasAcento } from "./DemosAcento";
 import { escenasAnotacion } from "./DemosAnotacion";
 import { escenasCaptions } from "./DemosCaptions";
 import { escenasComposicion } from "./DemosComposicion";
@@ -16,4 +17,6 @@ export const escenasLote: Record<string, React.FC> = {
   ...escenasComposicion,
   // Kit de anotación (components/anotacion): una demo por pieza, en las tres pieles.
   ...escenasAnotacion,
+  // Presets de Plantilla-TalkingHeadAcento (2026-11-24).
+  ...escenasAcento,
 };

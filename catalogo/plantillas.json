@@ -1100,6 +1100,481 @@
     "invocar": "/mm-plantilla Plantilla-TalkingHeadInsertos"
   },
   {
+    "id": "Plantilla-TalkingHeadAcento",
+    "resumen": "Alexander a cámara con subtítulo de acento serif lima, palabra gigante detrás de la persona, stickers troquelados, video que se encoge a teléfono con chat y zooms secos, con un efecto de sonido en cada evento.",
+    "cuando": "Editar un crudo tuyo hablando a cámara (con su transcripción por palabras) al estilo de los reels con acento serif: subtítulo de 1–4 palabras, texto detrás, stickers de herramientas y de Bambú, insertos y zooms, con el sonido puesto solo.",
+    "fuente": "referentes/fichas/Plantilla-TalkingHeadAcento.md · 3 reels de referencia medidos (R1, R2, R3)",
+    "formatos": [
+      "vertical"
+    ],
+    "composiciones": [
+      "Plantilla-TalkingHeadAcento-vertical"
+    ],
+    "segundos": 27.8,
+    "campos": [
+      {
+        "nombre": "media",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\"",
+        "descripcion": "video del presentador CON su voz (suena); vacío = silueta de maqueta"
+      },
+      {
+        "nombre": "matte",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\"",
+        "descripcion": "carpeta en public/ con las máscaras PNG de la persona (scripts/matte-persona.py): un PNG por cuadro, NNNNNN.png (número de cuadro de la pieza), con alfa 1 donde NO hay persona. El texto detrás se recorta con ellas y la persona sale del MISMO video base, así el color no cambia. Vacío = sin recorte: el texto detrás va fantasma y esquiva el rostro"
+      },
+      {
+        "nombre": "palabras",
+        "tipo": "lista de objetos",
+        "obligatorio": true,
+        "descripcion": "palabras de Whisper en segundos: [{word, start, end}]",
+        "campos": [
+          {
+            "nombre": "word",
+            "tipo": "texto",
+            "obligatorio": true
+          },
+          {
+            "nombre": "start",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "end",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "claves",
+        "tipo": "lista de texto",
+        "obligatorio": false,
+        "defecto": "[]",
+        "descripcion": "palabra de acento serif de cada frase (una por frase). Si la frase no tiene ninguna, se usa la más larga de 6+ letras"
+      },
+      {
+        "nombre": "maxPalabrasFrase",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "4",
+        "descripcion": "palabras por golpe de subtítulo (1–4)"
+      },
+      {
+        "nombre": "pill",
+        "tipo": "texto",
+        "obligatorio": false,
+        "defecto": "\"\"",
+        "descripcion": "promesa fija arriba (3–4 palabras); vacío = sin pill"
+      },
+      {
+        "nombre": "golpes",
+        "tipo": "lista de número",
+        "obligatorio": false,
+        "defecto": "[]",
+        "descripcion": "segundos de cada zoom in seco; vacío = automático sobre las claves, uno cada 4–7 s. Cada zoom vuelve solo (zoomSostener)"
+      },
+      {
+        "nombre": "zoomEscala",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "1.12",
+        "descripcion": "escala del zoom in (≈1,12 en el género)"
+      },
+      {
+        "nombre": "zoomSostener",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "2.2",
+        "descripcion": "segundos que dura cada zoom antes de volver al plano abierto"
+      },
+      {
+        "nombre": "textosDetras",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "campos": [
+          {
+            "nombre": "texto",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "UNA palabra clave de la frase, se pone en mayúsculas"
+          },
+          {
+            "nombre": "at",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "segundo en que cae"
+          },
+          {
+            "nombre": "duracion",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "2.4"
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0.27",
+            "descripcion": "centro vertical en fracción del alto: entre la barra de la app y la cabeza"
+          }
+        ]
+      },
+      {
+        "nombre": "stickers",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "descripcion": "máx. 6 por video, 1 cada ~4 s, siempre a un lado y fuera del rostro y de la columna de iconos de IG",
+        "campos": [
+          {
+            "nombre": "src",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "PNG con alfa en public/ o URL: logo 3D, Bambú o panda (assets/stickers/…)"
+          },
+          {
+            "nombre": "at",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "segundo en que entra"
+          },
+          {
+            "nombre": "duracion",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "2.4",
+            "descripcion": "segundos en pantalla"
+          },
+          {
+            "nombre": "lado",
+            "tipo": "\"izq\" | \"der\"",
+            "obligatorio": false,
+            "defecto": "\"izq\"",
+            "descripcion": "siempre a un lado: nunca centro, nunca sobre el rostro"
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0.6",
+            "descripcion": "centro vertical en fracción del alto (0,3–0,8)"
+          },
+          {
+            "nombre": "ancho",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "250",
+            "descripcion": "px sobre 1080"
+          },
+          {
+            "nombre": "giro",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "grados; vacío = −3° a la izquierda, +3° a la derecha"
+          }
+        ]
+      },
+      {
+        "nombre": "emojis",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "descripcion": "emojis estilo sticker (troquel lima) en momentos de humor, frustración o sorpresa; mismas reglas que los stickers",
+        "campos": [
+          {
+            "nombre": "at",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "segundo en que entra"
+          },
+          {
+            "nombre": "duracion",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "2.4",
+            "descripcion": "segundos en pantalla"
+          },
+          {
+            "nombre": "lado",
+            "tipo": "\"izq\" | \"der\"",
+            "obligatorio": false,
+            "defecto": "\"izq\"",
+            "descripcion": "siempre a un lado: nunca centro, nunca sobre el rostro"
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0.6",
+            "descripcion": "centro vertical en fracción del alto (0,3–0,8)"
+          },
+          {
+            "nombre": "ancho",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "250",
+            "descripcion": "px sobre 1080"
+          },
+          {
+            "nombre": "giro",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "grados; vacío = −3° a la izquierda, +3° a la derecha"
+          },
+          {
+            "nombre": "src",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "PNG con alfa del emoji 3D (assets/emojis/<id>.png) o de Bambú con la emoción"
+          },
+          {
+            "nombre": "emocion",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"\"",
+            "descripcion": "humor, sorpresa, frustracion… (documenta por qué está aquí)"
+          }
+        ]
+      },
+      {
+        "nombre": "memes",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "descripcion": "memes de la biblioteca (sin descartados) en un recuadro con troquel lima; mismas reglas que los stickers",
+        "campos": [
+          {
+            "nombre": "at",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "segundo en que entra"
+          },
+          {
+            "nombre": "duracion",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "2.4",
+            "descripcion": "segundos en pantalla"
+          },
+          {
+            "nombre": "lado",
+            "tipo": "\"izq\" | \"der\"",
+            "obligatorio": false,
+            "defecto": "\"izq\"",
+            "descripcion": "siempre a un lado: nunca centro, nunca sobre el rostro"
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0.6",
+            "descripcion": "centro vertical en fracción del alto (0,3–0,8)"
+          },
+          {
+            "nombre": "ancho",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "300",
+            "descripcion": "px sobre 1080 (el meme va cuadrado)"
+          },
+          {
+            "nombre": "giro",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "grados; vacío = −3° a la izquierda, +3° a la derecha"
+          },
+          {
+            "nombre": "src",
+            "tipo": "texto",
+            "obligatorio": true,
+            "descripcion": "mp4/webm de la biblioteca de memes (assets/memes/<id>.mp4 o clientes/<pieza>/memes/<id>.mp4)"
+          },
+          {
+            "nombre": "clip",
+            "tipo": "número",
+            "obligatorio": false,
+            "descripcion": "segundos que dura el archivo; si es menor que `duracion` el meme se repite. Vacío = se reproduce una vez"
+          },
+          {
+            "nombre": "emocion",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"\"",
+            "descripcion": "humor, frustracion, sorpresa…"
+          }
+        ]
+      },
+      {
+        "nombre": "insertos",
+        "tipo": "lista de objetos",
+        "obligatorio": false,
+        "defecto": "[]",
+        "descripcion": "beats de inserto: captura, contador o teléfono con chat",
+        "campos": [
+          {
+            "nombre": "tipo",
+            "tipo": "\"captura\" | \"contador\" | \"telefono-chat\"",
+            "obligatorio": true,
+            "descripcion": "captura = grabación de pantalla a cuadro completo con zoom · contador = cifra que cuenta · telefono-chat = el video se encoge a un teléfono y debajo se escribe un chat"
+          },
+          {
+            "nombre": "at",
+            "tipo": "número",
+            "obligatorio": true,
+            "descripcion": "segundo en que entra"
+          },
+          {
+            "nombre": "duracion",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "titulo",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"\"",
+            "descripcion": "captura: texto de la nota inicial · contador: etiqueta bajo la cifra"
+          },
+          {
+            "nombre": "media",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"\"",
+            "descripcion": "solo captura: grabación o captura de pantalla"
+          },
+          {
+            "nombre": "zonas",
+            "tipo": "lista de objetos",
+            "obligatorio": false,
+            "defecto": "[]",
+            "descripcion": "solo captura: zonas a las que se acerca la cámara"
+          },
+          {
+            "nombre": "valor",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "solo contador: cifra final"
+          },
+          {
+            "nombre": "prefijo",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"\"",
+            "descripcion": "solo contador: antes de la cifra, p. ej. US$"
+          },
+          {
+            "nombre": "sufijo",
+            "tipo": "texto",
+            "obligatorio": false,
+            "defecto": "\"\"",
+            "descripcion": "solo contador: después de la cifra, p. ej. % o x"
+          },
+          {
+            "nombre": "chat",
+            "tipo": "objeto",
+            "obligatorio": false,
+            "defecto": "{\"titulo\":\"Asistente\",\"mensajes\":[]}",
+            "descripcion": "solo telefono-chat"
+          }
+        ]
+      },
+      {
+        "nombre": "sfx",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "defecto": "{\"activo\":true,\"nivelDb\":0}",
+        "campos": [
+          {
+            "nombre": "activo",
+            "tipo": "sí/no",
+            "obligatorio": false,
+            "defecto": "true",
+            "descripcion": "false si el sonido se mezcla aparte con scripts/sfx-db/cama.py"
+          },
+          {
+            "nombre": "nivelDb",
+            "tipo": "número",
+            "obligatorio": false,
+            "defecto": "0",
+            "descripcion": "ajuste global de los efectos en dB (negativo = más bajo bajo la voz)"
+          }
+        ]
+      },
+      {
+        "nombre": "rostro",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "defecto": "{\"x\":0.28,\"y\":0.16,\"w\":0.44,\"h\":0.3}",
+        "descripcion": "rostro del presentador en fracciones del cuadro (para esquivarlo con stickers y texto detrás sin matte)",
+        "campos": [
+          {
+            "nombre": "x",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "y",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "w",
+            "tipo": "número",
+            "obligatorio": true
+          },
+          {
+            "nombre": "h",
+            "tipo": "número",
+            "obligatorio": true
+          }
+        ]
+      },
+      {
+        "nombre": "segundosCola",
+        "tipo": "número",
+        "obligatorio": false,
+        "defecto": "1.2"
+      },
+      {
+        "nombre": "colores",
+        "tipo": "objeto",
+        "obligatorio": false,
+        "defecto": "{}",
+        "descripcion": "vacío = marca activa (studio/src/marca): fondo #050705, texto #F7FEE7, acento lima #A3E635",
+        "campos": [
+          {
+            "nombre": "fondo",
+            "tipo": "texto",
+            "obligatorio": false,
+            "descripcion": "fondo de los insertos y de la pieza sin media"
+          },
+          {
+            "nombre": "texto",
+            "tipo": "texto",
+            "obligatorio": false,
+            "descripcion": "texto del subtítulo (blanco cálido de la marca)"
+          },
+          {
+            "nombre": "acento",
+            "tipo": "texto",
+            "obligatorio": false,
+            "descripcion": "palabra serif, texto detrás, troquel y chips (lima de la marca)"
+          }
+        ]
+      }
+    ],
+    "ejemplo": "catalogo/ejemplos/Plantilla-TalkingHeadAcento.json",
+    "miniatura": "catalogo/miniaturas/Plantilla-TalkingHeadAcento.jpg",
+    "video": "catalogo/videos/Plantilla-TalkingHeadAcento.mp4",
+    "invocar": "/mm-plantilla Plantilla-TalkingHeadAcento"
+  },
+  {
     "id": "Plantilla-SplitStack",
     "resumen": "Pantalla partida: gráficos o B-roll arriba, presentador abajo y el subtítulo en la costura con palabras clave en color.",
     "cuando": "Una grabación a cámara que necesita datos, titulares o B-roll visibles todo el tiempo.",

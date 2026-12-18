@@ -9,6 +9,7 @@ import { molde } from "./molde/Molde";
 import { saasUiCristal } from "./saas-ui-cristal/SaasUiCristal";
 import { showcaseDispositivo } from "./showcase-dispositivo/ShowcaseDispositivo";
 import { splitStack } from "./split-stack/SplitStackPlantilla";
+import { talkingHeadAcento } from "./talking-head-acento/TalkingHeadAcento";
 import { talkingHeadInsertos } from "./talking-head-insertos/TalkingHeadInsertos";
 import { tutorialPasos } from "./tutorial-pasos/TutorialPasos";
 
@@ -27,6 +28,8 @@ export const plantillas: PlantillaRegistrada[] = [
   antesDespues,
   showcaseDispositivo,
   talkingHeadInsertos,
+  // Talking head con subtítulo de acento serif, texto detrás, stickers, teléfono con chat y sonido automático (2026-11-24).
+  talkingHeadAcento,
   splitStack,
   tutorialPasos,
   // Master del Máster IA (elmaster-contenido T14): glosario con Alexander + Bambú.
