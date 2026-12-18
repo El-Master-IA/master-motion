@@ -1,4 +1,5 @@
-"""Genera opciones de música instrumental con ACE-Step 1.5 (código MIT) en servidor-casa.
+"""Genera opciones de música con ACE-Step 1.5 (código MIT) en servidor-casa: instrumental por defecto, o cantada
+con --letra letra.txt [--idioma es].
 
 La licencia de los PESOS se declara con --licencia-pesos, copiada de la ficha del modelo que se descargó (no se asume).
 banco.py --agregar deja fuera todo lo que no sea de uso comercial.
@@ -38,7 +39,10 @@ p.add_argument("--lm", default="acestep-5Hz-lm-1.7B", help="o acestep-5Hz-lm-0.6
 p.add_argument("--semilla", type=int)
 p.add_argument("--licencia-pesos", required=True, help="licencia de los pesos según la ficha del modelo (MIT, Apache-2.0, CC-BY-NC-4.0...)")
 p.add_argument("--licencia-codigo", default="MIT")
+p.add_argument("--letra", help="archivo .txt con la letra para cantar ([Verse], [Chorus]...); sin él, instrumental")
+p.add_argument("--idioma", default="es", help="idioma de la voz cantada (con --letra)")
 a = p.parse_args()
+letra = Path(a.letra).read_text(encoding="utf-8").strip() if a.letra else None
 
 salida = Path(a.salida)
 salida.mkdir(parents=True, exist_ok=True)
@@ -48,7 +52,12 @@ dit.initialize_service(project_root=str(ACE), config_path="acestep-v15-turbo", d
 lm = LLMHandler()
 lm.initialize(checkpoint_dir=str(ACE / "checkpoints"), lm_model_path=a.lm, backend="pt", device="cuda")
 
-params = GenerationParams(caption=a.descripcion, lyrics="[Instrumental]", instrumental=True, bpm=a.bpm, duration=a.duracion)
+if letra:
+    params = GenerationParams(caption=a.descripcion, lyrics=letra, instrumental=False, vocal_language=a.idioma,
+                              bpm=a.bpm, duration=a.duracion)
+else:
+    params = GenerationParams(caption=a.descripcion, lyrics="[Instrumental]", instrumental=True, bpm=a.bpm,
+                              duration=a.duracion)
 if a.semilla is not None:
     params.seed = a.semilla
 config = GenerationConfig(batch_size=a.opciones, audio_format="flac")
@@ -68,5 +77,6 @@ for i, audio in enumerate(res.audios, 1):
                                                  "modelo": "ACE-Step 1.5 turbo + " + a.lm, "licencia": a.licencia_codigo,
                                                  "licencia_codigo": a.licencia_codigo, "licencia_pesos": a.licencia_pesos,
                                                  "fecha": datetime.date.today().isoformat(),
+                                                 "voz": {"idioma": a.idioma, "letra": letra} if letra else None,
                                                  "opciones": resumen}, ensure_ascii=False, indent=1))
 print(json.dumps(resumen, ensure_ascii=False))

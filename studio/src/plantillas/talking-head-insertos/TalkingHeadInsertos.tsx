@@ -342,6 +342,9 @@ export const TalkingHeadInsertos: React.FC<Props> = (p) => {
   const acento = p.colores.acento ?? v.acento;
   const fondo = p.colores.fondo ?? v.fondo;
   const texto = p.colores.texto ?? v.texto;
+  // Acento claro (p. ej. lima): la palabra dentro del chip va en el color de fondo para que se lea.
+  const n = parseInt(acento.replace("#", "").slice(0, 6), 16);
+  const acentoClaro = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255 > 0.6;
   const total = duracion(p);
   const palabras = aCuadros(p.palabras, v.mayusClaves ? p.claves : []);
   const ins = p.insertos.map((i) => ({ i, desde: cuadros(i.at), dur: Math.max(12, cuadros(i.duracion)) }));
@@ -379,7 +382,7 @@ export const TalkingHeadInsertos: React.FC<Props> = (p) => {
       alinear={enPanel ? "izquierda" : "centro"}
       colorChip={acento}
       colorTexto={texto}
-      colorSobreChip={v.captura === "pecho" ? fondo : texto}
+      colorSobreChip={v.captura === "pecho" || acentoClaro ? fondo : texto}
     />
   );
 
