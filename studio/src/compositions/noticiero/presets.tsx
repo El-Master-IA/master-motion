@@ -781,10 +781,10 @@ export const CORTINA_F = 18;
  * fondo lo sigue de cerca. En el cuadro `CORTINA_F / 2` la pantalla queda tapada: ahí cae el corte de bloque y el pico del
  * whoosh. Curva snap: arranca y frena como un barrido de cámara.
  */
-export const CortinaMarca: React.FC<{ nombre: string }> = ({ nombre }) => {
+export const CortinaMarca: React.FC<{ nombre: string; corta?: boolean }> = ({ nombre, corta = false }) => {
   const frame = useCurrentFrame();
   const { u, ancho } = useEscala();
-  sonar(frame, "cortina", CORTINA_F / 2);
+  sonar(frame, corta ? "cortinaCorta" : "cortina", CORTINA_F / 2);
   const p = tween(frame, 0, CORTINA_F, "snap");
   const q = tween(frame, 2, CORTINA_F - 2, "snap");
   const W = ancho * 1.9;

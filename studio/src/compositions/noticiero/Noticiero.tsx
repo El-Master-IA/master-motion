@@ -313,9 +313,9 @@ export const NoticieroYouTube: React.FC = () => {
         </Sequence>
       ))}
       {sb.capas.cortinas.activas
-        ? bloques.slice(1).map((r) => (
+        ? bloques.slice(1).map((r, i, todas) => (
             <Sequence key={`cortina-${r.bloque.id}`} from={r.ini_f - CORTINA_F / 2} durationInFrames={CORTINA_F} layout="none">
-              <CortinaMarca nombre={ctx.nombre} />
+              <CortinaMarca nombre={ctx.nombre} corta={i > 0 && i < todas.length - 1} />
             </Sequence>
           ))
         : null}
