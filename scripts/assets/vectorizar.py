@@ -3,12 +3,12 @@
 
     python3 scripts/assets/vectorizar.py lupa-recorte.png --colores 6 --paleta style.json --preview
 
-Sale un SVG con `<g id="capa-01-lima" data-color="#A3E635" data-pivote="x,y">` por color y un `<path>` con id
+Sale un SVG con `<g id="capa-01-acento" data-color="#FFB020" data-pivote="x,y">` por color y un `<path>` con id
 por cada mancha suelta de ese color, más un `.capas.json` con ids, colores, cajas y pivotes para el rig.
 Los paths van simplificados (Douglas-Peucker) y suavizados con curvas; las esquinas marcadas quedan duras.
 
 Trazador propio en Python (Pillow + numpy + scipy), sin potrace ni vtracer: no hay ninguno instalado en
-servidor-casa. Sirve para ilustración plana de pocas tintas; para foto o degradados no es la herramienta.
+la máquina con GPU. Sirve para ilustración plana de pocas tintas; para foto o degradados no es la herramienta.
 
 Modos:
   apilado (por defecto)  cada capa tapa sus huecos y se mete 1 px debajo de las que van encima: no quedan

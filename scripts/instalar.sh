@@ -43,7 +43,7 @@ node scripts/catalogo.mjs --check || echo "aviso: el catálogo no está al día;
 
 # Origen del plugin: el repo de GitHub de donde salió esta carpeta (dueño/nombre).
 repo=$(git remote get-url origin 2>/dev/null | sed -E 's#^(git@github\.com:|https://github\.com/)##; s#\.git$##')
-case "$repo" in */*) ;; *) repo="AlexanderKast/master-motion" ;; esac
+case "$repo" in */*) ;; *) repo="El-Master-IA/master-motion" ;; esac
 
 cat <<FIN
 
@@ -55,7 +55,7 @@ Para usarlo desde cualquier sesión de Claude Code faltan dos pasos, una sola ve
 
      export MASTER_MOTION_HOME="$raiz"
 
-   Sin la variable también funciona si la carpeta es ~/estudio-motion o /srv/data/repos/master-motion.
+   Sin la variable también funciona si la carpeta es ~/estudio-motion.
 
 2. Dar de alta el plugin desde GitHub. En esta terminal:
 
@@ -66,11 +66,11 @@ Para usarlo desde cualquier sesión de Claude Code faltan dos pasos, una sola ve
    No uses esta carpeta como origen: Claude Code la copia entera, con node_modules y .claude/worktrees,
    y en Windows falla con "EPERM ... symlink".
 
-   El plugin se actualiza desde main en GitHub. Después de cambiar un comando, una skill o un agente:
-     1. sube "version" en .claude-plugin/plugin.json y marketplace.json (sin eso dice "ya está al día")
-     2. git push
-     3. claude plugin marketplace update master-motion
-        claude plugin update master-motion@master-motion
+   Para traer una versión nueva:
+     git pull
+     claude plugin marketplace update master-motion
+     claude plugin update master-motion@master-motion
 
-Después, en una sesión nueva y en cualquier carpeta: /mm-catalogo  ·  /mm-plantilla  ·  /master-motion
+Después, en una sesión nueva y en cualquier carpeta, empieza por tu marca: /mm-marca
+Y luego: /mm-catalogo  ·  /mm-plantilla  ·  /master-motion
 FIN

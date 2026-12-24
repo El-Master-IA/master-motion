@@ -275,14 +275,14 @@ const Cierre: React.FC = () => {
     <AbsoluteFill style={{ background: C.fondo, justifyContent: "center", alignItems: "center" }}>
       <LogoSting wordmark="Master Motion" tagline="Motion con criterio" delay={6} />
       <div style={{ position: "absolute", bottom: 120 * u, fontFamily: marca.fuenteMono, fontSize: 26 * u, color: C.suave, opacity: t }}>
-        Remotion · Blender · ffmpeg · El Master IA
+        Remotion · Blender · ffmpeg
       </div>
       <Look />
     </AbsoluteFill>
   );
 };
 
-// La música sale de ACE-Step en servidor-casa (scripts/catalogo-audio.sh la elige, la recorta y la deja en public/).
+// La música sale de ACE-Step en la máquina con GPU (scripts/catalogo-audio.sh la elige, la recorta y la deja en public/).
 // Mientras no esté, la pieza renderiza muda en vez de fallar.
 const CON_MUSICA = getStaticFiles().some((f) => f.name === "musica/catalogo.mp3");
 

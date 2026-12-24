@@ -1,4 +1,4 @@
-"""Clay / 3D soft (kb/13 estilo 15): una bola de plastilina lima cae, se aplasta con squash & stretch, se asienta,
+"""Clay / 3D soft (kb/13 estilo 15): una bola de plastilina de acento cae, se aplasta con squash & stretch, se asienta,
 y un bloque de grafito pega un salto de remate (un gag por plano). Mate, con huellas y asentamiento con peso.
 
   blender -b -P blender/estilo/clay_rebote.py -- --salida /ruta/clay/ [--formato horizontal|vertical|cuadrado] \
@@ -75,12 +75,12 @@ def con_origen_abajo(obj, alto):
         v.co.z += alto / 2
 
 
-# Bola lima (algo desaturada: plastilina, no neón) y bloque de grafito con bisel blando.
+# Bola de acento (algo desaturada: plastilina, no neón) y bloque de grafito con bisel blando.
 bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=0.55)
 bola = bpy.context.object
 con_origen_abajo(bola, 1.1)
 bpy.ops.object.shade_smooth()
-bola.data.materials.append(arcilla("lima", "#9BCB3C"))
+bola.data.materials.append(arcilla("resaltador", "#9BCB3C"))
 bola.location = (-0.55, 0, 0)
 
 bpy.ops.mesh.primitive_cube_add(size=0.7)

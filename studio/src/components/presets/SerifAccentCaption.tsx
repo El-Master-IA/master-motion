@@ -34,7 +34,7 @@ type Props = {
 
 /**
  * Subtítulo con acento serif: frase de 1–4 palabras en grotesca bold, minúscula, blanca y centrada, con UNA palabra
- * clave por frase en serif itálica ~1,15× y color de acento (lima de la marca).
+ * clave por frase en serif itálica ~1,15× y color de acento (de acento de la marca).
  *
  * Técnica: la frase se maqueta completa y centrada desde el primer cuadro (las palabras que aún no se dicen ocupan su
  * sitio con opacidad 0), así cada palabra aparece EN SU SITIO, sin reflujo. Entrada por palabra, en el cuadro en que
@@ -44,7 +44,7 @@ type Props = {
  *
  * Medido de: la referencia R1 y la referencia R2 (receta de subtítulo: sans bold minúscula,
  * acento serif itálica ~1,15×, línea base al 74–77 % del alto, entrada por palabra con desenfoque de 5–6 cuadros).
- * No se copió: su fuente comercial, su dorado/granate ni sus textos; aquí van Inter + Instrument Serif y el lima de la marca.
+ * No se copió: su fuente comercial, su dorado/granate ni sus textos; aquí van Inter + Instrument Serif y el acento de la marca.
  */
 export const SerifAccentCaption: React.FC<Props> = ({
   frases,
@@ -113,7 +113,7 @@ export const SerifAccentCaption: React.FC<Props> = ({
               letterSpacing: esAcento ? "-0.01em" : "-0.02em",
               textTransform: "lowercase",
               color: esAcento ? colorAcento : colorTexto,
-              // Contorno sutil + doble sombra: el acento lima no se pierde sobre el cuerpo o la ropa del presentador.
+              // Contorno sutil + doble sombra: el acento no se pierde sobre el cuerpo o la ropa del presentador.
               WebkitTextStroke: `${(esAcento ? 2.2 : 1.2) * u}px ${marca.colores.sombraCalida}${esAcento ? "b0" : "70"}`,
               paintOrder: "stroke fill",
               textShadow: `0 ${2 * u}px ${6 * u}px ${marca.colores.sombraCalida}${esAcento ? "f0" : "c0"}, 0 ${4 * u}px ${22 * u}px ${marca.colores.sombraCalida}e0`,

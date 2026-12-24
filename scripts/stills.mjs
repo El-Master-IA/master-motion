@@ -16,7 +16,7 @@
  *                                                   (la hoja de bocetos de la puerta 2 es scripts/storyboard.mjs)
  *   node scripts/stills.mjs --loop <Id>             compara el cuadro 0 con el último (SSIM ≥ 0.98): el bucle cierra
  *
- * Correr en servidor-casa para lotes grandes. Sale 1 si algo falla.
+ * Correr en la máquina con GPU para lotes grandes. Sale 1 si algo falla.
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";

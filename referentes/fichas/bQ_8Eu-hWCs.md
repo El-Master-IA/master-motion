@@ -83,14 +83,14 @@ Un explainer de 20–45 s dibujado 100 % en SVG/GSAP sobre un **layout fijo** (t
 
 ## Recursos citados
 - Skill «Explainer Card Director» (ai-madame.academy → Skill Manager) — **revisado** en `_raw/fuentes/explainer/explainer-card-director/` (SKILL.md, README, lib/explainer.js, scripts/render.py, sound.py, style.py). No se ejecutó nada.
-- earshot (github.com/Leonxlnx/earshot, MIT, v0.4.1, commit `4ac3d2a` del 2026-11-06) — **revisado** (README y estructura) en `servidor-casa:/srv/data/master-motion-refs/_fuentes/repos/earshot`.
-- HyperFrames (heygen-com/hyperframes) — **revisado** (repo en servidor-casa, commit `841e90f`).
+- earshot (github.com/Leonxlnx/earshot, MIT, v0.4.1, commit `4ac3d2a` del 2026-11-06) — **revisado** (README y estructura) en `la máquina con GPU:~/estudio-motion-datos/referentes/_fuentes/repos/earshot`.
+- HyperFrames (heygen-com/hyperframes) — **revisado** (repo en la máquina con GPU, commit `841e90f`).
 - Música gratis y prompts del sitio de AI Madame — no aplica (no descargados).
 - Piper TTS, faster-whisper, librosa, GSAP — herramientas, no aplica.
 
 ## Qué adopta Master Motion
 1. **`kb/07-sonido-y-sync.md`, nueva sección «Contención y roles»:** tabla imagen → rol de SFX (pop, land, campana, whoosh corto/largo, riser, hit, tick solo al fijar el valor, snap) con lo que va **sin sonido** (barras, órbitas, conteos, hovers, cortes duros); reglas numéricas (un sonido por gesto, nada pequeño a < 0,25 s de un golpe, ≤ 1 riser, ≤ 2 whoosh largos, whoosh corto ≥ 1,8 s, ~10 gestos/10 s); offsets (golpe −60 ms, pico de whoosh +37 ms); niveles (SFX 3–10 dB sobre la música previa; música −9 LU vs voz; ducking ~5 dB; **bajada de 6–12 dB 0,3–0,5 s antes del hit**); y la lista de delatores baratos. Corrige la fila de la tabla actual «Texto que entra por palabras → ticks» a «nada».
-2. **Integrar earshot al pipeline de sonido (en servidor-casa), por fases.** Ver la evaluación al final. Destino: `scripts/sound/` (script propio `sound-bed.py`, no copia del de AI Madame), entorno `uv` en el servidor, crédito en `third_party/`.
+2. **Integrar earshot al pipeline de sonido (en la máquina con GPU), por fases.** Ver la evaluación al final. Destino: `scripts/sound/` (script propio `sound-bed.py`, no copia del de AI Madame), entorno `uv` en el servidor, crédito en `third_party/`.
 3. **Linter (`scripts/lint-motion.mjs` + `kb/10-anti-look-ia.md`), reglas de sonido nuevas** sobre un `sfx-cues.json`: whoosh en > 50 % de los cortes → warning; > 1 riser → warning; SFX a < 0,25 s de un hit → info; > 10 gestos en una ventana de 10 s → warning; mismo rol en cada palabra → warning. Para explainers, perfil de AI-08 más estricto: 30 f (1 s) sin movimiento → warning.
 4. **Motion blur en HyperFrames: actualizar `kb/05-camara-y-profundidad.md` (línea de «no nativo») y `kb/traduccion-hyperframes.md` §5.** El repo actual de HyperFrames ya trae blur nativo opt-in (`data-motion-blur="on"`, `data-motion-blur-shutter` 240° por defecto, samples, tiers `filter`/`capture`, avisos en `hyperframes check`). Dejar la receta de AI Madame (render a 120 fps + `tmix=frames=2` + quedarse con 1 de cada 2 → 60 fps) como alternativa en post para lo que el blur nativo no cubre (giros y zooms con tier `filter`).
 5. **`scripts/master.sh` (servidor): master y verificación:** `loudnorm I=-14:TP=-1:LRA=11`, lectura con `ebur128=peak=true`, `ffprobe` de fps y duración, y `silencedetect=n=-32dB:d=0.25` para comparar las entradas de voz con el plan. Alimenta la regla de loudness que ya está en `kb/07` §6.
@@ -113,7 +113,7 @@ Un explainer de 20–45 s dibujado 100 % en SVG/GSAP sobre un **layout fijo** (t
 
 **Riesgos.** Alfa con API cambiante (fijar commit); los sonidos sintetizados pueden sonar «de código» en momentos héroe (la prueba ciega publicada es de un oyente y 15 ensayos: evidencia débil); la crítica optimiza contra 7 films de lanzamiento (Goodhart, sesgo a estética de launch: un VSL o un tutorial no deberían parecerse a eso); solo CPU, y la CPU del servidor es modesta (Ryzen 5 3400G), aceptable para films de < 2 min.
 
-**Recomendación: sí, en tres fases en servidor-casa, sin instalar nada todavía:**
+**Recomendación: sí, en tres fases en la máquina con GPU, sin instalar nada todavía:**
 1. **Fase A (ligera):** entorno `uv` en el servidor con earshot fijado a commit; formato `sfx-cues.json` (`{rol, t, gain, pan, keep, pri}`) que exportan las composiciones (Remotion: helper `sfxCue(rol, frame)` que escribe un manifiesto en lugar de leer el DOM); `scripts/sound/sound-bed.py` propio que aplica las reglas del punto 1, renderiza el kit `launch`/`calm` y mezcla `bed.wav` + `sound_report.txt`; Remotion reproduce `bed.wav` como un solo `<Audio>`.
 2. **Fase B (escuchar):** instalar el modo completo en el servidor y correr `earshot critique` + `earshot timeline --video --cues` después de cada render final (`out/qa/sound.json`), integrado al reporte del linter como info/warnings; construir con `earshot profile` un **perfil propio** con las 3–5 mejores piezas de Alexander y puntuar contra él en vez de contra los films de lanzamiento.
 3. **Fase C (héroes):** mantener librerías con licencia (ElevenLabs SFX, Epidemic/Artlist) para logo stings, hits y ambientes; earshot para UI, pops, ticks, whooshes y para medir y colocar todo.

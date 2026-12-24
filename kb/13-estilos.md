@@ -21,7 +21,7 @@
 ## 1. Las 20 direcciones
 
 `Rinde` usa: R = reel/short, A = anuncio, E = explainer, V = VSL, L = lanzamiento. Motor: RM = Remotion,
-BL = Blender (servidor-casa), DB = dibujo a mano, FX = material físico/escaneo.
+BL = Blender (la máquina con GPU), DB = dibujo a mano, FX = material físico/escaneo.
 
 | # | Estilo | Firma medible | Rinde | Motor | Presets que lo sirven hoy | Falta |
 |---|---|---|---|---|---|---|
@@ -50,7 +50,7 @@ BL = Blender (servidor-casa), DB = dibujo a mano, FX = material físico/escaneo.
 5+13 (marca personal con carácter), 18+1 (IA con tipografía), 6 doodle + 3 (talking head con énfasis dibujado).
 **Chocan:** 12+16, 20+2, 15+2, y cualquier mezcla de épocas analógicas (VHS + CRT + pixel + cromo).
 
-**Para El Master IA (registro de autoridad):** base 16 o 1 con acento 18 en lanzamientos; 2 + 11 en explainers;
+**Para una marca con registro de autoridad:** base 16 o 1 con acento 18 en lanzamientos; 2 + 11 en explainers;
 3 + 4 en reels; 5/13 cuando la pieza es opinión personal. 20 queda fuera salvo campaña específica.
 
 ## 2. Técnicas nuevas para la librería (de librerías y showcases)
@@ -108,7 +108,7 @@ Con evidencia de catálogos de plantillas (detalle y URLs en `referentes/estilos
 
 ## 5. Backlog de presets por estilo
 
-Prioridad por cuánto amplía el rango de El Master IA con el stack actual (todo Remotion salvo indicación):
+Prioridad por cuánto amplía el rango del estudio con el stack actual (todo Remotion salvo indicación):
 
 - **P1 (hecho, 2026-11-07):** `posterizeTime` + `semilla` en `lib/`; ScrambleResolve; StretchRepeater; VariableAxisType; BoilLine;
   RisoLayer; BayerDither; MapTrace (editorial); WordWindowCaption + PunchIn (retención).

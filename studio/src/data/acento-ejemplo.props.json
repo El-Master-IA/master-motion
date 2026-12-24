@@ -206,7 +206,7 @@
   ],
   "stickers": [
     {
-      "src": "assets/stickers/ejemplo/panda-saludo.png",
+      "src": "assets/stickers/ejemplo/estrella.png",
       "at": 1,
       "duracion": 2,
       "lado": "izq",
@@ -214,7 +214,7 @@
       "ancho": 250
     },
     {
-      "src": "assets/stickers/ejemplo/panda-llave.png",
+      "src": "assets/stickers/ejemplo/marcador.png",
       "at": 8.4,
       "duracion": 1.8,
       "lado": "der",

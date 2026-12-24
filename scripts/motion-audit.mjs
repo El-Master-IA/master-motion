@@ -14,7 +14,7 @@
  *
  * Uso: node scripts/motion-audit.mjs [--comp Id1,Id2] [--genre anuncio|explainer|vsl|talking]
  *      Sin --comp audita todas menos las de prueba (Test-*). Sale 1 si hay warnings o errores.
- *      Correr en servidor-casa para piezas largas.
+ *      Correr en la máquina con GPU para piezas largas.
  *      --props archivo.json  audita con esas props · --serve-url dir  reusa un bundle · --dir carpeta de sfx-cues
  *      --concurrencia N  páginas de Chrome (4 por defecto)
  */
@@ -137,7 +137,7 @@ for (const comp of targets) {
   if (roleCount("whoosh.long") > 2) add(comp.id, "S-02", "warning", `${roleCount("whoosh.long")} whoosh largos: máximo 2 por pieza.`);
   // No cuentan como gesto los ticks (subtítulo por frase, teclas de un chat: kb/07 §5 "ticks muy suaves") ni los
   // sonidos puestos 8 dB o más por debajo de su nivel de paleta (gain ≤ −8 en sfx(): soplos de salida, vueltas
-  // de zoom). Son acentos bajo la voz, no golpes. Pedido de Alexander 2026-11-24: sonido en cada aparición y salida.
+  // de zoom). Son acentos bajo la voz, no golpes. Pedido de revisión: sonido en cada aparición y salida.
   const gestos = sounds.filter((s) => s.role !== "tick" && (s.gain ?? 0) > -8);
   for (let i = 0; i < gestos.length; i++) {
     const inWindow = gestos.filter((s) => s.start >= gestos[i].start && s.start < gestos[i].start + 10 * fps).length;

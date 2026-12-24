@@ -1,6 +1,6 @@
-"""Construye la DB de SFX de Master Motion (correr en servidor-casa con el venv de earshot).
+"""Construye la DB de SFX de Master Motion (correr en la máquina con GPU con el venv de earshot).
 
-  python scripts/sfx-db/build.py /srv/data/master-motion-sfx/db
+  python scripts/sfx-db/build.py ~/estudio-motion-datos/sfx/db
 
 1. Renderiza los 252 sonidos del banco de earshot (MIT, hechos en código) a WAV 48 kHz y los pasa a OGG.
 2. Suma los efectos CC0 que ya estaban en studio/public/sfx (Kenney y opengameart).

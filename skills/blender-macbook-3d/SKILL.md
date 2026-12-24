@@ -5,19 +5,19 @@ description: Renderiza en Blender (EEVEE, headless, por script) una MacBook Pro 
 
 # MacBook 3D con la app en Blender
 
-Scripts: [prep_laptop.py](scripts/prep_laptop.py) → [laptop_scene.py](scripts/laptop_scene.py). Primer uso: Effi ERP (oct 2026), captura de prueba de effi.com.co.
+Scripts: [prep_laptop.py](scripts/prep_laptop.py) → [laptop_scene.py](scripts/laptop_scene.py).
 
 Todo lo propio de la app sale de `video.config.json`: `brand.primary/soft` (luces de borde y halo del fondo) y el bloque `laptop`:
 
 ```json
 "laptop": {
   "screens": ["dashboard", "facturacion"],   // ids en orden; usa hasta 2 en la versión de 8 s
-  "appName": "Effi ERP",                     // texto de la barra de menú de macOS
+  "appName": "Mi App",                       // texto de la barra de menú de macOS
   "menuBar": 74,                             // alto en px (37 pt @2x); 0 = sin barra
   "menus": ["Archivo", "Editar", "Ver", "Ventana", "Ayuda"],
   "clock": "Jue 22 oct  9:41",
   "finish": "silver",                        // o "space-black"
-  "engrave": "Effi",                         // texto grabado en la tapa ("" = nada)
+  "engrave": "Mi App",                       // texto grabado en la tapa ("" = nada)
   "openAngle": 112,
   "scroll": 1300                             // px que baja la primera pantalla durante el vuelo
 }

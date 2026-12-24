@@ -30,7 +30,7 @@ una superficie con sombra de contacto).
   - `encuadre`: `dispositivo`, `pantalla` (la cámara llena el cuadro con la pantalla) o `inclinado`.
   - `cambio`: cómo entra sobre la anterior: `fundido`, `empuje`, `flash`, `tinta`, `bloques`.
 - `marca`, `frase`: splash final y frase bajo el dispositivo.
-- `render3d`: video con alfa del teléfono entrando (Blender en servidor-casa); reemplaza el vuelo dibujado en el
+- `render3d`: video con alfa del teléfono entrando (Blender en la máquina con GPU); reemplaza el vuelo dibujado en el
   primer segundo y se funde con el dispositivo.
 - `segundosCierre`, `colores` (`fondo`, `texto`, `acento` en hex).
 
@@ -61,4 +61,4 @@ Fuente extra cargada en el archivo: Playfair Display itálica (Google Fonts, OFL
 }
 ```
 
-`npx remotion render src/index.ts Plantilla-ShowcaseDispositivo-vertical out/showcase.mp4 --props=props.json` (en servidor-casa).
+`npx remotion render src/index.ts Plantilla-ShowcaseDispositivo-vertical out/showcase.mp4 --props=props.json` (en la máquina con GPU).

@@ -57,7 +57,7 @@
     }
   ],
   "cierre": {
-    "texto": "Guárdalo para *mañana*",
+    "texto": "Guárdalo / para *mañana*",
     "firma": "@tumarca",
     "logo": "",
     "segundos": 2.2

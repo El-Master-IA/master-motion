@@ -38,7 +38,7 @@ No se copió: footage, voces, textos, sitios ni marcas de los creadores; teléfo
 ## Render
 
 ```bash
-# en servidor-casa (render pesado); media dentro de studio/public/
+# en la máquina con GPU (render pesado); media dentro de studio/public/
 npx remotion render src/index.ts Plantilla-TalkingHeadInsertos-vertical out/th.mp4 --props=props.json
 ```
 

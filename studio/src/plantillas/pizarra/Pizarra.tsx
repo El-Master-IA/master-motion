@@ -5,6 +5,7 @@ import { Anotaciones, Circulo, Flecha, PIELES, Subrayado, Tachado, Trazo, cifra,
 import { bordeHacia, type Punto } from "../../lib/anclas";
 import { useEscala } from "../../lib/escala";
 import { arrive, leave, mix, readingHold, tween } from "../../lib/motion";
+import { LogoMarca, NOMBRE, tamNombre } from "../../marca/Firma";
 import { marca } from "../../marca/marca";
 import { definir, resolverMedia } from "../base";
 import { disposicion, VentanaCamara, zCamara, zEncuadres, type Disposicion, type Geo } from "./camaras";
@@ -14,7 +15,7 @@ import { dNube, figuraEnPaths, NOMBRES_FIGURAS } from "./figuras";
  * Pizarra blanca con marcador para clips verticales de una clase en vivo: mientras el profesor habla, en la pizarra
  * se dibuja lo que dice (figuras, flechas, tachados, cifras, listas), cada trazo en el cuadro de su palabra. La cara
  * sale en un círculo chico recortado del video de la clase; los subtítulos van abajo, tinta sobre papel, con la
- * palabra activa resaltada en lima detrás. La pizarra se borra con un barrido al cambiar de escena.
+ * palabra activa resaltada en el color de acento detrás. La pizarra se borra con un barrido al cambiar de escena.
  *
  * Coordenadas de la pizarra: x de 0 a 1080 e y de 0 a 880, con el origen arriba a la izquierda de la zona útil
  * (entre el título y los subtítulos). Con la cara abajo queda reservada la esquina x > 740, y > 600.
@@ -32,7 +33,7 @@ const BORRA_F = 10;
 const ACHICA_F = 14;
 const ESCALA_TITULO = 0.58;
 
-// Papel claro: tinta casi negra y un verde oscuro legible. El lima solo va como resaltador, nunca como letra.
+// Papel claro: tinta casi negra y un verde oscuro legible. El acento solo va como resaltador, nunca como letra.
 const PAPEL = "#F6F4EC";
 const TINTA = "#1C1F18";
 const ACENTO = marca.colores.acentoProfundo;
@@ -61,7 +62,7 @@ const zElemento = z.discriminatedUnion("tipo", [
     texto: z.string().describe("\\n parte en líneas"),
     tam: z.number().default(60).describe("cuerpo de la letra en px"),
     alinear: z.enum(["izq", "centro"]).default("izq").describe("centro: x es el centro del bloque"),
-    resaltar: z.array(z.string()).default([]).describe("palabras con resaltador lima detrás; [\"*\"] = todo"),
+    resaltar: z.array(z.string()).default([]).describe("palabras con resaltador de acento detrás; [\"*\"] = todo"),
   }),
   z.object({
     ...base,
@@ -177,7 +178,7 @@ export const zPropsPizarra = z.object({
   gancho: z.array(z.string()).default(["Gancho del clip", "en dos líneas"]),
   resaltar: z.array(z.string()).default([]).describe("palabras del gancho con resaltador"),
   gancho_f: z.number().default(60).describe("cuadro en que el gancho se achica a título"),
-  handle: z.string().default("@elmaster.ia"),
+  handle: z.string().default(marca.handle),
   escenas: z.array(zEscena).default([
     {
       desde: 0,
@@ -245,7 +246,7 @@ const limpia = (s: string) => s.toLowerCase().replace(/[.,;:!?¡¿«»"()]/g, ""
 
 /**
  * Texto que se escribe de izquierda a derecha, a doses como el marcador, renglón por renglón. Las palabras de
- * `resaltar` reciben después una pasada de resaltador lima detrás (la letra sigue en tinta).
+ * `resaltar` reciben después una pasada de resaltador de acento detrás (la letra sigue en tinta).
  */
 const Escrito: React.FC<{
   lineas: string[];
@@ -645,7 +646,7 @@ const paginar = (palabras: Palabra[]) => {
   return paginas;
 };
 
-/** Subtítulos sobrios: tinta sobre papel; la palabra que suena lleva el resaltador lima detrás. */
+/** Subtítulos sobrios: tinta sobre papel; la palabra que suena lleva el resaltador de acento detrás. */
 const Subtitulos: React.FC<{ palabras: Palabra[]; d?: Disposicion }> = ({ palabras, d }) => {
   const frame = useCurrentFrame();
   const { u } = useEscala();
@@ -709,7 +710,7 @@ const Subtitulos: React.FC<{ palabras: Palabra[]; d?: Disposicion }> = ({ palabr
   );
 };
 
-/** Cierre de marca sobre la pizarra: "El Máster" en tinta, "IA" con el resaltador lima detrás y el handle. */
+/** Cierre de marca sobre la pizarra: el nombre de la marca, con la última palabra resaltada, y el handle. */
 const Cierre: React.FC<{ handle: string }> = ({ handle }) => {
   const frame = useCurrentFrame();
   const { u } = useEscala();
@@ -719,8 +720,9 @@ const Cierre: React.FC<{ handle: string }> = ({ handle }) => {
   const usuario = arrive(frame, 12, 12);
   return (
     <AbsoluteFill style={{ justifyContent: "center", padding: `0 ${72 * u}px` }}>
-      <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 132 * u, letterSpacing: "-0.025em", lineHeight: 1, whiteSpace: "nowrap", color: TINTA }}>
-        <span style={{ display: "inline-block", opacity: Math.min(1, nombre * 1.6), transform: `translateY(${(1 - nombre) * 40 * u}px)` }}>El Máster</span>{" "}
+      <LogoMarca sobreClaro alto={120 * u} margen={40 * u} />
+      <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: tamNombre(132) * u, letterSpacing: "-0.025em", lineHeight: 1, whiteSpace: "nowrap", color: TINTA }}>
+        <span style={{ display: "inline-block", opacity: Math.min(1, nombre * 1.6), transform: `translateY(${(1 - nombre) * 40 * u}px)` }}>{NOMBRE.inicio}</span>{NOMBRE.inicio ? " " : ""}
         <span style={{ position: "relative", display: "inline-block", opacity: Math.min(1, ia * 1.6), transform: `translateY(${(1 - ia) * 40 * u}px)` }}>
           <span
             style={{
@@ -735,7 +737,7 @@ const Cierre: React.FC<{ handle: string }> = ({ handle }) => {
               transformOrigin: "0% 50%",
             }}
           />
-          <span style={{ position: "relative" }}>IA</span>
+          <span style={{ position: "relative" }}>{NOMBRE.final}</span>
         </span>
       </div>
       <div style={{ marginTop: 36 * u, fontFamily: marca.fuenteTexto, fontWeight: 500, fontSize: 54 * u, color: TINTA, opacity: Math.min(1, usuario * 1.8) * 0.72, transform: `translateY(${(1 - usuario) * 18 * u}px)` }}>
@@ -866,7 +868,7 @@ const PizarraConCamaras: React.FC<{ props: PropsPizarra }> = ({ props }) => {
 
 export const pizarra = definir({
   id: "Plantilla-Pizarra",
-  fuente: "pedido de El Máster IA (2026-12-17): clase en vivo explicada en pizarra blanca con marcador; kit de anotación (kb/17)",
+  fuente: "clases en vivo del estudio: clase en vivo explicada en pizarra blanca con marcador; kit de anotación (kb/17)",
   resumen:
     "Clip vertical de una clase: pizarra blanca donde se dibuja a mano lo que se dice, sincronizado a la palabra, con la cara en un círculo, subtítulos en tinta y cierre de marca.",
   cuando:

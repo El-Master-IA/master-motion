@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Voz TEMPORAL para la animática: lee el guion con el TTS que ya trae el contenedor speaches de servidor-casa
+# Voz TEMPORAL para la animática: lee el guion con el TTS que ya trae el contenedor speaches de la máquina con GPU
 # (Kokoro-82M, Apache-2.0). Sirve para medir el ritmo antes de que exista la locución real; no es la voz de
 # entrega (esa la graba la persona o sale de ElevenLabs con su voz, y se vuelve a transcribir).
 #
 #   scripts/voz/temporal.sh <guion.txt> --pieza <slug> [--voz em_alex] [--velocidad 1.0] [--out ruta.wav]
-#        [--host servidor-casa]
+#        [--host usuario@tu-servidor]
 #
 # Deja studio/public/voz/<slug>.wav. Sigue con: scripts/voz/transcribir.sh studio/public/voz/<slug>.wav --pieza <slug>
 # Voces en español de Kokoro: em_alex, em_santa (hombre) y ef_dora (mujer). El guion va sin marcas ni
@@ -12,7 +12,7 @@
 set -euo pipefail
 aqui=$(cd "$(dirname "$0")" && pwd)
 raiz=$(cd "$aqui/../.." && pwd)
-host="${VOZ_HOST:-}"
+host="${VOZ_HOST:-${MASTER_MOTION_HOST:-}}"
 url="${TTS_URL:-http://localhost:8000/v1/audio/speech}"
 modelo="${TTS_MODEL:-speaches-ai/Kokoro-82M-v1.0-ONNX}"
 guion="" pieza="" voz="em_alex" vel="1.0" out=""
@@ -28,7 +28,7 @@ while [ $# -gt 0 ]; do
     *) guion="$1"; shift ;;
   esac
 done
-[ -f "$guion" ] && [ -n "$pieza" ] || { echo "uso: temporal.sh <guion.txt> --pieza <slug> [--voz em_alex] [--velocidad 1.0] [--host servidor-casa]" >&2; exit 2; }
+[ -f "$guion" ] && [ -n "$pieza" ] || { echo "uso: temporal.sh <guion.txt> --pieza <slug> [--voz em_alex] [--velocidad 1.0] [--host usuario@tu-servidor]" >&2; exit 2; }
 pieza=${pieza//[^A-Za-z0-9._-]/-}
 out=${out:-$raiz/studio/public/voz/$pieza.wav}
 mkdir -p "$(dirname "$out")"

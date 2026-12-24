@@ -28,11 +28,11 @@ export const LIMITES = {
 };
 
 /** Licencias admitidas para material (D-036). Todo lo demás se descarta. */
-export const LICENCIAS = ["nota-ecn", "oficial", "pexels", "unsplash", "magnific-stock", "cc0", "cc-by", "permiso-escrito"] as const;
+export const LICENCIAS = ["nota-propia", "oficial", "pexels", "unsplash", "magnific-stock", "cc0", "cc-by", "permiso-escrito"] as const;
 /** D-036: no se usan capturas de artículos de otros medios; una captura solo puede ser propia, oficial o con permiso. */
-export const LICENCIAS_CAPTURA = ["nota-ecn", "oficial", "permiso-escrito"] as const;
+export const LICENCIAS_CAPTURA = ["nota-propia", "oficial", "permiso-escrito"] as const;
 /** Medios con su marca en `marca/medios/<id>.json`. La composición toma de ahí el nombre; un medio que no esté aquí no pasa el control. */
-export const MEDIOS_REGISTRADOS = ["ecn"] as const;
+export const MEDIOS_REGISTRADOS = ["medio-ejemplo"] as const;
 export const TIPOS_BLOQUE = ["apertura", "nota", "contexto", "resumen", "cierre"] as const;
 export const TIPOS_PLANO = ["broll_video", "foto_kenburns", "captura", "cifra", "grafico", "mapa", "frase", "rotulo"] as const;
 export const ESTILOS_ROTULO = ["nombre", "frase", "titulo_episodio", "cierre"] as const;

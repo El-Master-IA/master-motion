@@ -48,7 +48,7 @@ Explica por qué a casi todos les sale el mismo video «hecho por IA» (texto ce
 
 ## Recursos citados
 - Claude Code (claude.com/claude-code) — herramienta.
-- HyperFrames (hyperframes.dev; repo heygen-com/hyperframes) — **revisado** (repo en servidor-casa, commit `841e90f`).
+- HyperFrames (hyperframes.dev; repo heygen-com/hyperframes) — **revisado** (repo en la máquina con GPU, commit `841e90f`).
 - ElevenLabs (voz) y HeyGen (música y efectos) — herramientas, no aplica.
 - Primer prompt «preparar la carpeta» en el comentario fijado — **bloqueado** (los comentarios no se descargaron).
 - prosperitymomentum.org (diagnóstico de negocio) — no aplica.

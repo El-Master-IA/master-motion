@@ -1,11 +1,11 @@
 {
   "marca": {
-    "fondo": "#050705",
-    "texto": "#FFFFFF",
-    "acento": "#A3E635",
-    "acentoClaro": "#ECFCCB",
-    "acentoProfundo": "#3F6212",
-    "sombraCalida": "#0B1406",
+    "fondo": "#0E0F13",
+    "texto": "#F6F5F1",
+    "acento": "#FFB020",
+    "acentoClaro": "#FFF0D1",
+    "acentoProfundo": "#8A4B00",
+    "sombraCalida": "#15130E",
     "fuentes": {
       "titulo": "Space Grotesk",
       "cuerpo": "Inter",
@@ -54,7 +54,7 @@
     "hasta": 1
   },
   "rotulo": {
-    "nombre": "Alexander Cast",
+    "nombre": "Tu nombre",
     "detalle": "EVENTO · CIUDAD",
     "desde": 1.2,
     "hasta": 3
@@ -82,8 +82,8 @@
     "antetitulo": "COMENTA",
     "titular": "¿De qué es tu negocio?",
     "cuerpo": "Te dejo el paso a paso.",
-    "cuenta": "@elmaster.ia",
-    "bambu": ""
+    "cuenta": "@tumarca",
+    "personaje": ""
   },
   "duracionS": 8
 }

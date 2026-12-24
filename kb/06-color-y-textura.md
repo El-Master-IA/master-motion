@@ -99,12 +99,12 @@ Grano, rejillas de puntos y patrones finos se validan sobre el MP4 final en H.26
 
 ## Un solo estilo entre los assets generados de una pieza (2026-11-10)
 
-Medido en la prueba de `scripts/assets/` (tres objetos con Z-Image Turbo en servidor-casa, `studio/public/assets/prueba-f3/`):
+Medido en la prueba de `scripts/assets/` (tres objetos con Z-Image Turbo en la máquina con GPU, `studio/public/assets/prueba-f3/`):
 
 1. **Una style card, un `style.json`.** El párrafo de estilo (técnica, material, luz, lo que no lleva) va idéntico en todos los assets; por asset solo cambia la descripción del objeto. Cambiar una palabra del estilo a mitad de pieza obliga a regenerar todo.
 2. **Un solo modelo y los mismos ajustes** (pasos, cfg, tamaño) para todo el juego. Mezclar modelos se nota más que mezclar semillas: la referencia de imagen con otro modelo dio un objeto más oscuro y granulado que sus hermanos.
 3. **El negativo tiene que estar activo.** Con cfg 1 (el ajuste de fábrica de los modelos turbo) el negativo se ignora: salieron cifras en la esfera de un reloj y una semilla se fue a fotorrealista. Con cfg 2 no pasó ninguna de las dos cosas; con cfg 3 aparecen marcos y sobresaturación.
-4. **Paleta por nombre en el prompt y por hex después.** El modelo entiende "lime green", no `#A3E635`: el lima salió pastel. El hex se impone al final: `vectorizar.py --paleta` en SVG, o corrección de color sobre el PNG.
+4. **Paleta por nombre en el prompt y por hex después.** El modelo entiende "lime green", no `#FFB020`: el acento salió pastel. El hex se impone al final: `vectorizar.py --paleta` en SVG, o corrección de color sobre el PNG.
 5. **La luz se declara una vez** ("soft diffuse light from the top left") y coincide con el ángulo de `sombra` de `CutoutObject`. Dos objetos con el brillo en lados opuestos delatan el collage (kb/10).
 6. **Semilla fija por asset, guardada en `manifest.json`.** Corregir un objeto es cambiar su descripción o su semilla, nunca el estilo.
 7. **Se juzga en hoja de contactos** (`hoja.py`), todos juntos sobre el mismo papel, no uno por uno. Lo que más se sale del grupo se regenera con otra semilla. Señales a mirar: cuánta pincelada tiene cada uno, si alguno trae un color fuera de paleta, si el contorno es igual de limpio.

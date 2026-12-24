@@ -61,7 +61,7 @@ const MAX_ADITIVO = 12;
  * varias veces dentro del intervalo del obturador y las promedia: lo que se mueve rápido se barre
  * y lo quieto queda nítido. Va alrededor de lo que se mueve (el `<Mundo>`, una capa rápida), no
  * de toda la pieza: multiplica el costo del render por el número de muestras, así que el render
- * final corre en servidor-casa.
+ * final corre en la máquina con GPU.
  *
  * Importante: lo animado tiene que calcularse DENTRO del blur (un componente hijo que llame a
  * `useCurrentFrame()`). Si los valores se calculan afuera y se pasan por props, todas las muestras

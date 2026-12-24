@@ -74,12 +74,12 @@ for o in (cuerpo, pantalla):
 # De pie: X 90° deja la pantalla mirando a −Y (hacia la cámara) y el lado largo vertical (+Z); leve inclinación.
 raiz.rotation_euler = (math.radians(84), math.radians(-4), math.radians(-12))
 
-# Luces: llave grande y suave arriba a la izquierda, filo lima fino atrás a la derecha, relleno bajo.
+# Luces: llave grande y suave arriba a la izquierda, filo de acento fino atrás a la derecha, relleno bajo.
 centro = bpy.data.objects.new("centro", None)
 sc.collection.objects.link(centro)
 for nombre, loc, e, color, tam in (
     ("llave", (-2.6, -2.4, 2.6), 650, "#F4F1EA", (2.5, 2.5)),
-    ("filo", (2.1, 1.6, 0.9), 520, "#A3E635", (0.15, 3.0)),
+    ("filo", (2.1, 1.6, 0.9), 520, "#FFB020", (0.15, 3.0)),
     ("filo2", (-2.2, 1.4, -0.4), 160, "#C9D1C0", (0.15, 2.5)),
     ("relleno", (0.6, -3.0, -1.2), 90, "#C9D1C0", (3, 1)),
 ):

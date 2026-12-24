@@ -1,6 +1,6 @@
 # MasterMotion-Catálogo · explainer de la herramienta
 
-> Pedido de Alexander (2026-11-08): "un video usando todos [los presets] y explicando la herramienta".
+> Pedido (2026-11-08): "un video usando todos [los presets] y explicando la herramienta".
 > Hecho de noche sin puertas de aprobación en vivo: brief, storyboard y build van juntos y quedan para revisión.
 
 ## 1. Qué comunica
@@ -10,7 +10,7 @@ técnica concreta, y nada sale sin control. Tipo: explainer / catálogo, 16:9 (Y
 ## 2. Elementos y datos
 - Cifra única: cantidad de presets que aparecen (`PRESETS_EN_VIDEO`, se calcula del código, no se teclea).
 - Material real: salida real de `verify` (styleframe Trabajo), grabación real de la demo en el teléfono 3D,
-  renders de Blender y datamosh hechos en servidor-casa.
+  renders de Blender y datamosh hechos en la máquina con GPU.
 - Los datos de las escenas de muestra (BarRace, UnitGrid, MapTrace) son **ilustrativos** del preset, no estadísticas.
 
 ## 3. Movimiento por viñetas
@@ -35,7 +35,7 @@ cambio de estado por compás.
   "Datos · Un dato por plano, con escala real." / "Texturas · Estilos de impresión, papel y película." /
   "Forma y 3D · Morph, cámara y Blender en el servidor." / "Transiciones · Pocas por pieza, cada una con motivo."
 - Control: "Nada sale sin verify en verde." / "Tipos, linter anti-look-IA y auditoría de cada cuadro."
-- Cierre: "Master Motion" / "Motion con criterio" / "Remotion · Blender · ffmpeg · El Master IA"
+- Cierre: "Master Motion" / "Motion con criterio" / "Remotion · Blender · ffmpeg"
 
 ## Música
-ACE-Step 1.5 en servidor-casa, instrumental a 120 BPM (compás = 60 f), duración = la de la pieza.
+ACE-Step 1.5 en la máquina con GPU, instrumental a 120 BPM (compás = 60 f), duración = la de la pieza.

@@ -60,7 +60,7 @@ Todo deducido de los cuadros.
 
 ## Qué adopta Master Motion
 **Cómo replicarlo con Blender + Remotion**
-- **Blender (en servidor-casa, GPU):**
+- **Blender (en la máquina con GPU, GPU):**
   - Escena de estudio con un **ciclorama** (plano curvo) gris claro, una luz de área grande arriba-frente (softbox), un relleno de rebote, AgX con poco contraste y sombras de contacto.
   - Materiales: (a) productos PBR; (b) **tela tejida** con textura de punto como normal/displacement, o geometry nodes de punto sobre la esfera, con Sheen alto; (c) **burbuja** con Principled BSDF Transmission 1, IOR ~1.0–1.1 y **Thin Film** (Blender ≥ 4.2) para la iridiscencia; (d) nada de vidrio de UI en Blender.
   - Cámara con DOF real (f/2–2.8) y motion blur. Se renderiza en capas RGBA (producto, esferas del primer plano, fondo) para componer en Remotion. Se exporta la cámara a JSON para sincronizar la UI.

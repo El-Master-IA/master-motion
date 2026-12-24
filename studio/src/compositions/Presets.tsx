@@ -207,7 +207,7 @@ const scenes: Record<string, React.FC> = {
   LowerThird: () => (
     <Stage>
       <div style={{ marginTop: "auto" }}>
-        <LowerThird name="Alexander Cast" role="Fundador · El Master IA" delay={6} exitAt={72} />
+        <LowerThird name="Tu nombre" role={`Fundador · ${marca.nombre}`} delay={6} exitAt={72} />
       </div>
     </Stage>
   ),
@@ -343,7 +343,7 @@ const scenes: Record<string, React.FC> = {
     const { u } = useEscala();
     return (
       <Stage>
-        <div style={{ fontFamily: marca.fuenteMono, fontSize: 30 * u, color: marca.colores.suave, marginBottom: 28 * u }}>render · servidor-casa</div>
+        <div style={{ fontFamily: marca.fuenteMono, fontSize: 30 * u, color: marca.colores.suave, marginBottom: 28 * u }}>render · Blender</div>
         <ScrambleResolve text="CÓDIGO, NO PLANTILLA" delay={4} />
       </Stage>
     );
@@ -563,7 +563,7 @@ const scenes: Record<string, React.FC> = {
       <Look />
     </AbsoluteFill>
   ),
-  // Renders de servidor-casa (blender/estilo/*.py y scripts/datamosh.py), compuestos en Remotion.
+  // Renders de la máquina con GPU (blender/estilo/*.py y scripts/datamosh.py), compuestos en Remotion.
   DeviceOrbit: () => {
     const { u } = useEscala();
     return (

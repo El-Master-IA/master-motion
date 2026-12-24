@@ -4,7 +4,7 @@ argument-hint: "[qué quieres: idea, formato, referencias]"
 ---
 
 **Localiza el estudio primero.** Todo corre dentro del repo, no en la carpeta de la sesión: usa la primera que exista
-entre `$MASTER_MOTION_HOME`, `~/estudio-motion` y `/srv/data/repos/master-motion` (la que tiene `scripts/verify.mjs`) y
+entre `$MASTER_MOTION_HOME`, `~/estudio-motion` y la carpeta actual (la que tiene `scripts/verify.mjs`) y
 corre cada comando con `cd` a esa carpeta. Si no hay ninguna, dilo y da el comando para clonarla.
 
 Usa la skill `master-motion` para este pedido: $ARGUMENTS

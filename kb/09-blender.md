@@ -1,15 +1,15 @@
 # 09 · Blender (bpy headless, geometry nodes, cámaras, render con alfa)
 
-> Blender corre en **servidor-casa** (RTX 4060 Ti, OptiX). El PC solo prepara la escena/script y recibe los frames. Salida típica: secuencia PNG RGBA o video con alfa para componer en Remotion/HyperFrames.
+> Blender corre en **la máquina con GPU** (RTX 4060 Ti, OptiX). El PC solo prepara la escena/script y recibe los frames. Salida típica: secuencia PNG RGBA o video con alfa para componer en Remotion/HyperFrames.
 
 ## 1. Ejecución headless
 
 ```bash
 # Render de animación completa con un script de setup
-blender -b escena.blend -P setup.py -- --out /srv/data/renders/job01 --fps 30 --samples 128
+blender -b escena.blend -P setup.py -- --out ~/estudio-motion-datos/renders/job01 --fps 30 --samples 128
 
 # Solo un rango de frames (paralelizar en trozos)
-blender -b escena.blend -E CYCLES -o /srv/data/renders/job01/f_#### -F PNG -s 1 -e 90 -a
+blender -b escena.blend -E CYCLES -o ~/estudio-motion-datos/renders/job01/f_#### -F PNG -s 1 -e 90 -a
 
 # Escena 100 % generada por script (sin .blend)
 blender -b --factory-startup -P generar.py -- --config job.json

@@ -1,6 +1,6 @@
 import type { Formato } from "../lib/formatos";
 import { AGENTE_IA_DURACION, AgenteIA } from "./AgenteIA";
-import { EstiloCierre, EstiloEstudio, EstiloTrabajo, ESTILO_DURACION } from "./Estilo";
+import { EstiloEstudio, EstiloTrabajo, ESTILO_DURACION } from "./Estilo";
 import { Catalogo, CATALOGO_DURACION } from "./Catalogo";
 import { MasterMotion, MASTER_MOTION_DURACION } from "./MasterMotion";
 import { demosNoticiero, NOTICIERO_DURACION, NoticieroYouTube } from "./noticiero";
@@ -21,7 +21,6 @@ export const composiciones: Pieza[] = [
   // Styleframes de la v2 (storyboards/MasterMotion-estilo.md).
   { id: "Estilo-Trabajo", componente: EstiloTrabajo, duracion: ESTILO_DURACION, formatos: ["vertical", "horizontal"] },
   { id: "Estilo-Estudio", componente: EstiloEstudio, duracion: ESTILO_DURACION, formatos: ["vertical", "horizontal"] },
-  { id: "Estilo-Cierre", componente: EstiloCierre, duracion: ESTILO_DURACION, formatos: ["vertical", "horizontal"] },
   // Demo v0.1.0 (storyboards/MasterMotion.md).
   { id: "MasterMotion", componente: MasterMotion, duracion: MASTER_MOTION_DURACION, formatos: ["vertical", "horizontal"] },
   // Explainer de la herramienta con todos los presets (storyboards/MasterMotion-Catalogo.md).

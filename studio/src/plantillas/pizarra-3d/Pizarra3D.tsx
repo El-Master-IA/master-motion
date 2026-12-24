@@ -4,6 +4,7 @@ import { Anotaciones, Trazo } from "../../components/anotacion";
 import { useEscala } from "../../lib/escala";
 import { arrive, leave, mix, readingHold, tween } from "../../lib/motion";
 import { trackObj } from "../../lib/timeline";
+import { LogoMarca, NOMBRE, tamNombre } from "../../marca/Firma";
 import { marca } from "../../marca/marca";
 import { definir, resolverMedia } from "../base";
 import { Escena3D } from "./Escena3D";
@@ -135,7 +136,7 @@ const paginar = (palabras: Palabra[]) => {
   return paginas;
 };
 
-/** Subtítulos karaoke: tinta sobre papel; la palabra que suena lleva el resaltador lima detrás. */
+/** Subtítulos karaoke: tinta sobre papel; la palabra que suena lleva el resaltador de acento detrás. */
 const Subtitulos: React.FC<{ palabras: Palabra[] }> = ({ palabras }) => {
   const frame = useCurrentFrame();
   const { u } = useEscala();
@@ -197,8 +198,9 @@ const Cierre: React.FC<{ handle: string }> = ({ handle }) => {
   const usuario = arrive(frame, 12, 12);
   return (
     <AbsoluteFill style={{ justifyContent: "center", padding: `0 ${72 * u}px` }}>
-      <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 132 * u, letterSpacing: "-0.025em", lineHeight: 1, whiteSpace: "nowrap", color: TINTA }}>
-        <span style={{ display: "inline-block", opacity: Math.min(1, nombre * 1.6), transform: `translateY(${(1 - nombre) * 40 * u}px)` }}>El Máster</span>{" "}
+      <LogoMarca sobreClaro alto={120 * u} margen={40 * u} />
+      <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: tamNombre(132) * u, letterSpacing: "-0.025em", lineHeight: 1, whiteSpace: "nowrap", color: TINTA }}>
+        <span style={{ display: "inline-block", opacity: Math.min(1, nombre * 1.6), transform: `translateY(${(1 - nombre) * 40 * u}px)` }}>{NOMBRE.inicio}</span>{NOMBRE.inicio ? " " : ""}
         <span style={{ position: "relative", display: "inline-block", opacity: Math.min(1, ia * 1.6), transform: `translateY(${(1 - ia) * 40 * u}px)` }}>
           <span
             style={{
@@ -213,7 +215,7 @@ const Cierre: React.FC<{ handle: string }> = ({ handle }) => {
               transformOrigin: "0% 50%",
             }}
           />
-          <span style={{ position: "relative" }}>IA</span>
+          <span style={{ position: "relative" }}>{NOMBRE.final}</span>
         </span>
       </div>
       <div style={{ marginTop: 36 * u, fontFamily: marca.fuenteTexto, fontWeight: 500, fontSize: 54 * u, color: TINTA, opacity: Math.min(1, usuario * 1.8) * 0.72, transform: `translateY(${(1 - usuario) * 18 * u}px)` }}>
@@ -323,7 +325,7 @@ export const Pizarra3D: React.FC<PropsPizarra3D> = (crudas) => {
 
 export const pizarra3d = definir({
   id: "Plantilla-Pizarra3D",
-  fuente: "pedido de El Máster IA (2026-12-17): pizarra explicativa en 3D, con cambios, pantalla dividida y las herramientas del estudio",
+  fuente: "clases en vivo del estudio: pizarra explicativa en 3D, con cambios, pantalla dividida y las herramientas del estudio",
   resumen:
     "Clip vertical de una clase explicado en una maqueta 3D de papel: piezas que se construyen y se destruyen, cámara que orbita y sube a cenital, pantalla dividida, rótulos a mano anclados al mundo, karaoke, cara en círculo y cierre de marca.",
   cuando:

@@ -4,7 +4,7 @@
     python3 scripts/critica/medir_pieza.py <render.mp4> [--genre explainer] [--nombre pieza]
             [--out carpeta] [--referente carpeta-o-medicion.json] [--flujo auto|lk|farneback] [--estricto]
 
-Normalmente se llama con medir-pieza.sh (que también sabe correrlo en servidor-casa). Deja en la carpeta
+Normalmente se llama con medir-pieza.sh (que también sabe correrlo en la máquina con GPU). Deja en la carpeta
 de salida (por defecto studio/out/critica/<pieza>/):
 
   medicion.json        todo lo medido (abajo) + lo que ya mide scripts/referentes/medir.py (cortes, ritmo,
@@ -27,12 +27,12 @@ Qué detecta (ids de kb/10 §6; todo es estimación por flujo óptico: si la tir
   L-01   contenido que llega y se va antes del hold de lectura (readingHold de studio/src/lib/motion.ts)
   AI-44  hold final de menos de 1,5 s (info)
 
-Dependencias: ffmpeg, NumPy y SciPy (ya están en servidor-casa). Opcionales, NO instaladas al 2026-11-10 y
-pendientes del OK de Alexander antes de instalarlas (anotar en CREDITOS.md si se aprueban):
+Dependencias: ffmpeg, NumPy y SciPy (ya están en la máquina con GPU). Opcionales, NO instaladas al 2026-11-10 y
+pendientes del visto bueno antes de instalarlas (anotar en CREDITOS.md si se aprueban):
   - opencv-python-headless (Apache-2.0): activa Farnebäck con --flujo farneback; probado en el PC con
     OpenCV 5.0, da los mismos hallazgos que el motor propio en prueba-sintetica.py.
-Con `tesseract` en el PATH (tesseract-ocr + tesseract-ocr-spa, Apache-2.0; instalado en servidor-casa el
-2026-11-10 con el OK de Alexander) L-01 cuenta las palabras nuevas de cada llegada, por zona, y pasa a
+Con `tesseract` en el PATH (tesseract-ocr + tesseract-ocr-spa, Apache-2.0; instalado en la máquina con GPU el
+2026-11-10) L-01 cuenta las palabras nuevas de cada llegada, por zona, y pasa a
 warning. Sin él, L-01 es info y las palabras las cuenta el crítico en estados/. El OCR falla con texto
 muy pequeño o a medio revelar: el crítico confirma en el still.
 

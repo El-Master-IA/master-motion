@@ -114,7 +114,7 @@ Reglas: sin repetir el mismo archivo de SFX > 3 veces seguidas (variar pitch ±2
 
 ## 7. Herramientas del estudio para la sincronía (2026-11-07)
 
-- **Transcripción:** Whisper en servidor-casa (speaches, large-v3-turbo). Recortar el silencio final o usar VAD antes de transcribir: Whisper alucina frases en bucle sobre el silencio (fichas `bQ_8Eu-hWCs`, `7O2_OV4tLj4`).
+- **Transcripción:** Whisper en la máquina con GPU (speaches, large-v3-turbo). Recortar el silencio final o usar VAD antes de transcribir: Whisper alucina frases en bucle sobre el silencio (fichas `bQ_8Eu-hWCs`, `7O2_OV4tLj4`).
 - **Cues por palabra:** `cue(words, "palabra", n)` de `studio/src/lib/cues.ts` devuelve el cuadro exacto; ninguna composición usa segundos tecleados.
 - **Sonido por roles:** `sfx(frame, rol, cuadro, {keep})` marca cada gesto; `motion-audit` aplica la contención (≤ 1 riser, ≤ 2 whoosh largos, ~10 gestos por 10 s, nada chico pegado a un hit) y escribe `sfx-cues.json`. Tabla de roles y plan con earshot en `kb/12` §5.
 - **Música al final:** se prueban 3 opciones sin tocar la imagen.
@@ -130,19 +130,19 @@ momento del pico, ataque, brillo, nota, pico en dBFS y licencia.
 - **Paleta por pieza** (`studio/src/marca/sonido.json`): un sonido por rol y su nivel en dB. Un solo kit por pieza; no
   se mezclan librerías dentro de una pieza.
 - En la composición: `sfx(frame, "hit", cuadro, { keep: true })`; con `id` se elige un sonido concreto de la DB.
-- **Cama de sonido:** `motion-audit` escribe `studio/out/audit/<comp>.sfx-cues.json` y, en servidor-casa,
+- **Cama de sonido:** `motion-audit` escribe `studio/out/audit/<comp>.sfx-cues.json` y, en la máquina con GPU,
   `scripts/sfx-db/cama.py <cues> -o cama.wav [--musica pista.flac]` coloca el **pico** de cada sonido en el cuadro del
   gesto, aplica los niveles de la paleta y baja la música 9 dB antes de cada hit. Con locución, `--voz <audio>` la
   mezcla encima (pico −3 dBFS) para que el master no la pierda. Después:
   `scripts/master.sh pieza.mp4 --audio cama.wav`.
-- Reconstruir la DB (servidor, venv de earshot): `python scripts/sfx-db/build.py /srv/data/master-motion-sfx/db`.
+- Reconstruir la DB (servidor, venv de earshot): `python scripts/sfx-db/build.py ~/estudio-motion-datos/sfx/db`.
 - Chequeo: `node scripts/sfx-db/check.mjs` (corre dentro de `verify`).
 
-**Música con ACE-Step 1.5** (MIT, uso comercial de lo generado permitido), instalada en servidor-casa en
-`/srv/data/ace-step/ACE-Step-1.5`, modelo DiT 2B turbo con el LM de 1,7B (recomendado para 16 GB de VRAM):
+**Música con ACE-Step 1.5** (MIT, uso comercial de lo generado permitido), instalada en la máquina con GPU en
+`~/ace-step/ACE-Step-1.5`, modelo DiT 2B turbo con el LM de 1,7B (recomendado para 16 GB de VRAM):
 
 ```bash
-/srv/data/ace-step/ACE-Step-1.5/.venv/bin/python scripts/musica/generar.py   --descripcion "minimal electronic, warm analog synths, confident, tight drums" --bpm 112 --duracion 22   --opciones 3 --licencia-pesos MIT --salida studio/out/musica/<pieza>
+~/ace-step/ACE-Step-1.5/.venv/bin/python scripts/musica/generar.py   --descripcion "minimal electronic, warm analog synths, confident, tight drums" --bpm 112 --duracion 22   --opciones 3 --licencia-pesos MIT --salida studio/out/musica/<pieza>
 ```
 
 Deja 3 opciones en FLAC con su tonalidad y semilla. Se elige una al final sin tocar la imagen. La descripción va en

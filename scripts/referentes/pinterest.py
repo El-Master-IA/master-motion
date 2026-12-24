@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Baja pins de búsquedas de Pinterest como referencias de motion (sin cuenta, con gallery-dl).
 
-    python3 scripts/referentes/pinterest.py [--n 150] [--base /srv/data/master-motion-refs/_pinterest] "motion design" "motion graphics"
+    python3 scripts/referentes/pinterest.py [--n 150] [--base ~/estudio-motion-datos/referentes/_pinterest] "motion design" "motion graphics"
 
-Corre en servidor-casa (usa `uvx gallery-dl`, ffmpeg y medir.py). Por pin deja en <base>/<id>/:
+Corre en la máquina con GPU (usa `uvx gallery-dl`, ffmpeg y medir.py). Por pin deja en <base>/<id>/:
   img.jpg            la imagen original (o la portada del video)
   <id>.mp4           el video, si el pin es de video (720p o el más chico disponible)
   hoja.jpg           mosaico de cuadros del video a 2 fps (para leerlo de un vistazo)
@@ -80,7 +80,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("queries", nargs="+")
     ap.add_argument("--n", type=int, default=150)
-    ap.add_argument("--base", default="/srv/data/master-motion-refs/_pinterest")
+    ap.add_argument("--base", default=os.path.expanduser("~/estudio-motion-datos/referentes/_pinterest"))
     a = ap.parse_args()
     os.makedirs(a.base, exist_ok=True)
     salida = os.path.join(a.base, "pins.json")

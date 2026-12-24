@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Máscaras de persona para el "texto detrás" (servidor-casa, GPU).
+"""Máscaras de persona para el "texto detrás" (la máquina con GPU, GPU).
 
   python3 scripts/matte-persona.py crudo.mp4 \
       -o studio/public/clientes/acme/matte [--props props.json | --ventanas 1.6-4.0,67.5-70.1] \

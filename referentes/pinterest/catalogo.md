@@ -1,7 +1,7 @@
 # Pinterest · catálogo de referencias de motion
 
-> 290 pins únicos de 6 búsquedas (2026-11-08), 267 aplicables. Bajados en servidor-casa con
-> `scripts/referentes/pinterest.py` (gallery-dl, sin cuenta); material en `/srv/data/master-motion-refs/_pinterest/`
+> 290 pins únicos de 6 búsquedas (2026-11-08), 267 aplicables. Bajados en la máquina con GPU con
+> `scripts/referentes/pinterest.py` (gallery-dl, sin cuenta); material en `~/estudio-motion-datos/referentes/_pinterest/`
 > y copia reducida en `referentes/_raw/pinterest/` (fuera de git). Datos completos: `catalogo.json`.
 
 Pins por búsqueda (un pin puede salir en varias): motion graphics 119, kinetic typography 115, motion design 102, motion graphics animation 101, motion design animation 90, motion design inspiration 88.

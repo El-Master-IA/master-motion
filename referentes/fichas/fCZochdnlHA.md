@@ -58,7 +58,7 @@ Deducción por cuadros, con el grado de certeza indicado.
 ## Qué adopta Master Motion
 Cómo replicarlo **mejor** con Blender + Remotion:
 
-1. **Script de Blender nuevo para lata/envase cilíndrico** → `skills/blender-product-3d/scripts/can_scene.py` (patrón de `skills/blender-phone-3d/scripts/phone_scene.py`), corre en servidor-casa:
+1. **Script de Blender nuevo para lata/envase cilíndrico** → `skills/blender-product-3d/scripts/can_scene.py` (patrón de `skills/blender-phone-3d/scripts/phone_scene.py`), corre en la máquina con GPU:
    - Lata paramétrica (radio, alto, bisel de tapa por perfil revolucionado) o modelo CC0; etiqueta como textura UV cilíndrica, **una PNG por sabor** pasada por `--config job.json`.
    - Material: Principled BSDF metálico (metallic 1, roughness 0.2–0.3) en tapa y fondo; etiqueta impresa sobre aluminio (metallic 0.6–0.8, coat 0.3).
    - **Condensación con Geometry Nodes** (Distribute Points on Faces + Instance on Points de esferas aplastadas, escala aleatoria, **semilla fija**, shader de agua con IOR 1.33), con densidad menor cerca de la tapa.

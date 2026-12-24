@@ -9,7 +9,7 @@
  *   --props     JSON con las props. Los campos que falten toman el valor por defecto de la plantilla.
  *   --formato   vertical | retrato | cuadrado | horizontal (por defecto, el primero que tenga la plantilla)
  *   --stills    saca 4 fotogramas de control y una hoja en studio/out/plantillas/<nombre>/
- *   --render    renderiza studio/out/<nombre>.mp4 (hazlo en servidor-casa)
+ *   --render    renderiza studio/out/<nombre>.mp4 (hazlo en la máquina con GPU)
  *
  * Sin --stills ni --render solo valida: las props se comprueban contra el esquema de la plantilla y, si algo
  * no cuadra, el error nombra el campo. Las props validadas quedan en studio/out/props/<nombre>.json.

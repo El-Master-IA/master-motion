@@ -8,14 +8,12 @@
   "resaltar": [
     "líneas"
   ],
-  "firma": "El Máster IA",
-  "handle": "@elmaster.ia",
+  "firma": "Tu Marca",
+  "handle": "@tumarca",
   "escena": {
     "desde": 0,
     "elementos": []
   },
-  "escala_personajes": 0.86,
-  "suelo_y": 720,
   "cuadro3d": 400,
   "piezas": [],
   "suelo3d": [],

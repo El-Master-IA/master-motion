@@ -15,7 +15,7 @@ import { SFX_NOTICIERO } from "./sonido-noticiero.ts";
  * opacidad: lleva desplazamiento, máscara o blur y cada elemento dura distinto), AI-08 (los planos largos llevan un empuje
  * lento, no quedan muertos), AI-11 (los arranques escalonan con duraciones y pausas distintas, sin metrónomo) y AI-13
  * (ningún texto se escribe letra a letra: salen con máscara).
- * Toda cifra, cita o gráfico muestra su fuente en pantalla (estilo-ecn.yaml › rotulos.fuente_visible_en_graficos).
+ * Toda cifra, cita o gráfico muestra su fuente en pantalla (guía del medio › rotulos.fuente_visible_en_graficos).
  * Se diseñan a 1920x1080; `useEscala` los adapta a cualquier lienzo.
  *
  * Ningún texto con caja se sale de ella: el tamaño de letra y el corte de líneas salen de `medida.ts` (`ajustarA`), con
@@ -781,10 +781,10 @@ export const CORTINA_F = 18;
  * fondo lo sigue de cerca. En el cuadro `CORTINA_F / 2` la pantalla queda tapada: ahí cae el corte de bloque y el pico del
  * whoosh. Curva snap: arranca y frena como un barrido de cámara.
  */
-export const CortinaMarca: React.FC<{ nombre: string }> = ({ nombre }) => {
+export const CortinaMarca: React.FC<{ nombre: string; corta?: boolean }> = ({ nombre, corta = false }) => {
   const frame = useCurrentFrame();
   const { u, ancho } = useEscala();
-  sonar(frame, "cortina", CORTINA_F / 2);
+  sonar(frame, corta ? "cortinaCorta" : "cortina", CORTINA_F / 2);
   const p = tween(frame, 0, CORTINA_F, "snap");
   const q = tween(frame, 2, CORTINA_F - 2, "snap");
   const W = ancho * 1.9;

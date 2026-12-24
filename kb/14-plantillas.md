@@ -6,12 +6,12 @@
 
 ## 0. Flujo
 
-1. **Medir** en servidor-casa: `scripts/referentes/procesar.sh urls.txt` baja el video (YouTube, Shorts, Instagram,
+1. **Medir** en la máquina con GPU: `scripts/referentes/procesar.sh urls.txt` baja el video (YouTube, Shorts, Instagram,
    TikTok; Instagram suele pedir `YTDLP_COOKIES=/ruta/cookies.txt`) y, si dura hasta 3 min, corre
    `scripts/referentes/medir.py`: `medicion.json` (cortes exactos, planos, ráfagas de movimiento con forma estimada,
    golpes de audio, % de cortes sobre golpe, bpm) y `tiras/corte_NN.jpg` (±0,5 s a fps completo por corte).
 2. **Analizar** con `agents/analista-referencias.md` en modo `receta`: beats mapeados a presets del estudio y la
-   lista de props de la plantilla. La receta pasa por Alexander antes de construir.
+   lista de props de la plantilla. La receta pasa por la persona antes de construir.
 3. **Construir**: copiar `studio/src/plantillas/molde/` a `plantillas/<id>/`, ajustarla a la receta y registrarla en
    `plantillas/index.ts`. Si un beat pide `nuevo:<Preset>`, ese preset se hace aparte con su still y manifest
    (regla de `kb/13` §5).
@@ -22,7 +22,7 @@
 
 - En Remotion Studio: carpeta **Plantillas**, cada una en sus formatos (`<id>-vertical`, `-retrato`, `-cuadrado`).
   El panel de props edita textos, segundos por beat, media y colores; la duración se recalcula sola.
-- En render: `npx remotion render src/index.ts <id>-vertical out/x.mp4 --props=props.json` (en servidor-casa).
+- En render: `npx remotion render src/index.ts <id>-vertical out/x.mp4 --props=props.json` (en la máquina con GPU).
 - Media: ruta dentro de `studio/public/` o URL. Vacío deja un panel liso para maquetar sin material.
 - Colores vacíos = marca activa (`studio/src/marca/`). Para un cliente: `colores` en las props o su `marca.json`.
 
@@ -46,22 +46,19 @@
 | `Plantilla-AntesDespues` | Mostrar transformaciones: rediseños, ediciones de foto, estilos generados con IA o resultados de un servicio. | 9:16, 4:5 | El antes chico y el después grande en perspectiva, recorriendo varios resultados con cortina, rasgado o barrido. |
 | `Plantilla-ShowcaseDispositivo` | Mostrar una app o una web dentro del dispositivo: recorrido de pantallas o anuncio de app. | 9:16, 4:5, 1:1 | Pantallas que se suceden al golpe dentro de un teléfono o una laptop, con render 3D opcional. |
 | `Plantilla-TalkingHeadInsertos` | Editar una grabación tuya hablando a cámara, con su transcripción por palabras, sin montarla a mano. | 9:16 | Presentador a cámara con punch-in en los golpes, subtítulo con chip de acento, pill fija y capturas insertadas. |
-| `Plantilla-TalkingHeadAcento` | Editar un crudo tuyo hablando a cámara (con su transcripción por palabras) al estilo de los reels con acento serif: subtítulo de 1–4 palabras, texto detrás, stickers de herramientas y de Bambú, insertos y zooms, con el sonido puesto solo. | 9:16 | Alexander a cámara con subtítulo de acento serif lima, palabra gigante detrás de la persona, stickers troquelados, video que se encoge a teléfono con chat y zooms secos, con un efecto de sonido en cada evento. |
+| `Plantilla-TalkingHeadAcento` | Editar un crudo tuyo hablando a cámara (con su transcripción por palabras) al estilo de los reels con acento serif: subtítulo de 1–4 palabras, texto detrás, stickers de herramientas y de tu marca, insertos y zooms, con el sonido puesto solo. | 9:16 | Persona a cámara con subtítulo de acento serif, palabra gigante detrás de la persona, stickers troquelados, video que se encoge a teléfono con chat y zooms secos, con un efecto de sonido en cada evento. |
 | `Plantilla-SplitStack` | Una grabación a cámara que necesita datos, titulares o B-roll visibles todo el tiempo. | 9:16 | Pantalla partida: gráficos o B-roll arriba, presentador abajo y el subtítulo en la costura con palabras clave en color. |
 | `Plantilla-TutorialPasos` | Enseñar un proceso en pantalla a partir de una grabación de pantalla y una locución. | 9:16, 16:9 | Tutorial por pasos: tarjeta PASO N entre secciones, screencast con zoom a la región y cursor, y resultado final. |
-| `Plantilla-GlosarioHibrido` | Las piezas de glosario de El Master IA (formato A): un término, su definición y un ejemplo. | 9:16 | Glosario de un término con Alexander a cámara y tomas de Bambú, sobre la marca del Máster IA. |
-| `NotaVertical` | Videos noticiosos verticales de los medios (EcomNoticias y demás) que se arman desde un storyboard con scripts/render-brief.mjs. | 9:16 | Nota noticiosa vertical de un medio: titular, escenas con cifras y locución, sobre la marca del medio. |
+| `NotaVertical` | Videos noticiosos verticales de los medios (DiarioDemo y demás) que se arman desde un storyboard con scripts/render-brief.mjs. | 9:16 | Nota noticiosa vertical de un medio: titular, escenas con cifras y locución, sobre la marca del medio. |
 | `Plantilla-ClipClase` | Recortes de 30 a 90 s de una clase o transmisión con pantalla compartida, para Reels, TikTok, Shorts y LinkedIn. | 9:16 | Clip vertical de una clase en vivo: gancho arriba, pantalla reencuadrada con la cara en PiP, subtítulos por palabra y cierre de marca. |
 | `Plantilla-ClipClaseB` | Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase. | 9:16 | Clip de clase inmersivo: la pantalla llena el cuadro, cara en placa y subtítulos grandes en placa. |
 | `Plantilla-ClipClaseC` | Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase. | 9:16 | Clip de clase kinético: punch-in en las cifras, reencuadre cada 3 s y palabra activa gigante. |
 | `Plantilla-ClipClaseD` | Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase. | 9:16 | Clip de clase editorial: pantalla en tarjeta, cara con subtítulos al lado y rótulo de serie. |
 | `Plantilla-Pizarra` | Recortes de 20 a 90 s de una clase o charla donde la pantalla compartida no aporta y conviene explicar con diagramas, metáforas dibujadas, tachados y cifras. | 9:16 | Clip vertical de una clase: pizarra blanca donde se dibuja a mano lo que se dice, sincronizado a la palabra, con la cara en un círculo, subtítulos en tinta y cierre de marca. |
 | `Plantilla-Pizarra3D` | Recortes de 20 a 90 s de una clase donde la idea es física o espacial (construir, cambiar, comparar dos versiones, ordenar una estructura) y conviene verla armarse y romperse en 3D, sincronizada a la palabra. | 9:16 | Clip vertical de una clase explicado en una maqueta 3D de papel: piezas que se construyen y se destruyen, cámara que orbita y sube a cenital, pantalla dividida, rótulos a mano anclados al mundo, karaoke, cara en círculo y cierre de marca. |
-| `Plantilla-Personajes` | Recortes de 20 a 90 s de una clase que cuentan una historia o una metáfora con personas (cliente y proveedor, antes y después, error y arreglo) y conviene actuarla en vez de diagramarla. | 9:16 | Clip vertical de una clase actuado por dos personajes vectoriales articulados (Bambú y El Máster) con biblioteca de poses, utilería que se arma y se derrumba, cámara 2D con paneos y cortes, cara en círculo, subtítulos karaoke y cierre de marca. |
-| `Plantilla-Portada` | Siempre que se publique un reel de Pizarra, Personajes o Pizarra3D: se renderiza con `remotion still` y se sube como portada. | 9:16 | Portada fija 1080×1920 de un reel: titular grande con la palabra clave resaltada en lima, visual del formato (viñeta de Pizarra, Bambú y El Máster en pose, o la maqueta de Pizarra3D) y firma chica, todo dentro del recorte 3:4 del perfil. |
+| `Plantilla-Portada` | Siempre que se publique un reel de Pizarra o Pizarra3D: se renderiza con `remotion still` y se sube como portada. | 9:16 | Portada fija 1080×1920 de un reel: titular grande con la palabra clave resaltada en el color de acento, visual del formato (viñeta de Pizarra o la maqueta de Pizarra3D) y firma chica, todo dentro del recorte 3:4 del perfil. |
 | `Plantilla-Terminal` | Recortes de 20 a 90 s donde el profesor le dicta o le explica algo a Claude Code (prompts, flujos, divisiones en pasos) y conviene mostrar la conversación en vez de la pantalla compartida. | 9:16 | Clip vertical de una clase convertido en una sesión de terminal de marca: lo que se dice se teclea como prompt y Claude responde con pasos, checks, archivos y barras, con punch-in y pantalla partida en los golpes. |
 | `Plantilla-RecapEvento` | Resumir un evento, charla o lanzamiento en 9:16 a partir de clips propios y una voz en off ya grabada. | 9:16 | Recap vertical de un evento con voz en off: clips y fotos a pantalla completa, subtítulos por palabra, título, rótulo, claves en placa y cierre de marca. |
-| `Plantilla-PresentacionBambu` | Presentar una mascota o personaje de marca en Instagram con tomas con alfa (o imágenes fijas de plan B). | 9:16 | Reel vertical donde el panda Bambú se presenta: caja héroe con sus tomas, planos de texto entre tomas, cuenta y cierre. |
 <!-- /catalogo:plantillas -->
 
 El detalle de cada plantilla (campos, ejemplo de props y miniatura) está en `catalogo/CATALOGO.md` y en

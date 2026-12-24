@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Master de entrega (kb/07 §4, kb/12 §3 paso 8). Correr en servidor-casa.
+# Master de entrega (kb/07 §4, kb/12 §3 paso 8). Correr en la máquina con GPU.
 #
 #   scripts/master.sh entrada.mp4 [salida.mp4] [--audio original.wav]
 #

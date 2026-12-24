@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Sonido y entrega de MasterMotion-Catálogo (correr en servidor-casa, desde la raíz de un clon del repo).
+# Sonido y entrega de MasterMotion-Catálogo (correr en la máquina con GPU, desde la raíz de un clon del repo).
 #
 #   scripts/catalogo-audio.sh <musica.flac> [video.mp4]
 #
 # <musica.flac>: la opción elegida de ACE-Step (la noche del 2026-11-08 quedaron en
-#                /srv/data/tmp/mm-p3/out/musica/opcion-1.flac y opcion-2.flac, 120 BPM, 136 s).
+#                studio/out/musica/opcion-1.flac y opcion-2.flac, 120 BPM, 136 s).
 # [video.mp4]:   render mudo de la pieza; si no se pasa, se renderiza aquí (GPU del servidor no aplica:
 #                Remotion usa CPU, ~15–25 min en el servidor).
 #
@@ -16,7 +16,7 @@ set -euo pipefail
 musica="${1:?uso: catalogo-audio.sh <musica.flac> [video.mp4]}"
 video="${2:-}"
 comp="MasterMotion-Catalogo-horizontal"
-py="${PY:-/srv/data/ace-step/ACE-Step-1.5/.venv/bin/python}"  # cama.py solo necesita numpy + soundfile
+py="${PY:-$HOME/ace-step/ACE-Step-1.5/.venv/bin/python}"  # cama.py solo necesita numpy + soundfile
 out=studio/out/catalogo
 mkdir -p "$out" studio/public/musica
 

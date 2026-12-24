@@ -12,7 +12,7 @@ Cómo funciona (implementación propia, sin código de terceros):
 3. --bloom N repite N veces el primer P de B: el "derretido" se estira antes de que la imagen se recomponga.
 4. Se decodifica y se recodifica a H.264 (lo que corre en cualquier lado).
 
-Regla de uso (kb/13 §1, estilo 12): datamosh solo en UNA transición por pieza. Correr en servidor-casa.
+Regla de uso (kb/13 §1, estilo 12): datamosh solo en UNA transición por pieza. Correr en la máquina con GPU.
 """
 import argparse
 import subprocess

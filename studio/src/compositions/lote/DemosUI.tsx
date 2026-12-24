@@ -133,7 +133,7 @@ const EscenaCursor: React.FC = () => {
             { x: 640, y: 722, at: 72, clic: true, etiqueta: "Exportar", arco: -0.2 },
             { x: 1060, y: 700, at: 100 },
           ]}
-          etiqueta="Alexander"
+          etiqueta="Tú"
           salida={112}
         />
       </CameraRig>

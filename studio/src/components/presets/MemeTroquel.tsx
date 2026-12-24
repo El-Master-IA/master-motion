@@ -32,7 +32,7 @@ const url = (s: string) => (/^https?:\/\//.test(s) ? s : staticFile(s.replace(/^
 
 /**
  * Meme en recuadro con troquel: el GIF/mp4 de la biblioteca de memes dentro de una tarjeta de esquinas redondeadas con
- * el mismo borde lima irregular, sombra y giro leve del `StickerTroquel`, y la misma entrada con pop.
+ * el mismo borde de acento irregular, sombra y giro leve del `StickerTroquel`, y la misma entrada con pop.
  *
  * Técnica: igual que `StickerTroquel` (filtro SVG sobre el alfa: dilatación + desplazamiento de ruido + relleno), pero el
  * contenido es un `OffthreadVideo` silenciado recortado en cuadrado (`object-fit: cover`). Si el archivo dura menos que la

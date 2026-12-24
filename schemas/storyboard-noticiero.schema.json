@@ -111,7 +111,7 @@
               "licencia": {
                 "type": "string",
                 "enum": [
-                  "nota-ecn",
+                  "nota-propia",
                   "oficial",
                   "pexels",
                   "unsplash",

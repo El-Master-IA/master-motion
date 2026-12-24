@@ -65,7 +65,7 @@ decorativas, mascotas con rebote exagerado.
    master a −14 LUFS y pico −1 dBTP; el audio de metraje original se remezcla sin tocar su ganancia (16).
 9. **Notas de revisión cuantificadas** (9, 3, 13): `[m:ss] qué está mal → qué propongo`, en números
    ("15 % más apretado", "texto 25 % más grande"), con qué se conserva y por qué.
-10. **Entrega** solo con aprobación; render final una vez, en servidor-casa.
+10. **Entrega** solo con aprobación; render final una vez, en la máquina con GPU.
 
 ## 4. Reglas nuevas para la KB (aplicar en la próxima ola)
 
@@ -87,13 +87,13 @@ decorativas, mascotas con rebote exagerado.
 
 Es la pieza que más le falta al estudio: Claude no oye. earshot trae 252 SFX hechos en código (sin licencias),
 kits de mezcla medidos sobre películas de lanzamiento profesionales y una crítica automática del sonido final.
-Plan en servidor-casa, con versión fijada a un commit (está en alfa):
+Plan en la máquina con GPU, con versión fijada a un commit (está en alfa):
 
 1. **Fase A (ligera):** las composiciones exportan un `sfx-cues.json` (`{rol, t, gain, pan, keep}`); un script
    propio arma la cama de sonido con las reglas de contención (un sonido por gesto, ≤ 1 riser y ≤ 2 whoosh largos
    por pieza, ~10 gestos por 10 s, nada pequeño a < 0,25 s de un golpe, la música baja 6–12 dB antes del golpe).
 2. **Fase B (escuchar):** crítica y línea de tiempo de audio tras cada render final, con un perfil propio hecho
-   con las mejores piezas de Alexander en lugar de los films de lanzamiento.
+   con tus mejores piezas en lugar de los films de lanzamiento.
 3. **Fase C (héroes):** sonidos grabados con licencia (ElevenLabs SFX) para stings, golpes y ambientes.
 
 ## 6. Backlog priorizado

@@ -1,6 +1,6 @@
 ---
 name: tutorial-series
-description: Fábrica de series de tutoriales en video (16:9, computador) para un software con muchos módulos, como Effi ERP. Lleva cada video del catálogo de guion.json a MP4 terminado: grabación guiada por los pasos del guion (app-flow-recorder), una sola toma de voz, subtítulos palabra a palabra, rótulos PASO N, EffiBot en loop y cierre AIDA con CTA. Úsala para "tutoriales de cada módulo", "videos de configuración y funcionamiento", "cápsulas por pantalla", "academia" o producir muchos videos con el mismo formato.
+description: Fábrica de series de tutoriales en video (16:9, computador) para un software con muchos módulos, como un ERP o un SaaS. Lleva cada video del catálogo de guion.json a MP4 terminado: grabación guiada por los pasos del guion (app-flow-recorder), una sola toma de voz, subtítulos palabra a palabra, rótulos PASO N, mascota en loop (opcional) y cierre AIDA con CTA. Úsala para "tutoriales de cada módulo", "videos de configuración y funcionamiento", "cápsulas por pantalla", "academia" o producir muchos videos con el mismo formato.
 ---
 
 # Serie de tutoriales (fábrica)
@@ -11,26 +11,28 @@ Para un video suelto o un reel usa `video-director`. Esta skill es para **decena
 
 | Archivo | Qué hace |
 |---|---|
-| `<serie>/catalogo.csv` | Lista maestra: id, nivel, módulo, pantalla, título, tipo, prioridad, estado. En Effi la genera `herramientas/gen_tutoriales.py` desde las fichas técnicas |
+| `<serie>/catalogo.csv` | Lista maestra: id, nivel, módulo, pantalla, título, tipo, prioridad, estado. Se puede generar desde las fichas técnicas del software |
 | `<serie>/_plantilla/guion.json` | Formato del guion: `aida` (atención, interés, acción), `pasos` (rótulo, narración, acciones para grabar, fuente, verificado), `palabras_clave`, `tts_reemplazos` |
 | `scripts/flows_tutoriales.mjs` | Convierte los pasos en recorridos de `app-flow-recorder`; deja `marks.json` (inicio de cada paso) y `fallos.json` |
 | `scripts/subs.py` | `tts`: texto para la voz. `sync`: transcribe la voz y escribe `timing.json` y `subs.ass` |
-| `scripts/montar_capsula.py` | Monta el MP4: intro con título, pasos ajustados a la voz, EffiBot (`talk`, `present`, `hop`), cierre con CTA, −14 LUFS |
+| `scripts/montar_capsula.py` | Monta el MP4: intro con título, pasos ajustados a la voz, mascota si existe (`talk`, `present`, `hop`), cierre con CTA, −14 LUFS |
 
-Necesita en `<out>` (tools/video): `loops/effibot-{talk,present,hop}.mov` (skill `blender-effibot-3d --clip`), `hf/out/reel-effi-outro.mp4` (skill `kinetic-type`) y `audio/music120.wav`.
+Necesita en `<out>` (tools/video): `hf/out/reel-outro.mp4` (cierre con tu logo, skill `kinetic-type`) y `audio/music120.wav`.
+Opcional: tu mascota con alfa en `loops/mascota-{talk,present,hop}.mov`. En el guion, `marca_mal_escrita` lista las formas en que
+la transcripción suele equivocar tu nombre, y `color_franja` el hex de la franja lateral.
 
 ## Cadena por video
 
 ```bash
 # 1. guion: agentes en paralelo, uno por módulo (leen README + ficha técnica) -> <serie>/<id>/guion.json
-# 2. grabar (una sesión de navegador; Alexander inicia sesión una vez)
+# 2. grabar (una sesión de navegador; tú inicias sesión una vez)
 SERIE=tools/video/tutoriales node <app-flow-recorder>/scripts/record.mjs <skill>/scripts/flows_tutoriales.mjs <id>,<id> --device laptop --manual-login
 bash <app-flow-recorder>/scripts/frames2mp4.sh tools/video/rec/laptop <id> <id>
-# 3. voz: texto con  python -I <skill>/scripts/subs.py tts <serie>/<id>  -> ElevenLabs (Renata) -> <serie>/<id>/vo/completo.wav
+# 3. voz: texto con  python -I <skill>/scripts/subs.py tts <serie>/<id>  -> ElevenLabs o la voz que uses -> <serie>/<id>/vo/completo.wav
 # 4. tiempos y textos
 python -I <skill>/scripts/subs.py sync <serie>/<id>
 # 5. montaje
-DESTINO_VIDEOS="D:/Usuario/Desktop/Video Effi/03-tutoriales" python -I <skill>/scripts/montar_capsula.py <serie>/<id>   # copia ahí solo si pasa el QA
+DESTINO_VIDEOS="$HOME/Videos/tutoriales" python -I <skill>/scripts/montar_capsula.py <serie>/<id>   # copia ahí solo si pasa el QA
 ```
 
 Revisar siempre `fallos.json` (acciones que no encontraron su elemento: se corrigen en el guion y se regraba) y `out/sheet.jpg`.

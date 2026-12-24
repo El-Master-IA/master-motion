@@ -123,7 +123,7 @@ Tiempos relativos al inicio del tramo. Enlace al tramo: https://www.youtube.com/
 - Ninguno.
 
 ### No se pudo medir
-- Desfase voz con whisper.json: el archivo está vacío. whisper.json vacío (Whisper no respondió: docker inactivo en servidor-casa). Tiempos de palabra tomados de los subtítulos automáticos de YouTube (json3, por palabra); contrastados con silencedetect: error ≤0.2 s dentro de frase, hasta 0.8 s en la primera palabra tras una pausa. Precisión del desfase: ±0.3 s.
+- Desfase voz con whisper.json: el archivo está vacío. whisper.json vacío (Whisper no respondió: docker inactivo en la máquina con GPU). Tiempos de palabra tomados de los subtítulos automáticos de YouTube (json3, por palabra); contrastados con silencedetect: error ≤0.2 s dentro de frase, hasta 0.8 s en la primera palabra tras una pausa. Precisión del desfase: ±0.3 s.
 - Trazado progresivo de la línea naranja: no existe en este tramo (aparece completa).
 - SFX por gesto: no aislados de la música.
 - Entrada exacta de HAWAII y de la ruta fantasma: ocurren durante el zoom, tiempos de tira (±0.08 s).
@@ -256,7 +256,7 @@ Tiempos relativos al inicio del tramo. Enlace al tramo: https://www.youtube.com/
 - Ninguno.
 
 ### No se pudo medir
-- Desfase voz con whisper.json: vacío. whisper.json vacío (Whisper no respondió: docker inactivo en servidor-casa). Tiempos de palabra tomados de los subtítulos automáticos de YouTube (json3, por palabra); contrastados con silencedetect: error ≤0.2 s dentro de frase, hasta 0.8 s en la primera palabra tras una pausa. Precisión del desfase: ±0.3 s.
+- Desfase voz con whisper.json: vacío. whisper.json vacío (Whisper no respondió: docker inactivo en la máquina con GPU). Tiempos de palabra tomados de los subtítulos automáticos de YouTube (json3, por palabra); contrastados con silencedetect: error ≤0.2 s dentro de frase, hasta 0.8 s en la primera palabra tras una pausa. Precisión del desfase: ±0.3 s.
 - SFX por gesto: no aislados.
 - Deriva %/s bajo la foto (52.9–56.1): el medidor da 7.4 px/f de pico y 41 px de recorrido; no se midió escala.
 - Picos px/f de 6 movimientos (6.8, 9.9, 17.28, 20.97, 24.58, 28.58 s): el medidor los fundió en un solo movimiento 6.05–29.24; se calcularon del radio y centro del globo por cuadro (ajuste de círculo, residuo 0.2 px a 640).
@@ -264,4 +264,4 @@ Tiempos relativos al inicio del tramo. Enlace al tramo: https://www.youtube.com/
 - Naturaleza del suavizado en el zoom de 13.45 s (motion blur real o mezcla de cuadros): no distinguible con un cuadro.
 
 ## Cómo se midió
-`scripts/referentes/procesar.sh` (descarga a 720p), `tramo.sh` (recorte, `medir.py` y `scripts/critica/medir_pieza.py`), `tira.sh` (tiras a fps completo) y `trazo.py` (curva de tinta por zona), en servidor-casa; agente `analista-referencias` sobre las tiras. Los valores con método "tira" se leyeron cuadro a cuadro; los demás salen de un medidor y se confirmaron en tira. Lo crudo está en `referentes/_raw/explainers-f0/` (fuera de git).
+`scripts/referentes/procesar.sh` (descarga a 720p), `tramo.sh` (recorte, `medir.py` y `scripts/critica/medir_pieza.py`), `tira.sh` (tiras a fps completo) y `trazo.py` (curva de tinta por zona), en la máquina con GPU; agente `analista-referencias` sobre las tiras. Los valores con método "tira" se leyeron cuadro a cuadro; los demás salen de un medidor y se confirmaron en tira. Lo crudo está en `referentes/_raw/explainers-f0/` (fuera de git).

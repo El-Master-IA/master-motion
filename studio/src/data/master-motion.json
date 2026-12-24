@@ -6,5 +6,5 @@
   "reglasAuditoria": 7,
   "blenderGpuSegPorCuadro": 3.1,
   "blenderCpuSegPorCuadro": 105,
-  "fuente": "Medido en el repo y en servidor-casa el 2026-11-07"
+  "fuente": "Medido en el repo y en la máquina con GPU el 2026-11-07"
 }

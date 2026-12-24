@@ -6,7 +6,7 @@
  *   node scripts/verify.mjs --fast     sin auditoría dinámica (la que renderiza)
  *   node scripts/verify.mjs --genre vsl --comp MiVsl-vertical
  *                                      además audita esa composición con la densidad de su género
- *   node scripts/verify.mjs --render studio/out/mi-pieza.mp4 [--genre explainer] [--host servidor-casa]
+ *   node scripts/verify.mjs --render studio/out/mi-pieza.mp4 [--genre explainer] [--host usuario@tu-servidor]
  *                                      además mide ese render con scripts/critica/medir-pieza.sh (flujo óptico);
  *                                      funciona también con --fast. Los hallazgos no tumban el verify: los
  *                                      confirma el agente critico-motion mirando las tiras (kb/10 §6.1).

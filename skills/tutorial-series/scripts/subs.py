@@ -61,7 +61,7 @@ class Palabra:
 items = list(partes())
 multi = [k for k in G.get("tts_reemplazos", {}) if " " in k]
 pantalla, habladas = [], []        # habladas: (token normalizado, índice de la palabra en pantalla)
-# En pantalla va la forma escrita aunque el guion traiga la hablada («effi punto com punto co»)
+# En pantalla va la forma escrita aunque el guion traiga la hablada («miapp punto com»)
 ESCRITA = {**{v: k for k, v in G.get("tts_reemplazos", {}).items()},
            "pos": "POS", "cufe": "CUFE", "dian": "DIAN", "pdf": "PDF", "iva": "IVA", "nit": "NIT", "sku": "SKU", "trm": "TRM"}
 
@@ -74,7 +74,7 @@ def escrita(texto):
 
 for nombre, texto in items:
     texto = escrita(texto)
-    for k in multi:                # «Effi AI» es una sola palabra en pantalla
+    for k in multi:                # «Mi App» es una sola palabra en pantalla
         texto = texto.replace(k, k.replace(" ", " "))
     for w in texto.split():
         pantalla.append(Palabra(w.replace(" ", " "), nombre))

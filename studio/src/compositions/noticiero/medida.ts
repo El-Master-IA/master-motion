@@ -161,7 +161,7 @@ export type NombreCaja = keyof typeof CAJAS;
 
 /** Familias de cada medio (las de `marca/medios/<id>.json`); sin medio, las de la marca del estudio. */
 export const FUENTES_POR_MEDIO: Record<string, { titulo: string; texto: string }> = {
-  ecn: { titulo: "Archivo", texto: "Archivo" },
+  "medio-ejemplo": { titulo: "Archivo", texto: "Archivo" },
 };
 export const FUENTES_ESTUDIO = { titulo: "Space Grotesk", texto: "Inter" };
 

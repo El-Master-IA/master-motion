@@ -49,7 +49,7 @@ Motor: [record.mjs](scripts/record.mjs). Flujos de ejemplo: [flows.example.mjs](
 
 Con `--manual-login` usa la misma sesión manual de `app-screenshots` (`<out>/.chrome-profile`): todas las secciones se graban como pestañas de ese navegador ya autenticado.
 
-## Lecciones del piloto Effi (oct 2026)
+## Lecciones de grabar software de gestión
 
 - Esperar la respuesta del servidor antes de cerrar la pestaña: cerrar con «Procesando…» en pantalla corta la creación.
 - Si un botón no tiene nombre accesible, `getByRole` no lo encuentra: usar su id.

@@ -56,7 +56,7 @@ export const propsEjemplo = (): PropsAcento => ({
     { texto: "TRUCO", at: at("truco", 2, -0.1), duracion: 2.4, y: 0.27 },
   ],
   stickers: [
-    { src: "assets/stickers/ejemplo/panda-llave.png", at: at("Guárdalo"), duracion: 2, lado: "der", y: 0.58, ancho: 250 },
+    { src: "assets/stickers/ejemplo/marcador.png", at: at("Guárdalo"), duracion: 2, lado: "der", y: 0.58, ancho: 250 },
   ],
   emojis: [{ src: "assets/emojis/sorpresa.png", at: at("Nadie"), duracion: 2, lado: "der", y: 0.62, ancho: 240, emocion: "sorpresa" }],
   memes: [{ src: "medios/acento-ejemplo/presentador.mp4", at: at("Mira", 1, -0.4), duracion: 1.6, lado: "izq", y: 0.6, ancho: 280, clip: 2, emocion: "humor" }],

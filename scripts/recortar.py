@@ -1,14 +1,14 @@
 """Quita el fondo de una imagen y deja un PNG con alfa, recortado a su contenido. Corre en CPU para no competir con la GPU del worker.
 
-  /srv/data/video-editor/.venv/bin/python scripts/recortar.py entrada.jpg salida.png [--recorte x,y,ancho,alto] [--ancho-max 1400]
+  ~/estudio-motion-datos/venv/bin/python scripts/recortar.py entrada.jpg salida.png [--recorte x,y,ancho,alto] [--ancho-max 1400]
 
-`--recorte` (en píxeles del original) aísla el objeto antes de quitar el fondo. El modelo se guarda en /srv/data, no en `/`.
+`--recorte` (en píxeles del original) aísla el objeto antes de quitar el fondo. El modelo se guarda en ~/estudio-motion-datos/modelos.
 """
 import argparse
 import os
 from pathlib import Path
 
-os.environ.setdefault("U2NET_HOME", "/srv/data/news-factory/video/_modelos")
+os.environ.setdefault("U2NET_HOME", os.path.expanduser("~/estudio-motion-datos/modelos"))
 os.environ.setdefault("OMP_NUM_THREADS", "4")
 
 from PIL import Image  # noqa: E402

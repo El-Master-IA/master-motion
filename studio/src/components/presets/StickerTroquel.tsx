@@ -10,7 +10,7 @@ import { marca } from "../../marca/marca";
 export const sfxStickerTroquel: TipoEvento[] = ["sticker-entra", "salida-menor"];
 
 type Props = {
-  /** PNG con alfa en public/ o URL: logo 3D, Bambú, panda. */
+  /** PNG con alfa en public/ o URL: logo, producto, mascota. */
   src: string;
   /** Cuadros que está a la vista (incluye entrada y salida). Cuadro local: se monta dentro de un `Sequence`. */
   dur: number;
@@ -30,7 +30,7 @@ type Props = {
 const url = (s: string) => (/^https?:\/\//.test(s) ? s : staticFile(s.replace(/^\/+/, "")));
 
 /**
- * Sticker troquelado: un PNG de marca (logo 3D, Bambú, panda) con borde de troquel de color, sombra suave y un giro
+ * Sticker troquelado: un PNG de marca (logo, producto, mascota) con borde de troquel de color, sombra suave y un giro
  * leve, que entra con pop y sale con un desplazamiento hacia su lado.
  *
  * Técnica: el troquel es un filtro SVG sobre el alfa del PNG: dilatación de `troquel` px (`feMorphology`), borde
@@ -43,8 +43,8 @@ const url = (s: string) => (/^https?:\/\//.test(s) ? s : staticFile(s.replace(/^
  * derecha (120 px libres); la plantilla valida además que no pise el rostro ni el subtítulo.
  *
  * Medido de: la referencia R1 (stickers con troquel blanco de 6–8 px, sombra suave, ±3°, entrada rápida por
- * escala) y la referencia R3. No se copiaron sus memes ni personajes: aquí van stickers propios (panda, Bambú) de la
- * marca, con troquel lima en lugar de blanco.
+ * escala) y la referencia R3. No se copiaron sus memes ni personajes: aquí van stickers propios de la
+ * marca, con troquel de acento en lugar de blanco.
  */
 export const StickerTroquel: React.FC<Props> = ({
   src,

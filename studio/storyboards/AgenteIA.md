@@ -1,7 +1,7 @@
 # AgenteIA · brief
 
 Piloto del motor explainer (Fase 6 del plan). Tema y referentes elegidos por Claude con el encargo «lanza todo lo
-pendiente»; las puertas 1 a 2b se dieron por aprobadas con ese encargo y quedan a revisión de Alexander en la entrega.
+pendiente»; las puertas 1 a 2b se dieron por aprobadas con ese encargo y quedan a revisión en la entrega.
 
 1. **Qué comunica:** un agente de IA no es un chatbot más listo: es el mismo modelo con herramientas y permiso
    para repetir hasta terminar la tarea. Tipo: **explainer** con locución (los 11 pasos).
@@ -11,7 +11,7 @@ pendiente»; las puertas 1 a 2b se dieron por aprobadas con ese encargo y quedan
    grafito: el bucle del agente. La nota de la tarea es el objeto que persiste y baja de una zona a la otra.
    La cámara viaja entre encuadres; cierra abriendo a las dos zonas, con hold de 2 s.
 4. **Estilo y género:** explainer, mezcla documental (recortes fotográficos con borde de papel y marcador rojo),
-   diagrama que se construye y pizarra (tiza). Vertical 9:16, El Master IA.
+   diagrama que se construye y pizarra (tiza). Vertical 9:16.
 5. **Texto literal:** "chatbot", "pregunta", "respuesta", "una vuelta", "modelo", "herramientas", "piensa",
    "actúa", "revisa", "tarea", "pendiente", "hecha", "te dice cómo", "lo hace".
 

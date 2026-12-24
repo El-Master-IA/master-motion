@@ -118,8 +118,8 @@ Las cuatro herramientas miran cosas distintas y ninguna reemplaza a otra. La dem
 | Corregir | quien construye | Los 5 peores momentos, cada uno con tiempo, causa y corrección | — |
 
 ```
-ssh servidor-casa 'cd /srv/data/repos/master-motion/studio && npx remotion render src/index.ts <Pieza>-<formato> out/<pieza>.mp4'
-scripts/critica/medir-pieza.sh studio/out/<pieza>.mp4 --genre <género> --host servidor-casa
+ssh "$MASTER_MOTION_HOST" 'cd "$MASTER_MOTION_HOME"/studio && npx remotion render src/index.ts <Pieza>-<formato> out/<pieza>.mp4'
+scripts/critica/medir-pieza.sh studio/out/<pieza>.mp4 --genre <género>
 # agente critico-motion sobre studio/out/critica/<pieza>/  →  critica.json
 # corregir los peores momentos, volver a renderizar y repetir hasta "pasa"
 ```
@@ -130,7 +130,7 @@ Reglas del bucle:
 2. **Umbral por defecto:** promedio ≥ 4,0 y ningún criterio por debajo de 3. Se puede cambiar por pieza, antes de criticar, no después.
 3. **La medición es una estimación.** El flujo óptico no distingue un fundido de una aparición en seco, no ve dentro de un color plano se confunde donde dos objetos se cruzan y lee una máscara que termina de revelar o un barrido de luz como un objeto que frena en seco (falsos V-01 y AI-09). Cada hallazgo trae su tira (`tiras/hallazgo_NN.jpg`): si la tira lo contradice, gana la tira.
 4. **Contra un referente:** `medir-pieza.sh <render> --referente <carpeta del referente>` agrega `comparacion` (ritmo, formas de movimiento, eventos por 10 s) y `lado-a-lado.jpg` con los mismos momentos de las dos piezas; el crítico en modo `comparar` dice qué tiene el cuadro del referente que el nuestro no.
-5. **Lectura:** con `tesseract` (instalado en servidor-casa) el script cuenta las palabras nuevas de cada llegada, por zona, y marca L-01 contra `max(1, 0,4 + palabras / 3,5)` s (`02-tiempos.md` §3). El OCR se equivoca con texto pequeño o a medio revelar, así que deja un cuadro de cada llegada en `estados/` y el crítico confirma el conteo. Sin `tesseract` (por ejemplo, midiendo en el PC) L-01 queda como aviso informativo y las cuenta el crítico.
+5. **Lectura:** con `tesseract` (instalado en la máquina con GPU) el script cuenta las palabras nuevas de cada llegada, por zona, y marca L-01 contra `max(1, 0,4 + palabras / 3,5)` s (`02-tiempos.md` §3). El OCR se equivoca con texto pequeño o a medio revelar, así que deja un cuadro de cada llegada en `estados/` y el crítico confirma el conteo. Sin `tesseract` (por ejemplo, midiendo en el PC) L-01 queda como aviso informativo y las cuenta el crítico.
 6. **Tres vueltas sin pasar** es señal de que el problema es de guion o de dirección de arte, no de curvas: se vuelve a la puerta de estilo, no se sigue puliendo.
 
 El medidor tiene su propia prueba con un clip sintético de errores conocidos: `python3 scripts/critica/prueba-sintetica.py` (lineal, tres arranques a la vez, cuadro congelado, frenazo, salida en seco, final sin hold).

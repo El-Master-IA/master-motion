@@ -7,6 +7,8 @@
 export const SFX_NOTICIERO = {
   /** Barrido de la cortina de marca entre bloques: el pico cae en el cuadro que tapa el corte. */
   cortina: { role: "whoosh.long", id: "earshot/pro_whoosh_big/swell", gain: -2 },
+  /** Cortinas del medio: whoosh corto, para no pasar de dos largos por pieza (S-02). */
+  cortinaCorta: { role: "whoosh.short", id: "earshot/whoosh_fast/tight", gain: -4 },
   /** Empuje o máscara entre dos planos. */
   transicion: { role: "whoosh.short", id: "earshot/whoosh_fast/tight", gain: -9 },
   /** Entra el zócalo. */

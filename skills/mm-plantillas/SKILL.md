@@ -1,6 +1,6 @@
 ---
 name: mm-plantillas
-description: Usa una plantilla de video del catálogo de Master Motion con contenido propio, desde cualquier carpeta. Úsala para "hazme un video con la plantilla…", "un tutorial por pasos de…", "un antes y después de…", "un video de mi app en un teléfono", "edita esta grabación con subtítulos y capturas", "qué plantillas tenemos", "muéstrame el catálogo" o /mm-plantilla y /mm-catalogo. Elige la plantilla, arma y valida las props, saca fotogramas de control y manda el render a servidor-casa.
+description: Usa una plantilla de video del catálogo de Master Motion con contenido propio, desde cualquier carpeta. Úsala para "hazme un video con la plantilla…", "un tutorial por pasos de…", "un antes y después de…", "un video de mi app en un teléfono", "edita esta grabación con subtítulos y capturas", "qué plantillas tenemos", "muéstrame el catálogo" o /mm-plantilla y /mm-catalogo. Elige la plantilla, arma y valida las props, saca fotogramas de control y renderiza.
 ---
 
 # Plantillas de Master Motion
@@ -15,11 +15,11 @@ Todo corre dentro del repo del estudio, no en la carpeta donde está abierta la 
 `scripts/catalogo.mjs` y `studio/package.json`. Búscala en este orden y usa la primera que exista:
 
 1. `$MASTER_MOTION_HOME`
-2. `~/estudio-motion` (PC de Alexander: `C:\Users\avata\estudio-motion`)
-3. `/srv/data/repos/master-motion` (servidor-casa)
+2. `~/estudio-motion`
+3. la carpeta actual
 
 Llámala `$MM`. Si ninguna existe, dilo y da el comando para clonarla
-(`git clone https://github.com/AlexanderKast/master-motion.git` y `bash scripts/instalar.sh`); no sigas.
+(`git clone --depth 1 https://github.com/El-Master-IA/master-motion.git ~/estudio-motion` y `bash scripts/instalar.sh`); no sigas.
 Cada comando de abajo se corre con `cd "$MM"` delante.
 
 ## 1. Elegir
@@ -39,12 +39,12 @@ Mira los `campos` de la plantilla elegida y pide **en un solo mensaje** lo que f
 (grabación, capturas, fotos) y el formato. Declara los valores por defecto que vas a usar para lo demás.
 
 - **Media:** las rutas de las props son relativas a `studio/public/` o URLs. Copia el material de la persona a
-  `$MM/studio/public/clientes/<pieza>/` y cita esa ruta. Para renderizar en el servidor, la misma carpeta tiene
-  que existir allá (`scp -r` a `servidor-casa:/srv/data/repos/master-motion/studio/public/clientes/<pieza>/`).
+  `$MM/studio/public/clientes/<pieza>/` y cita esa ruta. Si renderizas en otra máquina, la misma carpeta tiene
+  que existir allá (`scp -r` a `$MASTER_MOTION_HOST:estudio-motion/studio/public/clientes/<pieza>/`).
 - **Palabras de la voz** (`palabras` en TalkingHeadInsertos, SplitStack y TutorialPasos): salen de
-  `bash scripts/voz/transcribir.sh <audio o video> --pieza <pieza> --host servidor-casa`, que deja
+  `bash scripts/voz/transcribir.sh <audio o video> --pieza <pieza>`, que deja
   `studio/src/data/<pieza>.voz.json`; el arreglo `words` de ese archivo es el valor del campo.
-- **Colores:** vacío usa la marca del estudio. Para otro cliente, sus hex reales en `colores`.
+- **Colores:** vacío usa la marca del estudio. Si `marca.json` todavía dice «Tu Marca», ofrece `/mm-marca` antes de seguir. Para otro cliente, sus hex reales en `colores`.
 - El texto lo escribe la persona o sale de su material. No inventes cifras, nombres ni logos.
 
 ## 3. Armar y validar las props
@@ -71,20 +71,20 @@ del cliente y zona segura. Muestra la hoja a la persona antes de renderizar.
 
 ## 5. Render y entrega
 
-El render corre en **servidor-casa**, no en el PC:
+El render corre en este equipo. Si `MASTER_MOTION_HOST` está definida, `en-gpu.sh` lo manda a esa máquina:
 
 ```bash
-ssh servidor-casa 'cd /srv/data/repos/master-motion && git pull -q && node scripts/plantilla.mjs <id> --props studio/out/props/<pieza>.json --formato <formato> --render && bash scripts/master.sh studio/out/<pieza>.mp4'
+bash scripts/en-gpu.sh 'git pull -q && node scripts/plantilla.mjs <id> --props studio/out/props/<pieza>.json --formato <formato> --render && bash scripts/master.sh studio/out/<pieza>.mp4'
 ```
 
-Antes, copia al servidor el JSON de props y la media (paso 2). `master.sh` deja el audio en −14 LUFS. Trae el
-`.mp4` con `scp`, y entrega ruta, duración, peso y LUFS. Si el render muere con «Page crashed», revisa el espacio
-libre del servidor (`df -h /`) antes de reintentar.
+Si corre en otra máquina, copia antes el JSON de props y la media (paso 2). `master.sh` deja el audio en −14 LUFS. Trae el
+`.mp4` con `scp` si hace falta, y entrega ruta, duración, peso y LUFS. Si el render muere con «Page crashed», revisa el espacio
+libre del disco (`df -h /`) antes de reintentar.
 
 ## Reglas
 
 - Una plantilla se usa cambiando props. Si lo que piden exige tocar el código de la plantilla, ya no es este
   flujo: es `master-motion` o una variante nueva de la plantilla, y se dice.
 - El catálogo se genera del código. Si creas o cambias una plantilla: `node scripts/catalogo.mjs` (y
-  `--miniaturas <id> --videos <id>` en el servidor). `node scripts/verify.mjs` falla si el catálogo quedó viejo.
+  `--miniaturas <id> --videos <id>` con `scripts/en-gpu.sh`). `node scripts/verify.mjs` falla si el catálogo quedó viejo.
 - No se usa footage, música, logos ni textos de terceros sin licencia.

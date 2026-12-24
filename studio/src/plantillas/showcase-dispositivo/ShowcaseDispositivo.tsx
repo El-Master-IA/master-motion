@@ -16,7 +16,7 @@ import { definir, esVideo, resolverMedia, zColores, zMedia } from "../base";
  * (teléfono o laptop), con la cámara como narradora: el dispositivo entra, la cámara se pega a la pantalla, se
  * inclina, y al final retrocede para el cierre. Cada pantalla es una pieza (inicio, bloqueo, cámara/captura,
  * mapa, titular, rejilla con onda, eco, datos) y cada cambio es un golpe corto (fundido, empuje, flash, tinta,
- * bloques). Si hay un render 3D del dispositivo (Blender en servidor-casa), entra por `render3d`.
+ * bloques). Si hay un render 3D del dispositivo (Blender en la máquina con GPU), entra por `render3d`.
  *
  * Videos de origen (referentes/lote-2026-11-08.md, recetas en referentes/_raw/videos/<id>/receta.json):
  * - DiH9Pek312c → variante `telefono-3d`: el teléfono vuela girando y asienta (arriveSoft 29 f), los iconos salen

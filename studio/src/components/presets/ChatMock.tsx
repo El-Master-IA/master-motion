@@ -111,7 +111,7 @@ export const enviadoEn = (m: MensajeChat) => m.at + cuadrosTecleo(m.texto.length
  *
  * Técnica: la tarjeta entra con `arriveSoft` (14 f, sube 60 px y se enfoca) y sale con `leave` (8 f); cada burbuja
  * entra con `arrive` 10 f (sube 16 px, blur 6 → 0), la del usuario a la derecha en verde profundo y la del asistente a
- * la izquierda en la superficie oscura con filo. Superficie #10160C, línea #24301C, texto #F7FEE7, acento lima.
+ * la izquierda en la superficie oscura con filo. Superficie #10160C, línea #24301C, texto #F7FEE7, acento.
  *
  * Medido de: la referencia R1 (tarjeta tipo chat que teclea la lista 1–4 con cursor, sincronizada con la voz) e
  * la referencia R3 (ventana de chat con texto escrito letra a letra y respuesta). Sin nombres ni UI de terceros.

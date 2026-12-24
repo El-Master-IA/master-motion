@@ -1,6 +1,6 @@
 # scripts/assets · imágenes de una pieza con IA
 
-Genera, recorta y vectoriza los assets de una pieza manteniendo un solo estilo. Corre en **servidor-casa**
+Genera, recorta y vectoriza los assets de una pieza manteniendo un solo estilo. Corre en **la máquina con GPU**
 (GPU); el PC solo revisa. No instala nada: usa lo que ya está en el servidor (inventario abajo).
 
 | Script | Qué hace | Necesita |
@@ -16,7 +16,7 @@ Todo con el `python3` del sistema del servidor (3.12, con Pillow 10.2, numpy 1.2
 ## Flujo
 
 ```bash
-cd /srv/data/repos/master-motion
+cd "$MASTER_MOTION_HOME"
 python3 scripts/assets/generar.py --style scripts/assets/ejemplos/style.json --assets scripts/assets/ejemplos/assets.json
 python3 scripts/assets/recortar.py --pieza prueba-f3                    # <id>-recorte.png
 python3 scripts/assets/recortar.py --pieza prueba-f3 --borde-papel 16   # <id>-papel.png
@@ -24,7 +24,7 @@ python3 scripts/assets/vectorizar.py studio/public/assets/prueba-f3/lupa-recorte
 python3 scripts/assets/hoja.py --pieza prueba-f3                        # hoja-contactos.jpg
 ```
 
-Desde el PC, sin entrar al servidor: `ssh servidor-casa 'cd /srv/data/repos/master-motion && python3 …'` y traer
+Desde cualquier equipo: `bash scripts/en-gpu.sh 'python3 …'` y traer
 la carpeta con `scp -r`. `COMFY_URL` cambia la dirección de ComfyUI (por defecto `http://127.0.0.1:8188`).
 La cola de ComfyUI comparte la GPU con Ollama: si hay un modelo de lenguaje cargado, el coordinador lo descarga
 antes de generar, y la primera imagen tarda más.
@@ -37,7 +37,7 @@ Antes de gastar GPU: `generar.py … --dry-run` imprime el prompt, el negativo y
 {
   "pieza": "prueba-f3",
   "prompt_estilo": "Hand-painted gouache illustration made of cut paper shapes, bold simple flat forms, …",
-  "paleta": [{ "nombre": "charcoal black", "hex": "#1B1D19" }, { "nombre": "lime green", "hex": "#A3E635" }],
+  "paleta": [{ "nombre": "charcoal black", "hex": "#1B1D19" }, { "nombre": "lime green", "hex": "#FFB020" }],
   "fondo_recorte": "mid gray",
   "negativo": "photo, 3d render, glossy, neon, purple, blue gradient",
   "modelo": "auto",
@@ -94,7 +94,7 @@ Trazador propio (no hay potrace ni vtracer instalados). Cuantiza en OKLab, absor
 exactos, simplifica con Douglas-Peucker y suaviza con curvas dejando duras las esquinas.
 
 ```xml
-<g id="capa-03-lime-green" fill="#A3E635" fill-rule="evenodd" data-color="#A3E635" data-pivote="312.4,301.7">
+<g id="capa-03-lime-green" fill="#FFB020" fill-rule="evenodd" data-color="#FFB020" data-pivote="312.4,301.7">
   <path id="capa-03-lime-green-p01" d="M…"/>
 </g>
 ```
@@ -114,7 +114,7 @@ exactos, simplifica con Douglas-Peucker y suaviza con curvas dejando duras las e
 `-1x1` (PNG con alfa: sombra irregular del canto, polvo y pelos). Son procedurales, con semilla fija; los
 escaneos propios de kb/13 §5 siguen pendientes.
 
-## Qué hay en servidor-casa (inventario 2026-11-10)
+## Qué hay en la máquina con GPU (inventario 2026-11-10)
 
 - ComfyUI 0.37.0 en `127.0.0.1:8188` (contenedor `comfyui`, PyTorch 2.11 cu130, RTX 4060 Ti 16 GB), con cola
   compartida con Ollama (`gpu-coordinator`).
@@ -122,7 +122,7 @@ escaneos propios de kb/13 §5 siguen pendientes.
   OmniGen2, Qwen-Image-Edit 2511 (GGUF y nunchaku) con su LoRA Lightning. LoRAs de estilo de imagen: ninguno.
   IP-Adapter y ControlNet: carpetas vacías.
 - Quitar fondo: `background_removal/birefnet.safetensors` (núcleo), `RMBG/RMBG-2.0` (no comercial), y la
-  librería `rembg 2.0.86` + `onnxruntime 1.31.1` con CUDA en `/srv/data/video-editor/.venv` (solo tiene el
+  librería `rembg 2.0.86` + `onnxruntime 1.31.1` con CUDA en `~/estudio-motion-datos/venv` (solo tiene el
   modelo `u2net_human_seg`, de personas).
 - Vectorizado: no hay `potrace`, `vtracer`, `inkscape` ni `autotrace`.
 - Python del sistema 3.12.3 con Pillow, numpy y scipy; sin `cv2`, `skimage`, `torch` ni `matplotlib`.
@@ -137,5 +137,5 @@ Unos 30 s por imagen con la GPU compartida; recorte ~7 s por imagen; vectorizado
   cifras y los tres en gouache plano. Con cfg 3 aparecen marcos y sobresaturación. Por eso `zimage` usa cfg 2.
 - La imagen de referencia con `klein` funciona, pero copia el estilo peor que repetir prompt y modelo: unas
   tijeras con el reloj de referencia salieron más oscuras y granuladas que el resto del juego.
-- El verde lima `#A3E635` de la paleta salió como verde pastel: el modelo entiende nombres, no hex.
+- El verde de acento `#FFB020` de la paleta salió como verde pastel: el modelo entiende nombres, no hex.
   `vectorizar.py --paleta` lo corrige en el SVG; en el PNG hay que corregirlo en color o aceptar el matiz.

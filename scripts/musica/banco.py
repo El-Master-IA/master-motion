@@ -5,12 +5,12 @@
       duración (cama 90-120 s), empalme del loop (menos de 1 dB y sin clic), licencia de código y de pesos
       comerciales, semilla y fecha. Sale 1 si alguna falla. `--completo` exige además 4-6 camas y 3-4 cortinas.
 
-  python3 scripts/musica/banco.py --agregar <carpeta de generar.py> --tipo cama|cortina --prefijo cama-ecn
+  python3 scripts/musica/banco.py --agregar <carpeta de generar.py> --tipo cama|cortina --prefijo cama-nota
       Toma cada opción de la carpeta, cierra el loop (camas), normaliza a -16 LUFS, la deja en mp3 en el banco
       y la anota en musica.json SOLO si pasa las mismas reglas. Las que no pasan se descartan con el motivo.
 
-  /srv/data/master-motion-sfx/.venv/bin/python scripts/musica/banco.py <carpeta> <id> --energia ... --mood ...
-      Uso anterior (render-brief): elige la opción de pulso más regular y la deja en /srv/data/news-factory/video/_musica.
+  ~/estudio-motion-datos/sfx/.venv/bin/python scripts/musica/banco.py <carpeta> <id> --energia ... --mood ...
+      Uso anterior (render-brief): elige la opción de pulso más regular y la deja en ~/estudio-motion-datos/notas/_musica.
 """
 import argparse
 import json
@@ -214,7 +214,7 @@ def main():
     p.add_argument("--prefijo")
     p.add_argument("--banco", default=str(BANCO))
     p.add_argument("--carpeta-banco", "--carpeta", dest="carpeta_banco", default=str(CARPETA))
-    p.add_argument("--raiz", default="/srv/data/news-factory/video")
+    p.add_argument("--raiz", default=str(Path.home() / "estudio-motion-datos/notas"))
     p.add_argument("--energia", choices=["baja", "media", "alta"])
     p.add_argument("--mood")
     a = p.parse_args()

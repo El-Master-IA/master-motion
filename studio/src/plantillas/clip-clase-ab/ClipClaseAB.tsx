@@ -4,12 +4,13 @@ import { Look } from "../../components/presets/Look";
 import { MaskTitle } from "../../components/presets/MaskTitle";
 import { useEscala } from "../../lib/escala";
 import { arrive, leave, readingHold, tween } from "../../lib/motion";
+import { LogoMarca, NOMBRE, tamNombre } from "../../marca/Firma";
 import { marca } from "../../marca/marca";
 import { definir, resolverMedia } from "../base";
 import { type PropsClipClase, zPropsClipClase } from "../clip-clase/ClipClase";
 
 /**
- * Variantes A/B de Plantilla-ClipClase (storyboards/ClipsCDC-AB.md). Mismos props que el control
+ * Variantes A/B de Plantilla-ClipClase. Mismos props que el control
  * (out/props-cdc/<nn>.json); solo cambia el motion:
  *  B · Inmersivo: la pantalla ocupa casi todo el cuadro, cara en placa y subtítulos grandes en placa.
  *  C · Kinético: panel con punch-in en las cifras y reencuadre cada 2,8–3,9 s, palabra activa gigante.
@@ -20,7 +21,7 @@ import { type PropsClipClase, zPropsClipClase } from "../clip-clase/ClipClase";
 const FUENTE_W = 1920;
 const FUENTE_H = 1080;
 const PIP_EXT = { x: 1350, y: 700, w: 550, h: 360 };
-// Interior del PiP sin el borde lima ni el rótulo.
+// Interior del PiP sin el borde de acento ni el rótulo.
 const CARA = { x: 1384, y: 772, w: 490, h: 270 };
 // Zona útil de la fuente: sin el borde superior de la ventana ni la barra de tareas de Windows.
 const Y_MIN = 4;
@@ -245,9 +246,10 @@ const Cierre: React.FC<{ handle: string }> = ({ handle }) => {
   const usuario = arrive(frame, 10, 12);
   return (
     <AbsoluteFill style={{ justifyContent: "center", padding: `0 ${72 * u}px` }}>
-      <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 132 * u, letterSpacing: "-0.025em", lineHeight: 1, whiteSpace: "nowrap" }}>
-        <span style={{ display: "inline-block", color: marca.colores.texto, opacity: Math.min(1, nombre * 1.6), transform: `translateY(${(1 - nombre) * 40 * u}px)` }}>El Máster</span>{" "}
-        <span style={{ display: "inline-block", color: marca.colores.acento, opacity: Math.min(1, ia * 1.6), transform: `translateY(${(1 - ia) * 40 * u}px)` }}>IA</span>
+      <LogoMarca alto={120 * u} margen={40 * u} />
+      <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: tamNombre(132) * u, letterSpacing: "-0.025em", lineHeight: 1, whiteSpace: "nowrap" }}>
+        <span style={{ display: "inline-block", color: marca.colores.texto, opacity: Math.min(1, nombre * 1.6), transform: `translateY(${(1 - nombre) * 40 * u}px)` }}>{NOMBRE.inicio}</span>{NOMBRE.inicio ? " " : ""}
+        <span style={{ display: "inline-block", color: marca.colores.acento, opacity: Math.min(1, ia * 1.6), transform: `translateY(${(1 - ia) * 40 * u}px)` }}>{NOMBRE.final}</span>
       </div>
       <div style={{ marginTop: 36 * u, fontFamily: marca.fuenteTexto, fontWeight: 500, fontSize: 54 * u, color: marca.colores.suave, opacity: Math.min(1, usuario * 1.8), transform: `translateY(${(1 - usuario) * 18 * u}px)` }}>{handle}</div>
     </AbsoluteFill>
@@ -367,7 +369,7 @@ const PalabraC: React.FC<{ p: PropsClipClase }> = ({ p }) => {
   const paginas = paginar(p.palabras, 4, 5);
   const pagina = paginaEn(paginas, frame);
   // La palabra grande es la última dicha con 4 letras o más, en todo el clip (no solo en la página): así nunca
-  // queda el hueco vacío entre páginas que hacía parpadear la palabra lima (vuelta 1 del crítico).
+  // queda el hueco vacío entre páginas que hacía parpadear la palabra de acento (vuelta 1 del crítico).
   let activa: TimedWord | undefined;
   for (const w of palabras) {
     if (w.start > frame) break;
@@ -485,7 +487,7 @@ export const ClipClaseD: React.FC<PropsClipClase> = (p) => {
         <SubsD p={p} x={p.presentador ? 72 : 400} size={p.presentador ? 60 : 50} />
       </Salida>
       <Salida en={p.voz_f - 5}>
-        <CabeceraD p={p} serie={p.serie || `CLAUDE DESDE CERO  ·  ${nn} / 15`} />
+        <CabeceraD p={p} serie={p.serie || `CLIP ${nn}`} />
       </Salida>
     </Fondo>
   );
@@ -496,7 +498,7 @@ const base = {
   defaultProps: zPropsClipClase.parse({}),
   duracion: (p: PropsClipClase) => p.voz_f + 5 + CIERRE_F,
   formatos: ["vertical"] as const,
-  fuente: "storyboards/ClipsCDC-AB.md (prueba A/B de motion sobre Plantilla-ClipClase)",
+  fuente: "prueba A/B de motion sobre Plantilla-ClipClase",
   cuando: "Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase.",
 };
 

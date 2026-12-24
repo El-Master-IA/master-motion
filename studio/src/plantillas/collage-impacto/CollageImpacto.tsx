@@ -861,7 +861,7 @@ export const collageImpacto = definir({
       { tipo: "oscuro", texto: "y casi nadie / *lo dice*", segundos: 2.4, recorte: "", imagen: "", golpe: true },
       { tipo: "impacto", texto: "*claridad*", segundos: 2, recorte: "", imagen: "", golpe: true },
     ],
-    cierre: { texto: "Di una cosa. / Dila _bien_.", firma: "@tumarca", recorte: "", segundos: 2.8 },
+    cierre: { texto: "Di una cosa. / Dila _bien_.", firma: marca.handle, recorte: "", segundos: 2.8 },
     colores: {},
   },
   duracion: (p) => p.beats.reduce((s, b) => s + cuadros(b.segundos), 0) + cuadros(p.cierre.segundos),

@@ -55,4 +55,4 @@ Fuentes extra cargadas en el archivo: Anton y Playfair Display itálica (Google 
 }
 ```
 
-`npx remotion render src/index.ts Plantilla-AntesDespues-vertical out/antes-despues.mp4 --props=props.json` (en servidor-casa).
+`npx remotion render src/index.ts Plantilla-AntesDespues-vertical out/antes-despues.mp4 --props=props.json` (en la máquina con GPU).

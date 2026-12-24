@@ -4,23 +4,23 @@
 #
 #   scripts/critica/medir-pieza.sh <render.mp4> [--genre anuncio|explainer|vsl|talking] [--nombre pieza]
 #        [--referente <carpeta-o-medicion.json>] [--out carpeta] [--flujo auto|lk|farneback] [--estricto]
-#        [--host servidor-casa]
+#        [--host usuario@tu-servidor]
 #
 # Deja en studio/out/critica/<pieza>/: medicion.json, contactos.jpg, tiras/, estados/ y, con --referente,
 # lado-a-lado.jpg. El detalle de qué mide y qué marca está en la cabecera de medir_pieza.py y en kb/10 §6.
 #
 # Dónde corre: en la máquina donde se llama (necesita ffmpeg y python3 con NumPy y SciPy). Con
-# --host servidor-casa (o MEDIR_HOST=servidor-casa) copia el video y los scripts a una carpeta temporal del
+# --host usuario@tu-servidor (o MASTER_MOTION_HOST, o MEDIR_HOST=usuario@tu-servidor) copia el video y los scripts a una carpeta temporal del
 # servidor, mide allá y trae la carpeta de resultados; así se usa desde el PC sin cargarlo. En ese modo
 # --referente puede ser una carpeta local (se copia) o una ruta que ya existe en el servidor
-# (/srv/data/master-motion-refs/<id>).
+# (~/estudio-motion-datos/referentes/<id>).
 #
 # --estricto sale 1 si hay warnings. Sin él sale 0: los hallazgos son estimaciones que confirma el agente
 # critico-motion mirando las tiras.
 set -euo pipefail
 aqui=$(cd "$(dirname "$0")" && pwd)
 raiz=$(cd "$aqui/../.." && pwd)
-host="${MEDIR_HOST:-}"
+host="${MEDIR_HOST:-${MASTER_MOTION_HOST:-}}"
 mp4="" nombre="" out="" ref=""
 extra=()
 while [ $# -gt 0 ]; do
@@ -36,7 +36,7 @@ while [ $# -gt 0 ]; do
     *) mp4="$1"; shift ;;
   esac
 done
-[ -f "$mp4" ] || { echo "uso: medir-pieza.sh <render.mp4> [--genre ...] [--nombre ...] [--referente ...] [--host servidor-casa]" >&2; exit 2; }
+[ -f "$mp4" ] || { echo "uso: medir-pieza.sh <render.mp4> [--genre ...] [--nombre ...] [--referente ...] [--host usuario@tu-servidor]" >&2; exit 2; }
 nombre=${nombre:-$(basename "${mp4%.*}")}
 nombre=${nombre//[^A-Za-z0-9._-]/-}
 out=${out:-$raiz/studio/out/critica/$nombre}
@@ -47,7 +47,7 @@ if [ -z "$host" ]; then
   for c in python3 python; do
     if command -v "$c" >/dev/null 2>&1 && "$c" -c "import numpy, scipy" >/dev/null 2>&1; then py=$c; break; fi
   done
-  [ -n "$py" ] || { echo "Falta python3 con NumPy y SciPy (BSD-3). Corre con --host servidor-casa." >&2; exit 2; }
+  [ -n "$py" ] || { echo "Falta python3 con NumPy y SciPy (BSD-3). Instálalos con: pip install numpy scipy" >&2; exit 2; }
   refarg=()
   [ -n "$ref" ] && refarg=(--referente "$ref")
   exec "$py" "$aqui/medir_pieza.py" "$mp4" --nombre "$nombre" --out "$out" "${refarg[@]}" "${extra[@]}"

@@ -804,7 +804,7 @@ export const explicadorObjetos = definir({
       { tipo: "cifra", fondo: "claro", texto: "En solo", nota: "", segundos: 3.4, media: "", items: [], cifra: 120000, sufijo: "personas", pill: "03 semanas" },
       { tipo: "objeto", fondo: "claro", texto: "Es algo / *simple*", nota: "un *sistema* que se repite", segundos: 3, media: "", items: [], cifra: 0, sufijo: "", pill: "" },
     ],
-    cierre: { texto: "Empieza / *hoy*", firma: "@tumarca", media: "", segundos: 2.8 },
+    cierre: { texto: "Empieza / *hoy*", firma: marca.handle, media: "", segundos: 2.8 },
     colores: {},
   },
   duracion: (p) => p.beats.reduce((s, b) => s + cuadros(b.segundos), 0) + cuadros(p.cierre.segundos),

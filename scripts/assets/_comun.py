@@ -1,6 +1,6 @@
 """Piezas compartidas de scripts/assets: cliente de ComfyUI (solo stdlib) y trazado de contornos (numpy).
 
-Pensado para correr en servidor-casa con el python3 del sistema (Pillow, numpy y scipy ya instalados).
+Pensado para correr en la máquina con GPU con el python3 del sistema (Pillow, numpy y scipy ya instalados).
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ def _http(ruta: str, datos: bytes | None = None, cabeceras: dict | None = None, 
     except urllib.error.HTTPError as e:
         raise ErrorComfy(f"ComfyUI {e.code} en {ruta}: {e.read().decode(errors='replace')[:600]}") from e
     except urllib.error.URLError as e:
-        raise ErrorComfy(f"No hay ComfyUI en {COMFY_URL} ({e.reason}). Define COMFY_URL o corre esto en servidor-casa.") from e
+        raise ErrorComfy(f"No hay ComfyUI en {COMFY_URL} ({e.reason}). Define COMFY_URL o corre esto en la máquina con GPU.") from e
 
 
 def comfy_json(ruta: str, cuerpo: dict | None = None) -> dict:
@@ -82,7 +82,7 @@ def comfy_subir(ruta: Path) -> str:
 def comfy_ejecutar(grafo: dict, espera: int = 1800) -> list[bytes]:
     """Encola un grafo en formato API, espera a que termine y devuelve las imágenes de salida.
 
-    La espera es larga a propósito: en servidor-casa la cola comparte GPU con Ollama y puede tener turno.
+    La espera es larga a propósito: en la máquina con GPU la cola comparte GPU con Ollama y puede tener turno.
     """
     r = comfy_json("/prompt", {"prompt": grafo, "client_id": "master-motion-assets"})
     if "prompt_id" not in r:

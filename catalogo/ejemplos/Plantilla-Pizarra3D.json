@@ -19,7 +19,7 @@
   ],
   "resaltar": [],
   "gancho_f": 60,
-  "handle": "@elmaster.ia",
+  "handle": "@tumarca",
   "grupos": [
     "A"
   ],
@@ -93,7 +93,7 @@
       "h": 90,
       "rot": 0,
       "eje": "x",
-      "color": "lima",
+      "color": "resaltador",
       "estilo": "solido",
       "capa": 0,
       "ventanas": [],

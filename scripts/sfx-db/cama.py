@@ -1,4 +1,4 @@
-"""Arma la pista de sonido (cama) de una pieza a partir de sus cues (servidor-casa, venv de earshot).
+"""Arma la pista de sonido (cama) de una pieza a partir de sus cues (la máquina con GPU, venv de earshot).
 
   python scripts/sfx-db/cama.py studio/out/audit/<comp>.sfx-cues.json -o studio/out/<pieza>.cama.wav \
       [--musica pista.wav [--musica-db -4]] [--voz locucion.wav [--voz-db -3]] [--paleta studio/src/marca/sonido.json]

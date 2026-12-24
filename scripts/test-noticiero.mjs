@@ -96,7 +96,7 @@ prueba("MM-02 · cifra con una fuente no declarada se rechaza", con((s) => (plan
 prueba("MM-02 · cifra que no está en la fuente se rechaza", con((s) => (plano(s, "apertura", "cifra").valor = 99999)).includes("F-02"));
 prueba("MM-02 · punto de un gráfico que no está en la fuente se rechaza", con((s) => (plano(s, "resultados", "grafico").serie[1].y = 12345)).includes("F-02"));
 prueba("MM-02 · cita sin fuente se rechaza", con((s) => delete plano(s, "contexto", "frase").fuente).includes("F-01"));
-prueba("MM-02 · cita que no aparece literal en la fuente se rechaza", con((s) => (plano(s, "contexto", "frase").texto = "Mercado Libre duplicó sus ganancias")).includes("F-03"));
+prueba("MM-02 · cita que no aparece literal en la fuente se rechaza", con((s) => (plano(s, "contexto", "frase").texto = "Tienda Andina duplicó sus ganancias")).includes("F-03"));
 prueba("MM-02 · palabra clave que no está en la cita se rechaza", con((s) => (plano(s, "contexto", "frase").clave = "inflación")).includes("F-03"));
 prueba("MM-02 · cifra inventada en la locución se rechaza", con((s) => {
   const p = s.bloques[1].palabras.find((w) => w.texto === "10.750");
@@ -105,7 +105,7 @@ prueba("MM-02 · cifra inventada en la locución se rechaza", con((s) => {
 }).includes("F-04"));
 prueba("MM-02 · cifra inventada en un rótulo se rechaza", con((s) => (plano(s, "apertura", "rotulo").texto = "Cae 99% hoy")).includes("F-04"));
 prueba("MM-02 · una cifra pequeña de conteo («3 claves») no se pide a la fuente", !con((s) => (plano(s, "apertura", "rotulo").texto = "Las 3 claves")).includes("F-04"));
-prueba("MM-02 · una cita literal con otras comillas y mayúsculas pasa", !con((s) => (plano(s, "contexto", "frase").texto = "«MERCADO LIBRE cedió margen operativo para ganar escala»")).includes("F-03"));
+prueba("MM-02 · una cita literal con otras comillas y mayúsculas pasa", !con((s) => (plano(s, "contexto", "frase").texto = "«TIENDA ANDINA cedió margen operativo para ganar escala»")).includes("F-03"));
 
 // SI un recurso real no trae crédito o su licencia no está en D-036 ENTONCES el control lo rechaza.
 prueba("MM-02 · recurso real sin crédito se rechaza", con((s) => delete s.recursos[0].credito).includes("R-01"));
@@ -191,7 +191,7 @@ prueba("MM-02 · una cifra con más decimales que los que muestra se rechaza", c
 const mapa = (fn) =>
   con((s) => {
     const b = s.bloques[2];
-    const m = { tipo: "mapa", ancla: { indice: 0, palabra: b.palabras[0].texto }, dura_s: 1, titulo: "Resultados", caja: { oeste: 0, este: 2, sur: 0, norte: 2 }, regiones: [{ nombre: "Norte", poligono: [[0, 0], [1, 0], [1, 1]], destacar: true, valor: 12.4 }], fuente: "nota-ecn" };
+    const m = { tipo: "mapa", ancla: { indice: 0, palabra: b.palabras[0].texto }, dura_s: 1, titulo: "Resultados", caja: { oeste: 0, este: 2, sur: 0, norte: 2 }, regiones: [{ nombre: "Norte", poligono: [[0, 0], [1, 0], [1, 1]], destacar: true, valor: 12.4 }], fuente: "nota-propia" };
     fn(m);
     b.planos.push(m);
   });
@@ -215,8 +215,8 @@ prueba("MM-02 · la voz termina donde termina su palabra más tardía", con((s) 
 prueba("MM-02 · palabras solapadas avisan", con((s) => (s.bloques[0].palabras[3].ini = s.bloques[0].palabras[2].fin - 0.5)).includes("T-03"));
 
 // Citas, recursos y créditos.
-prueba("MM-02 · una cita de menos de 3 palabras se rechaza", con((s) => (plano(s, "contexto", "frase").texto = "Mercado Libre")).includes("F-03"));
-prueba("MM-02 · una cita que empieza a mitad de palabra se rechaza", con((s) => (plano(s, "contexto", "frase").texto = "ercado Libre cedió margen operativo")).includes("F-03"));
+prueba("MM-02 · una cita de menos de 3 palabras se rechaza", con((s) => (plano(s, "contexto", "frase").texto = "Tienda Andina")).includes("F-03"));
+prueba("MM-02 · una cita que empieza a mitad de palabra se rechaza", con((s) => (plano(s, "contexto", "frase").texto = "ienda Andina cedió margen operativo")).includes("F-03"));
 prueba("MM-02 · un video con extensión de imagen se rechaza (R-08)", con((s) => (s.recursos[0].archivo = "noticiero-ejemplo/bolsa-generico.jpg")).includes("R-08"));
 prueba("MM-02 · una foto con extensión de video se rechaza (R-08)", con((s) => (s.recursos[1].archivo = "noticiero-ejemplo/oficinas-generico.mp4")).includes("R-08"));
 prueba("MM-02 · un crédito de menos de 3 letras se rechaza", con((s) => (s.recursos[0].credito = "ab")).includes("R-01"));
@@ -257,8 +257,8 @@ prueba("MM-02 · un storyboard inválido lanza error y no cae al ejemplo", (() =
 })());
 prueba("MM-02 · un medio sin marca registrada se rechaza", con((s) => (s.medio = "otro")).includes("M-01") && MEDIOS_REGISTRADOS.every((m) => existsSync(join(root, `studio/src/marca/medios/${m}.json`)) && fuenteComp.includes(`marca/medios/${m}.json`)));
 const moscaTexto = fuenteComp.slice(fuenteComp.indexOf("const Mosca"), fuenteComp.indexOf("const BloquePlanos"));
-const nombreEcn = leer(join(root, "studio/src/marca/medios/ecn.json")).nombre;
-prueba(`MM-02 · la mosca usa el nombre del medio del storyboard (${nombreEcn}), no el de la marca por defecto`, nombreEcn === "EcomNoticias" && fuenteComp.includes("marca/medios/ecn.json") && fuenteComp.includes("NOMBRES_MEDIO[sb.medio]") && !moscaTexto.includes("marca.nombre"));
+const nombreMedio = leer(join(root, "studio/src/marca/medios/medio-ejemplo.json")).nombre;
+prueba(`MM-02 · la mosca usa el nombre del medio del storyboard (${nombreMedio}), no el de la marca por defecto`, nombreMedio === "DiarioDemo" && fuenteComp.includes("marca/medios/medio-ejemplo.json") && fuenteComp.includes("NOMBRES_MEDIO[sb.medio]") && !moscaTexto.includes("marca.nombre"));
 prueba("MM-05 · CierreCreditos muestra todos los créditos, sin recortar a 8", !/creditos\.slice\(/.test(presets) && presets.includes("columnCount"));
 prueba("MM-02 · verify.mjs corre este control («Contrato de NoticieroYouTube»)", readFileSync(join(root, "scripts/verify.mjs"), "utf8").includes('"Contrato de NoticieroYouTube"'));
 
@@ -411,7 +411,7 @@ prueba("MM-02 · la fuente «US$ 9 B» y «9 B €» da 9 mil millones", lectura
 
 // ── Textos dentro de su caja y de la zona segura (P-02) ─────────────────────────────────────────────────────────────
 prueba("P-02 · toda caja de texto queda dentro de la zona segura de 1920x1080", Object.entries(CAJAS).every(([, c]) => c.x >= ZONA.lados && c.x + c.ancho <= ZONA.ancho - ZONA.lados && c.lineas * c.tamano * c.altoLinea <= c.alto + 1 && c.alto <= ZONA.alto - ZONA.arriba - ZONA.abajo));
-prueba("P-02 · las fuentes de ecn en la medida son las de marca/medios/ecn.json", JSON.stringify(FUENTES_POR_MEDIO.ecn) === JSON.stringify({ titulo: leer(join(root, "studio/src/marca/medios/ecn.json")).fuentes.titulo, texto: leer(join(root, "studio/src/marca/medios/ecn.json")).fuentes.texto }));
+prueba("P-02 · las fuentes de medio-ejemplo en la medida son las de marca/medios/medio-ejemplo.json", JSON.stringify(FUENTES_POR_MEDIO["medio-ejemplo"]) === JSON.stringify({ titulo: leer(join(root, "studio/src/marca/medios/medio-ejemplo.json")).fuentes.titulo, texto: leer(join(root, "studio/src/marca/medios/medio-ejemplo.json")).fuentes.texto }));
 const textosFixture = (sb) => {
   const salida = [];
   const fuentes = new Map(sb.fuentes.map((f) => [f.id, f]));
@@ -441,17 +441,17 @@ const fueraDeCaja = (sb, fuentes) =>
     const letra = letraDe(c, fuentes);
     return !a.cabe || a.lineas.length > c.lineas || a.lineas.some((l) => anchoTexto(l, letra, a.tamano) > (ancho ?? c.ancho) + 0.5) || a.lineas.length * a.tamano * c.altoLinea > c.alto + 1;
   });
-const fixtureEcn = leer(join(root, "scripts/fixtures/storyboard-ecn8153.json"));
-for (const [nombre, sb] of [["el ejemplo de 60 s", base()], ["la muestra ecn8153", fixtureEcn]]) {
-  for (const [marca_, fuentes] of [["ecn", FUENTES_POR_MEDIO.ecn], ["el estudio", FUENTES_ESTUDIO]]) {
+const fixtureLarga = leer(join(root, "scripts/fixtures/storyboard-nota-larga.json"));
+for (const [nombre, sb] of [["el ejemplo de 60 s", base()], ["la muestra nota-larga", fixtureLarga]]) {
+  for (const [marca_, fuentes] of [["medio-ejemplo", FUENTES_POR_MEDIO["medio-ejemplo"]], ["el estudio", FUENTES_ESTUDIO]]) {
     const fuera = fueraDeCaja(sb, fuentes);
     prueba(`P-02 · ningún texto de ${nombre} se sale de su caja con las fuentes de ${marca_}${fuera.length ? ` (${fuera.map(([n, t]) => `${n}: ${t}`).join(" | ")})` : ""}`, fuera.length === 0);
   }
 }
-const cifras5200 = fixtureEcn.bloques.flatMap((b) => b.planos).filter((p) => p.tipo === "cifra" && p.valor >= 1000);
-prueba("P-02 · «5.200 millones de US$»: la unidad va en su línea y el número no baja de 200 px", cifras5200.length > 0 && cifras5200.every((p) => unidadAparte(p.sufijo) && ajustarA("cifraNumero", formatoCifra(p.valor, p.decimales), FUENTES_POR_MEDIO.ecn).tamano >= 200));
+const cifras5200 = fixtureLarga.bloques.flatMap((b) => b.planos).filter((p) => p.tipo === "cifra" && p.valor >= 1000);
+prueba("P-02 · «5.200 millones de US$»: la unidad va en su línea y el número no baja de 200 px", cifras5200.length > 0 && cifras5200.every((p) => unidadAparte(p.sufijo) && ajustarA("cifraNumero", formatoCifra(p.valor, p.decimales), FUENTES_POR_MEDIO["medio-ejemplo"]).tamano >= 200));
 prueba("P-02 · una etiqueta en dos líneas no deja una palabra sola abajo", (() => {
-  const a = ajustarA("cifraEtiqueta", "Países de la región con ChatGPT Ads desde el 21 de octubre", FUENTES_POR_MEDIO.ecn, 900);
+  const a = ajustarA("cifraEtiqueta", "Países de la región con Orbi Ads desde el 21 de octubre", FUENTES_POR_MEDIO["medio-ejemplo"], 900);
   return a.cabe && a.lineas.length === 2 && a.lineas[1].split(" ").length >= 3;
 })());
 prueba("P-02 · un zócalo demasiado largo se rechaza", con((s) => {
@@ -464,23 +464,23 @@ prueba("P-02 · etiquetas de eje largas en un gráfico de muchos puntos se recha
   g.serie = Array.from({ length: 12 }, (_, i) => ({ x: `Trimestre largo ${i % 10}`.slice(0, 16), y }));
   return controlar(s).some((h) => h.id === "P-02" && /graficoEje/.test(h.msg));
 })());
-prueba("P-02 · el ejemplo de 60 s y la muestra ecn8153 pasan P-02", !controlar(base()).some((h) => h.id === "P-02") && !controlar(fixtureEcn).some((h) => h.id === "P-02"));
+prueba("P-02 · el ejemplo de 60 s y la muestra nota-larga pasan P-02", !controlar(base()).some((h) => h.id === "P-02") && !controlar(fixtureLarga).some((h) => h.id === "P-02"));
 
 // ── Contraste del resaltado de los subtítulos ───────────────────────────────────────────────────────────────────────
-const marcas = [["ecn", leer(join(root, "studio/src/marca/medios/ecn.json")).colores], ["el estudio", leer(join(root, "studio/src/marca/marca.json")).colores]];
+const marcas = [["medio-ejemplo", leer(join(root, "studio/src/marca/medios/medio-ejemplo.json")).colores], ["el estudio", leer(join(root, "studio/src/marca/marca.json")).colores]];
 for (const [nombre, c] of marcas) {
   const r = colorLegible(c.acento, fondoPildora(c.fondo));
   prueba(`A-02 · el resaltado del subtítulo con ${nombre} tiene contraste ≥ 4,5 contra la píldora en el peor caso (${contraste(r.color, fondoPildora(c.fondo)).toFixed(2)}:1)`, contraste(r.color, fondoPildora(c.fondo)) >= 4.5);
   prueba(`A-02 · el texto normal del subtítulo con ${nombre} tiene contraste ≥ 4,5`, contraste(c.texto, fondoPildora(c.fondo)) >= 4.5);
 }
-prueba("A-02 · el rojo de ECN no llega solo: se aclara y se subraya con el rojo de marca", (() => {
-  const c = leer(join(root, "studio/src/marca/medios/ecn.json")).colores;
+prueba("A-02 · el rojo del medio no llega solo: se aclara y se subraya con el rojo de marca", (() => {
+  const c = leer(join(root, "studio/src/marca/medios/medio-ejemplo.json")).colores;
   const r = colorLegible(c.acento, fondoPildora(c.fondo));
   return contraste(c.acento, fondoPildora(c.fondo)) < 4.5 && r.subrayado && r.color.toLowerCase() !== c.acento.toLowerCase();
 })());
 prueba("A-02 · un acento que ya se lee no se toca", (() => {
-  const r = colorLegible("#A3E635", fondoPildora("#050705"));
-  return !r.subrayado && r.color.toLowerCase() === "#a3e635";
+  const r = colorLegible("#FFB020", fondoPildora("#050705"));
+  return !r.subrayado && r.color.toLowerCase() === "#ffb020";
 })());
 prueba("A-02 · los subtítulos usan colorLegible y no el acento a secas", fuenteComp.includes("colorLegible(marca.colores.acento, fondoPildora(marca.colores.fondo))") && !/i === actual \? marca\.colores\.acento/.test(fuenteComp));
 
@@ -490,16 +490,16 @@ const cubreTodo = (sb) =>
     const t = tramosVisibles(r);
     return t[0].vis_ini_f === 0 && t.every((x, k) => (k === t.length - 1 ? x.vis_ini_f + x.vis_dur_f === r.dur_f : x.vis_ini_f + x.vis_dur_f === t[k + 1].vis_ini_f));
   });
-prueba("T-05 · los planos visibles cubren cada bloque de punta a punta (el ejemplo y la muestra)", cubreTodo(base()) && cubreTodo(fixtureEcn));
+prueba("T-05 · los planos visibles cubren cada bloque de punta a punta (el ejemplo y la muestra)", cubreTodo(base()) && cubreTodo(fixtureLarga));
 prueba("T-05 · un hueco de 1,4 s entre planos no deja la pantalla vacía", (() => {
   const s = base();
   const b = s.bloques.find((x) => x.planos.length >= 2);
   b.planos[0].dura_s = Math.max(0.4, b.planos[0].dura_s - 1.4);
   return cubreTodo(s);
 })());
-const transiciones = resolver(zStoryboard.parse(fixtureEcn)).bloques.flatMap((r) => tramosVisibles(r).map((t) => t.entrada));
+const transiciones = resolver(zStoryboard.parse(fixtureLarga)).bloques.flatMap((r) => tramosVisibles(r).map((t) => t.entrada));
 prueba("T-06 · las transiciones auto mezclan corte, empuje y máscara, con mayoría de cortes", transiciones.filter((t) => t === "corte").length > transiciones.length / 2 && transiciones.includes("empuje") && transiciones.includes("mascara"));
-prueba("T-06 · nunca dos empujes o dos máscaras seguidos en un bloque", resolver(zStoryboard.parse(fixtureEcn)).bloques.every((r) => tramosVisibles(r).every((t, k, a) => k === 0 || t.entrada === "corte" || t.entrada !== a[k - 1].entrada)));
+prueba("T-06 · nunca dos empujes o dos máscaras seguidos en un bloque", resolver(zStoryboard.parse(fixtureLarga)).bloques.every((r) => tramosVisibles(r).every((t, k, a) => k === 0 || t.entrada === "corte" || t.entrada !== a[k - 1].entrada)));
 prueba("T-06 · la transición pedida en el plano manda sobre auto", (() => {
   const s = base();
   s.bloques[1].planos[1].transicion = "mascara";

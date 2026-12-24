@@ -10,4 +10,4 @@ Usa la skill `mm-plantillas` para este pedido: $ARGUMENTS
 - Sin argumentos, muestra la lista del catálogo (una línea por plantilla: para qué sirve y formatos) y pregunta qué quiere hacer.
 
 Sigue los pasos de la skill en orden: localizar el estudio, elegir, reunir el contenido en un solo mensaje, validar las
-props con `scripts/plantilla.mjs`, mostrar la hoja de fotogramas y, con el sí de la persona, renderizar en servidor-casa.
+props con `scripts/plantilla.mjs`, mostrar la hoja de fotogramas y, con el sí de la persona, renderizar.

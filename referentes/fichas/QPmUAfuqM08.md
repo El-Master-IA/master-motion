@@ -126,7 +126,7 @@ Tiempos relativos al inicio del tramo. Enlace al tramo: https://www.youtube.com/
 - Ninguno.
 
 ### No se pudo medir
-- whisper.json vacío (servicio de Whisper caído en servidor-casa): desfase medido con ASR de YouTube por palabra, ±0.15 s
+- whisper.json vacío (servicio de Whisper caído en la máquina con GPU): desfase medido con ASR de YouTube por palabra, ±0.15 s
 - Música, SFX y relación de gestos con golpes de sonido: no se escuchó el audio; el bpm del medidor (150) se apoya en sílabas de la voz
 - Grano y textura fina: la fuente es 720p recomprimida; no se puede descartar grano sutil en el máster
 - Colores del título, verde medio y logo final: estimados a ojo, no muestreados
@@ -138,4 +138,4 @@ Tiempos relativos al inicio del tramo. Enlace al tramo: https://www.youtube.com/
 `agents/critico-motion.md`, rúbrica y umbral por defecto, sobre `QPmUAfuqM08-t0`: historia 3,5 · mirada 4 · oficio 4 · acabado 3 · dirección de arte 4 → **promedio 3,7, no pasa**. Detalle y calibración en `referentes/explainers-estandar.md`.
 
 ## Cómo se midió
-`scripts/referentes/procesar.sh` (descarga a 720p), `tramo.sh` (recorte, `medir.py` y `scripts/critica/medir_pieza.py`), `tira.sh` (tiras a fps completo) y `trazo.py` (curva de tinta por zona), en servidor-casa; agente `analista-referencias` sobre las tiras. Los valores con método "tira" se leyeron cuadro a cuadro; los demás salen de un medidor y se confirmaron en tira. Lo crudo está en `referentes/_raw/explainers-f0/` (fuera de git).
+`scripts/referentes/procesar.sh` (descarga a 720p), `tramo.sh` (recorte, `medir.py` y `scripts/critica/medir_pieza.py`), `tira.sh` (tiras a fps completo) y `trazo.py` (curva de tinta por zona), en la máquina con GPU; agente `analista-referencias` sobre las tiras. Los valores con método "tira" se leyeron cuadro a cuadro; los demás salen de un medidor y se confirmaron en tira. Lo crudo está en `referentes/_raw/explainers-f0/` (fuera de git).

@@ -42,6 +42,7 @@ const limpiarJson = (txt) => {
   return JSON.parse(sinCercas.slice(a, b + 1));
 };
 
+const marca = JSON.parse(readFileSync(join(publico, "../src/marca/marca.json"), "utf8"));
 const indiceEmojis = () => JSON.parse(readFileSync(join(publico, "assets/emojis/indice.json"), "utf8"));
 
 const indiceMemes = () => {
@@ -53,7 +54,7 @@ const indiceMemes = () => {
 
 const stickersDisponibles = () => {
   const out = [];
-  for (const c of ["marca", "con-bambu"]) {
+  for (const c of ["marca", "ejemplo"]) {
     const dir = join(biblioteca, "stickers", c);
     if (!existsSync(dir)) continue;
     for (const f of execFileSync("ls", [dir], { encoding: "utf8" }).split("\n").filter((x) => x.endsWith(".png"))) out.push(`assets/stickers/${c}/${f}`);
@@ -77,10 +78,11 @@ if (cmd === "prompt" || cmd === "reparar") {
   const maxAd = Math.max(6, Math.ceil(dur / 9));
   const stk = stickersDisponibles();
   const base = rellenar(readFileSync(join(plantilla, "plan-creativo.md"), "utf8"), {
+    MARCA: marca.nombre,
     DURACION: dur.toFixed(1),
     MAX_ADORNOS: String(maxAd),
     MAX_MEMES: String(Math.max(2, Math.min(5, Math.round(dur / 30)))),
-    CATALOGO_STICKERS: `  Archivos disponibles (cada logo tiene variante "marca" y variante "con-bambu", con el panda abrazandolo; prefiere con-bambu para el CTA): ${stk.join(", ")}`,
+    CATALOGO_STICKERS: `  Archivos disponibles: ${stk.join(", ")}`,
     CATALOGO_EMOJIS:
       "  Catalogo de emojis (id | emocion | cuando):\n" +
       Object.entries(indiceEmojis())

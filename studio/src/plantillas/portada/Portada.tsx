@@ -5,22 +5,18 @@ import { Anotaciones, Trazo } from "../../components/anotacion";
 import { useEscala } from "../../lib/escala";
 import { marca } from "../../marca/marca";
 import { definir, resolverMedia } from "../base";
-import { Bambu, ESQ_BAMBU } from "../personajes/bambu";
-import { CasaRara } from "../personajes/escenario";
-import { ESQ_MASTER, Master } from "../personajes/master";
-import { ACCION, ACCIONES } from "../personajes/poses";
 import { Pagina, zEscena } from "../pizarra/Pizarra";
 import { Escena3D } from "../pizarra-3d/Escena3D";
 import { zCamKey, zPieza, zDibujo, zRotulo } from "../pizarra-3d/esquema";
 import { Escrito } from "../pizarra-3d/mano";
 
 /**
- * Portada (still 1080×1920) de un reel hecho con Pizarra, Personajes o Pizarra3D. Instagram muestra la portada
+ * Portada (still 1080×1920) de un reel hecho con Pizarra o Pizarra3D. Instagram muestra la portada
  * recortada a 3:4 en la cuadrícula del perfil (1080×1440 centrado, de y = 240 a y = 1680): el titular, el visual y
  * la firma viven dentro de esa zona, con aire a los lados. El visual reutiliza los componentes reales de cada
  * plantilla, congelados en un cuadro (`Freeze`), así la portada es el mismo dibujo que se ve en el reel.
  *
- * Papel #F6F4EC, tinta #1C1F18, verde oscuro de la marca; el lima solo va de resaltador detrás de la palabra clave.
+ * Papel #F6F4EC, tinta #1C1F18, verde oscuro de la marca; el acento solo va de resaltador detrás de la palabra clave.
  */
 
 const PAPEL = "#F6F4EC";
@@ -39,24 +35,13 @@ const FIRMA_Y = ZONA_Y1 - 96;
 
 const limpia = (s: string) => s.toLowerCase().replace(/[.,;:!?¡¿«»"()]/g, "");
 
-const zPose = z.object({
-  accion: z.enum(ACCIONES),
-  t: z.number().default(10).describe("cuadro dentro de la acción (martillar: 9 = martillo arriba, 12 = golpe)"),
-  x: z.number().describe("posición en el mundo (suelo y = 0, centro x = 0)"),
-  hacia: z.object({ x: z.number(), y: z.number() }).optional().describe("punto que mira, relativo al personaje"),
-  sudor: z.boolean().default(false),
-  casco: z.boolean().default(false),
-  martillo: z.boolean().default(false),
-  boca: z.number().default(0).describe("0–1, boca abierta"),
-});
-
 export const zPropsPortada = z.object({
-  formato: z.enum(["pizarra", "personajes", "pizarra3d"]).default("pizarra"),
+  formato: z.enum(["pizarra", "pizarra3d"]).default("pizarra"),
   gancho: z.array(z.string()).default(["Gancho del reel", "en dos o tres", "líneas"]).describe("titular, una línea por renglón"),
-  resaltar: z.array(z.string()).default(["líneas"]).describe("palabras del gancho con resaltador lima detrás"),
+  resaltar: z.array(z.string()).default(["líneas"]).describe("palabras del gancho con resaltador de acento detrás"),
   tam: z.number().optional().describe("cuerpo del titular en px; sin valor se ajusta al renglón más largo"),
-  firma: z.string().default("El Máster IA"),
-  handle: z.string().default("@elmaster.ia"),
+  firma: z.string().default(marca.nombre),
+  handle: z.string().default(marca.handle),
   // ── pizarra ──
   escena: zEscena.default({ desde: 0, elementos: [] }).describe("pizarra: elementos de la Pizarra (coordenadas de su tablero 1080×880)"),
   cara: z
@@ -72,14 +57,6 @@ export const zPropsPortada = z.object({
     })
     .optional()
     .describe("cara real recortada del video, en un círculo"),
-  // ── personajes ──
-  master: zPose.optional(),
-  bambu: zPose.optional(),
-  utileria: z
-    .object({ tipo: z.enum(["casa_rara"]), x: z.number().default(0), grietas: z.boolean().default(true) })
-    .optional(),
-  escala_personajes: z.number().default(0.86),
-  suelo_y: z.number().default(720).describe("y del suelo dentro de la franja del visual"),
   // ── pizarra3d ──
   cuadro3d: z.number().default(400).describe("cuadro en que se congela la escena 3D"),
   piezas: z.array(zPieza).default([]),
@@ -97,7 +74,7 @@ export const zPropsPortada = z.object({
 export type PropsPortada = z.infer<typeof zPropsPortada>;
 
 // ── Titular ────────────────────────────────────────────────────────────────────────────────────────
-/** Titular en Space Grotesk 700, alineado a la izquierda, con el resaltador lima detrás de las palabras clave. */
+/** Titular en Space Grotesk 700, alineado a la izquierda, con el resaltador de acento detrás de las palabras clave. */
 const Titular: React.FC<{ lineas: string[]; resaltar: string[]; tam?: number }> = ({ lineas, resaltar, tam }) => {
   const largo = Math.max(...lineas.map((l) => l.length));
   const px = tam ?? Math.min(140, Math.floor((1080 - 2 * MARGEN_X) / (largo * 0.5)));
@@ -150,7 +127,7 @@ const Titular: React.FC<{ lineas: string[]; resaltar: string[]; tam?: number }> 
   );
 };
 
-/** Firma chica abajo, dentro de la zona 3:4: «El Máster» en tinta, «IA» con lima detrás, y el handle. */
+/** Firma chica abajo, dentro de la zona 3:4: el nombre de la marca con la última palabra resaltada, y el handle. */
 const Firma: React.FC<{ firma: string; handle: string }> = ({ firma, handle }) => {
   const partes = firma.split(" ");
   const ultima = partes.pop() ?? "";
@@ -210,50 +187,6 @@ const VisualPizarra: React.FC<{ p: PropsPortada }> = ({ p }) => (
     </Freeze>
   </div>
 );
-
-/** Personajes: Bambú y El Máster en la pose pedida (la biblioteca de poses real), con su utilería. */
-const VisualPersonajes: React.FC<{ p: PropsPortada }> = ({ p }) => {
-  const dibujar = (id: "master" | "bambu", q: z.infer<typeof zPose>) => {
-    const esq = id === "master" ? ESQ_MASTER : ESQ_BAMBU;
-    const pose = ACCION[q.accion]({
-      t: q.t,
-      dur: 60,
-      frame: 400 + q.t,
-      esq,
-      semilla: id,
-      objetivo: q.hacia ?? { x: id === "master" ? 300 : -300, y: esq.cabezaY },
-      rumbo: 1,
-      sudor: q.sudor,
-    });
-    const conBoca = { ...pose, bocaO: Math.max(pose.bocaO, q.boca) };
-    const objeto = q.martillo ? "martillo" : "ninguno";
-    return (
-      <g key={id} transform={`translate(${q.x} 0)`}>
-        {id === "master" ? (
-          <Master pose={conBoca} voz={0} parpadea={1} frame={400 + q.t} objeto={objeto} />
-        ) : (
-          <Bambu pose={conBoca} voz={0} parpadea={1} frame={400 + q.t} casco={q.casco} objeto={objeto} />
-        )}
-      </g>
-    );
-  };
-  const u = p.utileria;
-  return (
-    <svg width={1080} height={VISUAL_H} viewBox={`0 0 1080 ${VISUAL_H}`} style={{ position: "absolute", left: 0, top: VISUAL_Y, overflow: "visible" }}>
-      <g transform={`translate(540 ${p.suelo_y}) scale(${p.escala_personajes})`}>
-        <path d="M -600 4 Q 0 -2 600 6" fill="none" stroke={TINTA} strokeWidth={5} strokeLinecap="round" opacity={0.55} />
-        {u?.tipo === "casa_rara" ? (
-          <g transform={`translate(${u.x} 0)`}>
-            {/* Casa armada y la pared ya rajada por los martillazos (la caída queda para el reel). */}
-            <CasaRara f={220} desde={0} grietas={u.grietas ? 140 : undefined} derribar={u.grietas ? 221 : undefined} />
-          </g>
-        ) : null}
-        {p.master ? dibujar("master", p.master) : null}
-        {p.bambu ? dibujar("bambu", p.bambu) : null}
-      </g>
-    </svg>
-  );
-};
 
 /** Pizarra3D: la maqueta congelada en `cuadro3d`, en una vista o dividida con ≠ sobre la línea. */
 const MASCARA_3D = "linear-gradient(to bottom, transparent 0px, black 90px, black 620px, transparent 780px)";
@@ -316,7 +249,6 @@ export const Portada: React.FC<PropsPortada> = (crudas) => {
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transformOrigin: "0 0", transform: `scale(${u})` }}>
         <Anotaciones piel="marcador" color={TINTA} fondo={PAPEL} mudo>
           {props.formato === "pizarra" ? <VisualPizarra p={props} /> : null}
-          {props.formato === "personajes" ? <VisualPersonajes p={props} /> : null}
           {props.formato === "pizarra3d" ? <VisualPizarra3D p={props} /> : null}
           {props.cara ? <CaraCirculo c={props.cara} /> : null}
         </Anotaciones>
@@ -329,10 +261,10 @@ export const Portada: React.FC<PropsPortada> = (crudas) => {
 
 export const portada = definir({
   id: "Plantilla-Portada",
-  fuente: "regla de El Máster IA (2026-12-18): todo reel se sube con portada; recorte 3:4 de la cuadrícula de Instagram",
+  fuente: "regla del estudio: todo reel se sube con portada; recorte 3:4 de la cuadrícula de Instagram",
   resumen:
-    "Portada fija 1080×1920 de un reel: titular grande con la palabra clave resaltada en lima, visual del formato (viñeta de Pizarra, Bambú y El Máster en pose, o la maqueta de Pizarra3D) y firma chica, todo dentro del recorte 3:4 del perfil.",
-  cuando: "Siempre que se publique un reel de Pizarra, Personajes o Pizarra3D: se renderiza con `remotion still` y se sube como portada.",
+    "Portada fija 1080×1920 de un reel: titular grande con la palabra clave resaltada en el color de acento, visual del formato (viñeta de Pizarra o la maqueta de Pizarra3D) y firma chica, todo dentro del recorte 3:4 del perfil.",
+  cuando: "Siempre que se publique un reel de Pizarra o Pizarra3D: se renderiza con `remotion still` y se sube como portada.",
   schema: zPropsPortada,
   componente: Portada,
   defaultProps: zPropsPortada.parse({}),
