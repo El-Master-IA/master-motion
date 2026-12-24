@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "id": "ejemplo-mercado-libre",
-  "medio": "ecn",
-  "titulo": "Mercado Libre cae 12,4% en Wall Street: ingresos récord, ganancia menor",
+  "id": "ejemplo-tienda-andina",
+  "medio": "medio-ejemplo",
+  "titulo": "Tienda Andina cae 12,4% en Wall Street: ingresos récord, ganancia menor",
   "fuentes": [
     {
-      "id": "nota-ecn",
-      "medio": "EcomNoticias",
-      "titulo": "Mercado Libre cae 12,4% en Wall Street tras su balance del tercer trimestre: ingresos récord, pero una ganancia menor a la esperada",
-      "url": "https://ecomnoticias.com/mercado-libre-cae-124-en-wall-street-tras-su-balance-del-tercer-trimestre-ingresos-record-pero-una-ganancia-menor-a-la-esperada/",
-      "texto": "La acción de la mayor empresa de comercio electrónico de la región cerró cerca de US$ 1.530, su nivel más bajo desde abril de 2024. Las acciones de Mercado Libre cayeron 12,4% el jueves 5 de noviembre de 2026 en Wall Street, después de que la compañía presentara sus resultados del tercer trimestre. El papel quedó apenas por encima de US$ 1.530, su menor valor desde abril de 2024, según Infobae. La empresa reportó ingresos récord de más de US$ 10.750 millones, un alza de 45% interanual según Finviz. Sin embargo, su ganancia neta fue de US$ 448 millones, frente a los US$ 473 millones que proyectaban los analistas de Wall Street. Infobae atribuye la diferencia a una decisión deliberada: Mercado Libre cedió margen operativo para ganar escala frente a Amazon y a las plataformas asiáticas."
+      "id": "nota-propia",
+      "medio": "DiarioDemo",
+      "titulo": "Tienda Andina cae 12,4% en Wall Street tras su balance del tercer trimestre: ingresos récord, pero una ganancia menor a la esperada",
+      "url": "https://diario.example/tienda-andina-cae-124-en-wall-street-tras-su-balance-del-tercer-trimestre-ingresos-record-pero-una-ganancia-menor-a-la-esperada/",
+      "texto": "La acción de la mayor empresa de comercio electrónico de la región cerró cerca de US$ 1.530, su nivel más bajo desde abril de 2024. Las acciones de Tienda Andina cayeron 12,4% el jueves 5 de noviembre de 2026 en Wall Street, después de que la compañía presentara sus resultados del tercer trimestre. El papel quedó apenas por encima de US$ 1.530, su menor valor desde abril de 2024, según Agencia. La empresa reportó ingresos récord de más de US$ 10.750 millones, un alza de 45% interanual según Bursátil. Sin embargo, su ganancia neta fue de US$ 448 millones, frente a los US$ 473 millones que proyectaban los analistas de Wall Street. Agencia atribuye la diferencia a una decisión deliberada: Tienda Andina cedió margen operativo para ganar escala frente a Globalia y a las plataformas asiáticas."
     }
   ],
   "recursos": [
@@ -36,9 +36,9 @@
       "id": "captura-nota",
       "tipo": "captura",
       "archivo": "noticiero-ejemplo/captura-nota.png",
-      "descripcion": "Marcador de la captura de la nota de ECN; el ejecutor pone la captura real",
-      "credito": "EcomNoticias",
-      "licencia": "nota-ecn"
+      "descripcion": "Marcador de la captura de la nota de el medio; el ejecutor pone la captura real",
+      "credito": "DiarioDemo",
+      "licencia": "nota-propia"
     }
   ],
   "capas": {
@@ -57,7 +57,7 @@
     {
       "id": "apertura",
       "tipo": "apertura",
-      "titulo": "Mercado Libre cae 12,4% en Wall Street",
+      "titulo": "Tienda Andina cae 12,4% en Wall Street",
       "locucion": {
         "proveedor": "elevenlabs",
         "voz": "eleven-f1",
@@ -80,12 +80,12 @@
           "fin": 1.36
         },
         {
-          "texto": "Mercado",
+          "texto": "Tienda",
           "ini": 1.4,
           "fin": 1.85
         },
         {
-          "texto": "Libre",
+          "texto": "Andina",
           "ini": 1.89,
           "fin": 2.26
         },
@@ -219,7 +219,7 @@
           "prefijo": "",
           "sufijo": "%",
           "etiqueta": "Caída de la acción en Wall Street",
-          "fuente": "nota-ecn"
+          "fuente": "nota-propia"
         },
         {
           "ancla": {
@@ -245,7 +245,7 @@
           "prefijo": "US$ ",
           "sufijo": "",
           "etiqueta": "Cierre de la acción",
-          "fuente": "nota-ecn"
+          "fuente": "nota-propia"
         },
         {
           "ancla": {
@@ -259,7 +259,7 @@
         }
       ],
       "zocalo": {
-        "texto": "Mercado Libre",
+        "texto": "Tienda Andina",
         "detalle": "Resultados del tercer trimestre",
         "dura_s": 4.5,
         "ancla": {
@@ -268,7 +268,7 @@
         }
       },
       "musica": {
-        "id": "cama-ecn-2-01",
+        "id": "cama-nota-2-01",
         "db_bajo_voz": 18
       },
       "cortina": null
@@ -499,7 +499,7 @@
           "prefijo": "US$ ",
           "sufijo": " M",
           "etiqueta": "Ingresos récord del trimestre",
-          "fuente": "nota-ecn"
+          "fuente": "nota-propia"
         },
         {
           "ancla": {
@@ -533,7 +533,7 @@
               "y": 448
             }
           ],
-          "fuente": "nota-ecn"
+          "fuente": "nota-propia"
         }
       ],
       "zocalo": {
@@ -546,7 +546,7 @@
         }
       },
       "musica": {
-        "id": "cama-ecn-2-01",
+        "id": "cama-nota-2-01",
         "db_bajo_voz": 18
       },
       "cortina": null
@@ -562,7 +562,7 @@
       },
       "palabras": [
         {
-          "texto": "Infobae",
+          "texto": "Agencia",
           "ini": 0.25,
           "fin": 0.7
         },
@@ -602,12 +602,12 @@
           "fin": 3.91
         },
         {
-          "texto": "Mercado",
+          "texto": "Tienda",
           "ini": 4.33,
           "fin": 4.78
         },
         {
-          "texto": "Libre",
+          "texto": "Andina",
           "ini": 4.82,
           "fin": 5.19
         },
@@ -652,7 +652,7 @@
           "fin": 8.56
         },
         {
-          "texto": "Amazon",
+          "texto": "Globalia",
           "ini": 8.6,
           "fin": 9.01
         },
@@ -687,12 +687,12 @@
         {
           "ancla": {
             "indice": 0,
-            "palabra": "Infobae"
+            "palabra": "Agencia"
           },
           "dura_s": 4.08,
           "tipo": "captura",
           "recurso": "captura-nota",
-          "fuente": "nota-ecn",
+          "fuente": "nota-propia",
           "resaltado": {
             "x": 0.08,
             "y": 0.55,
@@ -703,28 +703,28 @@
         {
           "ancla": {
             "indice": 8,
-            "palabra": "Mercado"
+            "palabra": "Tienda"
           },
           "dura_s": 4.27,
           "tipo": "frase",
-          "texto": "Mercado Libre cedió margen operativo para ganar escala frente a Amazon y a las plataformas asiáticas",
+          "texto": "Tienda Andina cedió margen operativo para ganar escala frente a Globalia y a las plataformas asiáticas",
           "clave": "escala",
-          "fuente": "nota-ecn"
+          "fuente": "nota-propia"
         },
         {
           "ancla": {
             "indice": 18,
-            "palabra": "Amazon"
+            "palabra": "Globalia"
           },
           "dura_s": 3.2,
           "tipo": "rotulo",
           "estilo": "nombre",
-          "texto": "Amazon y plataformas asiáticas"
+          "texto": "Globalia y plataformas asiáticas"
         }
       ],
       "zocalo": null,
       "musica": {
-        "id": "cama-ecn-3-01",
+        "id": "cama-nota-3-01",
         "db_bajo_voz": 18
       },
       "cortina": null
@@ -888,7 +888,7 @@
       ],
       "zocalo": null,
       "musica": {
-        "id": "cama-ecn-3-01",
+        "id": "cama-nota-3-01",
         "db_bajo_voz": 18
       },
       "cortina": null
@@ -914,7 +914,7 @@
           "fin": 1.07
         },
         {
-          "texto": "EcomNoticias",
+          "texto": "DiarioDemo",
           "ini": 1.11,
           "fin": 1.78
         },
@@ -1010,15 +1010,15 @@
           "dura_s": 2.75,
           "tipo": "rotulo",
           "estilo": "cierre",
-          "texto": "Suscríbete a EcomNoticias"
+          "texto": "Suscríbete a DiarioDemo"
         }
       ],
       "zocalo": null,
       "musica": {
-        "id": "cama-ecn-3-01",
+        "id": "cama-nota-3-01",
         "db_bajo_voz": 18
       },
-      "cortina": "cortina-ecn-1-01"
+      "cortina": "cortina-nota-1-01"
     }
   ]
 }

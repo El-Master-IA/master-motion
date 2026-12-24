@@ -55,7 +55,7 @@ como look (alternativa al grano de `Look`) y como transición, si se anima el um
 `Bayer2(a) = fract(a.x/2 + a.y*a.y*0.75)` y la versión recursiva `Bayer4/8` según el tutorial. El píxel queda encendido
 si `luma + (bayer - 0.5) * k > threshold`. Revelado: `threshold` pasa de 1 a 0 en ease in-out y la imagen "se imprime"
 por niveles de trama. Con ruido fbm modulando el umbral, el revelado se vuelve orgánico. Sin WebGL hay alternativa:
-pre-render en Python/ffmpeg en servidor-casa (`ordered dither`) y luego usar `<OffthreadVideo>`.
+pre-render en Python/ffmpeg en la máquina con GPU (`ordered dither`) y luego usar `<OffthreadVideo>`.
 
 **Parámetros medibles.** Tamaño de "pixel" de 4–10 px (el tutorial usa 10). Matriz Bayer8: según el autor, más allá de
 8×8 casi no se nota diferencia. Paleta de dos tintas de la marca (tinta más papel), no blanco y negro puro. Revelado de
@@ -243,7 +243,7 @@ rotatorio" y la cinta 3D de palabras.
 **Implementación.** Remotion y CSS 3D: cada carácter `rotateY(i * 360/n) translateZ(r)` dentro de un contenedor con
 `perspective`, y el contenedor rota con `interpolate`. La distorsión por velocidad sale de `skewX` proporcional a la
 derivada de la rotación. Con calidad 3D real: Three.js (`@remotion/three`) con texto en SDF (troika), o Blender (Curve
-modifier sobre texto, render en servidor-casa).
+modifier sobre texto, render en la máquina con GPU).
 
 **Parámetros medibles.** Radio de 0.3–0.45 × el ancho del cuadro. 1 vuelta cada 6–10 s (lento y legible). Perspectiva
 de 800–1500 px. Caras traseras al 20–35 % de opacidad para que el frente se lea.
@@ -293,7 +293,7 @@ un cliente o un dato) y que el foco siga la narración o el cursor de la demo.
 UI. Es el lenguaje de Rotato y Shots. Se diferencia de PlanoInclinado (plano 2.5D inclinado) en que hay geometría y
 reflejos reales.
 
-**Implementación.** Blender en servidor-casa: modelo de dispositivo, textura de video en la pantalla (emisión), cámara
+**Implementación.** Blender en la máquina con GPU: modelo de dispositivo, textura de video en la pantalla (emisión), cámara
 con curva Bézier y DOF, render EEVEE/Cycles con alfa, y composición en Remotion con `BlenderLayer`. Alternativa
 ligera: `@remotion/three` con un GLB del dispositivo y `VideoTexture`. Ya hay skills `blender-phone-3d` y
 `blender-macbook-3d` que se pueden reaprovechar.

@@ -2,7 +2,7 @@
 
 **Motion graphics con criterio de motion designer, dirigidos con Claude Code.**
 Un estudio completo para hacer anuncios, reels, explainers, intros y piezas de producto que no se noten hechos con IA:
-base de conocimiento, kit de movimiento, 20 presets, linter y auditoría anti-look-IA, 3D real con Blender, base de
+base de conocimiento, kit de movimiento, 21 plantillas y 80 presets que toman tu marca, linter y auditoría anti-look-IA, 3D real con Blender, base de
 datos de sonidos, música generada en local y puente con After Effects.
 
 Hecho por **Alexander Cast · El Master IA**. Licencia MIT (`LICENSE`). Créditos e inspiración en `CREDITOS.md`.
@@ -11,14 +11,14 @@ Hecho por **Alexander Cast · El Master IA**. Licencia MIT (`LICENSE`). Crédito
 
 | Pieza | Qué hace |
 |---|---|
-| `kb/` | 14 archivos de criterio de motion: curvas de After Effects pasadas a código, tiempos, tipografía cinética, transiciones, cámara y profundidad, color y textura, sonido, Blender, anti-look-IA y métodos de 16 referentes |
+| `kb/` | 18 archivos de criterio de motion: curvas de After Effects pasadas a código, tiempos, tipografía cinética, transiciones, cámara y profundidad, color y textura, sonido, Blender, anti-look-IA y métodos de 16 referentes |
 | `referentes/` | 16 videos analizados: proceso, técnica, resultados y qué adopta el estudio |
-| `studio/` | Estudio Remotion 4 con la marca, el kit de movimiento (`lib/motion.ts`), sincronía con voz y sonido (`lib/cues.ts`) y los presets |
+| `studio/` | Estudio Remotion 4 con tu marca (`src/marca/marca.json`), el kit de movimiento (`lib/motion.ts`), sincronía con voz y sonido (`lib/cues.ts`) y los presets |
 | `skills/master-motion` | El director: la historia antes que el código. Brief, guion narrativo, voz primero, storyboard dibujado, animática, animación, crítico del render y entrega, con puertas de aprobación y notas de revisión en números |
 | `agents/analista-referencias` | Mide un video de referencia: ritmo, paleta, tipografía, cámara, transiciones, sonido, qué tomar y qué no |
 | `agents/critico-motion` | Critica el render propio ya medido: rúbrica de 5 criterios, los 5 peores momentos con tiempo y causa, y veredicto pasa/no pasa |
 | `skills/blender-*`, `kinetic-type`, `video-*`, `tutorial-*`, `app-*` | 3D con Blender, tipografía cinética con HyperFrames, voz y subtítulos, montaje, capturas de apps |
-| `scripts/` | `verify` (checklist de cierre), `lint-motion`, `motion-audit`, `storyboard` (hoja de bocetos), `stills`, `master.sh`, `sfx-db`, `voz/` (voz temporal y transcripción por palabras), `assets/` (imágenes con IA), `referentes/`, `critica/` (mide el render con flujo óptico) |
+| `scripts/` | `marca` (pone tu marca), `verify` (checklist de cierre), `lint-motion`, `motion-audit`, `storyboard` (hoja de bocetos), `stills`, `master.sh`, `sfx-db`, `voz/` (voz temporal y transcripción por palabras), `assets/` (imágenes con IA), `referentes/`, `critica/` (mide el render con flujo óptico) |
 | `studio/public/sfx-db` | Base de datos de SFX con índice consultable: banco de earshot (en código, MIT) y efectos CC0 |
 
 ## Presets (`studio/src/components/presets`)
@@ -54,20 +54,39 @@ Las hojas completas son `Kit-Anotacion` y `Kit-Explicar`; las escenas de prueba 
 ## Requisitos
 
 - [Claude Code](https://claude.com/claude-code), Node 22 o más nuevo, ffmpeg y Python 3.11 o más nuevo.
-- Recomendado: una máquina con GPU NVIDIA para renders largos, Blender, Whisper y música (puede ser la misma computadora).
+- Opcional: GPU NVIDIA para renders largos, Blender, Whisper y música. Las plantillas se renderizan sin ella. Si la GPU está
+  en otra máquina, define `MASTER_MOTION_HOST=usuario@servidor` y los scripts le mandan lo pesado por ssh.
 - Opcional: Blender 5.x, After Effects 2024–2026 con el MCP `@kumoproductions/mcp-aftereffects`, y ACE-Step 1.5 para música.
 - **Remotion** tiene su propia licencia: es gratis para personas y empresas de hasta 3 personas; las empresas más grandes necesitan una licencia de empresa.
 
 ## Empezar
 
 ```bash
-git clone https://github.com/AlexanderKast/master-motion.git
-cd master-motion/studio && npm install && cd ..
-node scripts/verify.mjs --fast
-cd studio && npx remotion studio
+git clone --depth 1 https://github.com/El-Master-IA/master-motion.git ~/estudio-motion
+cd ~/estudio-motion
+bash scripts/instalar.sh
 ```
 
-En Claude Code, dentro de la carpeta: `/master-motion un anuncio vertical de 20 s para ...`
+El instalador revisa Node, ffmpeg y Python, instala las dependencias y te da los dos comandos del plugin. En Windows,
+córrelo en Git Bash. Para ver las plantillas moviéndose: `cd studio && npx remotion studio`.
+
+## Pon tu marca
+
+Todo sale de un archivo, `studio/src/marca/marca.json`. En Claude Code escribe `/mm-marca`: te pregunta de a una cosa, prueba
+que los colores se lean y te muestra cómo queda. Sin Claude:
+
+```bash
+node scripts/marca.mjs --nombre "Café Sur" --handle @cafesur --web cafesur.com \
+  --acento "#E4572E" --fondo "#14110F" --texto "#FBF7F2" --titulo "Sora" --cuerpo "Work Sans" --logo mi-logo.png
+```
+
+¿Ya llenaste tu marca en Master Video Editor? Reúsala: `node scripts/marca.mjs --desde <editor>/perfil/brief.json`.
+Las fuentes disponibles salen con `node scripts/marca.mjs --fuentes`.
+
+## Tu primer video
+
+En Claude Code: `/mm-plantilla un tutorial vertical de 3 pasos de mi app`, o `/master-motion un anuncio vertical de 20 s
+para ...` si quieres una pieza a medida.
 
 ## Usarlo desde cualquier sesión
 
@@ -83,7 +102,7 @@ la variable `MASTER_MOTION_HOME` (dónde está el estudio) y el alta del plugin,
 En una terminal:
 
 ```bash
-claude plugin marketplace add AlexanderKast/master-motion
+claude plugin marketplace add El-Master-IA/master-motion
 claude plugin install master-motion@master-motion
 ```
 
@@ -93,7 +112,7 @@ en PowerShell ni en bash a secas: ahí van con `claude` delante.
 - **No uses la carpeta del repo como origen.** Claude Code copia la carpeta entera, con `node_modules` y las copias
   de trabajo de `.claude/worktrees/`, y en Windows falla con `EPERM ... symlink`. Desde GitHub solo llega lo que
   está en git.
-- **El plugin se actualiza desde `main` en GitHub**, no desde tu carpeta. Después de cambiar un comando, una skill o
+- **El plugin se actualiza desde `main` en GitHub**, no desde tu carpeta. Si mantienes tu propia copia (fork), después de cambiar un comando, una skill o
   un agente:
   1. Sube el número de `version` en `.claude-plugin/plugin.json` y en `.claude-plugin/marketplace.json` (los dos
      iguales). Sin eso la actualización responde "ya está al día" y no trae nada: Claude Code no vuelve a copiar
@@ -105,10 +124,10 @@ en PowerShell ni en bash a secas: ahí van con `claude` delante.
 
   Los cambios a plantillas, presets, scripts o al catálogo no necesitan nada de esto: viven en el estudio, no en el
   plugin.
-- El repo es privado: la máquina necesita credenciales de git para clonarlo.
 
 | Comando | Para qué |
 |---|---|
+| `/mm-marca` | Poner tu nombre, logo, colores y fuentes en todas las plantillas |
 | `/mm-catalogo [filtro]` | Ver las plantillas y presets que hay y cómo invocar cada una |
 | `/mm-plantilla [id] [qué quieres]` | Hacer un video con una plantilla y tu contenido: valida las props, saca fotogramas de control y renderiza |
 | `/master-motion [idea]` | Dirigir una pieza a medida, con guion, storyboard y crítico |
@@ -126,7 +145,7 @@ en PowerShell ni en bash a secas: ahí van con `claude` delante.
 
 Las descripciones viven junto al código: `resumen` y `cuando` en el `definir({...})` de cada plantilla, `.describe()`
 en los campos de su esquema, y `grupo` y `resumen` en `studio/src/compositions/presets.manifest.json`.
-`node scripts/verify.mjs` falla si el catálogo quedó viejo. Las miniaturas se renderizan en la máquina con GPU:
+`node scripts/verify.mjs` falla si el catálogo quedó viejo. Las miniaturas se renderizan con
 `node scripts/catalogo.mjs --miniaturas --videos` (acepta una lista de ids para rehacer solo algunos).
 
 Usar una plantilla sin Claude:
@@ -171,10 +190,10 @@ node scripts/stills.mjs --storyboard <Pieza>   # un still por beat de la composi
 node scripts/stills.mjs --comp <Pieza>-<formato> --at 0.5,2,3.5
 node scripts/stills.mjs --loop <Pieza>     # el bucle cierra
 node scripts/sfx-db/buscar.mjs whoosh      # buscar sonidos por rol, categoría o palabra
-scripts/voz/temporal.sh guion.txt --pieza <pieza> --host servidor-casa      # voz temporal para la animática
-scripts/voz/transcribir.sh voz.wav --pieza <pieza> --host servidor-casa     # palabras con tiempos para cue()
+scripts/voz/temporal.sh guion.txt --pieza <pieza>      # voz temporal para la animática
+scripts/voz/transcribir.sh voz.wav --pieza <pieza>     # palabras con tiempos para cue()
 node scripts/voz/probar-cue.mjs studio/src/data/<pieza>.voz.json palabra    # cue() encuentra la palabra
-scripts/critica/medir-pieza.sh studio/out/pieza.mp4 --genre explainer --host servidor-casa   # mide el render
+scripts/critica/medir-pieza.sh studio/out/pieza.mp4 --genre explainer   # mide el render
 scripts/master.sh out/pieza.mp4 [--audio original.wav]   # −14 LUFS, −1 dBTP y reporte
 ```
 
@@ -188,9 +207,8 @@ referentes/    16 referentes analizados
 studio/        Remotion: marca, kit, presets, composiciones, sfx-db
 skills/        master-motion (director) y skills de 3D, tipografía, voz y montaje
 agents/        analista-referencias, critico-motion
-commands/      /master-motion y /mm-render
+commands/      /mm-marca, /mm-plantilla, /mm-catalogo, /master-motion, /mm-render y /replicar
 scripts/       verificación, auditoría, storyboard, stills, master, sfx-db, voz, assets, referentes, critica
 blender/       guía del pipeline 3D
-examples/      proyectos de referencia
-masterplan/    plan, relevos y evidencia del proyecto
+examples/      storyboards de ejemplo para notas
 ```

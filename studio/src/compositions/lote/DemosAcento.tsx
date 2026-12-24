@@ -79,10 +79,10 @@ const EscenaStickerTroquel: React.FC = () => (
   <Escenario>
     <Persona />
     <Sequence from={6} durationInFrames={70}>
-      <StickerTroquel src="assets/stickers/ejemplo/panda-saludo.png" dur={70} lado="izq" y={0.5} />
+      <StickerTroquel src="assets/stickers/ejemplo/estrella.png" dur={70} lado="izq" y={0.5} />
     </Sequence>
     <Sequence from={66} durationInFrames={70}>
-      <StickerTroquel src="assets/stickers/ejemplo/panda-llave.png" dur={70} lado="der" y={0.5} />
+      <StickerTroquel src="assets/stickers/ejemplo/marcador.png" dur={70} lado="der" y={0.5} />
     </Sequence>
   </Escenario>
 );

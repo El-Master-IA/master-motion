@@ -4,6 +4,7 @@ import { z } from "zod";
 import { Look } from "../../components/presets/Look";
 import { useEscala } from "../../lib/escala";
 import { arrive, leave, mix, readingHold, tween } from "../../lib/motion";
+import { LogoMarca, NOMBRE, tamNombre } from "../../marca/Firma";
 import { marca } from "../../marca/marca";
 import { definir, resolverMedia } from "../base";
 
@@ -46,7 +47,7 @@ const C = marca.colores;
 const VIDRIO = "#0A0D08"; // superficie de la ventana (sólida, sin blur: AI-22)
 const BORDE = "#1E2618";
 const TENUE = "#7E8A74";
-const SOBRE_LIMA = C.fondo; // la letra sobre el lima va en el negro de la marca
+const SOBRE_ACENTO = C.fondo; // la letra sobre el acento va en el negro de la marca
 
 // ── Esquema ──────────────────────────────────────────────────────────────────────────────────────
 const zPalabra = z.object({ text: z.string(), start: z.number(), end: z.number() });
@@ -64,7 +65,7 @@ const zEvento = z.discriminatedUnion("tipo", [
     tipo: z.literal("respuesta"),
     f: z.number(),
     texto: z.string(),
-    numero: z.string().optional().describe("pastilla lima con el número del paso (1, 2, 3…)"),
+    numero: z.string().optional().describe("pastilla de acento con el número del paso (1, 2, 3…)"),
     sangria: z.number().default(0).describe("0 = línea de Claude con ●; 1 = detalle con ↳"),
     pensar: z.number().default(0).describe("cuadros de 'pensando' antes de que salga el texto"),
   }),
@@ -112,7 +113,7 @@ export const zPropsTerminal = z.object({
   gancho: z.array(z.string()).default(["Gancho del clip", "en dos líneas"]),
   resaltar: z.array(z.string()).default([]),
   gancho_f: z.number().default(60).describe("cuadro en que el gancho se achica a título"),
-  handle: z.string().default("@elmaster.ia"),
+  handle: z.string().default(marca.handle),
   sesion: z
     .object({ titulo: z.string().default("claude-code"), ruta: z.string().default("~/proyecto"), bienvenida: z.string().default("sesión nueva") })
     .default({ titulo: "claude-code", ruta: "~/proyecto", bienvenida: "sesión nueva" }),
@@ -250,7 +251,7 @@ const Check: React.FC<{ inicio: number; tam: number }> = ({ inicio, tam }) => {
   return (
     <svg width={tam} height={tam} viewBox="0 0 24 24" style={{ display: "block" }}>
       <rect x={1.5} y={1.5} width={21} height={21} rx={6} fill={C.acento} opacity={Math.min(1, p * 2)} />
-      <path d="M6.5 12.5 L10.4 16.2 L17.8 8.2" fill="none" stroke={SOBRE_LIMA} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={largo} strokeDashoffset={largo * (1 - p)} />
+      <path d="M6.5 12.5 L10.4 16.2 L17.8 8.2" fill="none" stroke={SOBRE_ACENTO} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={largo} strokeDashoffset={largo * (1 - p)} />
     </svg>
   );
 };
@@ -300,7 +301,7 @@ const VistaFila: React.FC<{ fila: Fila; cursorHasta: number }> = ({ fila, cursor
         <div style={{ ...base, display: "block", ...subida }}>
           <div style={{ height: FILA_H, display: "flex", alignItems: "center", gap: 14 }}>
             <span style={{ width: 14, height: 14, background: C.acento, borderRadius: 3, display: "inline-block" }} />
-            <span style={{ color: C.texto, fontWeight: 600 }}>El Máster IA</span>
+            <span style={{ color: C.texto, fontWeight: 600 }}>{marca.nombre}</span>
             <span style={{ color: TENUE }}>· {fila.texto}</span>
           </div>
           <div style={{ height: FILA_H, display: "flex", alignItems: "center", color: TENUE, opacity: p2 }}>
@@ -342,7 +343,7 @@ const VistaFila: React.FC<{ fila: Fila; cursorHasta: number }> = ({ fila, cursor
                 marginRight: 16,
                 borderRadius: 8,
                 background: C.acento,
-                color: SOBRE_LIMA,
+                color: SOBRE_ACENTO,
                 fontWeight: 600,
                 transform: `scale(${0.85 + 0.15 * sale})`,
               }}
@@ -534,7 +535,7 @@ const Diagrama: React.FC<{ nodos: Extract<EvPanel["contenido"], { tipo: "diagram
                   transform: `translateY(${(1 - p) * 30}px)`,
                 }}
               >
-                <span style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 44, lineHeight: 1.02, letterSpacing: "-0.015em", color: ultimo ? SOBRE_LIMA : C.texto }}>{nodo.texto}</span>
+                <span style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 44, lineHeight: 1.02, letterSpacing: "-0.015em", color: ultimo ? SOBRE_ACENTO : C.texto }}>{nodo.texto}</span>
                 {nodo.sub ? <span style={{ fontFamily: marca.fuenteMono, fontSize: 22, color: ultimo ? C.acentoProfundo : TENUE }}>{nodo.sub}</span> : null}
               </div>
             ) : null}
@@ -713,7 +714,7 @@ const Gancho: React.FC<{ lineas: string[]; resaltar: string[]; en: number }> = (
                     {con ? (
                       <span style={{ position: "absolute", left: -8, right: -8, top: "14%", bottom: "2%", background: C.acento, borderRadius: 8, transform: `scaleX(${resalte})`, transformOrigin: "0% 50%" }} />
                     ) : null}
-                    <span style={{ position: "relative", color: con && resalte > 0.5 ? SOBRE_LIMA : C.texto }}>{palabra}</span>
+                    <span style={{ position: "relative", color: con && resalte > 0.5 ? SOBRE_ACENTO : C.texto }}>{palabra}</span>
                     {j < todas.length - 1 ? " " : ""}
                   </span>
                 );
@@ -798,7 +799,7 @@ const paginar = (palabras: Palabra[]) => {
   return paginas;
 };
 
-/** Karaoke: texto claro sobre el negro; la palabra que suena lleva el lima detrás y la letra pasa a negro. */
+/** Karaoke: texto claro sobre el negro; la palabra que suena lleva el acento detrás y la letra pasa a negro. */
 const Subtitulos: React.FC<{ palabras: Palabra[] }> = ({ palabras }) => {
   const frame = useCurrentFrame();
   const paginas = useMemo(() => paginar(palabras), [palabras]);
@@ -830,7 +831,7 @@ const Subtitulos: React.FC<{ palabras: Palabra[] }> = ({ palabras }) => {
         return (
           <span key={i} style={{ position: "relative", display: "inline-block", opacity: frame >= w.start ? 1 : 0.34 }}>
             <span style={{ position: "absolute", left: -6, right: -6, top: "12%", bottom: "2%", background: C.acento, borderRadius: 6, transform: `scaleX(${activa})`, transformOrigin: "0% 50%" }} />
-            <span style={{ position: "relative", color: activa > 0.5 ? SOBRE_LIMA : C.texto }}>{w.text}</span>
+            <span style={{ position: "relative", color: activa > 0.5 ? SOBRE_ACENTO : C.texto }}>{w.text}</span>
           </span>
         );
       })}
@@ -838,7 +839,7 @@ const Subtitulos: React.FC<{ palabras: Palabra[] }> = ({ palabras }) => {
   );
 };
 
-/** Cierre: "El Máster" claro, "IA" con el lima detrás, y el handle tecleado en la línea de comandos. */
+/** Cierre: el nombre de la marca, con la última palabra resaltada,, y el handle tecleado en la línea de comandos. */
 const Cierre: React.FC<{ handle: string }> = ({ handle }) => {
   const frame = useCurrentFrame();
   const nombre = arrive(frame, 2, 16, "arriveSoft");
@@ -847,11 +848,12 @@ const Cierre: React.FC<{ handle: string }> = ({ handle }) => {
   const n = Math.round(handle.length * tween(frame, 16, 14, "arriveGentle"));
   return (
     <AbsoluteFill style={{ justifyContent: "center", padding: "0 72px" }}>
-      <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 132, letterSpacing: "-0.025em", lineHeight: 1, whiteSpace: "nowrap", color: C.texto }}>
-        <span style={{ display: "inline-block", opacity: Math.min(1, nombre * 1.6), transform: `translateY(${(1 - nombre) * 40}px)` }}>El Máster</span>{" "}
+      <LogoMarca alto={120} margen={40} />
+      <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: tamNombre(132), letterSpacing: "-0.025em", lineHeight: 1, whiteSpace: "nowrap", color: C.texto }}>
+        <span style={{ display: "inline-block", opacity: Math.min(1, nombre * 1.6), transform: `translateY(${(1 - nombre) * 40}px)` }}>{NOMBRE.inicio}</span>{NOMBRE.inicio ? " " : ""}
         <span style={{ position: "relative", display: "inline-block", opacity: Math.min(1, ia * 1.6), transform: `translateY(${(1 - ia) * 40}px)` }}>
           <span style={{ position: "absolute", left: -10, right: -12, top: "12%", bottom: "-4%", background: C.acento, borderRadius: 10, transform: `scaleX(${resalte})`, transformOrigin: "0% 50%" }} />
-          <span style={{ position: "relative", color: resalte > 0.5 ? SOBRE_LIMA : C.texto }}>IA</span>
+          <span style={{ position: "relative", color: resalte > 0.5 ? SOBRE_ACENTO : C.texto }}>{NOMBRE.final}</span>
         </span>
       </div>
       <div style={{ marginTop: 40, fontFamily: marca.fuenteMono, fontSize: 44, color: C.texto, opacity: 0.8, whiteSpace: "pre" }}>
@@ -909,7 +911,7 @@ export const TerminalEnVivo: React.FC<PropsTerminal> = (crudas) => {
 
 export const terminalEnVivo = definir({
   id: "Plantilla-Terminal",
-  fuente: "formato experimental de El Máster IA (2026-12-18): la clase como sesión de Claude Code estilizada, sincronizada a la voz",
+  fuente: "formato experimental del estudio: la clase como sesión de Claude Code estilizada, sincronizada a la voz",
   resumen:
     "Clip vertical de una clase convertido en una sesión de terminal de marca: lo que se dice se teclea como prompt y Claude responde con pasos, checks, archivos y barras, con punch-in y pantalla partida en los golpes.",
   cuando:

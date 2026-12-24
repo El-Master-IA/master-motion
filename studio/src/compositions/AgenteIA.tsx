@@ -70,7 +70,7 @@ const PIZARRA = "#23262A";
 const TINTA = "#2A2722";
 const ROJO = "#C4311C";
 const TIZA = "#F1EEE4";
-const LIMA = marca.colores.acento;
+const ACENTO = marca.colores.acento;
 const BORDE = 700; // y del mundo donde termina la hoja y empieza la pizarra
 
 // Encuadres: qué se quiere ver en cada beat.
@@ -448,15 +448,15 @@ const Escena: React.FC = () => {
           })}
           <Capa opacidad={1 - fueraCallout}>
             {/* «con algo más»: un signo más junto al modelo, antes de que lleguen las herramientas. */}
-            <Trazo d="M 196 1500 L 262 1500" inicio={T.mas - 8} dur={5} color={LIMA} grosor={11} semilla="mas-h" sonido="tick" />
-            <Trazo d="M 229 1467 L 229 1533" inicio={T.mas - 3} dur={5} color={LIMA} grosor={11} semilla="mas-v" />
+            <Trazo d="M 196 1500 L 262 1500" inicio={T.mas - 8} dur={5} color={ACENTO} grosor={11} semilla="mas-h" sonido="tick" />
+            <Trazo d="M 229 1467 L 229 1533" inicio={T.mas - 3} dur={5} color={ACENTO} grosor={11} semilla="mas-v" />
             <Callout
               ancla={{ x: 352, y: 1050 }}
               en={{ x: 255, y: 905 }}
               texto="herramientas"
               tam={54}
               inicio={T.herramientas - 2}
-              color={LIMA}
+              color={ACENTO}
               semilla="call-herr"
             />
           </Capa>
@@ -513,7 +513,7 @@ const Escena: React.FC = () => {
             a={enRueda(270 - 11)}
             curvatura={0.44}
             inicio={T.vuelve - 6}
-            color={LIMA}
+            color={ACENTO}
             semilla="arco-3"
             cabeza={30}
           />
@@ -525,14 +525,14 @@ const Escena: React.FC = () => {
             tam={78}
             alinear="centro"
             inicio={T.loHace - 8}
-            color={LIMA}
+            color={ACENTO}
           />
           <Subrayado
             de={{ x: 62, y: 1010 }}
             ancho={256}
             doble
             inicio={T.loHace + 4}
-            color={LIMA}
+            color={ACENTO}
             semilla="sub-hace"
             sonido={false}
           />
@@ -568,7 +568,7 @@ const Escena: React.FC = () => {
             <Circulo en={casillaPapel} rx={86} ry={70} inicio={T.ahi - 6} semilla="pendiente" />
           </Capa>
         </Anotaciones>
-        <Anotaciones piel="tiza" color={LIMA} fondo={PIZARRA}>
+        <Anotaciones piel="tiza" color={ACENTO} fondo={PIZARRA}>
           <Circulo en={casillaHecha} rx={78} ry={62} inicio={T.hecha + 6} semilla="hecha-circ" grosor={9} />
           <Capa opacidad={1 - leave(frame, T.loHace - 24, 8)}>
             <Rotulo en={{ x: -150, y: 930 }} texto="hecha" tam={54} inicio={T.hecha + 4} />

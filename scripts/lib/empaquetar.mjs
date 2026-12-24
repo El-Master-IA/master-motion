@@ -6,7 +6,7 @@ import { join } from "node:path";
  * Empaqueta el estudio para renderizar o auditar y borra el paquete al salir.
  *
  * `bundle()` de Remotion deja una carpeta de ~60 MB en el directorio temporal y no la borra: con cada
- * auditoría, hoja de stills o corrida caída se acumula una, y en servidor-casa llenaron el disco raíz
+ * auditoría, hoja de stills o corrida caída se acumula una, y en la máquina con GPU llenaron el disco raíz
  * (182 carpetas el 2026-11-11; con el disco lleno Chrome muere con «Page crashed»). Aquí la carpeta
  * es nuestra (`mkdtemp`) y se elimina cuando el proceso termina, también si termina por un error o
  * por Ctrl+C. Solo se borra esa carpeta, nunca otra.

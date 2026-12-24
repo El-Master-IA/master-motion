@@ -4,7 +4,7 @@ import { arrive, leave, mix } from "../../lib/motion";
 type Props = {
   /** Duración del destello en cuadros: 15–24 (kb/13 §2). Debe coincidir con el Overlay que lo contiene. */
   duration?: number;
-  /** Tintas del destello, de la más intensa a la de borde. Por defecto, cálidos que no chocan con el lima. */
+  /** Tintas del destello, de la más intensa a la de borde. Por defecto, cálidos que no chocan con el acento. */
   tintas?: [string, string];
   /** Opacidad máxima: 0,6–0,8. */
   peak?: number;

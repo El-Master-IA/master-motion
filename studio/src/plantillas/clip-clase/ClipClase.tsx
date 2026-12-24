@@ -5,6 +5,7 @@ import { Look } from "../../components/presets/Look";
 import { MaskTitle } from "../../components/presets/MaskTitle";
 import { useEscala } from "../../lib/escala";
 import { arrive, leave, readingHold, tween } from "../../lib/motion";
+import { LogoMarca, NOMBRE, tamNombre } from "../../marca/Firma";
 import { marca } from "../../marca/marca";
 import { definir, resolverMedia } from "../base";
 
@@ -23,7 +24,7 @@ const PANEL_H = 818;
 const SUBS_Y = 1318;
 const FUENTE_W = 1920;
 const FUENTE_H = 1080;
-// PiP de cámara en la fuente: el exterior (con su borde lima) se tapa y el interior se muestra recortado sobre la cara.
+// PiP de cámara en la fuente: el exterior (con su borde de acento) se tapa y el interior se muestra recortado sobre la cara.
 const PIP_EXT = { x: 1350, y: 700, w: 550, h: 360 };
 const CARA = { x: 1477, y: 798, w: 270, h: 203 };
 const CARA_ESCALA = 1.2;
@@ -65,8 +66,8 @@ export const zPropsClipClase = z.object({
   insertos_lugar: z.enum(["abajo", "arriba"]).default("arriba"),
   /** La pantalla no aporta (una diapositiva ajena): la cara pasa a ser el panel, con punch-in alterno en cada toma. */
   presentador: z.boolean().default(false),
-  handle: z.string().default("@elmaster.ia"),
-  /** Rótulo de serie de la variante D (editorial); vacío = el de «Claude desde cero». */
+  handle: z.string().default(marca.handle),
+  /** Rótulo de serie de la variante D (editorial); vacío = CLIP y su número. */
   serie: z.string().default(""),
 });
 export type PropsClipClase = z.infer<typeof zPropsClipClase>;
@@ -312,10 +313,11 @@ const Cierre: React.FC<{ handle: string }> = ({ handle }) => {
   const usuario = arrive(frame, 10, 12);
   return (
     <AbsoluteFill style={{ justifyContent: "center", padding: `0 ${72 * u}px` }}>
-      {/* Wordmark de El Máster IA tal como lo define la marca: "El Máster" en texto e "IA" en el acento, Space Grotesk 700. */}
-      <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: 132 * u, letterSpacing: "-0.025em", lineHeight: 1, whiteSpace: "nowrap" }}>
-        <span style={{ display: "inline-block", color: marca.colores.texto, opacity: Math.min(1, nombre * 1.6), transform: `translateY(${(1 - nombre) * 40 * u}px)` }}>El Máster</span>{" "}
-        <span style={{ display: "inline-block", color: marca.colores.acento, opacity: Math.min(1, ia * 1.6), transform: `translateY(${(1 - ia) * 40 * u}px)` }}>IA</span>
+      <LogoMarca alto={120 * u} margen={40 * u} />
+      {/* Nombre de la marca: la última palabra va en el acento (marca.json). */}
+      <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: tamNombre(132) * u, letterSpacing: "-0.025em", lineHeight: 1, whiteSpace: "nowrap" }}>
+        <span style={{ display: "inline-block", color: marca.colores.texto, opacity: Math.min(1, nombre * 1.6), transform: `translateY(${(1 - nombre) * 40 * u}px)` }}>{NOMBRE.inicio}</span>{NOMBRE.inicio ? " " : ""}
+        <span style={{ display: "inline-block", color: marca.colores.acento, opacity: Math.min(1, ia * 1.6), transform: `translateY(${(1 - ia) * 40 * u}px)` }}>{NOMBRE.final}</span>
       </div>
       <div
         style={{

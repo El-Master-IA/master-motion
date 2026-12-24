@@ -4,7 +4,7 @@ import { Look } from "../../components/presets/Look";
 import { useEscala } from "../../lib/escala";
 import { type CurveName, mix, tween } from "../../lib/motion";
 import { marca } from "../../marca/marca";
-import ecn from "../../marca/medios/ecn.json";
+import medioEjemplo from "../../marca/medios/medio-ejemplo.json";
 import ejemplo from "./ejemplo-60s.json";
 import { type BloqueResuelto, type Fuente, type Palabra, type Plano, type Recurso, type Storyboard, type TramoVisible, type Transicion, cargarStoryboard, creditosDe, recorteBroll, resolver, tramosVisibles, trozosSubtitulo, zStoryboard } from "./esquema";
 import { ALFA_PILDORA, CAJAS, colorLegible, fondoPildora } from "./medida.ts";
@@ -23,7 +23,7 @@ import { CORTINA_F, CierreCreditos, CortinaMarca, EtiquetaBarra, GraficaLinea, M
  */
 
 /** Nombre de cada medio, de `marca/medios/<id>.json`. Un medio nuevo se agrega aquí con su archivo. */
-const NOMBRES_MEDIO: Record<string, string> = { [ecn.id]: ecn.nombre };
+const NOMBRES_MEDIO: Record<string, string> = { [medioEjemplo.id]: medioEjemplo.nombre };
 
 const cargar = (): Storyboard => {
   let props: { storyboard?: unknown } = {};

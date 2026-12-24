@@ -57,4 +57,4 @@ re-encuadre corto de cámara (ritmo de anuncio).
 }
 ```
 
-`npx remotion render src/index.ts Plantilla-SaasUiCristal-vertical out/saas.mp4 --props=props.json` (en servidor-casa).
+`npx remotion render src/index.ts Plantilla-SaasUiCristal-vertical out/saas.mp4 --props=props.json` (en la máquina con GPU).

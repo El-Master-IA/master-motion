@@ -2,7 +2,7 @@
   "name": "master-motion",
   "owner": {
     "name": "Alexander Cast",
-    "url": "https://github.com/AlexanderKast"
+    "url": "https://github.com/El-Master-IA"
   },
   "metadata": {
     "description": "Master Motion, de El Master IA: motion graphics con criterio de motion designer."
@@ -11,8 +11,8 @@
     {
       "name": "master-motion",
       "source": "./",
-      "description": "Director de motion graphics y catálogo de plantillas de video: /master-motion, /mm-plantilla, /mm-catalogo, /mm-render y /replicar.",
-      "version": "0.2.1"
+      "description": "Director de motion graphics y catálogo de plantillas de video con tu marca: /mm-marca, /master-motion, /mm-plantilla, /mm-catalogo, /mm-render y /replicar.",
+      "version": "0.3.0"
     }
   ]
 }

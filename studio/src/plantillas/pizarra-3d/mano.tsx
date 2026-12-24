@@ -3,7 +3,7 @@ import { PIELES } from "../../components/anotacion";
 import { arrive, tween } from "../../lib/motion";
 import { marca } from "../../marca/marca";
 
-// Papel claro: tinta casi negra y verde oscuro legible. El lima solo va como resaltador o relleno, nunca como letra.
+// Papel claro: tinta casi negra y verde oscuro legible. El acento solo va como resaltador o relleno, nunca como letra.
 export const PAPEL = "#F6F4EC";
 export const TINTA = "#1C1F18";
 export const ACENTO = marca.colores.acentoProfundo;
@@ -17,7 +17,7 @@ const limpia = (s: string) => s.toLowerCase().replace(/[.,;:!?¡¿«»"()]/g, ""
 
 /**
  * Texto que se escribe de izquierda a derecha, a doses como el marcador, renglón por renglón (el mismo de la Pizarra).
- * Las palabras de `resaltar` reciben después una pasada de resaltador lima detrás; la letra sigue en tinta.
+ * Las palabras de `resaltar` reciben después una pasada de resaltador de acento detrás; la letra sigue en tinta.
  */
 export const Escrito: React.FC<{
   lineas: string[];

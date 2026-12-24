@@ -1,10 +1,10 @@
-import { MAX_CARACTERES_LINEA, MAX_LINEAS, MAX_PALABRAS_FRAGMENTO } from "./geometria";
+const MAX_CARACTERES_LINEA = 22;
+const MAX_LINEAS = 2;
+const MAX_PALABRAS_FRAGMENTO = 8;
 
-export type Quien = "alexander" | "bambu";
-export type PalabraDicha = { word: string; start: number; end: number; quien: Quien };
+export type PalabraDicha = { word: string; start: number; end: number };
 
 export type Fragmento = {
-  quien: Quien;
   palabras: PalabraDicha[];
   /** Segundo en que entra y en que sale (palabra más 0,4 s o hasta el siguiente fragmento). */
   inicio: number;
@@ -30,9 +30,8 @@ export const aLineas = (textos: string[]): number[][] => {
 };
 
 /**
- * Agrupa las palabras en fragmentos de un solo hablante: 3 a 8 palabras, máximo 2 líneas de 22 caracteres
- * (DESIGN.md · Subtítulo de Alexander/Bambú). Un fragmento corta cuando cambia el hablante, hay una pausa de
- * más de 0,6 s o ya no cabe otra palabra.
+ * Agrupa las palabras en fragmentos de 3 a 8 palabras, máximo 2 líneas de 22 caracteres
+ * Un fragmento corta cuando hay una pausa de más de 0,6 s o ya no cabe otra palabra.
  */
 export const fragmentar = (palabras: PalabraDicha[]): Fragmento[] => {
   const orden = [...palabras].sort((a, b) => a.start - b.start);
@@ -40,14 +39,14 @@ export const fragmentar = (palabras: PalabraDicha[]): Fragmento[] => {
   let cur: PalabraDicha[] = [];
   const cerrar = () => {
     if (cur.length === 0) return;
-    salida.push({ quien: cur[0].quien, palabras: cur, inicio: cur[0].start, fin: cur[cur.length - 1].end + 0.4 });
+    salida.push({ palabras: cur, inicio: cur[0].start, fin: cur[cur.length - 1].end + 0.4 });
     cur = [];
   };
   for (const p of orden) {
     const ultimo = cur[cur.length - 1];
     const probando = [...cur, p].map((x) => x.word);
     const cabe = aLineas(probando).length <= MAX_LINEAS && probando.length <= MAX_PALABRAS_FRAGMENTO;
-    if (ultimo && (ultimo.quien !== p.quien || p.start - ultimo.end > 0.6 || !cabe)) cerrar();
+    if (ultimo && (p.start - ultimo.end > 0.6 || !cabe)) cerrar();
     cur.push(p);
   }
   cerrar();

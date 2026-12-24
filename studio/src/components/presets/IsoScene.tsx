@@ -17,7 +17,7 @@ export type CajaIso = {
   w: number;
   d: number;
   h: number;
-  /** "acento" pinta la pieza con el lima de la marca; el resto va en 3 tonos neutros. */
+  /** "acento" pinta la pieza con el acento de la marca; el resto va en 3 tonos neutros. */
   tono?: "base" | "acento";
   label?: string;
 };

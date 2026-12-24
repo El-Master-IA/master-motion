@@ -3,7 +3,7 @@
  * Renderiza un storyboard de NotaVertical sin puertas de aprobación humanas. La única puerta es el control:
  * esquema y criterio editorial, lint-motion y motion-audit. Si algo no pasa, no se publica nada.
  *
- *   node scripts/render-brief.mjs <storyboard.json> [--direccion dir.json] [--raiz /srv/data/news-factory/video]
+ *   node scripts/render-brief.mjs <storyboard.json> [--direccion dir.json] [--raiz ~/estudio-motion-datos/notas]
  *                                 [--concurrencia 3]
  *
  * Publica en <raiz>/<id>/: video.mp4, still.jpg, storyboard.json e informe.json.
@@ -41,9 +41,9 @@ const opcion = (n) => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 const entrada = args.find((a, i) => !a.startsWith("--") && !args[i - 1]?.startsWith("--"));
-const raiz = resolve(opcion("raiz") ?? "/srv/data/news-factory/video");
+const raiz = resolve(opcion("raiz") ?? join(os.homedir(), "estudio-motion-datos/notas"));
 const concurrencia = Number(opcion("concurrencia") ?? 3);
-const pythonCama = process.env.CAMA_PY ?? "/srv/data/master-motion-sfx/.venv/bin/python";
+const pythonCama = process.env.CAMA_PY ?? "python3";
 
 const leerJson = (ruta) => JSON.parse(readFileSync(ruta, "utf8"));
 

@@ -4,8 +4,8 @@
 Cada uno tiene su ficha completa en `fichas/<id>.md` con el proceso paso a paso y marcas de tiempo, la técnica,
 los resultados, los límites y lo que adopta el estudio. La síntesis entre todos está en `kb/12-metodos-de-referentes.md`.
 
-El material crudo (videos, transcripciones, cuadros, skills de terceros) vive en servidor-casa en
-`/srv/data/master-motion-refs/` y en `referentes/_raw/` del PC, fuera de git.
+El material crudo (videos, transcripciones, cuadros, skills de terceros) vive en la máquina con GPU en
+`~/estudio-motion-datos/referentes/` y en `referentes/_raw/` del PC, fuera de git.
 
 ## Los 16 videos
 
@@ -83,7 +83,7 @@ Reels, TikToks y Shorts medidos con `medir.py` y agrupados por técnica; propues
 Explainers profesionales medidos para fijar los valores del kit de anotación, del guion y del crítico (Fase 0 del
 plan de explainers). Síntesis en `kb/15-narrativa-explainer.md`, `kb/16-composicion-y-mirada.md` y
 `kb/17-anotacion.md`; puntaje del crítico y umbral del piloto en [`explainers-estandar.md`](explainers-estandar.md).
-Lo crudo está en `/srv/data/master-motion-refs/_explainers-f0/` y en `referentes/_raw/explainers-f0/`.
+Lo crudo está en `~/estudio-motion-datos/referentes/_explainers-f0/` y en `referentes/_raw/explainers-f0/`.
 
 | Video (ficha) | Canal | Tramo medido | Estilo | Lo que aporta al estándar |
 |---|---|---|---|---|

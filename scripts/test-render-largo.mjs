@@ -28,7 +28,7 @@ const ejemplo = () => leer(join(root, "studio/src/compositions/noticiero/ejemplo
 
 // ── Storyboards de prueba ───────────────────────────────────────────────────────────────────────────────────────────
 /** Música del banco real (el ejemplo de 60 s trae ids de un banco anterior). Alterna dos camas para probar el empalme. */
-const MUSICA = { apertura: "cama-ecn-2-01", resultados: "cama-ecn-2-01", contexto: "cama-ecn-3-01", resumen: "cama-ecn-3-01", cierre: "cama-ecn-3-01" };
+const MUSICA = { apertura: "cama-nota-2-01", resultados: "cama-nota-2-01", contexto: "cama-nota-3-01", resumen: "cama-nota-3-01", cierre: "cama-nota-3-01" };
 
 /** El ejemplo de 60 s con la música del banco; con `repeticiones` > 1 repite nota, contexto y resumen para llegar a más minutos. */
 const armar = (repeticiones = 1) => {
@@ -51,7 +51,7 @@ const armar = (repeticiones = 1) => {
   for (const b of s.bloques) {
     const base = b.id.replace(/-\d+$/, "");
     b.musica = { id: MUSICA[base], db_bajo_voz: 18 };
-    b.cortina = b.cortina ? "cortina-ecn-1-01" : null;
+    b.cortina = b.cortina ? "cortina-nota-1-01" : null;
   }
   return s;
 };
@@ -111,7 +111,7 @@ if (opt("ejemplo")) {
   const sb = armar(Number(opt("repeticiones") ?? 7));
   const ruta = escribir("storyboard-5min.json", sb);
   console.log(`storyboard de ${sb.bloques.length} bloques en ${ruta}; salida en ${salida}`);
-  const r = correr([ruta, "--salida", salida, "--medio", "ecn", "--voz-doble"]);
+  const r = correr([ruta, "--salida", salida, "--medio", "medio-ejemplo", "--voz-doble"]);
   console.log(r.stderr.split("\n").slice(-40).join("\n"));
   prueba("MM-03 · el render de 5 min sale con 0", r.codigo === 0, r.stdout.slice(-2000));
   if (r.codigo !== 0) process.exit(1);
@@ -362,7 +362,7 @@ if (corrida.codigo === 0) {
     peorHueco = Math.max(peorHueco, b.duracion_s - cubierto);
     return { peorSolape, peorHueco };
   };
-  const real = leer(join(root, "scripts/fixtures/storyboard-ecn8153.json"));
+  const real = leer(join(root, "scripts/fixtures/storyboard-nota-larga.json"));
   const casos = [
     ["el storyboard real de la fábrica (planos seguidos sin margen)", real],
     ["el ejemplo de 60 s", armar(1)],

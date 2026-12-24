@@ -28,7 +28,7 @@ Transcribir cada `sNN.wav` con un ASR con marcas por palabra (el original usó P
 ```bash
 python -I <ruta-skill>/scripts/captions.py
 ```
-Toma las palabras del guion (bien escritas) y los tiempos del ASR (aunque el ASR haya oído "Fix" por "Effix"); los tramos que no calzan se reparten de forma proporcional.
+Toma las palabras del guion (bien escritas) y los tiempos del ASR (aunque el ASR haya oído mal el nombre de tu marca); los tramos que no calzan se reparten de forma proporcional.
 
 ## 4. `spec.json` (una entrada por sección)
 

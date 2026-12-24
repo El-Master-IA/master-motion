@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Procesa videos de referencia en servidor-casa: metadata, video 720p, transcripción y cuadros clave.
+# Procesa videos de referencia en la máquina con GPU: metadata, video 720p, transcripción y cuadros clave.
 #
-#   scripts/referentes/procesar.sh urls.txt [carpeta=/srv/data/master-motion-refs]
+#   scripts/referentes/procesar.sh urls.txt [carpeta=~/estudio-motion-datos/referentes]
 #
 # urls.txt: una URL por línea (YouTube, Shorts, Instagram Reels, TikTok) o un id de YouTube; # comenta.
 #
@@ -12,7 +12,7 @@
 set -u
 urls=$(realpath "${1:?uso: procesar.sh urls.txt [carpeta]}")
 aqui=$(cd "$(dirname "$0")" && pwd)
-base="${2:-/srv/data/master-motion-refs}"
+base="${2:-$HOME/estudio-motion-datos/referentes}"
 mkdir -p "$base" && cd "$base"
 whisper="${WHISPER_URL:-http://localhost:8000/v1/audio/transcriptions}"
 

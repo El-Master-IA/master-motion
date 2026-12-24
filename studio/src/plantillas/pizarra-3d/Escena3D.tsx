@@ -23,13 +23,13 @@ import {
   type V3,
 } from "./motor";
 
-/** Colores de las piezas: neutros de papel y cartón, el lima solo para lo que estaba bien pensado. */
+/** Colores de las piezas: neutros de papel y cartón, el acento solo para lo que estaba bien pensado. */
 export const COLOR3D: Record<Pieza["color"], string> = {
   papel: "#FBFAF4",
   crema: "#E6DDC3",
   gris: "#A9AC9E",
   tinta: "#3A3E33",
-  lima: RESALTADOR,
+  resaltador: RESALTADOR,
   verde: ACENTO,
 };
 const HOJA = "#FBFAF6";
@@ -165,7 +165,7 @@ const Hoja: React.FC<{ plano: string }> = ({ plano }) => (
   </div>
 );
 
-const tonoDibujo = (c: Dibujo["color"]) => (c === "acento" ? ACENTO : c === "lima" ? RESALTADOR : TINTA);
+const tonoDibujo = (c: Dibujo["color"]) => (c === "acento" ? ACENTO : c === "resaltador" ? RESALTADOR : TINTA);
 
 const DibujoSuelo: React.FC<{ d: Dibujo; plano: string; semilla: string }> = ({ d, plano, semilla }) => {
   const frame = useCurrentFrame();

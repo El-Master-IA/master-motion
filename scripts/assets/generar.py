@@ -57,7 +57,7 @@ ENCUADRE = {
     "boceto": "Full-frame storyboard panel showing the whole composition exactly as described, clear staging and silhouettes, generous empty space where overlays will go.",
 }
 
-# Perfiles de los modelos que ya están en servidor-casa (flujos zimage_api.json y flux2klein_api.json del stack).
+# Perfiles de los modelos que ya están en la máquina con GPU (flujos zimage_api.json y flux2klein_api.json del stack).
 MODELOS = {
     "zimage": {
         "nombre": "Z-Image Turbo (int8)",

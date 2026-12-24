@@ -30,21 +30,21 @@ type Props = {
   rostro?: RostroFrac;
   opacidadFantasma?: number;
   colorTexto?: string;
-  /** Color de la extrusión de la sombra (lima profundo de la marca). */
+  /** Color de la extrusión de la sombra (acento profundo de la marca). */
   colorExtrusion?: string;
 };
 
 /**
- * Texto detrás de la persona: palabra gigante en mayúscula, lima y con sombra extruida, ENTRE el fondo y la persona.
+ * Texto detrás de la persona: palabra gigante en mayúscula, de acento y con sombra extruida, ENTRE el fondo y la persona.
  * Este preset es solo la capa del texto; el orden lo pone quien lo usa: fondo (video) → TextoDetras → persona con alfa.
  *
  * Técnica: la palabra cae con impacto (escala 1,16 → 1, bajada de 28 px y blur 14 → 0, 10 f con `arriveSoft`); se
  * ajusta al ancho de la zona segura (cabe en el ancho menos márgenes, tope 300 px de cuerpo); la sombra es una
- * extrusión de 14 capas de 1 px en lima profundo más una sombra blanda larga. Sale con `leave` (8 f, blur y subida).
+ * extrusión de 14 capas de 1 px en el color de acento profundo más una sombra blanda larga. Sale con `leave` (8 f, blur y subida).
  * Sin matte, el texto va a 0,42 de opacidad y se enmascara con una elipse transparente sobre `rostro`.
  *
  * Medido de: la referencia R3 (palabra gigante detrás de la persona, ~14 % del alto, y 14–24 %
- * del alto, sombra extruida de color claro). No se copió su granate ni su palabra: aquí va el lima de la marca.
+ * del alto, sombra extruida de color claro). No se copió su granate ni su palabra: aquí va el acento de la marca.
  */
 export const TextoDetras: React.FC<Props> = ({
   texto,

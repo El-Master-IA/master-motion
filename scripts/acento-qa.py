@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""QA de entrega de Plantilla-TalkingHeadAcento (servidor-casa). Mide, no opina; sale con 1 si algo falla.
+"""QA de entrega de Plantilla-TalkingHeadAcento (la máquina con GPU). Mide, no opina; sale con 1 si algo falla.
 
   python3 scripts/acento-qa.py --final final/X_v2.mp4 --pre work/pre.mp4 --props work/props_v2.json \
           --out final/qa_v2 [--sin-sfx]

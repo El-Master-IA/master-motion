@@ -1,18 +1,18 @@
 ---
-description: Render y master de una pieza aprobada en servidor-casa (acepta props para plantillas)
+description: Render y master de una pieza aprobada (acepta props para plantillas)
 argument-hint: "<Pieza>-<formato> [--props archivo.json]"
 ---
 
 **Localiza el estudio primero.** Todo corre dentro del repo, no en la carpeta de la sesión: usa la primera que exista
-entre `$MASTER_MOTION_HOME`, `~/estudio-motion` y `/srv/data/repos/master-motion` (la que tiene `scripts/verify.mjs`) y
+entre `$MASTER_MOTION_HOME`, `~/estudio-motion` y la carpeta actual (la que tiene `scripts/verify.mjs`) y
 corre cada comando con `cd` a esa carpeta. Si no hay ninguna, dilo y da el comando para clonarla.
 
 Para `$ARGUMENTS`, con la puerta 2 ya aprobada (y la animática, si es un explainer):
 
 1. `node scripts/verify.mjs --comp <Pieza>-<formato>` en verde.
-2. En servidor-casa: `git pull`, `cd studio && npx remotion render src/index.ts <Pieza>-<formato> out/<Pieza>-<formato>.mp4 --timeout=180000 --concurrency=4`.
-   - Si el pedido trae `--props archivo.json`, pásalo tal cual: `--props=<ruta del JSON>`. El archivo y la media que cite
-     tienen que estar en el servidor.
+2. En este equipo, o con `bash scripts/en-gpu.sh '…'` si `MASTER_MOTION_HOST` está definida: `cd studio && npx remotion render src/index.ts <Pieza>-<formato> out/<Pieza>-<formato>.mp4 --timeout=180000 --concurrency=4`.
+   - Si el pedido trae `--props archivo.json`, pásalo tal cual: `--props=<ruta del JSON>`. Si renderiza otra máquina, el
+     archivo y la media que cite tienen que estar allá.
    - Para una plantilla del catálogo es más corto `node scripts/plantilla.mjs <id> --props archivo.json --render`, que
      además valida las props contra el esquema antes de renderizar.
    - Comprueba que el `.mp4` es nuevo antes de seguir: si el render falla, el archivo anterior sigue ahí.

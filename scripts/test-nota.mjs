@@ -27,7 +27,7 @@ prueba("el ejemplo pasa limpio", ids(base()).length === 0);
 prueba("cifras en español", cifrasDe("US$ 10.750 y 12,4% en 2024.").join() === "10750,12.4,2024");
 prueba("N-06 cifra inventada en texto", conCambio((s) => (s.escenas[0].lineas[1] = "cae 19,9%")).includes("N-06"));
 prueba("N-06 cifra inventada en valor", conCambio((s) => (s.escenas[1].valor = 99999)).includes("N-06"));
-prueba("N-07 cita que no está en la nota", conCambio((s) => (s.escenas[1].cita = "Mercado Libre duplicó sus ganancias")).includes("N-07"));
+prueba("N-07 cita que no está en la nota", conCambio((s) => (s.escenas[1].cita = "Tienda Andina duplicó sus ganancias")).includes("N-07"));
 prueba("N-02 gancho largo", conCambio((s) => (s.escenas[0].duracion_f = 120)).includes("N-02"));
 prueba("N-02 sin titular primero", conCambio((s) => s.escenas.reverse()).includes("N-02"));
 prueba("N-03 cierre corto", conCambio((s) => (s.escenas[5].duracion_f = 40)).includes("N-03"));
@@ -36,7 +36,7 @@ prueba("N-05 demasiadas palabras", conCambio((s) => (s.escenas[4].texto = "una d
 prueba("N-08 ritmo plano", conCambio((s) => s.escenas.forEach((e) => (e.duracion_f = 96))).includes("N-08"));
 prueba("N-09 composición repetida", conCambio((s) => (s.escenas[2] = { ...s.escenas[1] })).includes("N-09"));
 prueba("N-10 relleno", conCambio((s) => (s.escenas[4].texto = "Descubre lo que pasó en Wall Street")).includes("N-10"));
-prueba("N-11 resaltado ausente", conCambio((s) => (s.escenas[0].resaltar = ["Amazon"])).includes("N-11"));
+prueba("N-11 resaltado ausente", conCambio((s) => (s.escenas[0].resaltar = ["Globalia"])).includes("N-11"));
 
 // El storyboard no puede traer marca, rutas ni campos de más.
 const inyectado = base();
@@ -50,10 +50,10 @@ idMalo.id = "../fuera";
 prueba("rechaza un id con ruta", !zStoryboard.safeParse(idMalo).success);
 
 const s = zStoryboard.parse(base());
-const d = zDireccion.parse({ version: 1, medio: "ecn", nota: s.fuente, objetivo: "Explicar la caída", gancho: "La cifra primero", tono: "urgente", duracion_s: 22 });
+const d = zDireccion.parse({ version: 1, medio: "medio-ejemplo", nota: s.fuente, objetivo: "Explicar la caída", gancho: "La cifra primero", tono: "urgente", duracion_s: 22 });
 prueba("dirección coherente", validarContraDireccion(s, d).length === 0);
 prueba("D-03 duración distinta", validarContraDireccion(s, { ...d, duracion_s: 40 }).some((h) => h.id === "D-03"));
-prueba("D-02 otra nota", validarContraDireccion(s, { ...d, nota: { ...d.nota, url: "https://ecomnoticias.com/otra/" } }).some((h) => h.id === "D-02"));
+prueba("D-02 otra nota", validarContraDireccion(s, { ...d, nota: { ...d.nota, url: "https://diario.example/otra/" } }).some((h) => h.id === "D-02"));
 
 // Formatos, medios, voz y variante.
 const muestra = (f) => JSON.parse(readFileSync(join(root, "examples/notas", `${f}.json`), "utf8"));
@@ -70,24 +70,24 @@ for (const f of Object.keys(FORMATOS)) {
 prueba("F-01 formato sin su escena", de("collage", (m) => (m.escenas = m.escenas.filter((e) => e.tipo !== "collage"))).length > 0);
 prueba("V-01 variante mal escrita", de("collage", (m) => (m.variante = "otra")).includes("V-01"));
 const realSin = muestra("foto-protagonista");
-realSin.medios[0] = { id: "tienda", archivo: "m/a.jpg", origen: "real", descripcion: "x", fuente: "ECN" };
+realSin.medios[0] = { id: "tienda", archivo: "m/a.jpg", origen: "real", descripcion: "x", fuente: "el medio" };
 prueba("real sin crédito no pasa el esquema", !zStoryboard.safeParse(realSin).success);
 const iaSinConfirmar = muestra("foto-protagonista");
 iaSinConfirmar.medios[0].sin_personas_reales = false;
 prueba("IA sin confirmar no pasa el esquema", !zStoryboard.safeParse(iaSinConfirmar).success);
 prueba("M-05 IA con rostro o logo", de("recorte", (m) => (m.medios[0].descripcion = "Retrato del presidente de la empresa")).includes("M-05"));
-prueba("M-06 IA con nombre de la nota", de("collage", (m) => (m.medios[0].descripcion = "Una caja de Amazon")).includes("M-06"));
+prueba("M-06 IA con nombre de la nota", de("collage", (m) => (m.medios[0].descripcion = "Una caja de Globalia")).includes("M-06"));
 prueba("M-03 recorte sin alfa", de("recorte", (m) => (m.medios[0].recortado = false)).includes("M-03"));
 prueba("M-04 medio sin usar", de("recorte", (m) => m.medios.push({ ...m.medios[0], id: "otro" })).includes("M-04"));
 prueba("G-02 guion sin cita", de("foto-protagonista", (m) => (m.voz.guion[0].cita = "algo que no está")).includes("G-02"));
 prueba("G-03 guion con cifra inventada", de("foto-protagonista", (m) => (m.voz.guion[3].texto = "La meta es 95 % más ventas.")).includes("G-03"));
 prueba("el video funciona sin voz", muestra("recorte").voz === null);
-const ecn = zMarcaMedio.parse(JSON.parse(readFileSync(join(root, "studio/src/marca/medios/ecn.json"), "utf8")));
-prueba("voz fuera del catálogo del medio", resolverVoz("alexander-clon", ecn.voces) === null);
-prueba("6 voces de ElevenLabs del medio, 3 y 3", Object.values(ecn.voces).filter((v) => v.proveedor === "elevenlabs").length === 6 && Object.values(ecn.voces).filter((v) => v.genero === "masculina").length === 3);
-prueba("rotación entre las 6", new Set([0, 1, 2, 3, 4, 5].map((n) => vozRotativa(ecn.voces, n))).size === 6);
-prueba("respaldo local", resolverVoz(ecn.respaldo_voz, ecn.voces)?.proveedor === "kokoro");
-prueba("rotación estable", [0, 1, 2, 3].map((n) => vozRotativa(ecn.voces, n, "femenina")).join() === "eleven-f1,eleven-f2,eleven-f3,eleven-f1");
+const medioEjemplo = zMarcaMedio.parse(JSON.parse(readFileSync(join(root, "studio/src/marca/medios/medio-ejemplo.json"), "utf8")));
+prueba("voz fuera del catálogo del medio", resolverVoz("voz-que-no-existe", medioEjemplo.voces) === null);
+prueba("6 voces de ElevenLabs del medio, 3 y 3", Object.values(medioEjemplo.voces).filter((v) => v.proveedor === "elevenlabs").length === 6 && Object.values(medioEjemplo.voces).filter((v) => v.genero === "masculina").length === 3);
+prueba("rotación entre las 6", new Set([0, 1, 2, 3, 4, 5].map((n) => vozRotativa(medioEjemplo.voces, n))).size === 6);
+prueba("respaldo local", resolverVoz(medioEjemplo.respaldo_voz, medioEjemplo.voces)?.proveedor === "kokoro");
+prueba("rotación estable", [0, 1, 2, 3].map((n) => vozRotativa(medioEjemplo.voces, n, "femenina")).join() === "eleven-f1,eleven-f2,eleven-f3,eleven-f1");
 prueba("la voz va en la variante", etiquetaVariante({ ...zStoryboard.parse(muestra("foto-protagonista")), voz: { voz: "eleven-f2", estilo: "sobrio", guion: [] } }).includes("|eleven-f2|"));
 prueba("número a palabras", numeroATexto(1530) === "mil quinientos treinta" && numeroATexto(21) === "veintiuno");
 prueba("cifras al hablar", normalizarLectura("cae 12,4% y US$ 1.530").hablado === "cae doce coma cuatro por ciento y mil quinientos treinta dólares");
@@ -125,10 +125,10 @@ prueba("alineación que no cuadra cae a estimada", emparejar(normalizarLectura("
       }),
     };
   };
-  const r = await locutar({ texto: "Sube 30 % hoy", voz: "eleven-f1", estilo: "sobrio", wav: join(dir, "e.wav"), catalogo: ecn.voces, opciones: { fetchImpl: fetchDoble, clave: "llave-de-prueba" } });
-  prueba("elevenlabs: voz e id correctos", pedido.url.includes("/v1/text-to-speech/kkVq6PNERLu5ZPsq0Xqv/with-timestamps") && pedido.init.headers["xi-api-key"] === "llave-de-prueba");
+  const r = await locutar({ texto: "Sube 30 % hoy", voz: "eleven-f1", estilo: "sobrio", wav: join(dir, "e.wav"), catalogo: medioEjemplo.voces, opciones: { fetchImpl: fetchDoble, clave: "llave-de-prueba" } });
+  prueba("elevenlabs: voz e id correctos", pedido.url.includes("/v1/text-to-speech/ID_DE_TU_VOZ_F1/with-timestamps") && pedido.init.headers["xi-api-key"] === "llave-de-prueba");
   prueba("elevenlabs: tiempos del proveedor", r.alineacion === "proveedor" && r.palabras.length === 4 && r.palabras[1].word === "30" && Math.abs(r.duracion - 1) < 0.01);
-  const sinLlave = await locutar({ texto: "Hola", voz: "eleven-f1", estilo: "sobrio", wav: join(dir, "f.wav"), catalogo: { ...ecn.voces, doble: { proveedor: "doble", id: "doble", nombre: "Doble", genero: "prueba" } }, respaldo: "doble", opciones: { clave: "" } });
+  const sinLlave = await locutar({ texto: "Hola", voz: "eleven-f1", estilo: "sobrio", wav: join(dir, "f.wav"), catalogo: { ...medioEjemplo.voces, doble: { proveedor: "doble", id: "doble", nombre: "Doble", genero: "prueba" } }, respaldo: "doble", opciones: { clave: "" } });
   prueba("sin llave entra el respaldo y se registra", sinLlave.voz_usada === "doble" && /ELEVENLABS_API_KEY/.test(sinLlave.motivo_respaldo));
   prueba("alineación por caracteres", desdeHabladas(normalizarLectura("Hola mundo").tokens, palabrasDesdeCaracteres({ characters: [..."hola mundo"], character_start_times_seconds: [...Array(10).keys()], character_end_times_seconds: [...Array(10).keys()].map((x) => x + 1) }))[1].start === 5);
 }

@@ -1,22 +1,21 @@
 ---
 name: video-director
-description: Punto de entrada para producir un video de una app web/móvil (reel promocional 15/30 s con iPhone o MacBook 3D en Blender, tutorial narrado con subtítulos, o ambos). Pregunta si va en celular, computador o los dos. Úsala cuando pidan "un video de la app", "reel de la app", "video del funcionamiento", "tutorial de la app", "video 3D de la app" o "como el de Feria Effix". Arma el guion con tiempos musicales, el video.config.json y el orden de trabajo, y reparte a las otras skills del plugin.
+description: Punto de entrada para producir un video de una app web/móvil (reel promocional 15/30 s con iPhone o MacBook 3D en Blender, tutorial narrado con subtítulos, o ambos). Pregunta si va en celular, computador o los dos. Úsala cuando pidan "un video de la app", "reel de la app", "video del funcionamiento", "tutorial de la app", "video 3D de la app" o "un reel de mi app". Arma el guion con tiempos musicales, el video.config.json y el orden de trabajo, y reparte a las otras skills del plugin.
 ---
 
 # Director del video de la app
 
-Pipeline probado en el reel y el tutorial de la app Feria Effix 2026 (octubre 2026):
+El camino completo:
 
 ```
 app corriendo ─▶ app-screenshots ─▶ blender-phone-3d (acto 1: iPhone 3D) ─┐
                                   └▶ blender-macbook-3d (apps web/escritorio) ┤
                └▶ app-flow-recorder ─▶ tutorial-voice-captions ─────────────┤
-blender-effibot-3d (mascota con alfa, se monta encima) ───────────────────────┤
 kinetic-type (acto 2: tipografía + acto 3: logo/cierre) ────────────────────┤
                                                        video-assembly ◀─────┘ ─▶ MP4 final
 ```
 
-Ejemplos reales del guion: [guion-reel.example.md](references/guion-reel.example.md) y [guion-tutorial.example.md](references/guion-tutorial.example.md).
+Ejemplos del guion (una feria ficticia): [guion-reel.example.md](references/guion-reel.example.md) y [guion-tutorial.example.md](references/guion-tutorial.example.md).
 
 ## 1. Antes de nada: preguntar lo que falte (una sola tanda)
 
@@ -79,4 +78,4 @@ Tabla `# | Sección | Narración | En pantalla`: sección 0 = gancho (≤ 8 s), 
 
 Herramientas: Node 20+, `@playwright/test` + Chrome, Python 3 + Pillow, Blender 5.x (`C:/Program Files/Blender Foundation/Blender 5.2/blender.exe`), ffmpeg/ffprobe, `hyperframes` (npm). Comprobar con `blender --version`, `ffmpeg -version`, `npx hyperframes --version` antes de prometer tiempos.
 
-Tiempos medidos en el reel original (este PC, EEVEE 64 muestras, 1080×1920): 4,9 s por fotograma → versión 15 s (180 f) ≈ 15 min, versión 30 s (390 f) ≈ 32 min. Correr renders largos en segundo plano.
+Tiempos medidos en el reel original (un PC con GPU media, EEVEE 64 muestras, 1080×1920): 4,9 s por fotograma → versión 15 s (180 f) ≈ 15 min, versión 30 s (390 f) ≈ 32 min. Correr renders largos en segundo plano.

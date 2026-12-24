@@ -80,18 +80,20 @@ mismo `id`. Los bocetos usan `tipo: "boceto"`, que pide el cuadro completo con l
 - `pieza` termina en `-boceto` para no mezclarlos con los assets finales de `studio/public/assets/<pieza>/`.
 - Ejemplo: `references/ejemplos/Mesa.bocetos.json`.
 
-En servidor-casa (ComfyUI local en la GPU: no gasta créditos; unos 30 s por boceto):
+En la máquina con GPU (ComfyUI local en la GPU: no gasta créditos; unos 30 s por boceto):
 
 ```bash
-ssh servidor-casa 'cd /srv/data/repos/master-motion && python3 scripts/assets/generar.py --style studio/storyboards/<Pieza>.bocetos.json --dry-run'
+bash scripts/en-gpu.sh 'python3 scripts/assets/generar.py --style studio/storyboards/<Pieza>.bocetos.json --dry-run'
 ```
 
 ```bash
-ssh servidor-casa 'cd /srv/data/repos/master-motion && python3 scripts/assets/generar.py --style studio/storyboards/<Pieza>.bocetos.json'
+bash scripts/en-gpu.sh 'python3 scripts/assets/generar.py --style studio/storyboards/<Pieza>.bocetos.json'
 ```
 
+Si corrió en otra máquina, trae los bocetos:
+
 ```bash
-scp -r servidor-casa:/srv/data/repos/master-motion/studio/public/assets/<pieza>-boceto studio/public/assets/
+scp -r "$MASTER_MOTION_HOST":estudio-motion/studio/public/assets/<pieza>-boceto studio/public/assets/
 ```
 
 Un boceto que no sirve se rehace solo: se corrige su `descripcion` y se corre con `--solo <id> --forzar`.

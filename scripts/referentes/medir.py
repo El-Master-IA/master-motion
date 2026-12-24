@@ -3,7 +3,7 @@
 
     python3 scripts/referentes/medir.py <carpeta-del-video>    # la que deja procesar.sh
 
-Corre en servidor-casa. Solo usa ffmpeg/ffprobe y la biblioteca estándar (sin numpy).
+Corre en la máquina con GPU. Solo usa ffmpeg/ffprobe y la biblioteca estándar (sin numpy).
 Deja en la carpeta:
   medicion.json  cortes exactos, planos, energía de movimiento por plano con forma de curva estimada,
                  golpes de audio y cuántos cortes caen sobre un golpe.

@@ -6,7 +6,7 @@
 # Crea <carpeta>-t<inicio>/ junto a la original con: el mp4 del tramo, info.json (título, canal, URL con
 # &t=), whisper.json con tiempos por palabra (para medir el desfase voz → anotación), medicion.json y tiras/
 # de medir.py, critica/ con la medición de scripts/critica/medir_pieza.py (el mismo formato que usa una pieza
-# propia) y contactos-4fps.jpg. Corre en servidor-casa.
+# propia) y contactos-4fps.jpg. Corre en la máquina con GPU.
 set -euo pipefail
 src=$(realpath "${1:?uso: tramo.sh <carpeta> <inicio_s> <dur_s> [genero]}")
 ini="$2" dur="$3" genero="${4:-explainer}"

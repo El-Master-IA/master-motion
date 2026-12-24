@@ -159,7 +159,7 @@ Tiempos relativos al inicio del tramo. Enlace al tramo: https://www.youtube.com/
 - Ninguno.
 
 ### No se pudo medir
-- whisper.json vacío (servicio de Whisper caído, docker inactivo en servidor-casa): desfases con subtítulos automáticos de YouTube, ±0.3 s
+- whisper.json vacío (servicio de Whisper caído, docker inactivo en la máquina con GPU): desfases con subtítulos automáticos de YouTube, ±0.3 s
 - subrayado, tachado, resaltador y círculo de énfasis: no aparecen en este tramo
 - vueltas y solape al cerrar los bocadillos: no se resuelven a 520x294
 - grano, fibra del papel, viñeta, sombra de la mano y grosor fino: la fuente es 520x294; los grosores tienen ±0.2 % del ancho
@@ -172,4 +172,4 @@ Tiempos relativos al inicio del tramo. Enlace al tramo: https://www.youtube.com/
 - salto de foco entre beats: estimado a ojo en las hojas, ±10 % del ancho
 
 ## Cómo se midió
-`scripts/referentes/procesar.sh` (descarga a 720p), `tramo.sh` (recorte, `medir.py` y `scripts/critica/medir_pieza.py`), `tira.sh` (tiras a fps completo) y `trazo.py` (curva de tinta por zona), en servidor-casa; agente `analista-referencias` sobre las tiras. Los valores con método "tira" se leyeron cuadro a cuadro; los demás salen de un medidor y se confirmaron en tira. Lo crudo está en `referentes/_raw/explainers-f0/` (fuera de git).
+`scripts/referentes/procesar.sh` (descarga a 720p), `tramo.sh` (recorte, `medir.py` y `scripts/critica/medir_pieza.py`), `tira.sh` (tiras a fps completo) y `trazo.py` (curva de tinta por zona), en la máquina con GPU; agente `analista-referencias` sobre las tiras. Los valores con método "tira" se leyeron cuadro a cuadro; los demás salen de un medidor y se confirmaron en tira. Lo crudo está en `referentes/_raw/explainers-f0/` (fuera de git).

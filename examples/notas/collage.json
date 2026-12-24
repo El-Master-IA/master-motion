@@ -1,21 +1,21 @@
 {
   "version": 1,
   "id": "collage",
-  "medio": "ecn",
+  "medio": "medio-ejemplo",
   "genero": "anuncio",
   "formato": "collage",
   "alternativas": [],
   "fuente": {
-    "url": "https://ecomnoticias.com/mercado-libre-cae-124-en-wall-street-tras-su-balance-del-tercer-trimestre-ingresos-record-pero-una-ganancia-menor-a-la-esperada/",
-    "titulo": "Mercado Libre cae 12,4% en Wall Street tras su balance del tercer trimestre: ingresos récord, pero una ganancia menor a la esperada",
+    "url": "https://diario.example/tienda-andina-cae-124-en-wall-street-tras-su-balance-del-tercer-trimestre-ingresos-record-pero-una-ganancia-menor-a-la-esperada/",
+    "titulo": "Tienda Andina cae 12,4% en Wall Street tras su balance del tercer trimestre: ingresos récord, pero una ganancia menor a la esperada",
     "extracto": "La acción de la mayor empresa de comercio electrónico de la región cerró cerca de US$ 1.530, su nivel más bajo desde abril de 2024.",
-    "cuerpo": "Infobae atribuye la diferencia a una decisión deliberada: Mercado Libre cedió margen operativo para ganar escala frente a Amazon y a las plataformas asiáticas. Eso implica más gasto en logística (fulfillment, es decir, almacenar y despachar los pedidos), más envío gratis, con fuertes incentivos en Brasil y México, y más inversión en inteligencia artificial. En el segundo trimestre, según Ámbito, el margen operativo bajó de 12,2% a 6,7% y la acción ya había retrocedido cerca de 7% tras el reporte."
+    "cuerpo": "Agencia atribuye la diferencia a una decisión deliberada: Tienda Andina cedió margen operativo para ganar escala frente a Globalia y a las plataformas asiáticas. Eso implica más gasto en logística (fulfillment, es decir, almacenar y despachar los pedidos), más envío gratis, con fuertes incentivos en Brasil y México, y más inversión en inteligencia artificial. En el segundo trimestre, según Gaceta, el margen operativo bajó de 12,2% a 6,7% y la acción ya había retrocedido cerca de 7% tras el reporte."
   },
   "medios": [
     {
       "origen": "ia",
-      "credito": "EcomNoticias",
-      "fuente": "Banco de imágenes de ECN",
+      "credito": "DiarioDemo",
+      "fuente": "Banco de imágenes de el medio",
       "recortado": true,
       "encuadre_x": 0.5,
       "sin_personas_reales": true,
@@ -28,8 +28,8 @@
     },
     {
       "origen": "ia",
-      "credito": "EcomNoticias",
-      "fuente": "Banco de imágenes de ECN",
+      "credito": "DiarioDemo",
+      "fuente": "Banco de imágenes de el medio",
       "recortado": true,
       "encuadre_x": 0.5,
       "sin_personas_reales": true,
@@ -42,8 +42,8 @@
     },
     {
       "origen": "ia",
-      "credito": "EcomNoticias",
-      "fuente": "Banco de imágenes de ECN",
+      "credito": "DiarioDemo",
+      "fuente": "Banco de imágenes de el medio",
       "recortado": true,
       "encuadre_x": 0.5,
       "sin_personas_reales": true,
@@ -114,16 +114,16 @@
       "duracion_f": 120,
       "transicion": "barrido",
       "sfx": "ninguno",
-      "cita": "Mercado Libre cedió margen operativo para ganar escala frente a Amazon",
-      "texto": "Cedió margen operativo para ganar escala frente a Amazon",
-      "atribucion": "Según Infobae"
+      "cita": "Tienda Andina cedió margen operativo para ganar escala frente a Globalia",
+      "texto": "Cedió margen operativo para ganar escala frente a Globalia",
+      "atribucion": "Según Agencia"
     },
     {
       "tipo": "cierre",
       "duracion_f": 90,
       "transicion": "barrido",
       "sfx": "hit",
-      "cita": "Mercado Libre cae 12,4% en Wall Street",
+      "cita": "Tienda Andina cae 12,4% en Wall Street",
       "llamado": "La nota completa en"
     }
   ]

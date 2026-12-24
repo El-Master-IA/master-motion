@@ -1,6 +1,6 @@
 """Convierte subtítulos VTT (con líneas repetidas de los automáticos) o whisper.json en transcript.txt con [m:ss].
 
-  python3 scripts/referentes/texto.py [carpeta=/srv/data/master-motion-refs]
+  python3 scripts/referentes/texto.py [carpeta=~/estudio-motion-datos/referentes]
 """
 import glob
 import json
@@ -8,7 +8,7 @@ import os
 import re
 import sys
 
-base = sys.argv[1] if len(sys.argv) > 1 else "/srv/data/master-motion-refs"
+base = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/estudio-motion-datos/referentes")
 
 
 def marca(s: float) -> str:

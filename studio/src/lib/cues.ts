@@ -2,7 +2,7 @@ import { auditEvent } from "./audit";
 
 /**
  * Sincronía con la voz (kb/07 §2, kb/12 §3 paso 4): ninguna composición usa segundos tecleados.
- * Las palabras vienen del JSON de Whisper que genera servidor-casa (verbose_json con palabras,
+ * Las palabras vienen del JSON de Whisper que genera la máquina con GPU (verbose_json con palabras,
  * o una lista plana {word, start, end} en segundos).
  */
 

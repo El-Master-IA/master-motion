@@ -1,26 +1,43 @@
+import { zColor } from "@remotion/zod-types";
 import { AbsoluteFill, Img, OffthreadVideo, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { cuadros } from "../../lib/formatos";
 import { arrive, leave, tween } from "../../lib/motion";
+import { marca as activa } from "../../marca/marca";
 import { definir, esVideo, resolverMedia } from "../base";
-import { fragmentar, type Fragmento, type PalabraDicha } from "../glosario-hibrido/fragmentos";
-import { ANCHO, CAJA_BAMBU, PLACA_BAMBU } from "../glosario-hibrido/geometria";
-import { zMarca, type Marca } from "../glosario-hibrido/GlosarioHibrido";
+import { fragmentar, type Fragmento, type PalabraDicha } from "./fragmentos";
 
 /**
- * Plantilla `recap-evento` (El Máster IA): recap vertical de un evento con voz en off. Clips y fotos a
- * pantalla completa en el orden del guion, subtítulos por palabra en la franja baja de DESIGN.md, título de
+ * Plantilla `recap-evento`: recap vertical de un evento con voz en off. Clips y fotos a
+ * pantalla completa en el orden del guion, subtítulos por palabra en la franja baja, título de
  * apertura, rótulo, palabras clave en placa, etiqueta de inserto y cierre de marca.
  *
  * Se renderiza muda: la voz, la música y los efectos se mezclan aparte y `scripts/master.sh --audio` los une.
- * La marca llega por props, igual que en `glosario-hibrido`. Solo 9:16.
+ * La marca llega por props, y si no llega se usa la marca activa (`marca.json`). Solo 9:16.
  */
 
-/** Franja baja de subtítulos y zona segura (DESIGN.md · Zonas seguras y cajas). */
+/** Franja baja de subtítulos y zona segura. */
 const FRANJA_BAJA = { x0: 64, y0: 1264, x1: 940, y1: 1440 };
 const SEGURA = { x0: 64, y0: 270, x1: 940 };
+/** Caja del personaje o producto del cierre, y la placa sobre la que se apoya. */
+const ANCHO = 1080;
+const CAJA_PERSONAJE = { x0: 440, y0: 1000, x1: 940, y1: 1720 };
+const PLACA_PERSONAJE = { x0: 440, y0: 1260, x1: 940, y1: 1720 };
 const EMPUJE_F = 10;
 const BARRIDO_F = 12;
+
+/** Marca de la pieza. Por defecto, la activa. */
+const zFuente = z.string().min(1).describe("familia tipográfica cargada (marca/fuentes.ts)");
+const zMarca = z.object({
+  fondo: zColor(),
+  texto: zColor(),
+  acento: zColor(),
+  acentoClaro: zColor(),
+  acentoProfundo: zColor(),
+  sombraCalida: zColor(),
+  fuentes: z.object({ titulo: zFuente, cuerpo: zFuente, mono: zFuente }),
+});
+type Marca = z.infer<typeof zMarca>;
 
 const zTramo = { desde: z.number().min(0).describe("segundos"), hasta: z.number().min(0).describe("segundos") };
 
@@ -50,7 +67,7 @@ export const schema = z.object({
     titular: z.string(),
     cuerpo: z.string(),
     cuenta: z.string(),
-    bambu: z.string().default("").describe("toma aprobada de Bambú con alfa (o imagen) para su caja de DESIGN.md; vacío = sin Bambú"),
+    personaje: z.string().default("").describe("imagen o video con alfa de tu mascota o producto para el cierre; vacío = sin personaje"),
   }),
   duracionS: z.number().min(1),
 });
@@ -83,7 +100,7 @@ const Plano: React.FC<{ clip: Clip; durF: number }> = ({ clip, durF }) => {
   );
 };
 
-/** Barrido de máscara lima de 12 f centrado en el corte: tapa el cuadro justo cuando cambia el plano. */
+/** Barrido de máscara de acento de 12 f centrado en el corte: tapa el cuadro justo cuando cambia el plano. */
 const Barrido: React.FC<{ marca: Marca; corte: number }> = ({ marca, corte }) => {
   const f = useCurrentFrame();
   const ini = corte - BARRIDO_F / 2;
@@ -239,15 +256,15 @@ const Cierre: React.FC<{ cierre: Props["cierre"]; marca: Marca; ancho: number }>
         </div>
         <div style={{ ...paso(4), marginTop: u(44, ancho), fontFamily: mono(marca), fontWeight: 700, fontSize: u(50, ancho), color: marca.acento }}>{cierre.cuenta}</div>
       </div>
-      {cierre.bambu ? (
+      {cierre.personaje ? (
         <>
           <div
             style={{
               position: "absolute",
-              left: u(PLACA_BAMBU.x0, ancho),
-              top: u(PLACA_BAMBU.y0, ancho),
-              width: u(PLACA_BAMBU.x1 - PLACA_BAMBU.x0, ancho),
-              height: u(PLACA_BAMBU.y1 - PLACA_BAMBU.y0, ancho),
+              left: u(PLACA_PERSONAJE.x0, ancho),
+              top: u(PLACA_PERSONAJE.y0, ancho),
+              width: u(PLACA_PERSONAJE.x1 - PLACA_PERSONAJE.x0, ancho),
+              height: u(PLACA_PERSONAJE.y1 - PLACA_PERSONAJE.y0, ancho),
               background: marca.acentoClaro,
               borderRadius: u(24, ancho),
               opacity: placa,
@@ -257,17 +274,17 @@ const Cierre: React.FC<{ cierre: Props["cierre"]; marca: Marca; ancho: number }>
           <div
             style={{
               position: "absolute",
-              left: u(CAJA_BAMBU.x0, ancho),
-              top: u(CAJA_BAMBU.y0, ancho),
-              width: u(CAJA_BAMBU.x1 - CAJA_BAMBU.x0, ancho),
-              height: u(CAJA_BAMBU.y1 - CAJA_BAMBU.y0, ancho),
+              left: u(CAJA_PERSONAJE.x0, ancho),
+              top: u(CAJA_PERSONAJE.y0, ancho),
+              width: u(CAJA_PERSONAJE.x1 - CAJA_PERSONAJE.x0, ancho),
+              height: u(CAJA_PERSONAJE.y1 - CAJA_PERSONAJE.y0, ancho),
               opacity: arrive(f, 22, 12, "arriveSoft"),
             }}
           >
-            {esVideo(cierre.bambu) ? (
-              <OffthreadVideo src={resolverMedia(cierre.bambu)} transparent muted style={{ width: "100%", height: "100%", objectFit: "contain", objectPosition: "center bottom" }} />
+            {esVideo(cierre.personaje) ? (
+              <OffthreadVideo src={resolverMedia(cierre.personaje)} transparent muted style={{ width: "100%", height: "100%", objectFit: "contain", objectPosition: "center bottom" }} />
             ) : (
-              <Img src={resolverMedia(cierre.bambu)} style={{ width: "100%", height: "100%", objectFit: "contain", objectPosition: "center bottom" }} />
+              <Img src={resolverMedia(cierre.personaje)} style={{ width: "100%", height: "100%", objectFit: "contain", objectPosition: "center bottom" }} />
             )}
           </div>
         </>
@@ -285,7 +302,7 @@ export const RecapEvento: React.FC<Props> = ({ marca, clips, palabras, titulo, r
   const frases: PalabraDicha[][] = [[]];
   for (const p of [...palabras].sort((a, b) => a.start - b.start)) {
     if (p.start >= cierre.desde) break;
-    frases[frases.length - 1].push({ ...p, quien: "alexander" });
+    frases[frases.length - 1].push(p);
     if (/[.?!]$/.test(p.word)) frases.push([]);
   }
   const frags = frases.flatMap((fr) => fragmentar(fr));
@@ -321,7 +338,7 @@ export const RecapEvento: React.FC<Props> = ({ marca, clips, palabras, titulo, r
 
 export const recapEvento = definir({
   id: "Plantilla-RecapEvento",
-  fuente: "masterplan/DESIGN.md de elmaster-contenido · Componentes base de video (recap de evento con voz en off)",
+  fuente: "plantilla del estudio: recap de evento con voz en off",
   resumen: "Recap vertical de un evento con voz en off: clips y fotos a pantalla completa, subtítulos por palabra, título, rótulo, claves en placa y cierre de marca.",
   cuando: "Resumir un evento, charla o lanzamiento en 9:16 a partir de clips propios y una voz en off ya grabada.",
   schema,
@@ -329,13 +346,13 @@ export const recapEvento = definir({
   // Valores de muestra para maquetar en Studio; en producción todo llega por --props.
   defaultProps: {
     marca: {
-      fondo: "#050705",
-      texto: "#FFFFFF",
-      acento: "#A3E635",
-      acentoClaro: "#ECFCCB",
-      acentoProfundo: "#3F6212",
-      sombraCalida: "#0B1406",
-      fuentes: { titulo: "Space Grotesk", cuerpo: "Inter", mono: "JetBrains Mono" },
+      fondo: activa.colores.fondo,
+      texto: activa.colores.texto,
+      acento: activa.colores.acento,
+      acentoClaro: activa.colores.acentoClaro,
+      acentoProfundo: activa.colores.acentoProfundo,
+      sombraCalida: activa.colores.sombraCalida,
+      fuentes: { titulo: activa.fuentes.titulo, cuerpo: activa.fuentes.texto, mono: activa.fuentes.mono },
     },
     clips: [],
     palabras: [
@@ -346,10 +363,10 @@ export const recapEvento = definir({
       { word: "evento.", start: 2.1, end: 2.6 },
     ],
     titulo: { palabras: [{ texto: "UN", desde: 0.2 }, { texto: "AÑO.", desde: 0.5 }], hasta: 1 },
-    rotulo: { nombre: "Alexander Cast", detalle: "EVENTO · CIUDAD", desde: 1.2, hasta: 3 },
+    rotulo: { nombre: "Tu nombre", detalle: "EVENTO · CIUDAD", desde: 1.2, hasta: 3 },
     claves: { lineas: [{ texto: "Una persona", desde: 3.2 }, { texto: "Un negocio", desde: 3.8 }], hasta: 5 },
     etiqueta: { texto: "ANTES DE LA CHARLA", desde: 1.2, hasta: 3 },
-    cierre: { desde: 5, antetitulo: "COMENTA", titular: "¿De qué es tu negocio?", cuerpo: "Te dejo el paso a paso.", cuenta: "@elmaster.ia", bambu: "" },
+    cierre: { desde: 5, antetitulo: "COMENTA", titular: "¿De qué es tu negocio?", cuerpo: "Te dejo el paso a paso.", cuenta: activa.handle, personaje: "" },
     duracionS: 8,
   },
   duracion: (p) => cuadros(p.duracionS),

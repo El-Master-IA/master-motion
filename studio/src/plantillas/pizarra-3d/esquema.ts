@@ -1,11 +1,12 @@
 import { z } from "zod";
+import { marca } from "../../marca/marca";
 
 /**
  * Props de la Pizarra 3D. Todo va en cuadros (30 fps) tomados de las palabras del JSON, y en unidades de mundo:
  * el suelo es el plano z = 0, x crece a la derecha e y hacia quien mira cuando la cámara está en yaw 0.
  */
 
-export const COLORES = ["papel", "crema", "gris", "tinta", "lima", "verde"] as const;
+export const COLORES = ["papel", "crema", "gris", "tinta", "resaltador", "verde"] as const;
 const zColor3d = z.enum(COLORES).default("papel");
 const zDir = z.enum(["+x", "-x", "+y", "-y"]);
 const zV3 = z.object({ x: z.number(), y: z.number(), z: z.number().default(0) });
@@ -34,7 +35,7 @@ export const zPieza = z.object({
         v: z.number().default(30).describe("altura del borde de abajo"),
         w: z.number().default(40),
         h: z.number().default(40),
-        tipo: z.enum(["ventana", "puerta", "luz"]).default("ventana").describe("luz = panel encendido en lima (pantalla, botón)"),
+        tipo: z.enum(["ventana", "puerta", "luz"]).default("ventana").describe("luz = panel encendido en el color de acento (pantalla, botón)"),
       }),
     )
     .default([]),
@@ -84,7 +85,7 @@ export const zDibujo = z.object({
   curvatura: z.number().default(0.2),
   texto: z.string().default(""),
   tam: z.number().default(56),
-  color: z.enum(["tinta", "acento", "lima"]).default("tinta"),
+  color: z.enum(["tinta", "acento", "resaltador"]).default("tinta"),
   punteado: z.boolean().default(false),
 });
 export type Dibujo = z.infer<typeof zDibujo>;
@@ -145,14 +146,14 @@ export const zPropsPizarra3D = z.object({
   gancho: z.array(z.string()).default(["Gancho del clip", "en dos líneas"]),
   resaltar: z.array(z.string()).default([]),
   gancho_f: z.number().default(60),
-  handle: z.string().default("@elmaster.ia"),
+  handle: z.string().default(marca.handle),
   grupos: z.array(z.string()).default(["A"]).describe("grupos que se ven en la vista principal"),
   camara: z.array(zCamKey).min(1).default([{ f: 0, x: 0, y: 0, z: 40, yaw: -45, pitch: 38, zoom: 1.2, curva: "move" }]),
   piezas: z.array(zPieza).default(() =>
     [
       { w: 300, d: 260, h: 10, color: "crema", capa: -1, entra: { f: 10, modo: "sube" } },
       { w: 260, d: 220, h: 130, z: 10, entra: { f: 20, modo: "sube" } },
-      { forma: "techo", w: 300, d: 260, h: 90, z: 140, color: "lima", entra: { f: 40, modo: "cae" } },
+      { forma: "techo", w: 300, d: 260, h: 90, z: 140, color: "resaltador", entra: { f: 40, modo: "cae" } },
     ].map((p) => zPieza.parse(p)),
   ),
   suelo: z.array(zDibujo).default([]),

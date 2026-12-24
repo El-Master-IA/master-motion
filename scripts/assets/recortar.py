@@ -5,8 +5,8 @@
     python3 scripts/assets/recortar.py foto.png otra.png --borde-papel 14
 
 Motores (los dos en CUDA):
-  comfy   (por defecto) BiRefNet con el nodo de núcleo RemoveBackground de ComfyUI. Ya está en servidor-casa.
-  rembg   la librería rembg con onnxruntime-gpu. Existe en /srv/data/video-editor/.venv, pero su modelo para
+  comfy   (por defecto) BiRefNet con el nodo de núcleo RemoveBackground de ComfyUI. Ya está en la máquina con GPU.
+  rembg   la librería rembg con onnxruntime-gpu. Existe en ~/estudio-motion-datos/venv, pero su modelo para
           objetos no está descargado (ver PENDIENTE-INSTALAR.md). Se usa con ese intérprete y --motor rembg.
 
 Con --borde-papel N agrega un borde de papel blanco de N px de la imagen, con ancho irregular y cortes rectos
@@ -62,7 +62,7 @@ def alfa_rembg(ruta: Path, modelo: str) -> np.ndarray:
     try:
         from rembg import new_session, remove
     except ImportError:
-        raise SystemExit("rembg no está en este intérprete. En servidor-casa: /srv/data/video-editor/.venv/bin/python (ver PENDIENTE-INSTALAR.md)")
+        raise SystemExit("rembg no está en este intérprete. En la máquina con GPU: ~/estudio-motion-datos/venv/bin/python (ver PENDIENTE-INSTALAR.md)")
     if modelo not in _sesiones:
         _sesiones[modelo] = new_session(modelo, providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
     mascara = remove(Image.open(ruta).convert("RGB"), session=_sesiones[modelo], only_mask=True)

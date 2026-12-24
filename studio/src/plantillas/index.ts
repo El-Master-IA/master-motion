@@ -6,13 +6,10 @@ import { clipClaseB, clipClaseC, clipClaseD } from "./clip-clase-ab/ClipClaseAB"
 import { collageImpacto } from "./collage-impacto/CollageImpacto";
 import { editorialRecorte } from "./editorial-recorte/EditorialRecorte";
 import { explicadorObjetos } from "./explicador-objetos-3d/ExplicadorObjetos";
-import { glosarioHibrido } from "./glosario-hibrido/GlosarioHibrido";
 import { molde } from "./molde/Molde";
-import { personajes } from "./personajes/Personajes";
 import { pizarra } from "./pizarra/Pizarra";
 import { pizarra3d } from "./pizarra-3d/Pizarra3D";
 import { portada } from "./portada/Portada";
-import { presentacionBambu } from "./presentacion-bambu/PresentacionBambu";
 import { recapEvento } from "./recap-evento/RecapEvento";
 import { saasUiCristal } from "./saas-ui-cristal/SaasUiCristal";
 import { showcaseDispositivo } from "./showcase-dispositivo/ShowcaseDispositivo";
@@ -41,13 +38,11 @@ export const plantillas: PlantillaRegistrada[] = [
   talkingHeadAcento,
   splitStack,
   tutorialPasos,
-  // Master del Máster IA (elmaster-contenido T14): glosario con Alexander + Bambú.
-  glosarioHibrido,
   // Video noticioso vertical (agents/audiovisual-noticias.md): su storyboard lo renderiza scripts/render-brief.mjs.
   notaVertical,
-  // Clips verticales de clases en vivo (remaster-clases/remaster/p10_redes.py).
+  // Clips verticales de clases en vivo.
   clipClase,
-  // Prueba A/B de motion de los clips de clase (storyboards/ClipsCDC-AB.md).
+  // Prueba A/B de motion de los clips de clase.
   clipClaseB,
   clipClaseC,
   clipClaseD,
@@ -55,14 +50,10 @@ export const plantillas: PlantillaRegistrada[] = [
   pizarra,
   // Pizarra en 3D: maqueta de papel que se construye y se destruye, con pantalla dividida (pizarra-3d/).
   pizarra3d,
-  // Clase actuada por personajes hechos en código (Bambú y El Máster) que hacen la mímica de la voz (personajes/).
-  personajes,
   // Portada fija de todo reel (still 1080×1920, visual dentro del recorte 3:4 del perfil) (portada/).
   portada,
   // Experimental: la clase como sesión de Claude Code de marca, prompts y respuestas sincronizados a la voz (terminal/).
   terminalEnVivo,
   // Recap de evento con voz en off: clips, subtítulos por palabra, rótulo y cierre de marca.
   recapEvento,
-  // Presentación de Bambú para Instagram: caja héroe, planos de texto entre tomas, cuenta y cierre.
-  presentacionBambu,
 ];

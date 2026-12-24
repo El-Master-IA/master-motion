@@ -12,7 +12,7 @@ Diriges piezas de motion graphics como lo haría un motion designer: con brief, 
 ## Dónde corre
 
 Todo corre dentro del repo del estudio, aunque la sesión esté abierta en otra carpeta: la primera que exista entre
-`$MASTER_MOTION_HOME`, `~/estudio-motion` y `/srv/data/repos/master-motion`. Las rutas de esta skill (`kb/`, `studio/`,
+`$MASTER_MOTION_HOME`, `~/estudio-motion` y la carpeta actual. Las rutas de esta skill (`kb/`, `studio/`,
 `scripts/`) son relativas a esa carpeta.
 
 Antes de dirigir una pieza a medida, mira si cabe en una plantilla: `catalogo/plantillas.json` dice para qué sirve
@@ -35,10 +35,10 @@ cada una. Si cabe, es la skill `mm-plantillas` (`/mm-plantilla`), que no necesit
 | Herramientas de control | `scripts/verify.mjs`, `lint-motion.mjs`, `motion-audit.mjs`, `storyboard.mjs`, `stills.mjs`, `master.sh` |
 | Crítico del render | `scripts/critica/medir-pieza.sh` y agente `critico-motion` |
 | Análisis de referencias | agente `analista-referencias` y `scripts/referentes/` |
-| 3D | skills `blender-*` (render con alfa en servidor-casa) y preset `BlenderLayer` |
+| 3D | skills `blender-*` (render con alfa en la máquina con GPU) y preset `BlenderLayer` |
 | After Effects | MCP `aftereffects` (`kb/08` §9) |
 
-Renders, Blender, Whisper, generación de imágenes, música y lotes de stills corren en **servidor-casa** (GPU). El PC escribe, revisa y entrega.
+Renders, Blender, Whisper, generación de imágenes, música y lotes de stills corren en **la máquina con GPU** (GPU). El PC escribe, revisa y entrega.
 
 ## El flujo y lo que deja cada paso
 
@@ -108,8 +108,8 @@ La locución sola va a `studio/storyboards/<Pieza>.guion.txt`. Muestra el guion 
 
 ### 3. Voz primero
 La animación sigue a la voz, así que la voz existe antes que cualquier cuadro. Nunca escribas segundos a mano.
-1. **El audio.** La locución real (la graba la persona o sale de ElevenLabs con su voz) o, mientras llega, una voz temporal: `scripts/voz/temporal.sh studio/storyboards/<Pieza>.guion.txt --pieza <pieza> --host servidor-casa` deja `studio/public/voz/<pieza>.wav`.
-2. **La transcripción:** `scripts/voz/transcribir.sh <audio> --pieza <pieza> --guion studio/storyboards/<Pieza>.guion.txt --host servidor-casa`. Deja `studio/src/data/<pieza>.voz.json` (`words` con `start` y `end` en segundos, lo que consume `loadWords()`) y copia el audio a `studio/public/voz/`. Con `--guion` lista las palabras que Whisper escribió distinto: esas no sirven como `cue`.
+1. **El audio.** La locución real (la graba la persona o sale de ElevenLabs con su voz) o, mientras llega, una voz temporal: `scripts/voz/temporal.sh studio/storyboards/<Pieza>.guion.txt --pieza <pieza>` deja `studio/public/voz/<pieza>.wav`.
+2. **La transcripción:** `scripts/voz/transcribir.sh <audio> --pieza <pieza> --guion studio/storyboards/<Pieza>.guion.txt`. Deja `studio/src/data/<pieza>.voz.json` (`words` con `start` y `end` en segundos, lo que consume `loadWords()`) y copia el audio a `studio/public/voz/`. Con `--guion` lista las palabras que Whisper escribió distinto: esas no sirven como `cue`.
 3. **La prueba:** `node scripts/voz/probar-cue.mjs studio/src/data/<pieza>.voz.json --beats studio/storyboards/<Pieza>.beats.json` (o palabras sueltas) confirma, con el `cue()` real, que cada beat encuentra su palabra.
 
 Cuando llegue la locución definitiva se repiten los pasos 2 y 3 de esta lista: los tiempos se mueven solos porque todo cuelga de `cue()`. Si la voz temporal y la real difieren mucho de ritmo, se vuelve a mirar la animática.
@@ -165,7 +165,7 @@ Los stills no juzgan el movimiento y quien construyó la pieza no la critica. El
 construir → medir-pieza.sh → critico-motion → corregir → volver a renderizar
 ```
 
-1. **Medir:** `scripts/critica/medir-pieza.sh studio/out/<pieza>-<formato>.mp4 --genre <género> --host servidor-casa` (o `node scripts/verify.mjs --render <mp4> --genre <género> --host servidor-casa`). Deja `medicion.json`, hoja de contactos y tiras en `studio/out/critica/<pieza>-<formato>/`. Con `--referente <carpeta>` agrega el lado a lado con un referente.
+1. **Medir:** `scripts/critica/medir-pieza.sh studio/out/<pieza>-<formato>.mp4 --genre <género>` (o `node scripts/verify.mjs --render <mp4> --genre <género>`). Deja `medicion.json`, hoja de contactos y tiras en `studio/out/critica/<pieza>-<formato>/`. Con `--referente <carpeta>` agrega el lado a lado con un referente.
 2. **Criticar:** despacha el agente `critico-motion` sobre esa carpeta, con el género, el brief, el guion y el umbral: `umbral_promedio` (por defecto 4,0) y `minimo_por_criterio` (por defecto 3). Devuelve `critica.json`: puntajes de historia, mirada, oficio, acabado y dirección de arte, los 5 peores momentos con tiempo, causa y corrección, y el veredicto.
 3. **Corregir** esos momentos cambiando parámetros, no reescribiendo escenas. Volver a renderizar y repetir desde 1.
 4. **Salir del bucle** cuando el veredicto es "pasa". A las **tres vueltas sin pasar** el problema no es de curvas: se vuelve a la puerta de estilo o al guion (`kb/10` §6.1).

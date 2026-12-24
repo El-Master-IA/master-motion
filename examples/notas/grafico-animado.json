@@ -1,15 +1,15 @@
 {
   "version": 1,
   "id": "grafico-animado",
-  "medio": "ecn",
+  "medio": "medio-ejemplo",
   "genero": "anuncio",
   "formato": "grafico-animado",
   "alternativas": [],
   "fuente": {
-    "url": "https://ecomnoticias.com/applovin-factura-mas-que-cinco-rivales-de-adtech-juntas-en-el-tercer-trimestre-mientras-criteo-taboola-y-teads-ven-caer-sus-ingresos/",
-    "titulo": "AppLovin factura más que cinco rivales de adtech juntas en el tercer trimestre, mientras Criteo, Taboola y Teads ven caer sus ingresos",
-    "extracto": "AppLovin creció 55% interanual y reportó ingresos de $2,185 millones, más que las otras cinco adtech cotizadas que analizó Digiday.",
-    "cuerpo": "AppLovin anunció el 4 de noviembre de 2026 su mejor tercer trimestre: ingresos de $2,185 millones, un 55% más que los $1,405 millones del mismo periodo de 2025, según su comunicado de resultados. Según Digiday, la compañía dijo a analistas que sus ingresos del trimestre superaron los de las otras cinco empresas juntas, que suman cerca de $1.940 millones. Unity, rival móvil con quien AppLovin tiene una disputa legal recién presentada, creció 32% y alcanzó $622 millones. Magnite ingresó $204,2 millones (+14%). Criteo, antes conocida por el retargeting, facturó $416 millones, un 11% menos. Taboola ingresó $462,3 millones (-6,9%) por menos impresiones. Teads sufrió la mayor caída, de 26%, hasta $235,1 millones."
+    "url": "https://diario.example/movilia-factura-mas-que-cinco-rivales-de-adtech-juntas-en-el-tercer-trimestre-mientras-retorna-recomenda-y-videa-ven-caer-sus-ingresos/",
+    "titulo": "Movilia factura más que cinco rivales de adtech juntas en el tercer trimestre, mientras Retorna, Recomenda y Videa ven caer sus ingresos",
+    "extracto": "Movilia creció 55% interanual y reportó ingresos de $2,185 millones, más que las otras cinco adtech cotizadas que analizó RevistaAds.",
+    "cuerpo": "Movilia anunció el 4 de noviembre de 2026 su mejor tercer trimestre: ingresos de $2,185 millones, un 55% más que los $1,405 millones del mismo periodo de 2025, según su comunicado de resultados. Según RevistaAds, la compañía dijo a analistas que sus ingresos del trimestre superaron los de las otras cinco empresas juntas, que suman cerca de $1.940 millones. Juegia, rival móvil con quien Movilia tiene una disputa legal recién presentada, creció 32% y alcanzó $622 millones. Subasta ingresó $204,2 millones (+14%). Retorna, antes conocida por el retargeting, facturó $416 millones, un 11% menos. Recomenda ingresó $462,3 millones (-6,9%) por menos impresiones. Videa sufrió la mayor caída, de 26%, hasta $235,1 millones."
   },
   "medios": [],
   "voz": {
@@ -18,7 +18,7 @@
     "guion": [
       {
         "escena": 0,
-        "texto": "AppLovin dijo a analistas que sus ingresos superaron los de las otras cinco empresas juntas.",
+        "texto": "Movilia dijo a analistas que sus ingresos superaron los de las otras cinco empresas juntas.",
         "cita": "sus ingresos del trimestre superaron los de las otras cinco empresas juntas",
         "enfasis": ""
       },
@@ -39,10 +39,10 @@
       "duracion_f": 90,
       "transicion": "corte",
       "sfx": "hit",
-      "cita": "AppLovin factura más que cinco rivales de adtech juntas",
+      "cita": "Movilia factura más que cinco rivales de adtech juntas",
       "antetitulo": "Tercer trimestre",
       "lineas": [
-        "AppLovin supera",
+        "Movilia supera",
         "a cinco rivales",
         "juntas"
       ],
@@ -62,31 +62,31 @@
       ],
       "series": [
         {
-          "nombre": "AppLovin",
+          "nombre": "Movilia",
           "valor": 2185
         },
         {
-          "nombre": "Unity",
+          "nombre": "Juegia",
           "valor": 622
         },
         {
-          "nombre": "Taboola",
+          "nombre": "Recomenda",
           "valor": 462.3
         },
         {
-          "nombre": "Criteo",
+          "nombre": "Retorna",
           "valor": 416
         },
         {
-          "nombre": "Teads",
+          "nombre": "Videa",
           "valor": 235.1
         },
         {
-          "nombre": "Magnite",
+          "nombre": "Subasta",
           "valor": 204.2
         }
       ],
-      "destacar": "AppLovin"
+      "destacar": "Movilia"
     },
     {
       "tipo": "cifra",
@@ -104,7 +104,7 @@
       "duracion_f": 96,
       "transicion": "barrido",
       "sfx": "hit",
-      "cita": "AppLovin factura más que cinco rivales de adtech juntas",
+      "cita": "Movilia factura más que cinco rivales de adtech juntas",
       "llamado": "La nota completa en"
     }
   ]

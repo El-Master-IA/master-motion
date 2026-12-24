@@ -464,7 +464,7 @@ de preset entre técnicas; personajes que cambian de estilo por error y no por r
   frame rate como decisión (2s/3s, 8–12 fps), textura física real (papel, impresión, stop-motion), dither/ASCII y
   sistemas generativos, y el salto de técnica.
 - Más fáciles de hacer bien en código (Remotion/HyperFrames): 1, 2, 11, 12, y la simulación de 5 y 6.
-- Mejor en Blender (servidor-casa): 8, 9, y la simulación de 7.
+- Mejor en Blender (la máquina con GPU): 8, 9, y la simulación de 7.
 - Requieren material físico o dibujo real para no caer en tell: 3, 4, 6, 7. Si se simulan, el tell principal es el
   filtro estático: la variación debe cambiar por frame y tener semilla.
 - Regla transversal anti-IA observada en las fuentes: decidir el frame rate, la paleta y la textura al principio; un

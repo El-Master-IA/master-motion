@@ -1,8 +1,8 @@
 # Plantilla-TalkingHeadAcento
 
 Talking head con el formato de edición de tres reels de referencia (recetas medidas con `scripts/referentes/`; el
-material no se versiona), traducido a la marca de El Máster IA: fondo y tarjetas oscuros, texto
-#F7FEE7, acento lima #A3E635 (el dorado no), sin logo AC y sin cortinilla final. Se replica la técnica; no se copió
+material no se versiona), traducido a la marca activa: fondo y tarjetas oscuros, texto
+y acento de `marca.json`. Se replica la técnica; no se copió
 footage, voz, textos, paleta crema/granate, fuentes comerciales ni memes del referente.
 
 - **Archivo:** `TalkingHeadAcento.tsx` · export `talkingHeadAcento` · id `Plantilla-TalkingHeadAcento`
@@ -13,11 +13,11 @@ footage, voz, textos, paleta crema/granate, fuentes comerciales ni memes del ref
 
 | Capa | Preset | Detalle |
 | --- | --- | --- |
-| Subtítulo | `SerifAccentCaption` (nuevo) | 1–4 palabras en Inter 700 minúscula blanca, centrado, línea base al 74,5 % (y ≈ 1430); una palabra clave por frase en Instrument Serif itálica ×1,15 lima; cada palabra entra en su sitio con blur→nítido + escala 0,96→1 en 6 f |
-| Texto detrás | `TextoDetras` (nuevo) | palabra gigante en mayúscula, lima, con extrusión y sombra, sobre el video y recortada con la máscara PNG de la persona (la persona que se ve es el MISMO video base: el color nunca cambia). Sin máscara: fantasma al 42 % con un hueco sobre el rostro |
-| Sticker | `StickerTroquel` (nuevo) | PNG de marca con troquel lima irregular de 7 px, sombra, ±3°, `springs.pop` comprimido a 13 f; siempre a un lado, máx. 6 y 1 cada ~4 s |
-| Emoji | `StickerTroquel` | emoji 3D (Fluent, `public/assets/emojis/<id>.png`) o Bambú con la emoción, mismo troquel lima: para humor, frustración, sorpresa, duda o éxito en el momento exacto de la frase |
-| Meme | `MemeTroquel` (nuevo) | GIF/mp4 de `biblioteca/gifs` (solo aptos) en recuadro cuadrado con troquel lima, sombra y ±3°; se repite si dura menos que su ventana |
+| Subtítulo | `SerifAccentCaption` (nuevo) | 1–4 palabras en Inter 700 minúscula blanca, centrado, línea base al 74,5 % (y ≈ 1430); una palabra clave por frase en Instrument Serif itálica ×1,15 de acento; cada palabra entra en su sitio con blur→nítido + escala 0,96→1 en 6 f |
+| Texto detrás | `TextoDetras` (nuevo) | palabra gigante en mayúscula, de acento, con extrusión y sombra, sobre el video y recortada con la máscara PNG de la persona (la persona que se ve es el MISMO video base: el color nunca cambia). Sin máscara: fantasma al 42 % con un hueco sobre el rostro |
+| Sticker | `StickerTroquel` (nuevo) | PNG de marca con troquel de acento irregular de 7 px, sombra, ±3°, `springs.pop` comprimido a 13 f; siempre a un lado, máx. 6 y 1 cada ~4 s |
+| Emoji | `StickerTroquel` | emoji 3D (Fluent, `public/assets/emojis/<id>.png`) o tu mascota con la emoción, mismo troquel de acento: para humor, frustración, sorpresa, duda o éxito en el momento exacto de la frase |
+| Meme | `MemeTroquel` (nuevo) | GIF/mp4 de `biblioteca/gifs` (solo aptos) en recuadro cuadrado con troquel de acento, sombra y ±3°; se repite si dura menos que su ventana |
 | Teléfono | `VideoToPhone` (nuevo, sobre `CardMorph`) | el video se encoge a un teléfono arriba (borde superior en 270 px) y vuelve; la voz no se corta |
 | Chat | `ChatMock` + `ChatInputTyping` (nuevos) | tarjeta oscura que se escribe sola: tecleo con curva, cursor, burbujas |
 | Zoom | `PunchIn` | zoom in seco ≈1,12 en palabras clave (uno cada 4–7 s) y zoom out solo |
@@ -65,7 +65,7 @@ bajo la voz (que llega a ~−3 dBFS) y −3 dB más si caen sobre una palabra. `
 Etapa por etapa (transcripción, plan creativo, validación, máscaras, render, master a −14 LUFS y QA):
 
 ```bash
-# 1) transcribir (Whisper de servidor-casa) → studio/src/data/<pieza>.voz.json
+# 1) transcribir (Whisper de la máquina con GPU) → studio/src/data/<pieza>.voz.json
 scripts/voz/transcribir.sh crudo.mp4 --pieza mi-pieza
 # 2) plan creativo: prompt con la transcripción y los catálogos (stickers, emojis, memes) → el modelo devuelve un JSON
 node scripts/acento-plan.mjs prompt --voz studio/src/data/mi-pieza.voz.json --out prompt.txt
@@ -116,7 +116,7 @@ aplastados (9 → 4). Con la máscara PNG el texto se recorta sobre el MISMO vid
 ## Licencias
 
 Inter (SIL OFL 1.1) e Instrument Serif (SIL OFL 1.1), Google Fonts, cargadas con `@remotion/google-fonts`. SFX: earshot (MIT).
-Stickers: el ejemplo usa `public/assets/stickers/ejemplo/` (el panda de la marca). Los de cada pieza vienen de tu
+Stickers: el ejemplo usa `public/assets/stickers/ejemplo/` (una estrella y un marcador, dibujados para el ejemplo). Los de cada pieza vienen de tu
 biblioteca (`$BIBLIOTECA/stickers/<carpeta>/`, por defecto `./biblioteca`); si usas logos de terceros, que sea en uso
 nominativo y con su permiso. Emojis de `public/assets/emojis/`: Fluent Emoji
 3D de Microsoft (MIT, github.com/microsoft/fluentui-emoji; índice con emoción y cuándo usarlos en `indice.json`). Memes: de

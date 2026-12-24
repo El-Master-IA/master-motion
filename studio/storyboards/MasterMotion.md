@@ -7,7 +7,7 @@ Estado: **brief para aprobar (puerta 1)**. Después de aprobarlo va la tabla de 
 | Insumo | Estado |
 |---|---|
 | Reglas | `kb/` (14 archivos) + linter + auditoría |
-| Marca | `studio/src/marca/marca.json` (El Master): fondo `#050705`, texto `#F7FEE7`, acento lima `#A3E635`, Space Grotesk + Inter |
+| Marca | `studio/src/marca/marca.json` (El Master): fondo `#050705`, texto `#F7FEE7`, acento `#FFB020`, Space Grotesk + Inter |
 | Referencias | Fichas `11-0lvGltVA` (cámara y collage), `7O2_OV4tLj4` (curvas snap, trazos), `BaWrJajJRjA` (ritmo rápido → calmo → quieto) |
 | Plan de revisión | Puerta 1 (este brief) → puerta 2 (hoja de storyboard) → puerta 3 (render en el servidor y master) |
 
@@ -21,7 +21,7 @@ Estado: **brief para aprobar (puerta 1)**. Después de aprobarlo va la tabla de 
    - Ritmo rápido → calmo → quieto, como el anuncio de Apple.
    - Dos tipos de transición, nada más: whip y wipe con máscara.
    - Cierre con hold del logo de 2 s.
-4. **Estilo:** marca del estudio El Master (casi negro, un solo acento lima, grano y viñeta). Género: anuncio, así que nunca más de 0,5 s sin un evento nuevo (`motion-audit --genre anuncio`).
+4. **Estilo:** marca del estudio El Master (casi negro, un solo acento, grano y viñeta). Género: anuncio, así que nunca más de 0,5 s sin un evento nuevo (`motion-audit --genre anuncio`).
 5. **Texto literal en pantalla:**
    1. "Todos hacen motion con IA."
    2. "Y se nota."

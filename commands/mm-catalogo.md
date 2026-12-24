@@ -6,7 +6,7 @@ argument-hint: "[filtro: tutorial, producto, anotación…]"
 Muestra el catálogo de Master Motion. Filtro pedido: $ARGUMENTS
 
 1. Localiza el estudio: la primera carpeta que exista entre `$MASTER_MOTION_HOME`, `~/estudio-motion` y
-   `/srv/data/repos/master-motion` (la que tiene `scripts/catalogo.mjs`). Si no hay ninguna, dilo y da el comando
+   la carpeta actual (la que tiene `scripts/catalogo.mjs`). Si no hay ninguna, dilo y da el comando
    para clonarla; no sigas.
 2. Lee `catalogo/plantillas.json` y `catalogo/presets.json` de esa carpeta. No los regeneres salvo que la persona lo
    pida o falten: en ese caso, `node scripts/catalogo.mjs`.
@@ -17,7 +17,7 @@ Muestra el catálogo de Master Motion. Filtro pedido: $ARGUMENTS
      que coinciden con su `resumen`.
    - La ruta de la página con los ejemplos en video (`catalogo/index.html`) y la de `catalogo/CATALOGO.md`.
 4. Si la persona quiere ver los ejemplos, abre `catalogo/index.html` en el navegador: cada tarjeta reproduce su video
-   al pasar el cursor. Si faltan miniaturas o videos, se generan en servidor-casa con
-   `node scripts/catalogo.mjs --miniaturas --videos`.
+   al pasar el cursor. Si faltan miniaturas o videos, se generan en la máquina con GPU con
+   `bash scripts/en-gpu.sh "node scripts/catalogo.mjs --miniaturas --videos"`.
 
 No renderices nada desde este comando: para usar una plantilla es `/mm-plantilla`.

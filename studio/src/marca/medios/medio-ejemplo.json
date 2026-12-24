@@ -1,0 +1,60 @@
+{
+  "id": "medio-ejemplo",
+  "nombre": "DiarioDemo",
+  "sitio": "diario.example",
+  "colores": {
+    "fondo": "#0A0A0D",
+    "superficie": "#14161C",
+    "linea": "#2A2C33",
+    "texto": "#FFFFFF",
+    "suave": "#B4B7BE",
+    "acento": "#D0202A",
+    "acentoProfundo": "#D0202A",
+    "acentoClaro": "#FFFFFF",
+    "sombraCalida": "#0A0A0D"
+  },
+  "fuentes": {
+    "titulo": "Archivo",
+    "texto": "Archivo"
+  },
+  "logo": "medio-ejemplo/logo.png",
+  "voces": {
+    "eleven-f1": {
+      "proveedor": "elevenlabs",
+      "id": "ID_DE_TU_VOZ_F1",
+      "nombre": "Voz de ejemplo F1",
+      "genero": "femenina"
+    },
+    "eleven-f2": {
+      "proveedor": "elevenlabs",
+      "id": "ID_DE_TU_VOZ_F2",
+      "nombre": "Voz de ejemplo F2",
+      "genero": "femenina"
+    },
+    "eleven-f3": {
+      "proveedor": "elevenlabs",
+      "id": "ID_DE_TU_VOZ_F3",
+      "nombre": "Voz de ejemplo F3",
+      "genero": "femenina"
+    },
+    "eleven-m1": {
+      "proveedor": "elevenlabs",
+      "id": "ID_DE_TU_VOZ_M1",
+      "nombre": "Voz de ejemplo M1",
+      "genero": "masculina"
+    },
+    "eleven-m2": {
+      "proveedor": "elevenlabs",
+      "id": "ID_DE_TU_VOZ_M2",
+      "nombre": "Voz de ejemplo M2",
+      "genero": "masculina"
+    },
+    "eleven-m3": {
+      "proveedor": "elevenlabs",
+      "id": "ID_DE_TU_VOZ_M3",
+      "nombre": "Voz de ejemplo M3",
+      "genero": "masculina"
+    }
+  },
+  "respaldo_voz": "kokoro-dora"
+}

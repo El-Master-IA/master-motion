@@ -5,10 +5,10 @@
  *   node scripts/catalogo.mjs                 escribe catalogo/ (JSON, ejemplos de props, CATALOGO.md, index.html)
  *                                             y las tablas de kb/14-plantillas.md y del README
  *   node scripts/catalogo.mjs --check         no escribe: sale 1 si lo que hay en disco quedó viejo
- *   node scripts/catalogo.mjs --miniaturas    además renderiza catalogo/miniaturas/<id>.jpg (en servidor-casa)
+ *   node scripts/catalogo.mjs --miniaturas    además renderiza catalogo/miniaturas/<id>.jpg (en la máquina con GPU)
  *   node scripts/catalogo.mjs --miniaturas Plantilla-Molde,MaskTitle     solo esas
  *   node scripts/catalogo.mjs --videos        además renderiza catalogo/videos/<id>.mp4, el ejemplo en movimiento
- *                                             de cada plantilla y preset (en servidor-casa; acepta la misma lista)
+ *                                             de cada plantilla y preset (en la máquina con GPU; acepta la misma lista)
  *
  * La fuente es lo que cada plantilla declara en `studio/src/plantillas/<id>/` (resumen, cuándo usarla, formatos y
  * esquema zod) y `studio/src/compositions/presets.manifest.json`. Nada del catálogo se escribe a mano: para
@@ -191,7 +191,7 @@ const html = `<!doctype html>
 <title>Catálogo Master Motion</title>
 <style>
   :root { --fondo: #f6f4ee; --panel: #ffffff; --texto: #1c1b17; --suave: #6a675e; --linea: #dedacd; --acento: #3f6212; }
-  @media (prefers-color-scheme: dark) { :root { --fondo: #0b0d09; --panel: #141810; --texto: #f2f5e8; --suave: #a3aa96; --linea: #2a3122; --acento: #a3e635; } }
+  @media (prefers-color-scheme: dark) { :root { --fondo: #0b0d09; --panel: #141810; --texto: #f2f5e8; --suave: #a3aa96; --linea: #2a3122; --acento: #ffb020; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.5 system-ui, sans-serif; }
   header, main { max-width: 1180px; margin: 0 auto; padding: 24px 16px; }
@@ -322,7 +322,7 @@ if (check) {
 }
 console.log(`catalogo: ${plantillas.length} plantillas · ${presets.length} presets · ${viejos.length} archivos escritos`);
 
-// ── Miniaturas (render: servidor-casa) ───────────────────────────────────────────────────────────
+// ── Miniaturas (render: la máquina con GPU) ───────────────────────────────────────────────────────────
 if (conMiniaturas) {
   const dir = join(root, "catalogo/miniaturas");
   mkdirSync(dir, { recursive: true });
@@ -352,7 +352,7 @@ if (conMiniaturas) {
   if (fallas || !conVideos) process.exit(fallas ? 1 : 0);
 }
 
-// ── Videos de ejemplo (render: servidor-casa) ────────────────────────────────────────────────────
+// ── Videos de ejemplo (render: la máquina con GPU) ────────────────────────────────────────────────────
 if (conVideos) {
   const dir = join(root, "catalogo/videos");
   mkdirSync(dir, { recursive: true });

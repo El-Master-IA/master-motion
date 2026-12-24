@@ -115,34 +115,3 @@ export const EstiloEstudio: React.FC = () => {
     </AbsoluteFill>
   );
 };
-
-export const EstiloCierre: React.FC = () => {
-  const { vertical, u, zona } = useEscala();
-  const f = useCurrentFrame();
-  const empuje = tween(f, 0, ESTILO_DURACION, "glide");
-  const p = arrive(f, 24, 20, "arriveSoft");
-  return (
-    <AbsoluteFill style={{ background: "#030403" }}>
-      <Img
-        src={staticFile(`estilo/panda-${vertical ? "vertical" : "horizontal"}.jpg`)}
-        style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1 + 0.035 * empuje})` }}
-      />
-      <AbsoluteFill
-        style={{
-          padding: `${zona.arriba}px ${zona.lados}px ${zona.abajo * (vertical ? 0.55 : 1)}px`,
-          justifyContent: vertical ? "flex-end" : "center",
-          alignItems: vertical ? "flex-start" : "flex-end",
-          textAlign: vertical ? "left" : "right",
-          opacity: Math.min(1, p / 0.6),
-          transform: `translateY(${(1 - p) * 12 * u}px)`,
-        }}
-      >
-        <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 500, fontSize: (vertical ? 64 : 58) * u, letterSpacing: "-0.02em", color: C.texto }}>master motion</div>
-        <div style={{ fontFamily: marca.fuenteMono, fontSize: 22 * u, letterSpacing: "0.24em", textTransform: "uppercase", color: C.acento, marginTop: 14 * u }}>
-          motion con criterio · el master ia
-        </div>
-      </AbsoluteFill>
-      <Look grain={0.05} vignette={0.45} />
-    </AbsoluteFill>
-  );
-};

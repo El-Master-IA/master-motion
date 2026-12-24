@@ -2,7 +2,7 @@
 /**
  * Renderiza un storyboard de NoticieroYouTube (1920x1080, 30 fps, minutos de duración) por bloques y de forma reanudable (MM-03).
  *
- *   node scripts/render-largo.mjs <storyboard.json> --salida <dir> [--medio ecn]
+ *   node scripts/render-largo.mjs <storyboard.json> --salida <dir> [--medio medio-ejemplo]
  *
  * Opcionales: --medios <dir> (material de los recursos; por defecto `medios/` junto al storyboard y, si el archivo no está
  * ahí, el del estudio) · --voz-doble (o RENDER_LARGO_VOZ_DOBLE=1: la voz es un silencio del largo de la frase, sin llamar a
@@ -59,11 +59,11 @@ const RENDER_VERSION = 2; // súbela si cambia algo del render que no está en e
 const CONTEXTO_VOZ = 250; // caracteres de los bloques vecinos que van como previous_text y next_text
 const ESTILO_VOZ = "sobrio";
 const TARIFA_POR_DEFECTO = 0.0003; // US$ 0,30 por 1000 caracteres
-// Audio (youtube/estilo-ecn.yaml, sección audio).
+// Audio (guía del medio, sección audio).
 const VOZ_LUFS = -15; // la voz de cada bloque antes del master
 const CORTINA_DB_BAJO_VOZ = 6;
 const EMPALME_S = 1.5; // crossfade entre dos camas distintas
-// Efectos por minuto. La hoja de estilo medida pedía 3; Alexander pidió más efectos (2026-11-23): sutiles, uno por gesto
+// Efectos por minuto. La hoja de estilo medida pedía 3; en revisión se pidieron más efectos: sutiles, uno por gesto
 // (cifra, zócalo, transición, gráfico, cortina, cierre). Si en un minuto hay más, quedan los de más peso.
 const SFX_MAX_POR_MIN = 12;
 // Ducking de los efectos contra la voz: más suave que el de la cama, para que el golpe se oiga pero no tape una palabra.

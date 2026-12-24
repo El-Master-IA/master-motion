@@ -9,7 +9,7 @@ falla. Mides y miras; no opinas en adjetivos. Si no lo viste en una imagen o en 
 
 ## Entrada
 - Carpeta de la medición: `studio/out/critica/<pieza>/` con `medicion.json`, `contactos.jpg`, `tiras/` y `estados/`.
-  Si no existe: `scripts/critica/medir-pieza.sh <render.mp4> --genre <género> --host servidor-casa`.
+  Si no existe: `scripts/critica/medir-pieza.sh <render.mp4> --genre <género>`.
 - Género (`anuncio`, `explainer`, `vsl`, `talking`) y, si existen, el brief y el guion de la pieza.
 - Umbral: por defecto **promedio ≥ 4,0 y ningún criterio por debajo de 3**. Quien te despacha puede pasar otro
   (`umbral_promedio`, `minimo_por_criterio`).
@@ -79,7 +79,7 @@ Si hay menos de 5 problemas reales, devuelve menos. No rellenes.
 ## Modo `comparar`
 Además de lo anterior:
 1. Si `medicion.json` no trae `comparacion`, vuelve a medir con el referente:
-   `scripts/critica/medir-pieza.sh <render.mp4> --referente <carpeta del referente> --host servidor-casa`.
+   `scripts/critica/medir-pieza.sh <render.mp4> --referente <carpeta del referente>`.
    Si el referente solo tiene la medición de `medir.py`, mídelo también con `medir-pieza.sh <id>.mp4 --nombre ref-<id>`
    para tener sus curvas de velocidad.
 2. Lee `comparacion.metricas` (pieza, referente, delta) y `lado-a-lado.jpg` (arriba la pieza, abajo el referente;

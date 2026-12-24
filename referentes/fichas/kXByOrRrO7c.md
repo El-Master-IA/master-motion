@@ -150,10 +150,10 @@ Tiempos relativos al inicio del tramo. Enlace al tramo: https://www.youtube.com/
 - SFX por gesto: no se escuchó el audio; solo bpm y cortes en golpe del medidor
 - sombras en px: no se detectó sombra bajo las cajas de metraje a 720p
 - foco, salto de foco y vacío por beat: estimados en hoja de contactos, no con medición por píxel
-- servidor-casa dejó de responder ~8 min a mitad del trabajo; deriva, paleta y tamaños se midieron en local sobre cuadros extraídos (primer/último de cada plano), no sobre el mp4
+- la máquina con GPU dejó de responder ~8 min a mitad del trabajo; deriva, paleta y tamaños se midieron en local sobre cuadros extraídos (primer/último de cada plano), no sobre el mp4
 
 ## Puntaje del crítico (calibración)
 `agents/critico-motion.md`, rúbrica y umbral por defecto, sobre `kXByOrRrO7c-t114`: historia 4 · mirada 4,5 · oficio 4 · acabado 4 · dirección de arte 5 → **promedio 4,3, pasa**. Detalle y calibración en `referentes/explainers-estandar.md`.
 
 ## Cómo se midió
-`scripts/referentes/procesar.sh` (descarga a 720p), `tramo.sh` (recorte, `medir.py` y `scripts/critica/medir_pieza.py`), `tira.sh` (tiras a fps completo) y `trazo.py` (curva de tinta por zona), en servidor-casa; agente `analista-referencias` sobre las tiras. Los valores con método "tira" se leyeron cuadro a cuadro; los demás salen de un medidor y se confirmaron en tira. Lo crudo está en `referentes/_raw/explainers-f0/` (fuera de git).
+`scripts/referentes/procesar.sh` (descarga a 720p), `tramo.sh` (recorte, `medir.py` y `scripts/critica/medir_pieza.py`), `tira.sh` (tiras a fps completo) y `trazo.py` (curva de tinta por zona), en la máquina con GPU; agente `analista-referencias` sobre las tiras. Los valores con método "tira" se leyeron cuadro a cuadro; los demás salen de un medidor y se confirmaron en tira. Lo crudo está en `referentes/_raw/explainers-f0/` (fuera de git).

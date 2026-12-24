@@ -1,10 +1,10 @@
-"""Genera opciones de música con ACE-Step 1.5 (código MIT) en servidor-casa: instrumental por defecto, o cantada
+"""Genera opciones de música con ACE-Step 1.5 (código MIT) en la máquina con GPU: instrumental por defecto, o cantada
 con --letra letra.txt [--idioma es].
 
 La licencia de los PESOS se declara con --licencia-pesos, copiada de la ficha del modelo que se descargó (no se asume).
 banco.py --agregar deja fuera todo lo que no sea de uso comercial.
 
-  /srv/data/ace-step/ACE-Step-1.5/.venv/bin/python scripts/musica/generar.py \
+  ~/ace-step/ACE-Step-1.5/.venv/bin/python scripts/musica/generar.py \
       --descripcion "minimal electronic, warm analog synths, confident, tight drums" --bpm 112 --duracion 22 \
       --opciones 3 --licencia-pesos <licencia de la ficha del modelo> --salida studio/out/musica/<pieza>
 
@@ -18,11 +18,12 @@ que ollama libere la GPU (`ollama stop <modelo>`): ACE-Step 2B turbo usa ~5 GB y
 import argparse
 import datetime
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
 
-ACE = Path("/srv/data/ace-step/ACE-Step-1.5")
+ACE = Path(os.environ.get("ACE_STEP", Path.home() / "ace-step/ACE-Step-1.5"))
 sys.path.insert(0, str(ACE))
 
 from acestep.handler import AceStepHandler  # noqa: E402

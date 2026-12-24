@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Corta los silencios de un crudo y deja el filtro de ffmpeg que lo monta a 1,2x (servidor-casa).
+"""Corta los silencios de un crudo y deja el filtro de ffmpeg que lo monta a 1,2x (la máquina con GPU).
 
   silencios.py der.wav work/ [--velocidad 1.2] [--umbral -39] [--min 0.2]
 

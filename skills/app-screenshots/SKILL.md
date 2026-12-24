@@ -51,7 +51,7 @@ Las medidas se cambian en `app.viewports` (el antiguo `app.viewport` sigue valie
 
 ## Limpieza de la pantalla (config `app`)
 
-- `hideSelectors`: elementos que no deben salir (banners de la cuenta, tooltips que tapan campos, contadores de prueba gratuita). Ej. Effi: `[".alert-verificacion", ".tooltip", "#usoMes", "#avisoUso"]`.
+- `hideSelectors`: elementos que no deben salir (banners de la cuenta, tooltips que tapan campos, contadores de prueba gratuita). Ej.: `[".alert-verificacion", ".tooltip", "#usoMes", "#avisoUso"]`.
 - `replaceText`: datos reales → datos de ejemplo. Se aplica también a lo que llega después (respuestas de un chat, tablas que cargan solas) en el mismo instante en que aparece, para que ningún fotograma muestre el dato real. Cuidado con tildes y mayúsculas: «Andrea Gómez» y «ANDREA GOMEZ» son dos entradas.
 - `setup`: preferencias de la cuenta que se ponen tras iniciar sesión, p. ej. el tema oscuro: `[{"unless": "body.tema-dark", "click": "#tema_light_dark"}]`.
 - `hideScrollbars` (por defecto true).

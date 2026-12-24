@@ -1,7 +1,7 @@
 """Alinea la transcripción con tiempos por palabra (vo/tNN.json, lista de
 {text, start, end}) con el texto exacto del guion y escribe <out>/tutorial/vo/captions.json:
 por sección, palabras con inicio/fin y si se resaltan. Así los subtítulos dicen
-lo que dice el guion aunque el ASR se equivoque ("Effix" -> "Fix"), con los tiempos del ASR.
+lo que dice el guion aunque el ASR se equivoque (por ejemplo, el nombre de tu marca), con los tiempos del ASR.
 Uso (desde la raíz del repo): python -I <skill>/scripts/captions.py [video.config.json]
 """
 import difflib

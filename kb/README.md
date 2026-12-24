@@ -29,7 +29,7 @@ Base de conocimiento para hacer video con acabado de motion designer profesional
 - Tiempos en frames a **30 fps** salvo indicación; a 60 fps duplicar.
 - Todo valor animado es función de `frame` (determinista).
 - Las reglas lintables de cada archivo + los IDs `AI-xx` de `10` son la especificación de `motion-lint`.
-- Trabajo pesado (render Blender, Whisper, beat tracking, ffmpeg final, motion blur con muchas muestras) va a **servidor-casa**.
+- Trabajo pesado (render Blender, Whisper, beat tracking, ffmpeg final, motion blur con muchas muestras) va a **la máquina con GPU**.
 
 ## Estado
 

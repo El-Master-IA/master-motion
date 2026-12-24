@@ -20,7 +20,7 @@ sobre foto en blanco y negro). De esa curva saca:
   hierve               true si la tinta ya dibujada sigue cambiando (línea que "hierve")
 
 Límite: si la cámara se mueve bajo la anotación, la diferencia contra el cuadro base también crece; por eso
-se confirma siempre en la tira (tira.sh). Corre en servidor-casa: ffmpeg + NumPy.
+se confirma siempre en la tira (tira.sh). Corre en la máquina con GPU: ffmpeg + NumPy.
 """
 import argparse
 import json

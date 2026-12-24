@@ -15,7 +15,7 @@ import { SFX_NOTICIERO } from "./sonido-noticiero.ts";
  * opacidad: lleva desplazamiento, máscara o blur y cada elemento dura distinto), AI-08 (los planos largos llevan un empuje
  * lento, no quedan muertos), AI-11 (los arranques escalonan con duraciones y pausas distintas, sin metrónomo) y AI-13
  * (ningún texto se escribe letra a letra: salen con máscara).
- * Toda cifra, cita o gráfico muestra su fuente en pantalla (estilo-ecn.yaml › rotulos.fuente_visible_en_graficos).
+ * Toda cifra, cita o gráfico muestra su fuente en pantalla (guía del medio › rotulos.fuente_visible_en_graficos).
  * Se diseñan a 1920x1080; `useEscala` los adapta a cualquier lienzo.
  *
  * Ningún texto con caja se sale de ella: el tamaño de letra y el corte de líneas salen de `medida.ts` (`ajustarA`), con

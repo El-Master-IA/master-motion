@@ -2,7 +2,7 @@
 """Flujo óptico por zonas sobre un render: velocidad real (no la del código) cuadro a cuadro.
 
 Lo usa medir_pieza.py. Dos motores, el mismo resultado por zona:
-  - Farnebäck de OpenCV, si `cv2` está instalado (no lo está en servidor-casa al 2026-11-10).
+  - Farnebäck de OpenCV, si `cv2` está instalado (no lo está en la máquina con GPU al 2026-11-10).
   - Lucas-Kanade piramidal denso escrito con NumPy + SciPy (lo que sí hay en el servidor).
 
 El video se lee con ffmpeg en gris y reducido a 480 px de lado largo. Las velocidades salen en

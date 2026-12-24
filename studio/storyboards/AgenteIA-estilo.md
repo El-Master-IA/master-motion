@@ -9,7 +9,7 @@ con tiza. La cámara baja de un soporte al otro una sola vez y al final los mues
 | Fondo | `texturas/papel-crema.jpg` · `#EFE9DC` | `texturas/papel-grafito.jpg` · `#23262A` |
 | Piel de anotación | `marcador` | `tiza` |
 | Tinta del diagrama | `#2A2722` | `#F1EEE4` |
-| Tinta de énfasis | rojo `#C4311C` | lima de la marca `#A3E635` |
+| Tinta de énfasis | rojo `#C4311C` | de acento de la marca `#FFB020` |
 
 - **Objeto que persiste:** la nota amarilla `#E9C84A` con la esquina doblada y una casilla. Es el único amarillo
   de la pieza.

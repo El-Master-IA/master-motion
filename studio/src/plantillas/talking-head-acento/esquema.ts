@@ -13,10 +13,10 @@ export const zColores = z
   .object({
     fondo: zColor().optional().describe("fondo de los insertos y de la pieza sin media"),
     texto: zColor().optional().describe("texto del subtítulo (blanco cálido de la marca)"),
-    acento: zColor().optional().describe("palabra serif, texto detrás, troquel y chips (lima de la marca)"),
+    acento: zColor().optional().describe("palabra serif, texto detrás, troquel y chips (de acento de la marca)"),
   })
   .default({})
-  .describe("vacío = marca activa (studio/src/marca): fondo #050705, texto #F7FEE7, acento lima #A3E635");
+  .describe("vacío = marca activa (studio/src/marca): fondo #050705, texto #F7FEE7, acento #FFB020");
 
 const zPalabra = z.object({ word: z.string(), start: z.number().min(0), end: z.number().min(0) });
 
@@ -30,7 +30,7 @@ const zZona = z.object({
 });
 
 const zSticker = z.object({
-  src: z.string().describe("PNG con alfa en public/ o URL: logo 3D, Bambú o panda (assets/stickers/…)"),
+  src: z.string().describe("PNG con alfa en public/ o URL: logo, producto o mascota (assets/stickers/…)"),
   at: z.number().min(0).describe("segundo en que entra"),
   duracion: z.number().min(1).max(6).default(2.4).describe("segundos en pantalla"),
   lado: z.enum(["izq", "der"]).default("izq").describe("siempre a un lado: nunca centro, nunca sobre el rostro"),
@@ -50,7 +50,7 @@ const zAdorno = z.object({
 });
 
 const zEmoji = zAdorno.extend({
-  src: z.string().describe("PNG con alfa del emoji 3D (assets/emojis/<id>.png) o de Bambú con la emoción"),
+  src: z.string().describe("PNG con alfa del emoji 3D (assets/emojis/<id>.png) o de tu mascota con la emoción"),
   emocion: z.string().default("").describe("humor, sorpresa, frustracion… (documenta por qué está aquí)"),
 });
 
@@ -130,11 +130,11 @@ export const esquema = z.object({
   emojis: z
     .array(zEmoji)
     .default([])
-    .describe("emojis estilo sticker (troquel lima) en momentos de humor, frustración o sorpresa; mismas reglas que los stickers"),
+    .describe("emojis estilo sticker (troquel de acento) en momentos de humor, frustración o sorpresa; mismas reglas que los stickers"),
   memes: z
     .array(zMeme)
     .default([])
-    .describe("memes de la biblioteca (sin descartados) en un recuadro con troquel lima; mismas reglas que los stickers"),
+    .describe("memes de la biblioteca (sin descartados) en un recuadro con troquel de acento; mismas reglas que los stickers"),
   insertos: z.array(zInserto).default([]).describe("beats de inserto: captura, contador o teléfono con chat"),
   sfx: z
     .object({

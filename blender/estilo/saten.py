@@ -1,4 +1,4 @@
-"""Fondo físico de satén grafito con luz lima rasante (style card v2, referencia Raycast).
+"""Fondo físico de satén grafito con luz de acento rasante (style card v2, referencia Raycast).
 
   blender -b -P blender/estilo/saten.py -- --salida /ruta/saten --formato vertical|horizontal [--cuadros 1]
 
@@ -44,8 +44,8 @@ sub.levels = sub.render_levels = 2
 bpy.ops.object.shade_smooth()
 tela.data.materials.append(material("laca", "#060805", metal=0.0, rugosidad=float(a.get("rugosidad", 0.14)), coat=1.0))
 
-# Luz: dos tubos largos y finos (reflejo lima y reflejo blanco cálido) y un relleno casi nulo.
-franja = luz_area("franja", (-1.2, 2.5, 3.2), (math.radians(35), 0, math.radians(-20)), float(a.get("lima", 140)), "#A3E635", (14, 0.06))
+# Luz: dos tubos largos y finos (reflejo de acento y reflejo blanco cálido) y un relleno casi nulo.
+franja = luz_area("franja", (-1.2, 2.5, 3.2), (math.radians(35), 0, math.radians(-20)), float(a.get("resaltador", 140)), "#FFB020", (14, 0.06))
 luz_area("contra", (2.0, 3.0, 2.6), (math.radians(45), 0, math.radians(25)), float(a.get("blanca", 70)), "#F7FEE7", (14, 0.04))
 luz_area("relleno", (0, -3, 6), (math.radians(25), 0, 0), 4, "#DDE7D0", (6, 6))
 

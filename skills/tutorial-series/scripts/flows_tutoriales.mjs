@@ -15,11 +15,11 @@ const SERIE = process.env.SERIE ?? "tools/video/tutoriales";
 const cfg = JSON.parse(readFileSync(process.env.VIDEO_CONFIG ?? "video.config.json", "utf8"));
 const REC = `${cfg.out}/rec/laptop`;
 
-// Solo elementos visibles: Effi deja copias ocultas de tablas, menús y botones (plantillas, otras pestañas)
+// Solo elementos visibles: muchos sistemas dejan copias ocultas de tablas, menús y botones (plantillas, otras pestañas)
 const esCss = (s) => /^[#.\[:]|^\w+[#.\[ ]/.test(s);
 const loc = (page, s) => (esCss(s) || s.startsWith("text=") ? page.locator(`${s} >> visible=true`) : page.locator(`text=${s} >> visible=true`));
 
-/** Selector Chosen (jQuery) de Effi: abre la lista y elige por texto (escribe y Enter) o por posición. */
+/** Selector Chosen (jQuery): abre la lista y elige por texto (escribe y Enter) o por posición. */
 async function chosen(r, page, sel, { value, index }) {
   await r.tap(page.locator(`${sel}_chosen .chosen-single, ${sel}_chosen .chosen-choices`).first(), sel);
   await r.hold(400);

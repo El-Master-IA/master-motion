@@ -22,14 +22,14 @@ import { esquema, type Inserto, type PropsAcento, validarAcento } from "./esquem
 import { construirEventos, duracionAcento, FPS, T, type LineaDeTiempo } from "./eventos";
 
 /**
- * Plantilla-TalkingHeadAcento (rama feat/plantilla-talking-head-acento). Talking head de Alexander con el formato
+ * Plantilla-TalkingHeadAcento. Talking head con el formato
  * de edición de tres reels de referencia (R1, R2, R3),
- * traducido a la marca de El Máster IA. Se replica la técnica; nada del material, la voz, los textos, la paleta
+ * traducido a la marca activa. Se replica la técnica; nada del material, la voz, los textos, la paleta
  * crema/granate, las fuentes ni los memes de la creadora.
  *
  * Capas, de abajo arriba:
  *  1. Presentador con su voz + zooms secos (~1,12, uno cada 4–7 s, con zoom out) — `PunchIn`.
- *  2. Texto detrás de la persona (`TextoDetras`): video → palabra gigante lima recortada con la máscara de la persona
+ *  2. Texto detrás de la persona (`TextoDetras`): video → palabra gigante de acento recortada con la máscara de la persona
  *     (PNG por cuadro). La persona que se ve es el MISMO video base: no hay segunda copia que cambie el color.
  *  3. Video a teléfono (`VideoToPhone` + `ChatMock`), captura de pantalla (`ScreenFrame`) y contador (`CountUp`).
  *  4. Stickers y emojis troquelados (`StickerTroquel`), memes (`MemeTroquel`), pill fija (`Pill`) y subtítulo con acento serif (`SerifAccentCaption`).
@@ -238,9 +238,9 @@ export const talkingHeadAcento = definir({
   fuente:
     "referentes/fichas/Plantilla-TalkingHeadAcento.md · 3 reels de referencia medidos (R1, R2, R3)",
   resumen:
-    "Alexander a cámara con subtítulo de acento serif lima, palabra gigante detrás de la persona, stickers troquelados, video que se encoge a teléfono con chat y zooms secos, con un efecto de sonido en cada evento.",
+    "Persona a cámara con subtítulo de acento serif, palabra gigante detrás de la persona, stickers troquelados, video que se encoge a teléfono con chat y zooms secos, con un efecto de sonido en cada evento.",
   cuando:
-    "Editar un crudo tuyo hablando a cámara (con su transcripción por palabras) al estilo de los reels con acento serif: subtítulo de 1–4 palabras, texto detrás, stickers de herramientas y de Bambú, insertos y zooms, con el sonido puesto solo.",
+    "Editar un crudo tuyo hablando a cámara (con su transcripción por palabras) al estilo de los reels con acento serif: subtítulo de 1–4 palabras, texto detrás, stickers de herramientas y de tu marca, insertos y zooms, con el sonido puesto solo.",
   schema: esquema,
   componente: TalkingHeadAcento,
   defaultProps: propsEjemplo(),

@@ -1,6 +1,5 @@
 """Acto 1 del reel de una app - iPhone 15 Pro procedural en Blender 5.x (EEVEE).
-Originalmente hecho para el reel de la app Feria Effix 2026; todo lo propio de la app
-sale de video.config.json (colores, ícono, grabado, pantallas y medidas de la UI).
+Todo lo propio de la app sale de video.config.json (colores, ícono, grabado, pantallas y medidas de la UI).
 
 Uso (headless, desde la raíz del repo de la app; ruta de Blender en Windows):
   "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup       --python <skill>/scripts/phone_scene.py -- --version 15 --test 1,46,91 --pct 50 --samples 16

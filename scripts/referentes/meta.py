@@ -1,13 +1,14 @@
 """Resume la metadata de cada referente: canal, duración, capítulos, descripción y enlaces citados.
 
-  python3 scripts/referentes/meta.py [carpeta=/srv/data/master-motion-refs] > meta.txt
+  python3 scripts/referentes/meta.py [carpeta=~/estudio-motion-datos/referentes] > meta.txt
 """
 import glob
 import json
+import os
 import re
 import sys
 
-base = sys.argv[1] if len(sys.argv) > 1 else "/srv/data/master-motion-refs"
+base = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/estudio-motion-datos/referentes")
 for f in sorted(glob.glob(f"{base}/*/*.info.json")):
     d = json.load(open(f))
     desc = d.get("description") or ""

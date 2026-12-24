@@ -530,11 +530,11 @@ export const notaVertical = definir({
   id: "NotaVertical",
   fuente: "agents/audiovisual-noticias.md",
   resumen: "Nota noticiosa vertical de un medio: titular, escenas con cifras y locución, sobre la marca del medio.",
-  cuando: "Videos noticiosos verticales de los medios (EcomNoticias y demás) que se arman desde un storyboard con scripts/render-brief.mjs.",
+  cuando: "Videos noticiosos verticales de los medios (DiarioDemo y demás) que se arman desde un storyboard con scripts/render-brief.mjs.",
   schema: zPropsNota,
   componente: NotaVertical,
   // Se pasa por el esquema para que los valores por defecto (prefijo, sufijo...) existan también en la auditoría y el catálogo.
-  defaultProps: zPropsNota.parse({ storyboard: ejemplo, logo: "", sitio: "ecomnoticias.com", locucion: [] }),
+  defaultProps: zPropsNota.parse({ storyboard: ejemplo, logo: "", sitio: "diario.example", locucion: [] }),
   duracion: (p: PropsNota) => p.storyboard.escenas.reduce((n, e) => n + e.duracion_f, 0),
   formatos: ["vertical"],
 });

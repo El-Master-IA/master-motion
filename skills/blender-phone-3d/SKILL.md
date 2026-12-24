@@ -5,7 +5,7 @@ description: Renderiza en Blender (EEVEE, headless, por script) un iPhone 15 Pro
 
 # iPhone 3D con la app en Blender
 
-Scripts: [prep_textures.py](scripts/prep_textures.py) → [phone_scene.py](scripts/phone_scene.py) → [frames2mp4.sh](scripts/frames2mp4.sh). Resultado de referencia: [sheet_15.example.jpg](references/sheet_15.example.jpg) (hoja de contactos del reel Feria Effix).
+Scripts: [prep_textures.py](scripts/prep_textures.py) → [phone_scene.py](scripts/phone_scene.py) → [frames2mp4.sh](scripts/frames2mp4.sh).
 
 Todo lo propio de la app sale de `video.config.json`: `brand.primary/soft` (luces de borde y estudio), `brand.glowLinear` (holograma), `brand.icon` (tarjeta que sale de la pantalla), `phone.engrave` (grabado en la espalda), `phone.screens` (5 ids en orden de aparición; la de 15 s usa las 3 primeras) y `phone.layout` (medidas de la UI, ver skill `app-screenshots`).
 

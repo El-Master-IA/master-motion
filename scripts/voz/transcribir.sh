@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Voz primero: transcribe una locución con el Whisper de servidor-casa (contenedor speaches, GPU) y deja las
+# Voz primero: transcribe una locución con el Whisper de la máquina con GPU (contenedor speaches, GPU) y deja las
 # palabras con sus tiempos en el formato que consume loadWords() de studio/src/lib/cues.ts.
 #
 #   scripts/voz/transcribir.sh <audio> [--pieza <slug>] [--out ruta.json] [--idioma es]
-#        [--guion guion.txt] [--host servidor-casa] [--sin-copia]
+#        [--guion guion.txt] [--host usuario@tu-servidor] [--sin-copia]
 #
 # Deja:
 #   studio/src/data/<slug>.voz.json   { audio, idioma, duracion, texto, words: [{ word, start, end }] } en segundos
@@ -19,13 +19,13 @@
 # nombres): esas son las que harían fallar a cue(). Se corrige la palabra del cue, no el JSON.
 #
 # Dónde corre: el audio se prepara aquí (ffmpeg: mono, 16 kHz y sin el silencio final, porque Whisper alucina
-# frases sobre el silencio, kb/07 §7) y se manda al Whisper. Con --host servidor-casa (o VOZ_HOST) viaja por
-# ssh y se transcribe allá; sin --host se usa WHISPER_URL (por defecto http://localhost:8000, para cuando se
-# corre dentro del servidor). Necesita ffmpeg, curl y node. No instala nada.
+# frases sobre el silencio, kb/07 §7) y se manda al Whisper. Con --host usuario@tu-servidor (o MASTER_MOTION_HOST) viaja por
+# ssh y se transcribe allá; sin --host se usa WHISPER_URL (por defecto http://localhost:8000, un servicio
+# compatible en este equipo, por ejemplo speaches). Necesita ffmpeg, curl y node. No instala nada.
 set -euo pipefail
 aqui=$(cd "$(dirname "$0")" && pwd)
 raiz=$(cd "$aqui/../.." && pwd)
-host="${VOZ_HOST:-}"
+host="${VOZ_HOST:-${MASTER_MOTION_HOST:-}}"
 url="${WHISPER_URL:-http://localhost:8000/v1/audio/transcriptions}"
 modelo="${WHISPER_MODEL:-deepdml/faster-whisper-large-v3-turbo-ct2}"
 audio="" pieza="" out="" idioma="es" guion="" copia=1
@@ -42,7 +42,7 @@ while [ $# -gt 0 ]; do
     *) audio="$1"; shift ;;
   esac
 done
-[ -f "$audio" ] || { echo "uso: transcribir.sh <audio> [--pieza slug] [--out ruta.json] [--idioma es] [--guion guion.txt] [--host servidor-casa]" >&2; exit 2; }
+[ -f "$audio" ] || { echo "uso: transcribir.sh <audio> [--pieza slug] [--out ruta.json] [--idioma es] [--guion guion.txt] [--host usuario@tu-servidor]" >&2; exit 2; }
 [ -z "$guion" ] || [ -f "$guion" ] || { echo "no existe el guion: $guion" >&2; exit 2; }
 for c in ffmpeg ffprobe curl node; do
   command -v "$c" >/dev/null 2>&1 || { echo "falta $c" >&2; exit 2; }

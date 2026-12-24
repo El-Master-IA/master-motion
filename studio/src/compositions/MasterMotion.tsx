@@ -1,5 +1,5 @@
 import { TransitionSeries } from "@remotion/transitions";
-import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import {
   BlenderLayer,
   CameraRig,
@@ -56,7 +56,7 @@ const Bloque: React.FC<{ children: React.ReactNode; arriba?: number; extra?: num
   );
 };
 
-/** Fondo de marca con un brillo lima que deriva lento y la cámara viva de cada escena. */
+/** Fondo de marca con un brillo de acento que deriva lento y la cámara viva de cada escena. */
 const Escena: React.FC<{ children: React.ReactNode; brillo?: [number, number]; seed: string }> = ({ children, brillo = [20, 25], seed }) => (
   <AbsoluteFill style={{ background: C.fondo }}>
     <CameraRig push={0.045} drift={5} seed={seed}>
@@ -399,23 +399,14 @@ const S7: React.FC = () => {
 
 // ── 8 · Logo: "Master Motion" / "Motion con criterio" ──
 
-/** Símbolo de El Master: el panda sobre su placa lima clara (como en La Bóveda). */
-const Panda: React.FC = () => {
+/** Símbolo de la herramienta: dos «m» que son la misma curva de velocidad. */
+const Simbolo: React.FC = () => {
   const { u } = useEscala();
   return (
-    <div
-      style={{
-        width: 150 * u,
-        height: 150 * u,
-        borderRadius: 26 * u,
-        background: C.acentoClaro,
-        display: "flex",
-        alignItems: "flex-end",
-        justifyContent: "center",
-        overflow: "hidden",
-      }}
-    >
-      <Img src={staticFile("marca/panda.png")} style={{ height: "96%" }} />
+    <div style={{ width: 150 * u, height: 150 * u, borderRadius: 26 * u, background: C.acento, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <svg width={104 * u} height={104 * u} viewBox="0 0 104 104" fill="none" stroke={C.fondo} strokeWidth={11} strokeLinecap="round">
+        <path d="M 10 80 C 22 80 22 24 32 24 C 42 24 42 80 52 80 C 62 80 62 24 72 24 C 82 24 82 80 94 80" />
+      </svg>
     </div>
   );
 };
@@ -426,7 +417,7 @@ const S8: React.FC = () => {
   return (
     <Escena seed="s8" brillo={[50, 50]}>
       <AbsoluteFill style={{ justifyContent: "center", paddingLeft: vertical ? 72 : 160 }}>
-        <LogoSting wordmark="Master Motion" tagline="Motion con criterio" delay={2} mark={<Panda />} />
+        <LogoSting wordmark="Master Motion" tagline="Motion con criterio" delay={2} mark={<Simbolo />} />
       </AbsoluteFill>
     </Escena>
   );

@@ -6,7 +6,7 @@ composición están en `kb/15-narrativa-explainer.md`, `kb/16-composicion-y-mira
 
 ## 1. Referentes
 
-Elegidos por el estudio (Alexander delegó la elección). Seis videos, siete tramos, 540 s medidos. Todos 16:9.
+Elegidos por el estudio . Seis videos, siete tramos, 540 s medidos. Todos 16:9.
 
 | Sigla | Ficha | Estilo | Tramo | Por qué este |
 |---|---|---|---|---|
@@ -126,8 +126,8 @@ crítico al quitar los topes; no se volvió a correr la crítica).
 5. **No se usa como puerta:** número de warnings, eventos por 10 s del medidor, frenazos, pico mediano.
 
 Y como comparación lado a lado (`medir-pieza.sh --referente`), el piloto se pone contra **VOX** en los beats de
-documental y contra **GA** en los de diagrama; las carpetas medidas están en servidor-casa en
-`/srv/data/master-motion-refs/_explainers-f0/<tramo>/`.
+documental y contra **GA** en los de diagrama; las carpetas medidas están en la máquina con GPU en
+`~/estudio-motion-datos/referentes/_explainers-f0/<tramo>/`.
 
 Valores de construcción que el piloto debería traer de entrada (detalle en la KB):
 
@@ -147,7 +147,7 @@ Valores de construcción que el piloto debería traer de entrada (detalle en la 
 ## 6. Lo que no se pudo medir
 
 - **Ningún explainer vertical.** Los seis son 16:9; tamaños de rótulo y vacío en 9:16 quedan sin referencia medida.
-- **Desfase voz → anotación por palabra** solo en VOX. Docker quedó detenido y enmascarado en servidor-casa a las
+- **Desfase voz → anotación por palabra** solo en VOX. Docker quedó detenido y enmascarado en la máquina con GPU a las
   16:12 del 2026-11-11 (no lo hizo esta sesión) y con él el contenedor de Whisper; los otros seis tramos usan
   subtítulos de YouTube, ± 0,15 a ± 0,5 s. Para repetirlo: `scripts/referentes/tramo.sh` con Whisper arriba.
 - **Temblor del pulso, opacidad y borde roto del trazo**: por debajo de la resolución (720p, 480p y 294p).
@@ -160,7 +160,7 @@ Valores de construcción que el piloto debería traer de entrada (detalle en la 
 ## 7. Cómo repetir la medición
 
 ```
-# en servidor-casa, con los scripts del repo
+# en la máquina con GPU, con los scripts del repo
 scripts/referentes/procesar.sh urls.txt <carpeta>                    # baja a 720p
 scripts/referentes/tramo.sh <carpeta>/<id> <inicio_s> <dur_s>        # recorta, mide (medir.py + medir_pieza.py), contactos
 scripts/referentes/tira.sh <mp4> <t0> <dur> salida.jpg 1 x,y,w,h     # tira a fps completo de una zona
@@ -168,5 +168,5 @@ python3 scripts/referentes/trazo.py <mp4> <t0> <t1> --roi x,y,w,h [--tinta #hex]
 ```
 
 Lo crudo (videos, tiras, `analisis.json` por tramo, `critica.json` de los tres referentes) está fuera de git: en
-servidor-casa en `/srv/data/master-motion-refs/_explainers-f0/` y en el PC en `referentes/_raw/explainers-f0/` y
+la máquina con GPU en `~/estudio-motion-datos/referentes/_explainers-f0/` y en el PC en `referentes/_raw/explainers-f0/` y
 `studio/out/critica/ref-*/`.

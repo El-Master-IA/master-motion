@@ -5,7 +5,7 @@
 | Plantilla | `Plantilla-TalkingHeadAcento` · `studio/src/plantillas/talking-head-acento/` |
 | Origen | 3 reels medidos con `scripts/referentes/` (2026-11-24): la referencia R1 (78,6 s), la referencia R2 (83,3 s), la referencia R3 (43,3 s). El material de los referentes no se versiona |
 | Pedido | 2026-11-24: subtítulo de acento serif, texto detrás, sticker troquelado, video a teléfono, chat, zooms y SFX en cada evento |
-| Marca | El Máster IA: fondo #050705, tarjetas #10160C, texto #F7FEE7, acento lima #A3E635; sin dorado, sin logo AC, sin cortinilla |
+| Marca | La activa del estudio (`marca.json`): fondo, tarjetas, texto y un solo acento |
 
 ## Qué se tomó (técnica medida)
 

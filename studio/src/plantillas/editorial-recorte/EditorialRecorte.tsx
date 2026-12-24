@@ -861,7 +861,7 @@ export const editorialRecorte = definir({
       { tipo: "lista", apoyo: "", titular: "Lo que *sí* sirve", segundos: 3.4, media: "", items: ["Un borrador", "Una fecha", "Alguien que lo vea"], cifra: 0, sufijo: "" },
       { tipo: "objeto", apoyo: "La constancia le gana", titular: "al *talento*", segundos: 3, media: "", items: [], cifra: 0, sufijo: "" },
     ],
-    cierre: { texto: "Guárdalo para *mañana*", firma: "@tumarca", logo: "", segundos: 2.2 },
+    cierre: { texto: "Guárdalo / para *mañana*", firma: marca.handle, logo: "", segundos: 2.2 },
     colores: {},
   },
   duracion: (p) => p.beats.reduce((s, b) => s + cuadros(b.segundos), 0) + cuadros(p.cierre.segundos),

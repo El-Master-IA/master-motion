@@ -1,12 +1,12 @@
 """Monta un video de la serie (16:9, 1920x1080, 30 fps) con ffmpeg:
 
   intro    fondo = primer cuadro de la grabación, desenfocado; título y ruta del menú (subs.ass);
-           EffiBot «talk» a la derecha mientras suenan atención + interés
+           mascota «talk» a la derecha (si existe) mientras suenan atención + interés
   pasos    la grabación de cada paso (cortada con marks.json) ajustada a lo que dura su narración:
            si sobra grabación se acelera hasta 1,8x y luego se corta; si falta, se congela el último
-           cuadro. Grabación a la izquierda, franja de marca a la derecha con EffiBot «present».
+           cuadro. Grabación a la izquierda, franja de marca a la derecha con la mascota «present».
            Entre pasos, deslizamiento suave de 0,3 s
-  cierre   hf/out/reel-effi-outro.mp4 (logo, PRUEBA GRATIS, effi.com.co) con EffiBot «hop»
+  cierre   hf/out/reel-outro.mp4 (logo, llamado y web) con la mascota «hop»
   encima   subs.ass (título, PASO N, subtítulos palabra a palabra)
   audio    voz + music120.wav de fondo con ducking, −14 LUFS
 
@@ -29,7 +29,7 @@ marks = json.loads((REC / "marks.json").read_text(encoding="utf-8"))
 taps = json.loads((REC / "taps.json").read_text(encoding="utf-8")) if (REC / "taps.json").exists() else []
 ZOOM = 1.3         # acercamiento al elemento que se toca: suave para no perder el contexto
 X = 0.3            # transición entre bloques
-BG = "0x0b1830"    # azul de marca de la franja
+BG = "0x" + G.get("color_franja", "#0b1830").lstrip("#")   # color de marca de la franja
 REC_W = 1663       # 3024x1964 -> alto 1080
 MAX_VEL = 1.8
 
@@ -45,11 +45,14 @@ def r(x):
 
 
 inputs = ["-i", str(REC / f"{ID}.mp4")]                                  # 0 grabación
-inputs += ["-i", str(V / "hf/out/reel-effi-outro.mp4")]                 # 1 cierre
+inputs += ["-i", str(V / "hf/out/reel-outro.mp4")]                 # 1 cierre
 inputs += ["-i", str(carpeta / "vo/completo.wav")]                      # 2 voz
 inputs += ["-stream_loop", "-1", "-ss", "11.81", "-i", str(V / "audio/music120.wav")]  # 3 música
-for c in ("talk", "present", "hop"):                                    # 4, 5, 6 EffiBot
-    inputs += ["-stream_loop", "-1", "-i", str(V / f"loops/effibot-{c}.mov")]
+# 4, 5, 6 mascota con alfa, opcional: sin los tres archivos el video se monta sin ella
+LOOPS = [V / f"loops/mascota-{c}.mov" for c in ("talk", "present", "hop")]
+MASCOTA = all(p.exists() for p in LOOPS)
+for p in LOOPS if MASCOTA else []:
+    inputs += ["-stream_loop", "-1", "-i", str(p)]
 
 norm = "fps=30,setsar=1,format=yuv420p,settb=AVTB"
 f = [f"[0:v]split={len(pasos) + 1}" + "".join(f"[s{i}]" for i in range(len(pasos) + 1)) + ";"]
@@ -115,12 +118,15 @@ def bot(i, ini_s, dur, alto, x, y, tag):
             f"setpts=PTS+{r(ini_s)}/TB,pad=1920:1080:{x}:{y}:color=black@0[{tag}];")
 
 
-f.append(bot(4, 0.2, d0 - 0.2, 700, 1270, 380, "bt"))
-f.append(bot(5, d0 + 0.2, cortes[-2] - d0 - 0.4, 300, 1660, 780, "bp"))
-f.append(bot(6, cortes[-2] + 0.3, dc - 0.3, 480, 1500, 600, "bh"))
 subs = str(carpeta / "subs.ass").replace("\\", "/").replace(":", "\\:")
-f.append(f"{prev}[bt]overlay=eof_action=pass[o1];[o1][bp]overlay=eof_action=pass[o2];"
-         f"[o2][bh]overlay=eof_action=pass,ass='{subs}',format=yuv420p[v];")
+if MASCOTA:
+    f.append(bot(4, 0.2, d0 - 0.2, 700, 1270, 380, "bt"))
+    f.append(bot(5, d0 + 0.2, cortes[-2] - d0 - 0.4, 300, 1660, 780, "bp"))
+    f.append(bot(6, cortes[-2] + 0.3, dc - 0.3, 480, 1500, 600, "bh"))
+    f.append(f"{prev}[bt]overlay=eof_action=pass[o1];[o1][bp]overlay=eof_action=pass[o2];"
+             f"[o2][bh]overlay=eof_action=pass[om];")
+    prev = "[om]"
+f.append(f"{prev}ass='{subs}',format=yuv420p[v];")
 
 # audio: voz + música con ducking, −14 LUFS
 f.append(f"[2:a]aresample=48000,apad,atrim=0:{r(D)},asplit=2[vo][key];"
@@ -143,7 +149,8 @@ fallos = json.loads((REC / "fallos.json").read_text(encoding="utf-8")) if (REC /
 qa["problemas"] += [f"paso {x['paso']}: acción falló al grabar ({x['error'][:60]})" for x in fallos]
 import re  # noqa: E402
 subs_txt = (carpeta / "subs.ass").read_text(encoding="utf-8")
-malas = sorted(set(re.findall(r"\b(EFI|Efi|EFFI|FI|FIAI|Effy|Efy)\b", re.sub(r"\{[^}]*\}", "", subs_txt))))
+limpio = re.sub(r"\{[^}]*\}", "", subs_txt)
+malas = sorted(m for m in set(G.get("marca_mal_escrita", [])) if re.search(rf"\b{re.escape(m)}\b", limpio))
 if malas:
     qa["problemas"].append(f"subtítulos con la marca mal escrita: {malas}")
 lufs = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(mp4), "-af", "ebur128", "-f", "null", "-"],
