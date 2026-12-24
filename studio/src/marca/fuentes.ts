@@ -61,3 +61,10 @@ export const FUENTES_MONO: Record<string, (pesos: readonly string[]) => string> 
   "IBM Plex Mono": cargar(iBMPlexMono),
   "JetBrains Mono": cargar(jetBrainsMono),
 };
+
+/** Una familia de un solo peso (Anton) no recibe negrita inventada por el navegador: le engorda y pega las letras. */
+if (typeof document !== "undefined") {
+  const estilo = document.createElement("style");
+  estilo.textContent = "* { font-synthesis-weight: none; }";
+  document.head.appendChild(estilo);
+}

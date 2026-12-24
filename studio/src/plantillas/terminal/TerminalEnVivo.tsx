@@ -839,7 +839,7 @@ const Subtitulos: React.FC<{ palabras: Palabra[] }> = ({ palabras }) => {
   );
 };
 
-/** Cierre: el nombre de la marca, con la última palabra resaltada,, y el handle tecleado en la línea de comandos. */
+/** Cierre: el nombre de la marca, con la última palabra resaltada, y el handle tecleado en la línea de comandos. */
 const Cierre: React.FC<{ handle: string }> = ({ handle }) => {
   const frame = useCurrentFrame();
   const nombre = arrive(frame, 2, 16, "arriveSoft");
@@ -852,7 +852,7 @@ const Cierre: React.FC<{ handle: string }> = ({ handle }) => {
       <div style={{ fontFamily: marca.fuenteTitulo, fontWeight: 700, fontSize: tamNombre(132), letterSpacing: "-0.025em", lineHeight: 1, whiteSpace: "nowrap", color: C.texto }}>
         <span style={{ display: "inline-block", opacity: Math.min(1, nombre * 1.6), transform: `translateY(${(1 - nombre) * 40}px)` }}>{NOMBRE.inicio}</span>{NOMBRE.inicio ? " " : ""}
         <span style={{ position: "relative", display: "inline-block", opacity: Math.min(1, ia * 1.6), transform: `translateY(${(1 - ia) * 40}px)` }}>
-          <span style={{ position: "absolute", left: -10, right: -12, top: "12%", bottom: "-4%", background: C.acento, borderRadius: 10, transform: `scaleX(${resalte})`, transformOrigin: "0% 50%" }} />
+          <span style={{ position: "absolute", left: -10, right: -12, top: "-2%", bottom: "-16%", background: C.acento, borderRadius: 10, transform: `scaleX(${resalte})`, transformOrigin: "0% 50%" }} />
           <span style={{ position: "relative", color: resalte > 0.5 ? SOBRE_ACENTO : C.texto }}>{NOMBRE.final}</span>
         </span>
       </div>
