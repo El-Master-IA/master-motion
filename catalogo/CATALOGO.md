@@ -2,7 +2,7 @@
 
 Generado por `node scripts/catalogo.mjs`. No lo edites a mano: cambia la plantilla o el manifiesto y vuelve a generarlo.
 
-## Plantillas (24)
+## Plantillas (21)
 
 Una plantilla es una pieza completa a la que se le cambia el contenido por props. Se invoca con
 `/mm-plantilla <id>` o con `node scripts/plantilla.mjs <id> --props archivo.json`.
@@ -17,22 +17,19 @@ Una plantilla es una pieza completa a la que se le cambia el contenido por props
 | `Plantilla-AntesDespues` | Mostrar transformaciones: rediseños, ediciones de foto, estilos generados con IA o resultados de un servicio. | 9:16, 4:5 | 11.7 s |
 | `Plantilla-ShowcaseDispositivo` | Mostrar una app o una web dentro del dispositivo: recorrido de pantallas o anuncio de app. | 9:16, 4:5, 1:1 | 14 s |
 | `Plantilla-TalkingHeadInsertos` | Editar una grabación tuya hablando a cámara, con su transcripción por palabras, sin montarla a mano. | 9:16 | 33.4 s |
-| `Plantilla-TalkingHeadAcento` | Editar un crudo tuyo hablando a cámara (con su transcripción por palabras) al estilo de los reels con acento serif: subtítulo de 1–4 palabras, texto detrás, stickers de herramientas y de Bambú, insertos y zooms, con el sonido puesto solo. | 9:16 | 27.8 s |
+| `Plantilla-TalkingHeadAcento` | Editar un crudo tuyo hablando a cámara (con su transcripción por palabras) al estilo de los reels con acento serif: subtítulo de 1–4 palabras, texto detrás, stickers de herramientas y de tu marca, insertos y zooms, con el sonido puesto solo. | 9:16 | 27.8 s |
 | `Plantilla-SplitStack` | Una grabación a cámara que necesita datos, titulares o B-roll visibles todo el tiempo. | 9:16 | 27.7 s |
 | `Plantilla-TutorialPasos` | Enseñar un proceso en pantalla a partir de una grabación de pantalla y una locución. | 9:16, 16:9 | 34.3 s |
-| `Plantilla-GlosarioHibrido` | Las piezas de glosario de El Master IA (formato A): un término, su definición y un ejemplo. | 9:16 | 11.1 s |
-| `NotaVertical` | Videos noticiosos verticales de los medios (EcomNoticias y demás) que se arman desde un storyboard con scripts/render-brief.mjs. | 9:16 | 22.4 s |
+| `NotaVertical` | Videos noticiosos verticales de los medios (DiarioDemo y demás) que se arman desde un storyboard con scripts/render-brief.mjs. | 9:16 | 22.4 s |
 | `Plantilla-ClipClase` | Recortes de 30 a 90 s de una clase o transmisión con pantalla compartida, para Reels, TikTok, Shorts y LinkedIn. | 9:16 | 12.6 s |
 | `Plantilla-ClipClaseB` | Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase. | 9:16 | 12.5 s |
 | `Plantilla-ClipClaseC` | Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase. | 9:16 | 12.5 s |
 | `Plantilla-ClipClaseD` | Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase. | 9:16 | 12.5 s |
 | `Plantilla-Pizarra` | Recortes de 20 a 90 s de una clase o charla donde la pantalla compartida no aporta y conviene explicar con diagramas, metáforas dibujadas, tachados y cifras. | 9:16 | 12.6 s |
 | `Plantilla-Pizarra3D` | Recortes de 20 a 90 s de una clase donde la idea es física o espacial (construir, cambiar, comparar dos versiones, ordenar una estructura) y conviene verla armarse y romperse en 3D, sincronizada a la palabra. | 9:16 | 12.6 s |
-| `Plantilla-Personajes` | Recortes de 20 a 90 s de una clase que cuentan una historia o una metáfora con personas (cliente y proveedor, antes y después, error y arreglo) y conviene actuarla en vez de diagramarla. | 9:16 | 12.6 s |
-| `Plantilla-Portada` | Siempre que se publique un reel de Pizarra, Personajes o Pizarra3D: se renderiza con `remotion still` y se sube como portada. | 9:16 | 13.4 s |
+| `Plantilla-Portada` | Siempre que se publique un reel de Pizarra o Pizarra3D: se renderiza con `remotion still` y se sube como portada. | 9:16 | 13.4 s |
 | `Plantilla-Terminal` | Recortes de 20 a 90 s donde el profesor le dicta o le explica algo a Claude Code (prompts, flujos, divisiones en pasos) y conviene mostrar la conversación en vez de la pantalla compartida. | 9:16 | 12.6 s |
 | `Plantilla-RecapEvento` | Resumir un evento, charla o lanzamiento en 9:16 a partir de clips propios y una voz en off ya grabada. | 9:16 | 8 s |
-| `Plantilla-PresentacionBambu` | Presentar una mascota o personaje de marca en Instagram con tomas con alfa (o imágenes fijas de plan B). | 9:16 | 18 s |
 
 ### Plantilla-Molde
 
@@ -278,9 +275,9 @@ Campos:
 
 ### Plantilla-TalkingHeadAcento
 
-Alexander a cámara con subtítulo de acento serif lima, palabra gigante detrás de la persona, stickers troquelados, video que se encoge a teléfono con chat y zooms secos, con un efecto de sonido en cada evento.
+Persona a cámara con subtítulo de acento serif, palabra gigante detrás de la persona, stickers troquelados, video que se encoge a teléfono con chat y zooms secos, con un efecto de sonido en cada evento.
 
-- **Cuándo usarla:** Editar un crudo tuyo hablando a cámara (con su transcripción por palabras) al estilo de los reels con acento serif: subtítulo de 1–4 palabras, texto detrás, stickers de herramientas y de Bambú, insertos y zooms, con el sonido puesto solo.
+- **Cuándo usarla:** Editar un crudo tuyo hablando a cámara (con su transcripción por palabras) al estilo de los reels con acento serif: subtítulo de 1–4 palabras, texto detrás, stickers de herramientas y de tu marca, insertos y zooms, con el sonido puesto solo.
 - **Formatos:** 9:16 (`Plantilla-TalkingHeadAcento-vertical`)
 - **Ejemplo de props:** `catalogo/ejemplos/Plantilla-TalkingHeadAcento.json`
 - **Origen:** referentes/fichas/Plantilla-TalkingHeadAcento.md · 3 reels de referencia medidos (R1, R2, R3)
@@ -305,23 +302,23 @@ Campos:
   - `duracion` · número · por defecto 2.4
   - `y` · número · por defecto 0.27 · centro vertical en fracción del alto: entre la barra de la app y la cabeza
 - `stickers` · lista de objetos · por defecto [] · máx. 6 por video, 1 cada ~4 s, siempre a un lado y fuera del rostro y de la columna de iconos de IG
-  - `src` · texto · obligatorio · PNG con alfa en public/ o URL: logo 3D, Bambú o panda (assets/stickers/…)
+  - `src` · texto · obligatorio · PNG con alfa en public/ o URL: logo, producto o mascota (assets/stickers/…)
   - `at` · número · obligatorio · segundo en que entra
   - `duracion` · número · por defecto 2.4 · segundos en pantalla
   - `lado` · "izq" | "der" · por defecto "izq" · siempre a un lado: nunca centro, nunca sobre el rostro
   - `y` · número · por defecto 0.6 · centro vertical en fracción del alto (0,3–0,8)
   - `ancho` · número · por defecto 250 · px sobre 1080
   - `giro` · número · grados; vacío = −3° a la izquierda, +3° a la derecha
-- `emojis` · lista de objetos · por defecto [] · emojis estilo sticker (troquel lima) en momentos de humor, frustración o sorpresa; mismas reglas que los stickers
+- `emojis` · lista de objetos · por defecto [] · emojis estilo sticker (troquel de acento) en momentos de humor, frustración o sorpresa; mismas reglas que los stickers
   - `at` · número · obligatorio · segundo en que entra
   - `duracion` · número · por defecto 2.4 · segundos en pantalla
   - `lado` · "izq" | "der" · por defecto "izq" · siempre a un lado: nunca centro, nunca sobre el rostro
   - `y` · número · por defecto 0.6 · centro vertical en fracción del alto (0,3–0,8)
   - `ancho` · número · por defecto 250 · px sobre 1080
   - `giro` · número · grados; vacío = −3° a la izquierda, +3° a la derecha
-  - `src` · texto · obligatorio · PNG con alfa del emoji 3D (assets/emojis/<id>.png) o de Bambú con la emoción
+  - `src` · texto · obligatorio · PNG con alfa del emoji 3D (assets/emojis/<id>.png) o de tu mascota con la emoción
   - `emocion` · texto · por defecto "" · humor, sorpresa, frustracion… (documenta por qué está aquí)
-- `memes` · lista de objetos · por defecto [] · memes de la biblioteca (sin descartados) en un recuadro con troquel lima; mismas reglas que los stickers
+- `memes` · lista de objetos · por defecto [] · memes de la biblioteca (sin descartados) en un recuadro con troquel de acento; mismas reglas que los stickers
   - `at` · número · obligatorio · segundo en que entra
   - `duracion` · número · por defecto 2.4 · segundos en pantalla
   - `lado` · "izq" | "der" · por defecto "izq" · siempre a un lado: nunca centro, nunca sobre el rostro
@@ -351,10 +348,10 @@ Campos:
   - `w` · número · obligatorio
   - `h` · número · obligatorio
 - `segundosCola` · número · por defecto 1.2
-- `colores` · objeto · por defecto {} · vacío = marca activa (studio/src/marca): fondo #050705, texto #F7FEE7, acento lima #A3E635
+- `colores` · objeto · por defecto {} · vacío = marca activa (studio/src/marca): fondo #050705, texto #F7FEE7, acento #FFB020
   - `fondo` · texto · fondo de los insertos y de la pieza sin media
   - `texto` · texto · texto del subtítulo (blanco cálido de la marca)
-  - `acento` · texto · palabra serif, texto detrás, troquel y chips (lima de la marca)
+  - `acento` · texto · palabra serif, texto detrás, troquel y chips (de acento de la marca)
 
 ### Plantilla-SplitStack
 
@@ -431,45 +428,11 @@ Campos:
   - `texto` · color (hex)
   - `acento` · color (hex)
 
-### Plantilla-GlosarioHibrido
-
-Glosario de un término con Alexander a cámara y tomas de Bambú, sobre la marca del Máster IA.
-
-- **Cuándo usarla:** Las piezas de glosario de El Master IA (formato A): un término, su definición y un ejemplo.
-- **Formatos:** 9:16 (`Plantilla-GlosarioHibrido-vertical`)
-- **Ejemplo de props:** `catalogo/ejemplos/Plantilla-GlosarioHibrido.json`
-- **Origen:** masterplan/formato.md (Formato A, D-014) y DESIGN.md · Componentes base de video
-
-Campos:
-
-- `marca` · objeto · obligatorio
-  - `fondo` · texto · obligatorio · fondo liso
-  - `texto` · texto · obligatorio · texto y subtítulos de Alexander (blanco)
-  - `acento` · texto · obligatorio · lima: lo que habla Bambú
-  - `acentoClaro` · texto · obligatorio · placa de Bambú
-  - `acentoProfundo` · texto · obligatorio · énfasis sobre claro
-  - `sombraCalida` · texto · obligatorio · viñeta de dos verdes casi negros
-  - `fuentes` · objeto · obligatorio
-- `alexander` · texto · por defecto "" · video de Alexander (9:16 ya recortado) en public/ o URL; vacío = fondo liso
-- `palabras` · lista de objetos · obligatorio · palabras con tiempos en segundos y quién las dice
-  - `word` · texto · obligatorio
-  - `start` · número · obligatorio
-  - `end` · número · obligatorio
-  - `quien` · "alexander" | "bambu" · obligatorio
-- `tomas` · lista de objetos · por defecto []
-  - `gesto` · texto · obligatorio · gesto del catálogo (formato.md): entra-saluda, explica, remata…
-  - `video` · texto · por defecto "" · clip con alfa (webm/mov) en public/ o URL
-  - `imagen` · texto · por defecto "" · imagen fija del panda con alfa: plan B
-  - `planB` · sí/no · por defecto false · fuerza la imagen fija aunque haya video
-  - `inicio` · número · obligatorio · segundos
-  - `fin` · número · obligatorio · segundos
-- `duracionS` · número · por defecto 0 · 0 = hasta la última palabra o toma, más 0,4 s
-
 ### NotaVertical
 
 Nota noticiosa vertical de un medio: titular, escenas con cifras y locución, sobre la marca del medio.
 
-- **Cuándo usarla:** Videos noticiosos verticales de los medios (EcomNoticias y demás) que se arman desde un storyboard con scripts/render-brief.mjs.
+- **Cuándo usarla:** Videos noticiosos verticales de los medios (DiarioDemo y demás) que se arman desde un storyboard con scripts/render-brief.mjs.
 - **Formatos:** 9:16 (`NotaVertical-vertical`)
 - **Ejemplo de props:** `catalogo/ejemplos/NotaVertical.json`
 - **Origen:** agents/audiovisual-noticias.md
@@ -537,7 +500,7 @@ Campos:
 - `tapa_rect` · lista de cualquiera
 - `insertos_lugar` · "abajo" | "arriba" · por defecto "arriba"
 - `presentador` · sí/no · por defecto false
-- `handle` · texto · por defecto "@elmaster.ia"
+- `handle` · texto · por defecto "@tumarca"
 - `serie` · texto · por defecto ""
 
 ### Plantilla-ClipClaseB
@@ -547,7 +510,7 @@ Clip de clase inmersivo: la pantalla llena el cuadro, cara en placa y subtítulo
 - **Cuándo usarla:** Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase.
 - **Formatos:** 9:16 (`Plantilla-ClipClaseB-vertical`)
 - **Ejemplo de props:** `catalogo/ejemplos/Plantilla-ClipClaseB.json`
-- **Origen:** storyboards/ClipsCDC-AB.md (prueba A/B de motion sobre Plantilla-ClipClase)
+- **Origen:** prueba A/B de motion sobre Plantilla-ClipClase
 
 Campos:
 
@@ -580,7 +543,7 @@ Campos:
 - `tapa_rect` · lista de cualquiera
 - `insertos_lugar` · "abajo" | "arriba" · por defecto "arriba"
 - `presentador` · sí/no · por defecto false
-- `handle` · texto · por defecto "@elmaster.ia"
+- `handle` · texto · por defecto "@tumarca"
 - `serie` · texto · por defecto ""
 
 ### Plantilla-ClipClaseC
@@ -590,7 +553,7 @@ Clip de clase kinético: punch-in en las cifras, reencuadre cada 3 s y palabra a
 - **Cuándo usarla:** Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase.
 - **Formatos:** 9:16 (`Plantilla-ClipClaseC-vertical`)
 - **Ejemplo de props:** `catalogo/ejemplos/Plantilla-ClipClaseC.json`
-- **Origen:** storyboards/ClipsCDC-AB.md (prueba A/B de motion sobre Plantilla-ClipClase)
+- **Origen:** prueba A/B de motion sobre Plantilla-ClipClase
 
 Campos:
 
@@ -623,7 +586,7 @@ Campos:
 - `tapa_rect` · lista de cualquiera
 - `insertos_lugar` · "abajo" | "arriba" · por defecto "arriba"
 - `presentador` · sí/no · por defecto false
-- `handle` · texto · por defecto "@elmaster.ia"
+- `handle` · texto · por defecto "@tumarca"
 - `serie` · texto · por defecto ""
 
 ### Plantilla-ClipClaseD
@@ -633,7 +596,7 @@ Clip de clase editorial: pantalla en tarjeta, cara con subtítulos al lado y ró
 - **Cuándo usarla:** Prueba A/B de motion de los clips de clase: mismos props que Plantilla-ClipClase.
 - **Formatos:** 9:16 (`Plantilla-ClipClaseD-vertical`)
 - **Ejemplo de props:** `catalogo/ejemplos/Plantilla-ClipClaseD.json`
-- **Origen:** storyboards/ClipsCDC-AB.md (prueba A/B de motion sobre Plantilla-ClipClase)
+- **Origen:** prueba A/B de motion sobre Plantilla-ClipClase
 
 Campos:
 
@@ -666,7 +629,7 @@ Campos:
 - `tapa_rect` · lista de cualquiera
 - `insertos_lugar` · "abajo" | "arriba" · por defecto "arriba"
 - `presentador` · sí/no · por defecto false
-- `handle` · texto · por defecto "@elmaster.ia"
+- `handle` · texto · por defecto "@tumarca"
 - `serie` · texto · por defecto ""
 
 ### Plantilla-Pizarra
@@ -676,7 +639,7 @@ Clip vertical de una clase: pizarra blanca donde se dibuja a mano lo que se dice
 - **Cuándo usarla:** Recortes de 20 a 90 s de una clase o charla donde la pantalla compartida no aporta y conviene explicar con diagramas, metáforas dibujadas, tachados y cifras.
 - **Formatos:** 9:16 (`Plantilla-Pizarra-vertical`)
 - **Ejemplo de props:** `catalogo/ejemplos/Plantilla-Pizarra.json`
-- **Origen:** pedido de El Máster IA (2026-12-17): clase en vivo explicada en pizarra blanca con marcador; kit de anotación (kb/17)
+- **Origen:** clases en vivo del estudio: clase en vivo explicada en pizarra blanca con marcador; kit de anotación (kb/17)
 
 Campos:
 
@@ -700,7 +663,7 @@ Campos:
 - `gancho` · lista de texto · por defecto ["Gancho del clip","en dos líneas"]
 - `resaltar` · lista de texto · por defecto [] · palabras del gancho con resaltador
 - `gancho_f` · número · por defecto 60 · cuadro en que el gancho se achica a título
-- `handle` · texto · por defecto "@elmaster.ia"
+- `handle` · texto · por defecto "@tumarca"
 - `escenas` · lista de objetos · por defecto [{"desde":0,"elementos":[{"tipo":"icono","figura":"casa",…
   - `desde` · número · obligatorio · cuadro en que la pizarra anterior se borra y empieza esta
   - `elementos` · lista de cualquiera · por defecto []
@@ -726,7 +689,7 @@ Clip vertical de una clase explicado en una maqueta 3D de papel: piezas que se c
 - **Cuándo usarla:** Recortes de 20 a 90 s de una clase donde la idea es física o espacial (construir, cambiar, comparar dos versiones, ordenar una estructura) y conviene verla armarse y romperse en 3D, sincronizada a la palabra.
 - **Formatos:** 9:16 (`Plantilla-Pizarra3D-vertical`)
 - **Ejemplo de props:** `catalogo/ejemplos/Plantilla-Pizarra3D.json`
-- **Origen:** pedido de El Máster IA (2026-12-17): pizarra explicativa en 3D, con cambios, pantalla dividida y las herramientas del estudio
+- **Origen:** clases en vivo del estudio: pizarra explicativa en 3D, con cambios, pantalla dividida y las herramientas del estudio
 
 Campos:
 
@@ -748,7 +711,7 @@ Campos:
 - `gancho` · lista de texto · por defecto ["Gancho del clip","en dos líneas"]
 - `resaltar` · lista de texto · por defecto []
 - `gancho_f` · número · por defecto 60
-- `handle` · texto · por defecto "@elmaster.ia"
+- `handle` · texto · por defecto "@tumarca"
 - `grupos` · lista de texto · por defecto ["A"] · grupos que se ven en la vista principal
 - `camara` · lista de objetos · por defecto [{"f":0,"x":0,"y":0,"z":40,"yaw":-45,"pitch":38,"zoom":1.…
   - `f` · número · obligatorio
@@ -771,8 +734,8 @@ Campos:
   - `h` · número · por defecto 100 · alto
   - `rot` · número · por defecto 0 · giro sobre el eje vertical, grados (torcido = 5 a 15)
   - `eje` · "x" | "y" · por defecto "x" · techo: dirección de la cumbrera
-  - `color` · "papel" | "crema" | "gris" | "tinta" | "lima" | "verde" · por defecto "papel"
-  - `casco` · "papel" | "crema" | "gris" | "tinta" | "lima" | "verde" · peón: color del casco (maestro de obra)
+  - `color` · "papel" | "crema" | "gris" | "tinta" | "resaltador" | "verde" · por defecto "papel"
+  - `casco` · "papel" | "crema" | "gris" | "tinta" | "resaltador" | "verde" · peón: color del casco (maestro de obra)
   - `estilo` · "solido" | "alambre" · por defecto "solido" · alambre = idea: aristas punteadas y relleno tenue
   - `capa` · número · por defecto 0 · -1 = losa o piso: se pinta debajo de todo y no hace sombra
   - `ventanas` · lista de objetos · por defecto []
@@ -800,7 +763,7 @@ Campos:
   - `curvatura` · número · por defecto 0.2
   - `texto` · texto · por defecto ""
   - `tam` · número · por defecto 56
-  - `color` · "tinta" | "acento" | "lima" · por defecto "tinta"
+  - `color` · "tinta" | "acento" | "resaltador" · por defecto "tinta"
   - `punteado` · sí/no · por defecto false
 - `rotulos` · lista de objetos · por defecto []
   - `f` · número · obligatorio
@@ -823,104 +786,23 @@ Campos:
   - `distinto` · número · cuadro en que se dibuja ≠ sobre la línea
 - `sonidos` · sí/no · por defecto false
 
-### Plantilla-Personajes
-
-Clip vertical de una clase actuado por dos personajes vectoriales articulados (Bambú y El Máster) con biblioteca de poses, utilería que se arma y se derrumba, cámara 2D con paneos y cortes, cara en círculo, subtítulos karaoke y cierre de marca.
-
-- **Cuándo usarla:** Recortes de 20 a 90 s de una clase que cuentan una historia o una metáfora con personas (cliente y proveedor, antes y después, error y arreglo) y conviene actuarla en vez de diagramarla.
-- **Formatos:** 9:16 (`Plantilla-Personajes-vertical`)
-- **Ejemplo de props:** `catalogo/ejemplos/Plantilla-Personajes.json`
-- **Origen:** pedido de El Máster IA (2026-12-17): personajes hechos en código (Bambú y El Máster) que hacen la mímica de la clase
-
-Campos:
-
-- `video` · texto · por defecto "" · clip ya cortado en public/; de ahí sale la cara (se usa sin sonido)
-- `cara` · objeto · por defecto {"x":1477,"y":798,"w":270,"h":203} · rectángulo de la cara en el video fuente (1920×1080)
-  - `x` · número · obligatorio
-  - `y` · número · obligatorio
-  - `w` · número · obligatorio
-  - `h` · número · obligatorio
-- `cara_fuente` · objeto · por defecto {"w":1920,"h":1080}
-  - `w` · número · obligatorio
-  - `h` · número · obligatorio
-- `cara_zoom` · número · por defecto 1
-- `voz_f` · número · por defecto 300
-- `palabras` · lista de objetos · por defecto []
-  - `text` · texto · obligatorio
-  - `start` · número · obligatorio
-  - `end` · número · obligatorio
-- `gancho` · lista de texto · por defecto ["Gancho del clip","en dos líneas"]
-- `resaltar` · lista de texto · por defecto []
-- `gancho_f` · número · por defecto 70
-- `handle` · texto · por defecto "@elmaster.ia"
-- `personajes` · lista de objetos · por defecto [{"id":"master","x":-300,"casco":false},{"id":"bambu","x"…
-  - `id` · "master" | "bambu" · obligatorio
-  - `x` · número · obligatorio · posición inicial en el mundo
-  - `casco` · sí/no · por defecto false · casco de obra (Bambú)
-- `acciones` · lista de objetos · por defecto [{"f":20,"personaje":"master","accion":"hablar","dur":60,…
-  - `f` · número · obligatorio · cuadro en que arranca (el de la palabra)
-  - `personaje` · "master" | "bambu" · obligatorio
-  - `accion` · "idle" | "hablar" | "señalar" | "pensar" | "sorpresa" | "martillar" | "celebrar" | "negar" | "caminar" | "mirar" | "secarse" · obligatorio
-  - `dur` · número · cuadros que dura; al terminar vuelve a idle. Sin valor, sigue hasta la próxima acción
-  - `hacia` · texto o objeto · a quién o a dónde mira o señala
-  - `x` · número · caminar: x de llegada. En otra acción: lo coloca ahí en ese cuadro (para un corte)
-  - `nube` · "casa" | "casa_otra" | "persona" | "maestro" | "martillo" | "plano" | "pared" | "check" | "distinto" | "pregunta" | "lupa" | "candado" | "calendario" | "bandera" | "infinito" | "pantalla" | "cursor" | "bd" | "carrito" | "chat" | "bucle" | "boton" | "documento" | "embudo" | "imagen" | "estrella" · pensar: figura de la pizarra dentro de la nube
-  - `objeto` · "ninguno" | "martillo" · lo que lleva en la mano; martillar pone el martillo
-  - `sudor` · sí/no · por defecto false
-- `objetos` · lista de objetos · por defecto []
-  - `id` · texto · obligatorio
-  - `tipo` · "casa_rara" | "ampliacion" | "plano" | "pantalla" | "bandera" | "caja" | "cartel" | "cable" · obligatorio
-  - `x` · número · obligatorio
-  - `y` · número · por defecto 0 · altura de la base (negativo = arriba del suelo)
-  - `desde` · número · obligatorio · cuadro en que empieza a armarse
-  - `hasta` · número · cuadro en que desaparece (corte de escena)
-  - `derribar` · número · casa_rara: cuadro en que cae la pared de ladrillos
-  - `grietas` · número · casa_rara: desde qué cuadro se raja la pared
-  - `ancho` · número · por defecto 220
-  - `alto` · número · por defecto 220
-  - `rotulo` · texto
-  - `marcar` · número · plano: cuadro del visto bueno; bandera: cuadro en que se enciende (llegaste)
-  - `texto` · texto · por defecto "" · caja y cartel: lo que dice
-  - `color` · "papel" | "lima" | "verde" | "gris" · por defecto "papel" · caja y cartel
-  - `ui` · "pagina" | "codigo" | "chat" | "lista" | "botones" | "vacia" · por defecto "pagina" · pantalla: qué muestra
-  - `items` · lista de objetos · por defecto [] · pantalla lista o chat: renglones, cada uno en su cuadro
-  - `pulso` · número · pantalla: cuadro desde el que los botones laten
-  - `tachar` · número · caja, cartel o pantalla: cuadro en que se tacha con una X
-- `camara` · lista de objetos · por defecto [{"f":0,"x":0,"y":-430,"zoom":0.74,"corte":true,"dur":22}]
-  - `f` · número · obligatorio
-  - `x` · número · obligatorio
-  - `y` · número · obligatorio
-  - `zoom` · número · obligatorio
-  - `corte` · sí/no · por defecto false · salta sin paneo (corte de escena)
-  - `dur` · número · por defecto 22 · cuadros del paneo desde la toma anterior
-- `rotulos` · lista de objetos · por defecto []
-  - `f` · número · obligatorio
-  - `hasta` · número · obligatorio
-  - `texto` · texto · obligatorio
-  - `sobre` · texto · obligatorio · id del personaje u objeto sobre el que va
-- `voz` · lista de objetos · por defecto [{"f":0,"personaje":"master"}] · quién mueve la boca con la voz desde cada cuadro
-  - `f` · número · obligatorio
-  - `personaje` · "master" | "bambu" | "nadie" · obligatorio
-- `sacudir` · lista de número · por defecto [] · cuadros con sacudida de cámara (golpes, derrumbes)
-- `hoja` · sí/no · por defecto false · muestra la hoja de personajes (ambos en cuatro poses) en vez del clip
-
 ### Plantilla-Portada
 
-Portada fija 1080×1920 de un reel: titular grande con la palabra clave resaltada en lima, visual del formato (viñeta de Pizarra, Bambú y El Máster en pose, o la maqueta de Pizarra3D) y firma chica, todo dentro del recorte 3:4 del perfil.
+Portada fija 1080×1920 de un reel: titular grande con la palabra clave resaltada en el color de acento, visual del formato (viñeta de Pizarra o la maqueta de Pizarra3D) y firma chica, todo dentro del recorte 3:4 del perfil.
 
-- **Cuándo usarla:** Siempre que se publique un reel de Pizarra, Personajes o Pizarra3D: se renderiza con `remotion still` y se sube como portada.
+- **Cuándo usarla:** Siempre que se publique un reel de Pizarra o Pizarra3D: se renderiza con `remotion still` y se sube como portada.
 - **Formatos:** 9:16 (`Plantilla-Portada-vertical`)
 - **Ejemplo de props:** `catalogo/ejemplos/Plantilla-Portada.json`
-- **Origen:** regla de El Máster IA (2026-12-18): todo reel se sube con portada; recorte 3:4 de la cuadrícula de Instagram
+- **Origen:** regla del estudio: todo reel se sube con portada; recorte 3:4 de la cuadrícula de Instagram
 
 Campos:
 
-- `formato` · "pizarra" | "personajes" | "pizarra3d" · por defecto "pizarra"
+- `formato` · "pizarra" | "pizarra3d" · por defecto "pizarra"
 - `gancho` · lista de texto · por defecto ["Gancho del reel","en dos o tres","líneas"] · titular, una línea por renglón
-- `resaltar` · lista de texto · por defecto ["líneas"] · palabras del gancho con resaltador lima detrás
+- `resaltar` · lista de texto · por defecto ["líneas"] · palabras del gancho con resaltador de acento detrás
 - `tam` · número · cuerpo del titular en px; sin valor se ajusta al renglón más largo
-- `firma` · texto · por defecto "El Máster IA"
-- `handle` · texto · por defecto "@elmaster.ia"
+- `firma` · texto · por defecto "Tu Marca"
+- `handle` · texto · por defecto "@tumarca"
 - `escena` · objeto · por defecto {"desde":0,"elementos":[]} · pizarra: elementos de la Pizarra (coordenadas de su tablero 1080×880)
   - `desde` · número · obligatorio · cuadro en que la pizarra anterior se borra y empieza esta
   - `elementos` · lista de cualquiera · por defecto []
@@ -933,30 +815,6 @@ Campos:
   - `fuente` · objeto · por defecto {"w":1920,"h":1080}
   - `d` · número · por defecto 380 · diámetro del círculo en px
   - `en` · objeto · obligatorio · centro del círculo en la portada
-- `master` · objeto
-  - `accion` · "idle" | "hablar" | "señalar" | "pensar" | "sorpresa" | "martillar" | "celebrar" | "negar" | "caminar" | "mirar" | "secarse" · obligatorio
-  - `t` · número · por defecto 10 · cuadro dentro de la acción (martillar: 9 = martillo arriba, 12 = golpe)
-  - `x` · número · obligatorio · posición en el mundo (suelo y = 0, centro x = 0)
-  - `hacia` · objeto · punto que mira, relativo al personaje
-  - `sudor` · sí/no · por defecto false
-  - `casco` · sí/no · por defecto false
-  - `martillo` · sí/no · por defecto false
-  - `boca` · número · por defecto 0 · 0–1, boca abierta
-- `bambu` · objeto
-  - `accion` · "idle" | "hablar" | "señalar" | "pensar" | "sorpresa" | "martillar" | "celebrar" | "negar" | "caminar" | "mirar" | "secarse" · obligatorio
-  - `t` · número · por defecto 10 · cuadro dentro de la acción (martillar: 9 = martillo arriba, 12 = golpe)
-  - `x` · número · obligatorio · posición en el mundo (suelo y = 0, centro x = 0)
-  - `hacia` · objeto · punto que mira, relativo al personaje
-  - `sudor` · sí/no · por defecto false
-  - `casco` · sí/no · por defecto false
-  - `martillo` · sí/no · por defecto false
-  - `boca` · número · por defecto 0 · 0–1, boca abierta
-- `utileria` · objeto
-  - `tipo` · "casa_rara" · obligatorio
-  - `x` · número · por defecto 0
-  - `grietas` · sí/no · por defecto true
-- `escala_personajes` · número · por defecto 0.86
-- `suelo_y` · número · por defecto 720 · y del suelo dentro de la franja del visual
 - `cuadro3d` · número · por defecto 400 · cuadro en que se congela la escena 3D
 - `piezas` · lista de objetos · por defecto []
   - `id` · texto
@@ -970,8 +828,8 @@ Campos:
   - `h` · número · por defecto 100 · alto
   - `rot` · número · por defecto 0 · giro sobre el eje vertical, grados (torcido = 5 a 15)
   - `eje` · "x" | "y" · por defecto "x" · techo: dirección de la cumbrera
-  - `color` · "papel" | "crema" | "gris" | "tinta" | "lima" | "verde" · por defecto "papel"
-  - `casco` · "papel" | "crema" | "gris" | "tinta" | "lima" | "verde" · peón: color del casco (maestro de obra)
+  - `color` · "papel" | "crema" | "gris" | "tinta" | "resaltador" | "verde" · por defecto "papel"
+  - `casco` · "papel" | "crema" | "gris" | "tinta" | "resaltador" | "verde" · peón: color del casco (maestro de obra)
   - `estilo` · "solido" | "alambre" · por defecto "solido" · alambre = idea: aristas punteadas y relleno tenue
   - `capa` · número · por defecto 0 · -1 = losa o piso: se pinta debajo de todo y no hace sombra
   - `ventanas` · lista de objetos · por defecto []
@@ -999,7 +857,7 @@ Campos:
   - `curvatura` · número · por defecto 0.2
   - `texto` · texto · por defecto ""
   - `tam` · número · por defecto 56
-  - `color` · "tinta" | "acento" | "lima" · por defecto "tinta"
+  - `color` · "tinta" | "acento" | "resaltador" · por defecto "tinta"
   - `punteado` · sí/no · por defecto false
 - `rotulos3d` · lista de objetos · por defecto []
   - `f` · número · obligatorio
@@ -1034,7 +892,7 @@ Clip vertical de una clase convertido en una sesión de terminal de marca: lo qu
 - **Cuándo usarla:** Recortes de 20 a 90 s donde el profesor le dicta o le explica algo a Claude Code (prompts, flujos, divisiones en pasos) y conviene mostrar la conversación en vez de la pantalla compartida.
 - **Formatos:** 9:16 (`Plantilla-Terminal-vertical`)
 - **Ejemplo de props:** `catalogo/ejemplos/Plantilla-Terminal.json`
-- **Origen:** formato experimental de El Máster IA (2026-12-18): la clase como sesión de Claude Code estilizada, sincronizada a la voz
+- **Origen:** formato experimental del estudio: la clase como sesión de Claude Code estilizada, sincronizada a la voz
 
 Campos:
 
@@ -1057,7 +915,7 @@ Campos:
 - `gancho` · lista de texto · por defecto ["Gancho del clip","en dos líneas"]
 - `resaltar` · lista de texto · por defecto []
 - `gancho_f` · número · por defecto 60 · cuadro en que el gancho se achica a título
-- `handle` · texto · por defecto "@elmaster.ia"
+- `handle` · texto · por defecto "@tumarca"
 - `sesion` · objeto · por defecto {"titulo":"claude-code","ruta":"~/proyecto","bienvenida":…
   - `titulo` · texto · por defecto "claude-code"
   - `ruta` · texto · por defecto "~/proyecto"
@@ -1071,17 +929,17 @@ Recap vertical de un evento con voz en off: clips y fotos a pantalla completa, s
 - **Cuándo usarla:** Resumir un evento, charla o lanzamiento en 9:16 a partir de clips propios y una voz en off ya grabada.
 - **Formatos:** 9:16 (`Plantilla-RecapEvento-vertical`)
 - **Ejemplo de props:** `catalogo/ejemplos/Plantilla-RecapEvento.json`
-- **Origen:** masterplan/DESIGN.md de elmaster-contenido · Componentes base de video (recap de evento con voz en off)
+- **Origen:** plantilla del estudio: recap de evento con voz en off
 
 Campos:
 
 - `marca` · objeto · obligatorio
-  - `fondo` · texto · obligatorio · fondo liso
-  - `texto` · texto · obligatorio · texto y subtítulos de Alexander (blanco)
-  - `acento` · texto · obligatorio · lima: lo que habla Bambú
-  - `acentoClaro` · texto · obligatorio · placa de Bambú
-  - `acentoProfundo` · texto · obligatorio · énfasis sobre claro
-  - `sombraCalida` · texto · obligatorio · viñeta de dos verdes casi negros
+  - `fondo` · color (hex) · obligatorio
+  - `texto` · color (hex) · obligatorio
+  - `acento` · color (hex) · obligatorio
+  - `acentoClaro` · color (hex) · obligatorio
+  - `acentoProfundo` · color (hex) · obligatorio
+  - `sombraCalida` · color (hex) · obligatorio
   - `fuentes` · objeto · obligatorio
 - `clips` · lista de objetos · obligatorio
   - `src` · texto · obligatorio · video o foto en public/ o URL
@@ -1118,44 +976,8 @@ Campos:
   - `titular` · texto · obligatorio
   - `cuerpo` · texto · obligatorio
   - `cuenta` · texto · obligatorio
-  - `bambu` · texto · por defecto "" · toma aprobada de Bambú con alfa (o imagen) para su caja de DESIGN.md; vacío = sin Bambú
+  - `personaje` · texto · por defecto "" · imagen o video con alfa de tu mascota o producto para el cierre; vacío = sin personaje
 - `duracionS` · número · obligatorio
-
-### Plantilla-PresentacionBambu
-
-Reel vertical donde el panda Bambú se presenta: caja héroe con sus tomas, planos de texto entre tomas, cuenta y cierre.
-
-- **Cuándo usarla:** Presentar una mascota o personaje de marca en Instagram con tomas con alfa (o imágenes fijas de plan B).
-- **Formatos:** 9:16 (`Plantilla-PresentacionBambu-vertical`)
-- **Ejemplo de props:** `catalogo/ejemplos/Plantilla-PresentacionBambu.json`
-- **Origen:** pedido de El Máster IA (2026-11-12): presentación de Bambú para Instagram, con caja héroe
-
-Campos:
-
-- `marca` · objeto · obligatorio
-  - `fondo` · texto · obligatorio · fondo liso
-  - `texto` · texto · obligatorio · texto y subtítulos de Alexander (blanco)
-  - `acento` · texto · obligatorio · lima: lo que habla Bambú
-  - `acentoClaro` · texto · obligatorio · placa de Bambú
-  - `acentoProfundo` · texto · obligatorio · énfasis sobre claro
-  - `sombraCalida` · texto · obligatorio · viñeta de dos verdes casi negros
-  - `fuentes` · objeto · obligatorio
-- `duracionS` · número · obligatorio · segundos totales de la pieza
-- `palabras` · lista de objetos · obligatorio · palabras de Bambú con tiempos en segundos
-  - `word` · texto · obligatorio
-  - `start` · número · obligatorio
-  - `end` · número · obligatorio
-- `tomas` · lista de objetos · obligatorio
-  - `gesto` · texto · obligatorio · gesto del catálogo (formato.md): entra-saluda, explica, remata…
-  - `video` · texto · por defecto "" · clip con alfa (webm/mov) en public/ o URL
-  - `imagen` · texto · por defecto "" · imagen fija del panda con alfa: plan B si no hay video
-  - `inicio` · número · obligatorio · segundos
-  - `fin` · número · obligatorio · segundos
-- `textos` · objeto · obligatorio
-  - `nombre` · texto · obligatorio · nombre que entra letra a letra con la primera toma
-  - `planos` · lista de objetos · obligatorio · planos de solo texto entre tomas
-  - `cuenta` · texto · obligatorio · cuenta de Instagram; llega por props
-  - `cierre` · texto · obligatorio · cierre de marca
 
 ## Presets (80)
 
